@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f8f6" />
+    <meta name="description" content="이채빈 포트폴리오의 반응형 그리드 시스템 미리보기" />
+    <title>이채빈 — Grid System</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="show-grid">
+    <div class="layout-shell">
+      <div class="grid-overlay container" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+
+      <header class="site-header container">
+        <div class="site-header__inner grid">
+          <a class="brand span-4" href="#top" aria-label="이채빈 포트폴리오, 맨 위로">CHAEBIN LEE</a>
+          <span class="header-note span-4">PORTFOLIO / GRID STUDY</span>
+          <button class="grid-toggle span-4" type="button" aria-pressed="true" aria-controls="grid-info">
+            <span class="toggle-dot" aria-hidden="true"></span>
+            그리드 켜짐
+          </button>
+        </div>
+      </header>
+
+      <main id="top">
+        <section class="intro container" aria-labelledby="page-title">
+          <div class="grid intro__grid">
+            <p class="eyebrow span-3">01 / FOUNDATION</p>
+            <div class="intro__copy span-9">
+              <h1 id="page-title">공간의 기준부터<br />정리합니다<span class="period">.</span></h1>
+              <p class="intro__description">개인 포트폴리오의 모든 화면에 적용할 반응형 그리드입니다. 열과 여백의 흐름을 먼저 확인하고, 그 위에 콘텐츠를 쌓아갑니다.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="spec-section container" id="grid-info" aria-labelledby="spec-title">
+          <div class="section-heading grid">
+            <p class="eyebrow span-3">SYSTEM / 01</p>
+            <div class="span-9">
+              <h2 id="spec-title">하나의 규칙, 세 가지 화면.</h2>
+              <p>화면 크기에 따라 열의 수와 바깥 여백만 조정합니다. 콘텐츠의 시작선은 언제나 같은 그리드에 맞춥니다.</p>
+            </div>
+          </div>
+
+          <div class="spec-cards grid">
+            <article class="spec-card span-4">
+              <div class="spec-card__top"><span>DESKTOP</span><span>≥ 1200 PX</span></div>
+              <strong>12 <small>columns</small></strong>
+              <div class="mini-grid mini-grid--12" aria-hidden="true"></div>
+              <p>바깥 여백 64px · 열 간격 24px<br />콘텐츠 최대 너비 1312px</p>
+            </article>
+            <article class="spec-card span-4">
+              <div class="spec-card__top"><span>TABLET</span><span>768–1199 PX</span></div>
+              <strong>08 <small>columns</small></strong>
+              <div class="mini-grid mini-grid--8" aria-hidden="true"></div>
+              <p>바깥 여백 40px · 열 간격 20px<br />콘텐츠 너비는 화면에 맞춤</p>
+            </article>
+            <article class="spec-card span-4">
+              <div class="spec-card__top"><span>MOBILE</span><span>≤ 767 PX</span></div>
+              <strong>04 <small>columns</small></strong>
+              <div class="mini-grid mini-grid--4" aria-hidden="true"></div>
+              <p>바깥 여백 20px · 열 간격 12px<br />359px 이하에서는 여백 16px</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="composition container" aria-labelledby="composition-title">
+          <div class="section-heading grid">
+            <p class="eyebrow span-3">SYSTEM / 02</p>
+            <div class="span-9">
+              <h2 id="composition-title">콘텐츠 배치 예시</h2>
+              <p>실제 프로젝트 이미지와 글이 들어갈 위치를 보여주는 와이어프레임입니다.</p>
+            </div>
+          </div>
+          <div class="project-grid grid">
+            <article class="project-card span-7">
+              <div class="placeholder placeholder--large"><span>PROJECT IMAGE / 7 COL</span></div>
+              <div class="project-caption"><span>01 / FEATURED WORK</span><span>프로젝트 제목 영역</span></div>
+            </article>
+            <article class="project-card span-5">
+              <div class="placeholder placeholder--small"><span>PROJECT IMAGE / 5 COL</span></div>
+              <div class="project-caption"><span>02 / SELECTED WORK</span><span>프로젝트 제목 영역</span></div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer container">
+        <div class="grid"><span class="span-6">CHAEBIN LEE © 2026</span><span class="span-6">RESPONSIVE GRID SYSTEM / V1</span></div>
+      </footer>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
