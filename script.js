@@ -1,7 +1,5 @@
-const gridToggle = document.querySelector('.grid-toggle');
-
-gridToggle.addEventListener('click', () => {
-  const visible = document.body.classList.toggle('show-grid');
-  gridToggle.setAttribute('aria-pressed', String(visible));
-  gridToggle.lastChild.textContent = visible ? '그리드 켜짐' : '그리드 꺼짐';
+document.addEventListener('keydown', (event) => {
+  if (event.key.toLowerCase() === 'g' && !event.altKey && !event.ctrlKey && !event.metaKey) {
+    document.body.classList.toggle('show-grid');
+  }
 });
