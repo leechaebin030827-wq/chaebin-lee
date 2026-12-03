@@ -29,10 +29,10 @@ a:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
   transform: translateX(-50%);
   display: flex;
   align-items: baseline;
-  gap: 24px;
-  width: 390px;
+  gap: 20px;
+  width: max-content;
   white-space: nowrap;
-  font-size: 14px;
+  font-size: 12px;
   line-height: 1.8;
   letter-spacing: -.003em;
 }
@@ -41,10 +41,11 @@ a:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
 
 .hero-image {
   position: absolute;
-  top: calc(50svh - 194px);
-  left: calc(50vw - 128px);
-  width: 255px;
-  height: 389px;
+  top: 50svh;
+  left: 50vw;
+  transform: translate(-50%, -50%);
+  width: 204px;
+  height: 311px;
   overflow: hidden;
 }
 .hero-image img {
@@ -61,19 +62,19 @@ a:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
   .site-nav {
     top: 16px;
     left: 50%;
-    width: min(390px, calc(100% - 32px));
+    width: min(340px, calc(100% - 32px));
     flex-wrap: wrap;
     justify-content: center;
-    column-gap: 18px;
+    column-gap: 14px;
     row-gap: 0;
-    font-size: 12px;
+    font-size: 11px;
   }
   .site-nav__brand { flex-basis: 100%; text-align: center; }
   .hero-image {
     top: 50svh;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: min(255px, 72vw);
+    width: min(204px, 55vw);
     height: auto;
     aspect-ratio: 255 / 389;
   }
