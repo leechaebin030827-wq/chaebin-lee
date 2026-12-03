@@ -1,19 +1,7 @@
-# Chaebin Lee — Figma 기반 그리드
+# Chaebin Lee — landing
 
-[Figma 프레임](https://www.figma.com/design/QZPSrHLiwno6DysYVifS9R/2026-Portfilio---CV?node-id=67-51&m=dev)을 기준으로 웹·모바일 레이아웃을 다시 구성했습니다.
+[Figma Main 프레임](https://www.figma.com/design/QZPSrHLiwno6DysYVifS9R/2026-Portfilio---CV?node-id=67-70&m=dev)을 구현한 진입 화면입니다.
 
-## 프레임에서 확인한 기준
+1920 × 1080px 원본에서 내비게이션 그룹은 x 765px, y 16px, 너비 390px입니다. 중앙 사진은 x 832px, y 346px, 255 × 389px입니다. 화면이 좁아지면 내비게이션은 두 줄로 접히고 사진은 중앙에 유지됩니다.
 
-| 항목 | 웹 원본 값 |
-| --- | ---: |
-| 프레임 | 1920 × 1080px |
-| 상단 내비게이션 시작점 | 왼쪽 24px, 위 16px |
-| 미디어 영역 | x 595px, y 129px, 729 × 352px |
-| 본문 시작점 | x 595px, y 522px, 너비 729px |
-| 본문 서체 | IBM Plex Mono 16px, 행간 1.8 |
-
-본문 너비 729px을 가운데 고정하고, 화면이 좁아지면 양쪽 여백을 남긴 채 유동적으로 줄입니다. 모바일에서는 양쪽 여백 20px(359px 이하 16px), 4열 보조 그리드를 사용합니다. 태블릿은 8열, 데스크톱은 12열 보조 그리드를 사용합니다. Figma 원본에는 열 수가 명시되어 있지 않아, 12/8/4열은 이후 화면 작업을 위한 구현 규칙입니다.
-
-텍스트 색상은 하나의 검정 값으로 통일했습니다. 화면에서 `G` 키를 누르면 개발용 그리드를 켜고 끌 수 있습니다. `index.html`을 열어 레이아웃을 확인할 수 있습니다.
-
-상단의 `works`, `photo`, `about`, `contact`는 각 화면이 만들어질 때 연결할 내비게이션 자리입니다.
+IBM Plex Mono 글꼴과 Figma에서 제공한 사진 파일을 프로젝트에 저장했습니다. 내비게이션의 하위 화면은 아직 없으므로 이름만 표시합니다. `index.html`을 열면 진입 화면을 볼 수 있습니다.
