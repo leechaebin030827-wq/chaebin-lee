@@ -12,6 +12,11 @@ a:focus-visible, button:focus-visible { outline: 1px solid currentColor; outline
 @keyframes route-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 
 .screen { position: relative; container-type: inline-size; min-height: 100vh; min-height: 100svh; background: #fff; }
+.grid-guides { position: fixed; inset: 0; z-index: 8; pointer-events: none; }
+.grid-guides__columns { position: absolute; inset: 0 24px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.grid-guides__columns span { border-left: 1px solid rgba(255, 72, 60, .72); }
+.grid-guides__columns span:last-child { border-right: 1px solid rgba(255, 72, 60, .72); }
+.grid-guides__rows span { position: absolute; right: 0; left: 0; height: 1px; background: rgba(255, 72, 60, .72); }
 .site-header { position: absolute; inset: 0 0 auto; z-index: 3; mix-blend-mode: difference; }
 .identity { position: absolute; top: 16px; left: 24px; display: flex; align-items: flex-start; gap: .6667em; font-size: clamp(13px, .9375vw, 18px); }
 .identity__mark { display: block; width: 2.5em; height: auto; margin-top: .2222em; flex: none; filter: invert(1); }
@@ -134,6 +139,7 @@ body[data-route="works"] .works-emblem { display: block; }
   .cv-left-column .cv-group__body { max-width: 520px; }
 }
 @media (max-width: 560px) {
+  .grid-guides__columns { right: 20px; left: 20px; }
   .cv-view { --cv-column: calc(20cqw - 8px); margin-inline: 20px; padding-top: 88px; padding-bottom: 72px; }
   .cv-view .cv-title { margin-left: 0; }
   .cv-title, .cv-intro h2, .cv-download { font-size: 18px; }

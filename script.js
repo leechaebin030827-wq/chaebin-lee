@@ -9,6 +9,8 @@ const echoTitle = projectItems[0].querySelector('.project-trigger > span:first-c
 const echoZip = projectItems[0].querySelector('.project-ext');
 const customCursor = document.querySelector('.custom-cursor');
 const worksEmblem = document.querySelector('.works-emblem');
+const gridGuides = document.getElementById('grid-guides');
+const gridGuideRows = gridGuides.querySelector('.grid-guides__rows');
 const cvScrollPanels = [...document.querySelectorAll('.cv-left-column, .cv-right-column')];
 const cvFilterButtons = [...document.querySelectorAll('[data-cv-filter]')];
 const cvFilterGroups = [...document.querySelectorAll('.cv-projects, .cv-research')];
@@ -19,6 +21,47 @@ let activeProject = 0;
 let projectExpanded = false;
 let filterTimer;
 let entranceTimer;
+let gridGuideFrame = 0;
+let gridGuideUntil = 0;
+
+function drawGridGuides() {
+  const selectors = {
+    about: '.identity, .site-nav, .simple-view h1',
+    works: '.identity, .site-nav, .project-trigger, .project-details.is-open, .detail-row',
+    cv: '.identity, .site-nav, .cv-title, .cv-intro h2, .cv-disciplines, .cv-group > h2, .cv-entry, .cv-project'
+  };
+  const positions = new Set();
+  for (const element of document.querySelectorAll(selectors[document.body.dataset.route] || selectors.works)) {
+    if (element.closest('[hidden], .project-details:not(.is-open)')) continue;
+    const bounds = element.getBoundingClientRect();
+    if (!bounds.width) continue;
+    const panel = element.closest('.cv-left-column, .cv-right-column');
+    const panelBounds = panel?.getBoundingClientRect();
+    const top = panelBounds ? Math.max(0, panelBounds.top) : 0;
+    const bottom = panelBounds ? Math.min(innerHeight, panelBounds.bottom) : innerHeight;
+    for (const y of [bounds.top, bounds.bottom]) {
+      if (y >= top && y <= bottom) positions.add(Math.round(y * 2) / 2);
+    }
+  }
+  const lines = document.createDocumentFragment();
+  for (const y of [...positions].sort((a, b) => a - b)) {
+    const line = document.createElement('span');
+    line.style.top = `${y}px`;
+    lines.append(line);
+  }
+  gridGuideRows.replaceChildren(lines);
+}
+
+function queueGridGuides(duration = 0) {
+  if (gridGuides.hidden) return;
+  gridGuideUntil = Math.max(gridGuideUntil, performance.now() + duration);
+  if (gridGuideFrame) return;
+  const tick = () => {
+    drawGridGuides();
+    gridGuideFrame = performance.now() < gridGuideUntil ? requestAnimationFrame(tick) : 0;
+  };
+  gridGuideFrame = requestAnimationFrame(tick);
+}
 
 function cvItemKey(item) {
   const section = item.closest('.cv-group').className.match(/\bcv-(projects|research)\b/)[1];
@@ -44,6 +87,7 @@ function applyCvFilters() {
     panel.scrollTop = 0;
     updateCvBlockOpacity(panel);
   });
+  queueGridGuides();
 }
 
 function animateRoute(view) {
@@ -91,6 +135,7 @@ function showRoute() {
   if (selected === 'works') alignDetails();
   document.title = `${selected.toUpperCase()} — Chaebin Lee`;
   animateRoute(views.find(view => view.dataset.view === selected));
+  queueGridGuides(1850);
 }
 
 function showProject(index, expanded = false) {
@@ -110,6 +155,7 @@ function showProject(index, expanded = false) {
   echoDetails.setAttribute('aria-hidden', String(!echoOpen));
   previousButton.disabled = activeProject === 0;
   nextButton.disabled = activeProject === projectItems.length - 1;
+  queueGridGuides(450);
 }
 
 function alignDetails() {
@@ -236,8 +282,24 @@ window.addEventListener('hashchange', () => cvScrollPanels.forEach(updateCvBlock
 window.addEventListener('resize', () => {
   alignDetails();
   cvScrollPanels.forEach(updateCvBlockOpacity);
+  queueGridGuides();
 });
-document.fonts?.ready.then(alignDetails);
+document.fonts?.ready.then(() => {
+  alignDetails();
+  queueGridGuides();
+});
+document.addEventListener('scroll', () => queueGridGuides(), { capture: true, passive: true });
+document.addEventListener('keydown', event => {
+  if (event.key.toLowerCase() !== 'g' || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.target.closest?.('input, textarea, select, [contenteditable]')) return;
+  gridGuides.hidden = !gridGuides.hidden;
+  if (gridGuides.hidden) {
+    cancelAnimationFrame(gridGuideFrame);
+    gridGuideFrame = 0;
+    gridGuideUntil = 0;
+  } else {
+    queueGridGuides(1850);
+  }
+});
 
 if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
   document.documentElement.classList.add('has-custom-cursor');
@@ -273,3 +335,7 @@ showProject(0, false);
 alignDetails();
 applyCvFilters();
 cvScrollPanels.forEach(updateCvBlockOpacity);
+const gridParam = new URLSearchParams(location.search).get('grid');
+const localPreview = location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname);
+gridGuides.hidden = !(gridParam === '1' || (gridParam !== '0' && localPreview));
+queueGridGuides(1850);
