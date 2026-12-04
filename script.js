@@ -10,7 +10,7 @@ const echoZip = projectItems[0].querySelector('.project-ext');
 const customCursor = document.querySelector('.custom-cursor');
 
 let activeProject = 0;
-let echoExpanded = true;
+let projectExpanded = true;
 
 function showRoute() {
   const route = location.hash.slice(1).toLowerCase();
@@ -23,16 +23,17 @@ function showRoute() {
   document.title = `${selected.toUpperCase()} — Chaebin Lee`;
 }
 
-function showProject(index) {
+function showProject(index, expanded = true) {
   activeProject = Math.max(0, Math.min(projectItems.length - 1, index));
+  projectExpanded = expanded;
   for (const [itemIndex, item] of projectItems.entries()) {
-    const selected = itemIndex === activeProject;
-    item.classList.toggle('is-active', selected);
+    const open = itemIndex === activeProject && projectExpanded;
+    item.classList.toggle('is-active', open);
     const trigger = item.querySelector('.project-trigger');
-    if (itemIndex === 0) trigger.setAttribute('aria-expanded', String(selected && echoExpanded));
-    else trigger.setAttribute('aria-pressed', String(selected));
+    if (itemIndex === 0) trigger.setAttribute('aria-expanded', String(open));
+    else trigger.setAttribute('aria-pressed', String(open));
   }
-  echoDetails.hidden = activeProject !== 0 || !echoExpanded;
+  echoDetails.hidden = activeProject !== 0 || !projectExpanded;
   previousButton.disabled = activeProject === 0;
   nextButton.disabled = activeProject === projectItems.length - 1;
 }
@@ -52,9 +53,7 @@ function projectCursorLabel(trigger) {
 for (const [index, item] of projectItems.entries()) {
   const trigger = item.querySelector('.project-trigger');
   trigger.addEventListener('click', () => {
-    if (index === 0 && activeProject === 0) echoExpanded = !echoExpanded;
-    else if (index === 0) echoExpanded = true;
-    showProject(index);
+    showProject(index, index === activeProject ? !projectExpanded : true);
     customCursor.textContent = projectCursorLabel(trigger);
   });
 }

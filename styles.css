@@ -31,9 +31,8 @@ a:focus-visible, button:focus-visible { outline: 1px solid currentColor; outline
 .detail-row { display: flex; justify-content: space-between; gap: 24px; font-size: clamp(14px, 1.0417vw, 20px); line-height: 1.8; font-weight: 300; letter-spacing: -.003em; white-space: nowrap; }
 .detail-row span:last-child { text-align: right; }
 .project-navigation { position: absolute; top: -30px; right: 0; display: flex; gap: 10px; }
-.project-navigation button { width: 20px; height: 20px; padding: 0; border: 0; background: none; opacity: .35; cursor: pointer; }
-.project-navigation:hover button:not(:disabled), .project-navigation:focus-within button:not(:disabled) { opacity: 1; }
-.project-navigation button:disabled { opacity: .1; cursor: default; }
+.project-navigation button { width: 20px; height: 20px; padding: 0; border: 0; background: none; opacity: 1; cursor: pointer; }
+.project-navigation button:disabled { opacity: .3; cursor: default; }
 .project-navigation img { display: block; filter: invert(1); }
 .project-navigation button:first-child img { transform: scaleX(-1); }
 .simple-view h1 { margin: 0; font-size: clamp(18px, 1.4583vw, 28px); line-height: 1.8; font-weight: 400; }
