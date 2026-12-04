@@ -23,6 +23,8 @@ a:focus-visible, button:focus-visible { outline: 1px solid currentColor; outline
 .site-nav a:not([aria-current="page"]) { color: var(--tone-mid); }
 .site-nav a:hover { color: var(--tone-strong); }
 
+.works-emblem { display: none; position: absolute; top: 13.24svh; left: 50%; width: min(clamp(140px, 20.5729cqw, 520px), 36.8svh); height: auto; transform: translateX(-50%); pointer-events: none; }
+body[data-route="works"] .works-emblem { display: block; }
 .works-view, .simple-view { position: absolute; top: 59.9svh; left: 24px; right: 24px; }
 .projects { margin: 0; padding: 0; list-style: none; }
 .project-item { position: relative; }
