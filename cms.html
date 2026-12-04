@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CV 콘텐츠 태그 관리 — Chaebin Lee</title>
+    <link rel="stylesheet" href="cms.css" />
+    <script src="cv-tags.js" defer></script>
+    <script src="cms.js" defer></script>
+  </head>
+  <body>
+    <header class="cms-header">
+      <div>
+        <span class="cms-eyebrow">CHAEBIN LEE / CONTENT MANAGER</span>
+        <h1>CV 태그 관리</h1>
+        <p>프로젝트·전시·리서치·워크숍의 분야 태그를 편집합니다. 저장하면 CV 필터와 PDF 선택에 함께 반영됩니다.</p>
+      </div>
+      <a href="index.html#cv" target="_blank" rel="noopener">CV 미리보기 ↗</a>
+    </header>
+    <main class="cms-main">
+      <div class="cms-toolbar">
+        <label for="cms-search">항목 검색</label>
+        <input id="cms-search" type="search" placeholder="프로젝트 또는 워크숍 이름" autocomplete="off" />
+        <span id="cms-count" aria-live="polite"></span>
+      </div>
+      <div id="cms-groups" aria-live="polite"></div>
+    </main>
+    <footer class="cms-footer">
+      <p id="cms-status" role="status">콘텐츠를 불러오는 중입니다.</p>
+      <div class="cms-actions">
+        <button type="button" id="cms-reset">변경 취소</button>
+        <button type="button" id="cms-save">태그 저장</button>
+      </div>
+    </footer>
+  </body>
+</html>

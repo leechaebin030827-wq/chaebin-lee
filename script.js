@@ -9,9 +9,73 @@ const echoTitle = projectItems[0].querySelector('.project-trigger > span:first-c
 const echoZip = projectItems[0].querySelector('.project-ext');
 const customCursor = document.querySelector('.custom-cursor');
 const cvScrollPanels = [...document.querySelectorAll('.cv-left-column, .cv-right-column')];
+const cvFilterButtons = [...document.querySelectorAll('[data-cv-filter]')];
+const cvFilterGroups = [...document.querySelectorAll('.cv-exhibitions, .cv-projects, .cv-research, .cv-activities')];
+const allCvTags = cvFilterButtons.map(button => button.dataset.cvFilter);
+const selectedCvTags = new Set(allCvTags);
 
 let activeProject = 0;
 let projectExpanded = false;
+let filterTimer;
+let entranceTimer;
+
+function cvItemKey(item) {
+  const section = item.closest('.cv-group').className.match(/\bcv-(exhibitions|projects|research|activities)\b/)[1];
+  return `${section}:${item.querySelector('h3').textContent.trim()}`;
+}
+
+function applyCvFilters() {
+  for (const group of cvFilterGroups) {
+    let visible = 0;
+    for (const item of group.querySelectorAll('.cv-entry, .cv-project')) {
+      const tags = window.CV_TAGS?.[cvItemKey(item)] || [];
+      item.hidden = selectedCvTags.size !== allCvTags.length && !tags.some(tag => selectedCvTags.has(tag));
+      if (!item.hidden) visible++;
+    }
+    group.hidden = visible === 0;
+  }
+  for (const button of cvFilterButtons) {
+    const selected = selectedCvTags.has(button.dataset.cvFilter);
+    button.setAttribute('aria-pressed', String(selected));
+    button.textContent = `[${selected ? '-' : '+'}] ${button.dataset.cvLabel}`;
+  }
+  cvScrollPanels.forEach(panel => {
+    panel.scrollTop = 0;
+    updateCvBlockOpacity(panel);
+  });
+}
+
+function animateRoute(view) {
+  clearTimeout(entranceTimer);
+  document.querySelectorAll('.route-enter').forEach(item => item.classList.remove('route-enter'));
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const isVisible = item => {
+    if (item.hidden || item.closest('[hidden]')) return false;
+    const rect = item.getBoundingClientRect();
+    if (rect.bottom < 0 || rect.top > innerHeight) return false;
+    const panel = item.closest('.cv-left-column, .cv-right-column');
+    if (!panel) return true;
+    const bounds = panel.getBoundingClientRect();
+    return rect.bottom > bounds.top && rect.top < bounds.bottom;
+  };
+  const shown = [];
+  const addLane = (items, start, step) => [...items].filter(isVisible).forEach((item, index) => {
+    item.style.setProperty('--enter-delay', `${start + Math.min(index, 12) * step}ms`);
+    item.classList.add('route-enter');
+    shown.push(item);
+  });
+  if (view.dataset.view === 'cv') {
+    addLane(view.querySelectorAll('.cv-title, .cv-intro h2, .cv-disciplines li, .cv-download'), 0, 48);
+    addLane(view.querySelectorAll('.cv-left-column .cv-group > h2, .cv-left-column .cv-entry'), 390, 75);
+    addLane(view.querySelectorAll('.cv-right-column .cv-group > h2, .cv-right-column .cv-project, .cv-right-column .cv-entry'), 390, 75);
+  } else if (view.dataset.view === 'works') {
+    addLane(view.querySelectorAll('.project-trigger'), 0, 85);
+    addLane(view.querySelectorAll('.project-navigation'), 0, 85);
+  } else {
+    addLane(view.querySelectorAll('h1'), 0, 70);
+  }
+  entranceTimer = setTimeout(() => shown.forEach(item => item.classList.remove('route-enter')), 1850);
+}
 
 function showRoute() {
   const route = location.hash.slice(1).toLowerCase();
@@ -23,6 +87,7 @@ function showRoute() {
     else link.removeAttribute('aria-current');
   }
   document.title = `${selected.toUpperCase()} — Chaebin Lee`;
+  animateRoute(views.find(view => view.dataset.view === selected));
 }
 
 function showProject(index, expanded = false) {
@@ -120,6 +185,37 @@ for (const panel of cvScrollPanels) {
   });
 }
 
+for (const button of cvFilterButtons) {
+  button.dataset.cvLabel = button.textContent.replace(/^\[[+-]\]\s*/, '');
+  button.addEventListener('click', () => {
+    const tag = button.dataset.cvFilter;
+    if (selectedCvTags.size === allCvTags.length) {
+      selectedCvTags.clear();
+      selectedCvTags.add(tag);
+    } else if (selectedCvTags.has(tag) && selectedCvTags.size === 1) {
+      allCvTags.forEach(value => selectedCvTags.add(value));
+    } else if (selectedCvTags.has(tag)) {
+      selectedCvTags.delete(tag);
+    } else {
+      selectedCvTags.add(tag);
+    }
+    const columns = document.querySelector('.cv-columns');
+    columns.classList.add('is-filtering');
+    clearTimeout(filterTimer);
+    filterTimer = setTimeout(() => {
+      applyCvFilters();
+      requestAnimationFrame(() => columns.classList.remove('is-filtering'));
+    }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 160);
+  });
+}
+
+for (const link of document.querySelectorAll('[data-cv-pdf]')) {
+  link.addEventListener('click', event => {
+    event.preventDefault();
+    window.downloadCvPdf(link.dataset.cvPdf, selectedCvTags);
+  });
+}
+
 for (const [index, item] of projectItems.entries()) {
   const trigger = item.querySelector('.project-trigger');
   trigger.addEventListener('click', (event) => {
@@ -169,4 +265,5 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
 showRoute();
 showProject(0, false);
 alignDetails();
+applyCvFilters();
 cvScrollPanels.forEach(updateCvBlockOpacity);

@@ -7,6 +7,9 @@
     <meta name="description" content="Selected works and CV by Chaebin Lee." />
     <title>Works — Chaebin Lee</title>
     <link rel="stylesheet" href="styles.css" />
+    <script src="cv-tags.js" defer></script>
+    <script src="cv-ko.js" defer></script>
+    <script src="cv-pdf.js" defer></script>
     <script src="script.js" defer></script>
   </head>
   <body>
@@ -76,10 +79,14 @@
         <div class="cv-intro">
           <h2>IF YOU’RE LOOKING FOR SOMEONE IN...</h2>
           <ul class="cv-disciplines" aria-label="Areas of practice">
-            <li>[-] UX Design</li><li>[-] Creative Technology</li><li>[-] Physical AI</li><li>[-] Web Development</li><li>[-] Research</li>
+            <li><button type="button" data-cv-filter="ux-design" aria-pressed="true">[-] UX Design</button></li>
+            <li><button type="button" data-cv-filter="creative-technology" aria-pressed="true">[-] Creative Technology</button></li>
+            <li><button type="button" data-cv-filter="physical-ai" aria-pressed="true">[-] Physical AI</button></li>
+            <li><button type="button" data-cv-filter="web-development" aria-pressed="true">[-] Web Development</button></li>
+            <li><button type="button" data-cv-filter="research" aria-pressed="true">[-] Research</button></li>
           </ul>
         </div>
-        <p class="cv-download">DOWNLOAD CV in PDF(EN) / PDF(KR)</p>
+        <p class="cv-download">DOWNLOAD CV in <a href="#" data-cv-pdf="en" aria-label="Download filtered CV as English PDF">PDF(EN)</a> / <a href="#" data-cv-pdf="ko" aria-label="Download filtered CV as Korean PDF">PDF(KR)</a></p>
 
         <div class="cv-columns">
           <div class="cv-left-column" role="region" aria-label="Education, experience and exhibitions" tabindex="0">
@@ -231,7 +238,7 @@
             </section>
 
             <section class="cv-group cv-activities" aria-labelledby="cv-activities-title">
-              <h2 id="cv-activities-title"><span>ACTIVITIES &amp; WORKSHOPS</span></h2>
+              <h2 id="cv-activities-title"><span>ACTIVITIES</span> <span>&amp; WORKSHOPS</span></h2>
               <div class="cv-group__body">
                 <article class="cv-project">
                   <div class="cv-project__meta"><span>2026.11 - 2026.12</span><span>Seoul, South Korea</span></div>
