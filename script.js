@@ -286,6 +286,7 @@ function animateRoute(view) {
 function showRoute() {
   const route = location.hash.slice(1).toLowerCase();
   const selected = routes.has(route) ? route : 'works';
+  if (document.body.dataset.route && document.body.dataset.route !== selected) window.scrollTo(0, 0);
   document.body.dataset.route = selected;
   if (selected !== 'works') worksEmblem.classList.remove('is-wiped');
   if (selected !== 'about') {
