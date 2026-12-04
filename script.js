@@ -557,6 +557,5 @@ alignDetails();
 applyCvFilters();
 cvScrollPanels.forEach(updateCvBlockOpacity);
 const gridParam = new URLSearchParams(location.search).get('grid');
-const localPreview = location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname);
-gridGuides.hidden = !(gridParam === '1' || (gridParam !== '0' && localPreview));
+gridGuides.hidden = gridParam !== '1';
 queueGridGuides(1850);
