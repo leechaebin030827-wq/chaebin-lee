@@ -283,6 +283,17 @@ aboutCuriosities.addEventListener('toggle', () => {
   queueGridGuides(350);
   if (customCursor.classList.contains('is-about-action')) customCursor.textContent = aboutCuriosities.open ? 'PACK' : 'UNPACK';
 });
+aboutCuriosities.querySelectorAll('button').forEach(button => {
+  button.addEventListener('click', () => {
+    aboutCuriosities.open = false;
+    aboutCuriosities.querySelector('summary').focus();
+  });
+});
+aboutCuriosities.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || !aboutCuriosities.open) return;
+  aboutCuriosities.open = false;
+  aboutCuriosities.querySelector('summary').focus();
+});
 window.addEventListener('hashchange', showRoute);
 window.addEventListener('hashchange', () => cvScrollPanels.forEach(updateCvBlockOpacity));
 window.addEventListener('resize', () => {
@@ -313,8 +324,8 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const target = event.target;
     const trigger = target.closest('.project-trigger');
     const aboutBrand = document.body.dataset.route === 'about' && target.closest('.about-brand');
-    const aboutAction = document.body.dataset.route === 'about' && target.closest('.about-curiosities summary');
-    worksEmblem.classList.toggle('is-wiped', document.body.dataset.route === 'works' && !!target.closest('.project-trigger, .project-details, .project-navigation, .site-header a'));
+    const aboutAction = document.body.dataset.route === 'about' && target.closest('.about-curiosities summary, .about-curiosities button');
+    worksEmblem.classList.toggle('is-wiped', document.body.dataset.route === 'works' && !!target.closest('.project-trigger, .project-details, .project-navigation'));
     if (!document.querySelector('[data-view="works"]').hidden) {
       if (trigger) {
         const index = Number(trigger.closest('[data-project]').dataset.project);
