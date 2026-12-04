@@ -1,20 +1,5 @@
 // Edit tags through cms.html. This file is shared by the public CV and PDF export.
 window.CV_TAGS = {
-  "exhibitions:DDP NEXT DESIGN": [
-    "creative-technology"
-  ],
-  "exhibitions:Hongik University Design Convergence Graduation Exhibition": [
-    "creative-technology",
-    "web-development"
-  ],
-  "exhibitions:ROBOWORLD 2026": [
-    "physical-ai",
-    "research"
-  ],
-  "exhibitions:P.eye Group Exhibition": [
-    "creative-technology",
-    "physical-ai"
-  ],
   "projects:Independent Creative Technology Experiments": [
     "creative-technology",
     "physical-ai",

@@ -9,6 +9,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parent
 PORT = 8765
 TAGS = {"ux-design", "creative-technology", "physical-ai", "web-development", "research"}
+TAG_GROUPS = {"projects", "research", "activities"}
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -36,6 +37,8 @@ class Handler(SimpleHTTPRequestHandler):
             for key, values in mapping.items():
                 if not isinstance(key, str) or len(key) > 200 or any(ord(c) < 32 for c in key):
                     raise ValueError("Invalid entry key")
+                if key.split(":", 1)[0] not in TAG_GROUPS or ":" not in key:
+                    raise ValueError("Invalid tag group")
                 if not isinstance(values, list) or len(values) > 5 or len(values) != len(set(values)) or any(value not in TAGS for value in values):
                     raise ValueError("Invalid tags")
         except (ValueError, TypeError, json.JSONDecodeError) as error:

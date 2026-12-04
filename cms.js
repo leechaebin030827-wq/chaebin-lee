@@ -6,7 +6,6 @@ const TAGS = [
   ['research', 'Research']
 ];
 const GROUPS = [
-  ['exhibitions', 'Exhibitions'],
   ['projects', 'Projects'],
   ['research', 'Research'],
   ['activities', 'Activities']
