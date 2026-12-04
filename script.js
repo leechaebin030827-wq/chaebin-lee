@@ -86,6 +86,7 @@ function showRoute() {
     if (link.dataset.nav === selected) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
+  if (selected === 'works') alignDetails();
   document.title = `${selected.toUpperCase()} — Chaebin Lee`;
   animateRoute(views.find(view => view.dataset.view === selected));
 }
@@ -113,6 +114,7 @@ function alignDetails() {
   const item = projectItems[0].getBoundingClientRect();
   const title = echoTitle.getBoundingClientRect();
   const zip = echoZip.getBoundingClientRect();
+  if (!item.width || !title.width || !zip.width) return;
   echoDetails.style.setProperty('--detail-left', `${title.right - item.left}px`);
   echoDetails.style.setProperty('--detail-right', `${item.right - zip.left}px`);
 }
