@@ -45,12 +45,17 @@ function alignDetails() {
   echoDetails.style.setProperty('--detail-right', `${item.right - zip.left}px`);
 }
 
+function projectCursorLabel(trigger) {
+  return trigger.getAttribute('aria-expanded') === 'true' || trigger.getAttribute('aria-pressed') === 'true' ? '[-]' : '[+]';
+}
+
 for (const [index, item] of projectItems.entries()) {
-  item.querySelector('.project-trigger').addEventListener('click', () => {
+  const trigger = item.querySelector('.project-trigger');
+  trigger.addEventListener('click', () => {
     if (index === 0 && activeProject === 0) echoExpanded = !echoExpanded;
     else if (index === 0) echoExpanded = true;
     showProject(index);
-    customCursor.textContent = index === 0 && echoExpanded ? '[-]' : '[+]';
+    customCursor.textContent = projectCursorLabel(trigger);
   });
 }
 for (const button of [previousButton, nextButton]) {
@@ -67,7 +72,7 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     customCursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`;
     const target = event.target;
     const trigger = target.closest('.project-trigger');
-    if (trigger) customCursor.textContent = trigger.getAttribute('aria-expanded') === 'true' ? '[-]' : '[+]';
+    if (trigger) customCursor.textContent = projectCursorLabel(trigger);
     else if (target.closest('[data-step="-1"]')) customCursor.textContent = '←';
     else if (target.closest('[data-step="1"]')) customCursor.textContent = '→';
     else if (target.closest('a')) customCursor.textContent = '↗';
