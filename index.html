@@ -34,11 +34,11 @@
         </div>
         <ol class="projects">
           <li class="project-item is-active" data-project="0">
-            <button class="project-trigger" type="button" aria-expanded="true" aria-controls="echo-details">
+            <button class="project-trigger" type="button" aria-expanded="false" aria-controls="echo-details">
               <span>PROJECT ECHO: MANIFESTATION OF OUR DISTRIBUTED SELVES (2026)</span>
               <span class="project-ext">.ZIP</span>
             </button>
-            <div class="project-details is-open" id="echo-details" aria-hidden="false">
+            <div class="project-details" id="echo-details" aria-hidden="true">
               <div class="project-details__inner">
                 <div class="detail-row"><span>The Embodied ECHO</span><span>.Design &amp; Fabrication</span></div>
                 <div class="detail-row"><span>Project ECHO</span><span>.Interactive Media Art Installation</span></div>
@@ -82,7 +82,7 @@
         <p class="cv-download">DOWNLOAD CV in PDF(EN) / PDF(KR)</p>
 
         <div class="cv-columns">
-          <div class="cv-left-column">
+          <div class="cv-left-column" role="region" aria-label="Education, experience and exhibitions" tabindex="0">
             <section class="cv-group cv-education" aria-labelledby="cv-education-title">
               <h2 id="cv-education-title">EDUCATION</h2>
               <div class="cv-group__body">
@@ -138,7 +138,7 @@
             </section>
           </div>
 
-          <section class="cv-group cv-projects" aria-labelledby="cv-projects-title">
+          <section class="cv-group cv-projects" aria-labelledby="cv-projects-title" tabindex="0">
             <h2 id="cv-projects-title">PROJECTS</h2>
             <div class="cv-group__body">
               <article class="cv-project">

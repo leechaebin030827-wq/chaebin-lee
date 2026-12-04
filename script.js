@@ -10,11 +10,12 @@ const echoZip = projectItems[0].querySelector('.project-ext');
 const customCursor = document.querySelector('.custom-cursor');
 
 let activeProject = 0;
-let projectExpanded = true;
+let projectExpanded = false;
 
 function showRoute() {
   const route = location.hash.slice(1).toLowerCase();
   const selected = routes.has(route) ? route : 'works';
+  document.body.dataset.route = selected;
   for (const view of views) view.hidden = view.dataset.view !== selected;
   for (const link of navLinks) {
     if (link.dataset.nav === selected) link.setAttribute('aria-current', 'page');
@@ -30,6 +31,7 @@ function showProject(index, expanded = false) {
     const selected = itemIndex === activeProject;
     const open = selected && projectExpanded;
     item.classList.toggle('is-active', selected);
+    item.classList.toggle('is-open', open);
     const trigger = item.querySelector('.project-trigger');
     if (itemIndex === 0) trigger.setAttribute('aria-expanded', String(open));
     else trigger.setAttribute('aria-pressed', String(open));
@@ -55,18 +57,12 @@ function projectCursorLabel(trigger) {
 
 for (const [index, item] of projectItems.entries()) {
   const trigger = item.querySelector('.project-trigger');
-  trigger.addEventListener('pointerenter', (event) => {
-    if (event.pointerType === 'mouse' || event.pointerType === 'pen') showProject(index, true);
-  });
   trigger.addEventListener('click', (event) => {
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && event.detail > 0) return;
     showProject(index, index === activeProject ? !projectExpanded : true);
     customCursor.textContent = projectCursorLabel(trigger);
   });
 }
-document.querySelector('.projects').addEventListener('pointerleave', (event) => {
-  if (event.pointerType === 'mouse' || event.pointerType === 'pen') showProject(activeProject, false);
-});
 for (const button of [previousButton, nextButton]) {
   button.addEventListener('click', () => showProject(activeProject + Number(button.dataset.step), true));
 }
@@ -77,19 +73,30 @@ document.fonts?.ready.then(alignDetails);
 if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
   document.documentElement.classList.add('has-custom-cursor');
   document.addEventListener('pointermove', (event) => {
-    customCursor.classList.add('is-visible');
-    customCursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`;
     const target = event.target;
     const trigger = target.closest('.project-trigger');
+    if (!document.querySelector('[data-view="works"]').hidden) {
+      if (trigger) {
+        const index = Number(trigger.closest('[data-project]').dataset.project);
+        if (index !== activeProject || !projectExpanded) showProject(index, true);
+      } else if (!target.closest('.project-details, .project-navigation') && projectExpanded) {
+        showProject(activeProject, false);
+      }
+    }
+    customCursor.classList.add('is-visible');
+    customCursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`;
     if (trigger) customCursor.textContent = projectCursorLabel(trigger);
     else if (target.closest('[data-step="-1"]')) customCursor.textContent = '←';
     else if (target.closest('[data-step="1"]')) customCursor.textContent = '→';
     else if (target.closest('a')) customCursor.textContent = '↗';
     else customCursor.textContent = '+';
   });
-  document.addEventListener('pointerleave', () => customCursor.classList.remove('is-visible'));
+  document.addEventListener('pointerleave', () => {
+    customCursor.classList.remove('is-visible');
+    if (!document.querySelector('[data-view="works"]').hidden && projectExpanded) showProject(activeProject, false);
+  });
 }
 
 showRoute();
-showProject(0, true);
+showProject(0, false);
 alignDetails();
