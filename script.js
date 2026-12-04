@@ -128,14 +128,17 @@ function animateCuriosities(now) {
   if (curiosityMode === 'label') moveCuriosity(curiosityLabel, elapsed);
   else for (const particle of curiosityParticles) {
     if (!particle.arrived) {
-      const progress = clampCuriosity((now - particle.start) / 780, 0, 1);
-      const eased = 1 - (1 - progress) ** 3;
+      const progress = clampCuriosity((now - particle.start) / 1150, 0, 1);
+      const eased = progress * progress * (3 - 2 * progress);
       particle.x = particle.originX + (particle.targetX - particle.originX) * eased;
       particle.y = particle.originY + (particle.targetY - particle.originY) * eased;
-      particle.element.style.opacity = String(Math.min(1, progress * 1.7));
-      if (progress === 1) particle.arrived = true;
+      particle.element.style.opacity = String(Math.min(1, progress * 1.35));
+      if (progress === 1) {
+        particle.arrived = true;
+        particle.settledAt = now;
+      }
       placeCuriosity(particle);
-    } else moveCuriosity(particle, elapsed);
+    } else moveCuriosity(particle, elapsed * Math.min(1, (now - particle.settledAt) / 900));
   }
   curiosityFrame = requestAnimationFrame(animateCuriosities);
 }
@@ -191,7 +194,7 @@ function burstCuriosities() {
       x: 0, y: 0,
       vx: (index % 2 ? -1 : 1) * (18 + index * 3),
       vy: (index % 3 ? 1 : -1) * (16 + index * 2),
-      start: now + index * 42,
+      start: now + index * 12,
       arrived: false
     };
     particle.originX = centerX - particle.width / 2;
@@ -210,6 +213,7 @@ function burstCuriosities() {
       particle.x = particle.targetX;
       particle.y = particle.targetY;
       particle.arrived = true;
+      particle.settledAt = now;
       particle.element.style.opacity = '1';
       placeCuriosity(particle);
     }
@@ -217,7 +221,7 @@ function burstCuriosities() {
   curiosityPopTimer = setTimeout(() => {
     curiosityTrigger.hidden = true;
     curiosityWords.focus();
-  }, curiosityMotionPreference.matches ? 0 : 300);
+  }, curiosityMotionPreference.matches ? 0 : 420);
 }
 
 function cvItemKey(item) {
@@ -455,6 +459,7 @@ curiosityMotionPreference.addEventListener('change', () => {
       particle.x = particle.targetX;
       particle.y = particle.targetY;
       particle.arrived = true;
+      particle.settledAt = performance.now();
       particle.element.style.opacity = '1';
       placeCuriosity(particle);
     }
