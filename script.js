@@ -4,7 +4,6 @@ const views = [...document.querySelectorAll('[data-view]')];
 const projectItems = [...document.querySelectorAll('[data-project]')];
 const previousButton = document.querySelector('[data-step="-1"]');
 const nextButton = document.querySelector('[data-step="1"]');
-const toggleButton = document.querySelector('[data-toggle]');
 const echoDetails = document.getElementById('echo-details');
 const echoTitle = projectItems[0].querySelector('.project-trigger > span:first-child');
 const echoZip = projectItems[0].querySelector('.project-ext');
@@ -35,10 +34,9 @@ function showProject(index, expanded = false) {
     if (itemIndex === 0) trigger.setAttribute('aria-expanded', String(open));
     else trigger.setAttribute('aria-pressed', String(open));
   }
-  echoDetails.hidden = activeProject !== 0 || !projectExpanded;
-  toggleButton.textContent = projectExpanded ? '−' : '+';
-  toggleButton.setAttribute('aria-label', `${projectExpanded ? 'Collapse' : 'Expand'} selected project`);
-  toggleButton.setAttribute('aria-pressed', String(projectExpanded));
+  const echoOpen = activeProject === 0 && projectExpanded;
+  echoDetails.classList.toggle('is-open', echoOpen);
+  echoDetails.setAttribute('aria-hidden', String(!echoOpen));
   previousButton.disabled = activeProject === 0;
   nextButton.disabled = activeProject === projectItems.length - 1;
 }
@@ -57,18 +55,21 @@ function projectCursorLabel(trigger) {
 
 for (const [index, item] of projectItems.entries()) {
   const trigger = item.querySelector('.project-trigger');
-  trigger.addEventListener('click', () => {
+  trigger.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'mouse' || event.pointerType === 'pen') showProject(index, true);
+  });
+  trigger.addEventListener('click', (event) => {
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && event.detail > 0) return;
     showProject(index, index === activeProject ? !projectExpanded : true);
     customCursor.textContent = projectCursorLabel(trigger);
   });
 }
-for (const button of [previousButton, nextButton]) {
-  button.addEventListener('click', () => showProject(activeProject + Number(button.dataset.step), false));
-}
-toggleButton.addEventListener('click', () => {
-  showProject(activeProject, !projectExpanded);
-  customCursor.textContent = projectExpanded ? '[-]' : '[+]';
+document.querySelector('.projects').addEventListener('pointerleave', (event) => {
+  if (event.pointerType === 'mouse' || event.pointerType === 'pen') showProject(activeProject, false);
 });
+for (const button of [previousButton, nextButton]) {
+  button.addEventListener('click', () => showProject(activeProject + Number(button.dataset.step), true));
+}
 window.addEventListener('hashchange', showRoute);
 window.addEventListener('resize', alignDetails);
 document.fonts?.ready.then(alignDetails);
@@ -81,7 +82,6 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const target = event.target;
     const trigger = target.closest('.project-trigger');
     if (trigger) customCursor.textContent = projectCursorLabel(trigger);
-    else if (target.closest('[data-toggle]')) customCursor.textContent = projectExpanded ? '[-]' : '[+]';
     else if (target.closest('[data-step="-1"]')) customCursor.textContent = '←';
     else if (target.closest('[data-step="1"]')) customCursor.textContent = '→';
     else if (target.closest('a')) customCursor.textContent = '↗';
