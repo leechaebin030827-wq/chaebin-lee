@@ -4,26 +4,74 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#ffffff" />
-    <meta name="description" content="Chaebin Lee — selected work." />
-    <title>Chaebin Lee — Works</title>
+    <meta name="description" content="Selected works by Chaebin Lee." />
+    <title>Works — Chaebin Lee</title>
     <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
   </head>
   <body>
     <main class="screen">
       <header class="site-header">
-        <div class="identity">
+        <a class="identity" href="#works" aria-label="Chaebin Lee, Works">
           <img class="identity__mark" src="assets/figma-logo.svg" width="45" height="19" alt="" />
           <span class="identity__name">CHAEBIN LEE</span>
-        </div>
+        </a>
         <nav class="site-nav" aria-label="Main navigation">
-          <span>ABOUT</span>
-          <a class="site-nav__active" href="#project" aria-current="page">WORKS<img src="assets/figma-underline.svg" width="54" height="1" alt="" /></a>
-          <span>PHOTOS</span>
-          <span>CV</span>
-          <span>CONTACT</span>
+          <a href="#about" data-nav="about">ABOUT</a>
+          <a href="#works" data-nav="works" aria-current="page">WORKS</a>
+          <a href="#cv" data-nav="cv">CV</a>
         </nav>
       </header>
-      <h1 class="project-title" id="project">PROJECT ECHO: MENIFESTATION OF OUR DSTRIBUTED SELVES (2026)</h1>
+
+      <section class="works-view" data-view="works" aria-label="Selected works">
+        <div class="project-navigation" aria-label="Choose project">
+          <button type="button" data-step="-1" aria-label="Previous project" disabled>
+            <img src="assets/figma-arrow-b.svg" width="20" height="20" alt="" />
+          </button>
+          <button type="button" data-step="1" aria-label="Next project">
+            <img src="assets/figma-arrow-a.svg" width="20" height="20" alt="" />
+          </button>
+        </div>
+        <ol class="projects">
+          <li class="project-item is-active" data-project="0">
+            <button class="project-trigger" type="button" aria-expanded="true" aria-controls="echo-details">
+              <span>PROJECT ECHO: MANIFESTATION OF OUR DISTRIBUTED SELVES (2026)</span>
+              <span class="project-ext">.ZIP</span>
+            </button>
+            <button class="project-indicator" type="button" aria-label="Collapse Project Echo">[-]</button>
+            <div class="project-details" id="echo-details">
+              <div class="detail-row"><span>The Embodied ECHO</span><span>.Design &amp; Fabrication</span></div>
+              <div class="detail-row"><span>Project ECHO</span><span>.Interactive Media Art Installation</span></div>
+              <div class="detail-row"><span>On ECHO</span><span>.Exhibition Pamphlet Design</span></div>
+            </div>
+          </li>
+          <li class="project-item" data-project="1">
+            <button class="project-trigger" type="button" aria-pressed="false">
+              <span>LIEU: A PHYSICAL AI COMPANION FOR ROBOTAXIS (2026)</span>
+              <span class="project-ext">.ZIP</span>
+            </button>
+          </li>
+          <li class="project-item" data-project="2">
+            <button class="project-trigger" type="button" aria-pressed="false">
+              <span>P.EYE: HUMAN CODE 0.5 (2026)</span>
+              <span class="project-ext">.ZIP</span>
+            </button>
+          </li>
+          <li class="project-item" data-project="3">
+            <button class="project-trigger" type="button" aria-pressed="false">
+              <span>SAVY: MAKING SAVING FEEL REAL (2026)</span>
+              <span class="project-ext">.ZIP</span>
+            </button>
+          </li>
+        </ol>
+      </section>
+
+      <section class="simple-view" data-view="about" hidden aria-label="About">
+        <h1>ABOUT</h1>
+      </section>
+      <section class="simple-view" data-view="cv" hidden aria-label="CV">
+        <h1>CV</h1>
+      </section>
     </main>
   </body>
 </html>
