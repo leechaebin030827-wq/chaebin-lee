@@ -27,11 +27,28 @@
       </header>
 
       <svg class="works-emblem" width="395" height="376" viewBox="0 0 395 376" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-        <path d="M31.0945 358.832L142.849 244.497L159.63 261.665L47.8755 376L31.0945 358.832Z" fill="black" />
-        <path d="M364.509 358.832L252.754 244.497L235.973 261.665L347.728 376L364.509 358.832Z" fill="black" />
-        <path d="M209 0V102H186V0H209Z" fill="black" />
-        <path d="M217 139L395 139L395 164L217 164L217 139Z" fill="black" />
-        <path d="M-7.7196e-07 139L178 139L178 164L0 164L-7.7196e-07 139Z" fill="black" />
+        <defs>
+          <mask id="works-wipe-left-diagonal" maskUnits="userSpaceOnUse" x="-32" y="-32" width="459" height="440">
+            <path class="works-emblem__wipe" d="M39.485 367.416L151.2395 253.081" pathLength="100" stroke="white" stroke-width="30" stroke-dasharray="100 100" />
+          </mask>
+          <mask id="works-wipe-right-diagonal" maskUnits="userSpaceOnUse" x="-32" y="-32" width="459" height="440">
+            <path class="works-emblem__wipe" d="M356.1185 367.416L244.3635 253.081" pathLength="100" stroke="white" stroke-width="30" stroke-dasharray="100 100" />
+          </mask>
+          <mask id="works-wipe-top" maskUnits="userSpaceOnUse" x="-32" y="-32" width="459" height="440">
+            <path class="works-emblem__wipe" d="M197.5 0V102" pathLength="100" stroke="white" stroke-width="30" stroke-dasharray="100 100" />
+          </mask>
+          <mask id="works-wipe-right" maskUnits="userSpaceOnUse" x="-32" y="-32" width="459" height="440">
+            <path class="works-emblem__wipe" d="M395 151.5H217" pathLength="100" stroke="white" stroke-width="30" stroke-dasharray="100 100" />
+          </mask>
+          <mask id="works-wipe-left" maskUnits="userSpaceOnUse" x="-32" y="-32" width="459" height="440">
+            <path class="works-emblem__wipe" d="M0 151.5H178" pathLength="100" stroke="white" stroke-width="30" stroke-dasharray="100 100" />
+          </mask>
+        </defs>
+        <path d="M31.0945 358.832L142.849 244.497L159.63 261.665L47.8755 376L31.0945 358.832Z" fill="black" mask="url(#works-wipe-left-diagonal)" />
+        <path d="M364.509 358.832L252.754 244.497L235.973 261.665L347.728 376L364.509 358.832Z" fill="black" mask="url(#works-wipe-right-diagonal)" />
+        <path d="M209 0V102H186V0H209Z" fill="black" mask="url(#works-wipe-top)" />
+        <path d="M217 139L395 139L395 164L217 164L217 139Z" fill="black" mask="url(#works-wipe-right)" />
+        <path d="M-7.7196e-07 139L178 139L178 164L0 164L-7.7196e-07 139Z" fill="black" mask="url(#works-wipe-left)" />
       </svg>
       <section class="works-view" data-view="works" aria-label="Selected works">
         <div class="project-navigation" aria-label="Choose project">

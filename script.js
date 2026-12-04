@@ -82,7 +82,7 @@ function showRoute() {
   const route = location.hash.slice(1).toLowerCase();
   const selected = routes.has(route) ? route : 'works';
   document.body.dataset.route = selected;
-  if (selected !== 'works') worksEmblem.classList.remove('is-dispersed');
+  if (selected !== 'works') worksEmblem.classList.remove('is-wiped');
   for (const view of views) view.hidden = view.dataset.view !== selected;
   for (const link of navLinks) {
     if (link.dataset.nav === selected) link.setAttribute('aria-current', 'page');
@@ -244,7 +244,7 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
   document.addEventListener('pointermove', (event) => {
     const target = event.target;
     const trigger = target.closest('.project-trigger');
-    worksEmblem.classList.toggle('is-dispersed', document.body.dataset.route === 'works' && !!target.closest('.project-trigger, .project-details, .project-navigation, .site-header a'));
+    worksEmblem.classList.toggle('is-wiped', document.body.dataset.route === 'works' && !!target.closest('.project-trigger, .project-details, .project-navigation, .site-header a'));
     if (!document.querySelector('[data-view="works"]').hidden) {
       if (trigger) {
         const index = Number(trigger.closest('[data-project]').dataset.project);
@@ -263,7 +263,7 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
   });
   document.addEventListener('pointerleave', () => {
     customCursor.classList.remove('is-visible');
-    worksEmblem.classList.remove('is-dispersed');
+    worksEmblem.classList.remove('is-wiped');
     if (!document.querySelector('[data-view="works"]').hidden && projectExpanded) showProject(activeProject, false);
   });
 }
