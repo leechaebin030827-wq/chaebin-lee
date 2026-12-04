@@ -28,6 +28,7 @@ CV 화면은 [별도 Figma 프레임](https://www.figma.com/design/QZPSrHLiwno6D
 ## CV 그리드
 
 - 데스크톱 그리드는 좌우 24px 여백 사이를 5개의 같은 열로 나눕니다. 1920px 원본에서 열 기준선은 약 398px, 772px, 1147px, 1522px이며 CV 섹션 제목과 본문은 이 선에 맞춰 배치합니다.
+- 데스크톱에서 소개 문구와 분야 태그의 오른쪽 끝은 PROJECTS 제목의 오른쪽 끝인 세 번째 열 기준선에 맞춥니다.
 - Education, Experience, Exhibitions는 왼쪽 열에, Projects, Research, Activities, Languages는 오른쪽 열에 배치합니다. 이력 항목 사이 40px과 섹션 사이 100px을 기준으로 세로 리듬을 맞춥니다.
 - 1200px 이하에서는 두 목록을 한 열로 이어 배치하고, 화면 너비에 맞춰 5열 기준선을 유지합니다. 560px 이하에서는 섹션 제목과 내용을 위아래로 배치합니다.
 - 데스크톱에서는 CV 화면을 고정하고 왼쪽 이력과 오른쪽 프로젝트 목록을 각각 독립적으로 스크롤합니다. Education, Experience, Exhibitions, Projects 제목은 해당 목록을 스크롤하는 동안 상단에 붙습니다. 1200px 이하 태블릿과 모바일에서는 이력과 프로젝트를 한 열로 이어서 페이지 전체를 스크롤합니다.
