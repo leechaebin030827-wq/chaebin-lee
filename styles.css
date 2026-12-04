@@ -1,7 +1,7 @@
 :root { color-scheme: light; }
 * { box-sizing: border-box; }
 html, body { min-width: 320px; margin: 0; }
-body { background: #fff; color: #111; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 300; }
+body { background: #fff; color: #fff; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 300; }
 button, a { color: inherit; font: inherit; }
 button { -webkit-tap-highlight-color: transparent; }
 a { text-decoration: none; }
@@ -9,12 +9,14 @@ a:focus-visible, button:focus-visible { outline: 1px solid currentColor; outline
 [hidden] { display: none !important; }
 
 .screen { position: relative; min-height: 100vh; min-height: 100svh; background: #fff; }
-.site-header { position: absolute; inset: 0 0 auto; z-index: 2; }
-.identity__mark { position: absolute; top: 20px; left: 24px; display: block; }
-.identity__name { position: absolute; top: 16px; left: 81px; font-size: clamp(13px, .9375vw, 18px); line-height: 1.8; letter-spacing: -.003em; white-space: nowrap; }
+.site-header { position: absolute; inset: 0 0 auto; }
+.identity { position: absolute; top: 16px; left: 24px; display: flex; align-items: flex-start; gap: .6667em; font-size: clamp(13px, .9375vw, 18px); }
+.identity__mark { display: block; width: 2.5em; height: auto; margin-top: .2222em; flex: none; }
+.identity__name { line-height: 1.8; letter-spacing: -.003em; white-space: nowrap; }
 .site-nav { position: absolute; top: 20px; right: 24px; display: flex; align-items: flex-start; gap: 32px; font-size: clamp(11px, .78125vw, 15px); line-height: 1.8; letter-spacing: -.003em; white-space: nowrap; }
 .site-nav a { font-weight: 300; }
 .site-nav a[aria-current="page"] { font-weight: 400; }
+.identity__name, .site-nav a, .project-trigger, .detail-row, .simple-view h1, .custom-cursor { color: #fff; mix-blend-mode: difference; }
 
 .works-view, .simple-view { position: absolute; top: 59.9svh; left: 24px; right: 24px; }
 .projects { margin: 0; padding: 0; list-style: none; }
@@ -25,10 +27,9 @@ a:focus-visible, button:focus-visible { outline: 1px solid currentColor; outline
 .project-item:not(.is-active) .project-trigger { opacity: .4; }
 .project-item:not(.is-active) .project-ext { opacity: .75; }
 .project-trigger:hover { opacity: 1 !important; }
-.project-details { margin-left: calc(50vw - 26px); margin-right: 51px; }
+.project-details { margin-left: var(--detail-left, calc(50vw - 26px)); margin-right: var(--detail-right, 51px); }
 .detail-row { display: flex; justify-content: space-between; gap: 24px; font-size: clamp(14px, 1.0417vw, 20px); line-height: 1.8; font-weight: 300; letter-spacing: -.003em; white-space: nowrap; }
 .detail-row span:last-child { text-align: right; }
-.project-indicator { position: absolute; top: -10px; left: 50%; padding: 0; border: 0; background: none; font-size: 24px; line-height: 1.8; font-weight: 700; cursor: pointer; }
 .project-navigation { position: absolute; top: -30px; right: 0; display: flex; gap: 10px; }
 .project-navigation button { width: 20px; height: 20px; padding: 0; border: 0; background: none; opacity: .35; cursor: pointer; }
 .project-navigation:hover button:not(:disabled), .project-navigation:focus-within button:not(:disabled) { opacity: 1; }
@@ -36,6 +37,11 @@ a:focus-visible, button:focus-visible { outline: 1px solid currentColor; outline
 .project-navigation img { display: block; filter: invert(1); }
 .project-navigation button:first-child img { transform: scaleX(-1); }
 .simple-view h1 { margin: 0; font-size: clamp(18px, 1.4583vw, 28px); line-height: 1.8; font-weight: 400; }
+.custom-cursor { display: none; position: fixed; top: 0; left: 0; z-index: 10; pointer-events: none; font-size: 24px; line-height: 1; font-weight: 700; white-space: nowrap; transform: translate3d(-100px, -100px, 0) translate(-50%, -50%); }
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
+  html.has-custom-cursor .custom-cursor.is-visible { display: block; }
+}
 
 @media (max-width: 900px) {
   .site-nav { top: 64px; right: auto; left: 24px; gap: 24px; }
@@ -43,11 +49,9 @@ a:focus-visible, button:focus-visible { outline: 1px solid currentColor; outline
   .project-trigger { line-height: 1.45; padding-block: 8px; }
   .project-details { margin: 8px 0 24px; }
   .detail-row { white-space: normal; }
-  .project-indicator { display: none; }
 }
 @media (max-width: 560px) {
-  .identity__mark { left: 20px; }
-  .identity__name { left: 77px; font-size: 13px; }
+  .identity { left: 20px; }
   .site-nav { left: 20px; gap: 20px; font-size: 10px; }
   .works-view, .simple-view { position: relative; top: auto; left: auto; right: auto; margin: 0 20px; padding-top: 50svh; padding-bottom: 72px; }
   .project-trigger { font-size: 16px; }

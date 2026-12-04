@@ -5,7 +5,9 @@ const projectItems = [...document.querySelectorAll('[data-project]')];
 const previousButton = document.querySelector('[data-step="-1"]');
 const nextButton = document.querySelector('[data-step="1"]');
 const echoDetails = document.getElementById('echo-details');
-const echoIndicator = document.querySelector('.project-indicator');
+const echoTitle = projectItems[0].querySelector('.project-trigger > span:first-child');
+const echoZip = projectItems[0].querySelector('.project-ext');
+const customCursor = document.querySelector('.custom-cursor');
 
 let activeProject = 0;
 let echoExpanded = true;
@@ -31,9 +33,16 @@ function showProject(index) {
     else trigger.setAttribute('aria-pressed', String(selected));
   }
   echoDetails.hidden = activeProject !== 0 || !echoExpanded;
-  echoIndicator.hidden = activeProject !== 0 || !echoExpanded;
   previousButton.disabled = activeProject === 0;
   nextButton.disabled = activeProject === projectItems.length - 1;
+}
+
+function alignDetails() {
+  const item = projectItems[0].getBoundingClientRect();
+  const title = echoTitle.getBoundingClientRect();
+  const zip = echoZip.getBoundingClientRect();
+  echoDetails.style.setProperty('--detail-left', `${title.right - item.left}px`);
+  echoDetails.style.setProperty('--detail-right', `${item.right - zip.left}px`);
 }
 
 for (const [index, item] of projectItems.entries()) {
@@ -41,15 +50,32 @@ for (const [index, item] of projectItems.entries()) {
     if (index === 0 && activeProject === 0) echoExpanded = !echoExpanded;
     else if (index === 0) echoExpanded = true;
     showProject(index);
+    customCursor.textContent = index === 0 && echoExpanded ? '[-]' : '[+]';
   });
 }
-echoIndicator.addEventListener('click', () => {
-  echoExpanded = false;
-  showProject(0);
-});
 for (const button of [previousButton, nextButton]) {
   button.addEventListener('click', () => showProject(activeProject + Number(button.dataset.step)));
 }
 window.addEventListener('hashchange', showRoute);
+window.addEventListener('resize', alignDetails);
+document.fonts?.ready.then(alignDetails);
+
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  document.documentElement.classList.add('has-custom-cursor');
+  document.addEventListener('pointermove', (event) => {
+    customCursor.classList.add('is-visible');
+    customCursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`;
+    const target = event.target;
+    const trigger = target.closest('.project-trigger');
+    if (trigger) customCursor.textContent = trigger.getAttribute('aria-expanded') === 'true' ? '[-]' : '[+]';
+    else if (target.closest('[data-step="-1"]')) customCursor.textContent = '←';
+    else if (target.closest('[data-step="1"]')) customCursor.textContent = '→';
+    else if (target.closest('a')) customCursor.textContent = '↗';
+    else customCursor.textContent = '+';
+  });
+  document.addEventListener('pointerleave', () => customCursor.classList.remove('is-visible'));
+}
+
 showRoute();
 showProject(0);
+alignDetails();
