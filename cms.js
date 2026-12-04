@@ -9,7 +9,7 @@ const GROUPS = [
   ['exhibitions', 'Exhibitions'],
   ['projects', 'Projects'],
   ['research', 'Research'],
-  ['activities', 'Activities & Workshops']
+  ['activities', 'Activities']
 ];
 const groupRoot = document.getElementById('cms-groups');
 const status = document.getElementById('cms-status');

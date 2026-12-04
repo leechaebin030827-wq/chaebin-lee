@@ -14,7 +14,7 @@
     ['exhibitions', 'EXHIBITIONS', '전시'],
     ['projects', 'PROJECTS', '프로젝트'],
     ['research', 'RESEARCH', '연구'],
-    ['activities', 'ACTIVITIES & WORKSHOPS', '활동 및 워크숍'],
+    ['activities', 'ACTIVITIES', '활동'],
     ['languages', 'LANGUAGES', '언어']
   ];
   const filteredSections = new Set(['exhibitions', 'projects', 'research', 'activities']);
