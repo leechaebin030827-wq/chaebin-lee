@@ -9,6 +9,7 @@ const echoTitle = projectItems[0].querySelector('.project-trigger > span:first-c
 const echoZip = projectItems[0].querySelector('.project-ext');
 const customCursor = document.querySelector('.custom-cursor');
 const worksEmblem = document.querySelector('.works-emblem');
+const aboutCuriosities = document.querySelector('.about-curiosities');
 const gridGuides = document.getElementById('grid-guides');
 const gridGuideRows = gridGuides.querySelector('.grid-guides__rows');
 const cvScrollPanels = [...document.querySelectorAll('.cv-left-column, .cv-right-column')];
@@ -26,7 +27,7 @@ let gridGuideUntil = 0;
 
 function drawGridGuides() {
   const selectors = {
-    about: '.identity, .site-nav, .simple-view h1',
+    about: '.identity, .site-nav, .about-mark, .about-title, .about-bio p, .about-curiosities summary, .about-curiosities[open] li',
     works: '.identity, .site-nav, .project-trigger, .project-details.is-open, .detail-row',
     cv: '.identity, .site-nav, .cv-title, .cv-intro h2, .cv-disciplines, .cv-group > h2, .cv-entry, .cv-project'
   };
@@ -117,7 +118,7 @@ function animateRoute(view) {
     addLane(view.querySelectorAll('.project-trigger'), 0, 85);
     addLane(view.querySelectorAll('.project-navigation'), 0, 85);
   } else {
-    addLane(view.querySelectorAll('h1'), 0, 70);
+    addLane(view.querySelectorAll('.about-mark, .about-title, .about-bio p, .about-curiosities summary'), 0, 75);
   }
   entranceTimer = setTimeout(() => shown.forEach(item => item.classList.remove('route-enter')), 1850);
 }
@@ -127,6 +128,7 @@ function showRoute() {
   const selected = routes.has(route) ? route : 'works';
   document.body.dataset.route = selected;
   if (selected !== 'works') worksEmblem.classList.remove('is-wiped');
+  customCursor.classList.remove('is-visible', 'is-about-note', 'is-about-action');
   for (const view of views) view.hidden = view.dataset.view !== selected;
   for (const link of navLinks) {
     if (link.dataset.nav === selected) link.setAttribute('aria-current', 'page');
@@ -277,6 +279,10 @@ for (const [index, item] of projectItems.entries()) {
 for (const button of [previousButton, nextButton]) {
   button.addEventListener('click', () => showProject(activeProject + Number(button.dataset.step), true));
 }
+aboutCuriosities.addEventListener('toggle', () => {
+  queueGridGuides(350);
+  if (customCursor.classList.contains('is-about-action')) customCursor.textContent = aboutCuriosities.open ? 'PACK' : 'UNPACK';
+});
 window.addEventListener('hashchange', showRoute);
 window.addEventListener('hashchange', () => cvScrollPanels.forEach(updateCvBlockOpacity));
 window.addEventListener('resize', () => {
@@ -306,6 +312,8 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
   document.addEventListener('pointermove', (event) => {
     const target = event.target;
     const trigger = target.closest('.project-trigger');
+    const aboutBrand = document.body.dataset.route === 'about' && target.closest('.about-brand');
+    const aboutAction = document.body.dataset.route === 'about' && target.closest('.about-curiosities summary');
     worksEmblem.classList.toggle('is-wiped', document.body.dataset.route === 'works' && !!target.closest('.project-trigger, .project-details, .project-navigation, .site-header a'));
     if (!document.querySelector('[data-view="works"]').hidden) {
       if (trigger) {
@@ -316,8 +324,20 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
       }
     }
     customCursor.classList.add('is-visible');
-    customCursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`;
-    if (trigger) customCursor.textContent = projectCursorLabel(trigger);
+    customCursor.classList.toggle('is-about-note', !!aboutBrand);
+    customCursor.classList.toggle('is-about-action', !!aboutAction);
+    if (aboutBrand) {
+      const x = Math.max(16, Math.min(event.clientX + 18, innerWidth - 243));
+      customCursor.style.transform = `translate3d(${x}px, ${event.clientY + 10}px, 0)`;
+    } else if (aboutAction) {
+      const x = Math.min(event.clientX + 14, innerWidth - 65);
+      customCursor.style.transform = `translate3d(${x}px, ${event.clientY + 18}px, 0)`;
+    } else {
+      customCursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`;
+    }
+    if (aboutBrand) customCursor.textContent = 'CHAEP.ZIP is both an archive and a home.\nFEEL FREE TO UNPACK';
+    else if (aboutAction) customCursor.textContent = aboutCuriosities.open ? 'PACK' : 'UNPACK';
+    else if (trigger) customCursor.textContent = projectCursorLabel(trigger);
     else if (target.closest('[data-step="-1"]')) customCursor.textContent = '←';
     else if (target.closest('[data-step="1"]')) customCursor.textContent = '→';
     else if (target.closest('a')) customCursor.textContent = '↗';
@@ -325,6 +345,7 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
   });
   document.addEventListener('pointerleave', () => {
     customCursor.classList.remove('is-visible');
+    customCursor.classList.remove('is-about-note', 'is-about-action');
     worksEmblem.classList.remove('is-wiped');
     if (!document.querySelector('[data-view="works"]').hidden && projectExpanded) showProject(activeProject, false);
   });

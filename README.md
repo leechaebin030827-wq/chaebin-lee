@@ -4,6 +4,8 @@
 
 CV 화면은 [별도 Figma 프레임](https://www.figma.com/design/QZPSrHLiwno6DysYVifS9R/2026-Portfilio---CV?node-id=107-312&m=dev)을 기준으로 구현했습니다.
 
+ABOUT 화면은 [ABOUT 프레임](https://www.figma.com/design/QZPSrHLiwno6DysYVifS9R/2026-Portfilio---CV?node-id=133-639&m=dev)의 중앙 심볼, 소개 문단과 현재 관심사 배치를 기준으로 구현했습니다.
+
 ## 디자인 규칙
 
 - 1920 × 1080px 원본, 흰 배경. 텍스트는 `mix-blend-mode: difference`를 유지하며 화면에 보이는 색을 검정(`#000`)과 짙은 회색(`#555`) 두 단계로 제한합니다.
@@ -19,7 +21,7 @@ CV 화면은 [별도 Figma 프레임](https://www.figma.com/design/QZPSrHLiwno6D
 
 ## 동작
 
-- ABOUT / WORKS / CV 메뉴는 주소의 해시를 바꾸며 화면을 전환합니다. ABOUT은 제공된 본문 프레임이 없어 제목만 표시합니다.
+- ABOUT / WORKS / CV 메뉴는 주소의 해시를 바꾸며 화면을 전환합니다. ABOUT의 중앙 심볼과 제목은 WORKS로 연결되고, CURRENT CURIOSITIES.ZIP을 누르면 관심사 목록이 열립니다. 심볼·제목 위에서는 두 줄 설명이, 관심사 위에서는 `UNPACK`이 실제 마우스 커서로 나타납니다.
 - 마우스로 프로젝트 행에 올리면 해당 항목이 열리고, 아래 제목들이 상세 내용의 높이만큼 부드럽게 밀려 내려옵니다. 마우스가 실제로 움직일 때만 호버 대상을 바꿔 레이아웃 이동이 다른 행의 자동 선택으로 이어지지 않게 합니다. 터치와 키보드에서는 클릭으로 열고 접을 수 있습니다.
 - ECHO 상세 목록이 열리면 그 행의 `.ZIP` 표기가 잠시 사라지고, 목록이 접히면 다시 나타납니다.
 - 정밀 포인터 환경에서는 기본 마우스 커서를 18px Medium 두께의 문자 커서로 대체합니다. 선택하지 않은 프로젝트에 올리면 `[+]`, 선택한 프로젝트에 올리면 `[-]`를 표시합니다. 메뉴와 이동 버튼은 각각 다른 표시를 사용하고 터치 환경에서는 기본 동작을 유지합니다.
