@@ -10,7 +10,7 @@ const echoZip = projectItems[0].querySelector('.project-ext');
 const customCursor = document.querySelector('.custom-cursor');
 const cvScrollPanels = [...document.querySelectorAll('.cv-left-column, .cv-right-column')];
 const cvFilterButtons = [...document.querySelectorAll('[data-cv-filter]')];
-const cvFilterGroups = [...document.querySelectorAll('.cv-projects, .cv-research, .cv-activities')];
+const cvFilterGroups = [...document.querySelectorAll('.cv-projects, .cv-research')];
 const allCvTags = cvFilterButtons.map(button => button.dataset.cvFilter);
 const selectedCvTags = new Set(allCvTags);
 
@@ -20,7 +20,7 @@ let filterTimer;
 let entranceTimer;
 
 function cvItemKey(item) {
-  const section = item.closest('.cv-group').className.match(/\bcv-(projects|research|activities)\b/)[1];
+  const section = item.closest('.cv-group').className.match(/\bcv-(projects|research)\b/)[1];
   return `${section}:${item.querySelector('h3').textContent.trim()}`;
 }
 

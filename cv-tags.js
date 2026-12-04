@@ -60,26 +60,5 @@ window.CV_TAGS = {
   "research:Human-Robot Interaction & Physical AI Research": [
     "physical-ai",
     "research"
-  ],
-  "activities:DDP NEXT DESIGN Exhibition Committee": [
-    "creative-technology"
-  ],
-  "activities:P.eye": [
-    "creative-technology",
-    "physical-ai"
-  ],
-  "activities:Korea WEST Program": [
-    "ux-design"
-  ],
-  "activities:Into the Generative": [
-    "creative-technology"
-  ],
-  "activities:Korea–Japan Summer Design Workshop": [
-    "ux-design",
-    "research"
-  ],
-  "activities:University MakeUs Challenge": [
-    "ux-design",
-    "web-development"
   ]
 };

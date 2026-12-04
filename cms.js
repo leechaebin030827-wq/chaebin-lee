@@ -7,8 +7,7 @@ const TAGS = [
 ];
 const GROUPS = [
   ['projects', 'Projects'],
-  ['research', 'Research'],
-  ['activities', 'Activities']
+  ['research', 'Research']
 ];
 const groupRoot = document.getElementById('cms-groups');
 const status = document.getElementById('cms-status');

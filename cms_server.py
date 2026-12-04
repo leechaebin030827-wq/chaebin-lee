@@ -9,7 +9,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parent
 PORT = 8765
 TAGS = {"ux-design", "creative-technology", "physical-ai", "web-development", "research"}
-TAG_GROUPS = {"projects", "research", "activities"}
+TAG_GROUPS = {"projects", "research"}
 
 
 class Handler(SimpleHTTPRequestHandler):

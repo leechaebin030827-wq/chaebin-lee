@@ -17,7 +17,7 @@
     ['activities', 'ACTIVITIES', '활동'],
     ['languages', 'LANGUAGES', '언어']
   ];
-  const filteredSections = new Set(['projects', 'research', 'activities']);
+  const filteredSections = new Set(['projects', 'research']);
   const decoder = new TextEncoder();
 
   function itemDetails(item) {
