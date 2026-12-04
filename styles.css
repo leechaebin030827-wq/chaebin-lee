@@ -67,23 +67,13 @@ body[data-route="works"] .works-emblem { display: block; }
 .about-bio { position: absolute; top: 288px; left: 50%; width: 450.25px; color: var(--tone-strong); mix-blend-mode: difference; transform: translateX(-50%); font-size: 18px; line-height: 1.3; font-weight: 400; letter-spacing: -.003em; text-align: justify; }
 .about-bio p { margin: 0; }
 .about-bio p + p { margin-top: 24px; }
-.about-curiosities { position: absolute; top: 501px; left: max(24px, calc(50% - 657.05px)); width: min(1000px, calc(100vw - 350px)); color: var(--tone-strong); mix-blend-mode: difference; font-size: 18px; line-height: 1.3; font-weight: 400; letter-spacing: -.003em; }
-.about-curiosities summary { width: max-content; max-width: 100%; list-style: none; cursor: pointer; transition: opacity .24s ease; }
-.about-curiosities summary::-webkit-details-marker { display: none; }
-.about-curiosities[open] summary { position: absolute; opacity: 0; pointer-events: none; }
-.about-curiosities ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 42px; margin: 0; padding: 126px 0 80px; list-style: none; }
-.about-curiosities li { display: flex; justify-content: center; min-width: 0; opacity: 0; animation: bubble-appear .72s cubic-bezier(.22, 1, .36, 1) both; animation-delay: var(--arrival-delay, 0ms); }
-.about-curiosities li:nth-child(1) { --arrival-delay: 0ms; --drift-x: 7px; --drift-y: -12px; --float-duration: 7.8s; }
-.about-curiosities li:nth-child(2) { --arrival-delay: 65ms; --drift-x: -9px; --drift-y: 9px; --float-duration: 9.2s; margin-top: 24px; }
-.about-curiosities li:nth-child(3) { --arrival-delay: 125ms; --drift-x: 11px; --drift-y: -7px; --float-duration: 8.4s; }
-.about-curiosities li:nth-child(4) { --arrival-delay: 185ms; --drift-x: -6px; --drift-y: -13px; --float-duration: 10.4s; }
-.about-curiosities li:nth-child(5) { --arrival-delay: 245ms; --drift-x: 8px; --drift-y: 11px; --float-duration: 7.4s; margin-top: 22px; }
-.about-curiosities li:nth-child(6) { --arrival-delay: 305ms; --drift-x: -10px; --drift-y: 7px; --float-duration: 9.8s; }
-.about-curiosities li:nth-child(7) { --arrival-delay: 365ms; --drift-x: 9px; --drift-y: -9px; --float-duration: 8.8s; }
-.about-curiosities li:nth-child(8) { --arrival-delay: 425ms; --drift-x: -7px; --drift-y: 12px; --float-duration: 10.1s; margin-top: 24px; }
-.about-curiosities li button { width: max-content; min-width: 140px; max-width: 100%; min-height: 74px; padding: 16px 22px; border: 1px solid currentColor; border-radius: 50%; background: none; text-align: center; font-size: clamp(13px, .9375vw, 18px); line-height: 1.2; font-weight: 400; letter-spacing: -.003em; cursor: pointer; animation: bubble-float var(--float-duration) ease-in-out infinite alternate; }
-@keyframes bubble-appear { from { opacity: 0; transform: translate3d(-18px, -42px, 0) scale(.72); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
-@keyframes bubble-float { from { transform: translate3d(0, 0, 0) rotate(-1deg); } to { transform: translate3d(var(--drift-x), var(--drift-y), 0) rotate(1deg); } }
+.about-curiosities { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
+.about-curiosities__trigger { position: absolute; top: 0; left: 0; padding: 0; border: 0; background: none; color: #000; font-size: 18px; line-height: 1.3; font-weight: 400; letter-spacing: -.003em; white-space: nowrap; pointer-events: auto; cursor: pointer; will-change: transform; }
+.about-curiosities__trigger span { display: block; transform-origin: center; }
+.about-curiosities__trigger.is-popping span { animation: curiosity-pop .3s ease-out both; }
+.about-curiosities__words { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.about-curiosities__words li { position: absolute; top: 0; left: 0; max-width: calc(100vw - 40px); color: #777; font-size: clamp(14px, 1.0417vw, 20px); line-height: 1.3; font-weight: 400; letter-spacing: -.003em; white-space: normal; opacity: 0; will-change: transform, opacity; }
+@keyframes curiosity-pop { 0% { opacity: 1; transform: scale(1); } 45% { opacity: 1; transform: scale(1.14); } 100% { opacity: 0; transform: scale(.25); } }
 
 .cv-view { --cv-column: calc(20cqw - 9.6px); --cv-label-width: clamp(100px, 6.3542cqw, 122px); --cv-project-label-width: clamp(80px, 5.4167cqw, 104px); position: relative; height: 100svh; min-height: 0; overflow: hidden; margin-left: calc(24px + var(--cv-column) - var(--cv-label-width)); margin-right: 24px; padding-top: 79px; }
 .cv-view h1, .cv-view h2, .cv-view h3, .cv-view p, .cv-view ul { margin: 0; }
@@ -202,9 +192,7 @@ body[data-route="works"] .works-emblem { display: block; }
   .cv-columns { transition: none; }
   .cv-left-column, .cv-right-column { scroll-snap-type: none; }
   .cv-entry, .cv-project { opacity: 1; }
-  .about-curiosities summary { transition: none; }
-  .about-curiosities li, .about-curiosities li button { animation: none; }
-  .about-curiosities li { opacity: 1; }
+  .about-curiosities__trigger.is-popping span { animation: none; opacity: 0; }
 }
 @media (max-width: 560px) {
   .identity { left: 20px; }
@@ -219,18 +207,14 @@ body[data-route="works"] .works-emblem { display: block; }
 
 @media (max-width: 1100px) {
   .about-view { display: flex; flex-direction: column; align-items: center; min-height: 100svh; padding: 112px 24px 72px; }
-  .about-brand, .about-bio, .about-curiosities { position: static; transform: none; }
+  .about-brand, .about-bio { position: static; transform: none; }
   .about-bio { width: min(450.25px, 100%); margin-top: 48px; }
-  .about-curiosities { align-self: flex-start; width: 100%; margin-top: 56px; }
-  .about-curiosities ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding: 30px 0 0; }
-  .about-curiosities li:nth-child(n) { margin-top: 0; }
 }
 @media (max-width: 560px) {
   .about-view { padding: 104px 20px 72px; }
   .about-title { font-size: 24px; }
   .about-bio { font-size: 15px; line-height: 1.4; }
   .about-bio p + p { margin-top: 21px; }
-  .about-curiosities { font-size: 16px; }
-  .about-curiosities ul { gap: 16px; }
-  .about-curiosities li button { width: 100%; min-width: 0; min-height: 82px; padding: 12px; font-size: 13px; }
+  .about-curiosities__trigger { font-size: 16px; }
+  .about-curiosities__words li { font-size: 14px; }
 }

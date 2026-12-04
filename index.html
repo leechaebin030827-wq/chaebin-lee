@@ -105,19 +105,6 @@
           <p>My practice moves across interaction design, research, creative coding, and physical making. Rather than limiting myself to a particular discipline or medium, I enjoy exploring different ways of thinking and making, often learning whatever is necessary to bring an idea into reality.</p>
           <p>I'm particularly drawn to things I don't quite understand yet, and I enjoy the process of figuring them out.</p>
         </div>
-        <details class="about-curiosities">
-          <summary>CURRENT CURIOSITIES.ZIP</summary>
-          <ul aria-label="Current curiosities">
-            <li><button type="button">Human–Robot Interaction</button></li>
-            <li><button type="button">Physical AI</button></li>
-            <li><button type="button">Creative Technology</button></li>
-            <li><button type="button">Embodied Interaction</button></li>
-            <li><button type="button">Spatial Computing</button></li>
-            <li><button type="button">Human–Computer Interaction</button></li>
-            <li><button type="button">Speculative Design</button></li>
-            <li><button type="button">Human–Technology Relationships</button></li>
-          </ul>
-        </details>
       </section>
       <section class="cv-view" data-view="cv" hidden aria-label="Curriculum vitae">
         <h1 class="cv-title">CV</h1>
@@ -331,6 +318,19 @@
         </div>
       </section>
     </main>
+    <div class="about-curiosities" aria-label="Current curiosities" hidden>
+      <button class="about-curiosities__trigger" type="button" aria-expanded="false" aria-controls="about-curiosity-words"><span>CURRENT CURIOSITIES.ZIP</span></button>
+      <ul class="about-curiosities__words" id="about-curiosity-words" aria-label="Current curiosities" tabindex="-1" hidden>
+        <li>Human–Robot Interaction</li>
+        <li>Physical AI</li>
+        <li>Creative Technology</li>
+        <li>Embodied Interaction</li>
+        <li>Spatial Computing</li>
+        <li>Human–Computer Interaction</li>
+        <li>Speculative Design</li>
+        <li>Human–Technology Relationships</li>
+      </ul>
+    </div>
     <div class="grid-guides" id="grid-guides" aria-hidden="true" hidden>
       <div class="grid-guides__columns"><span></span><span></span><span></span><span></span><span></span></div>
       <div class="grid-guides__rows"></div>

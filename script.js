@@ -10,6 +10,10 @@ const echoZip = projectItems[0].querySelector('.project-ext');
 const customCursor = document.querySelector('.custom-cursor');
 const worksEmblem = document.querySelector('.works-emblem');
 const aboutCuriosities = document.querySelector('.about-curiosities');
+const curiosityTrigger = aboutCuriosities.querySelector('.about-curiosities__trigger');
+const curiosityWords = aboutCuriosities.querySelector('.about-curiosities__words');
+const curiosityTerms = [...curiosityWords.children];
+const curiosityMotionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 const gridGuides = document.getElementById('grid-guides');
 const gridGuideRows = gridGuides.querySelector('.grid-guides__rows');
 const cvScrollPanels = [...document.querySelectorAll('.cv-left-column, .cv-right-column')];
@@ -24,10 +28,16 @@ let filterTimer;
 let entranceTimer;
 let gridGuideFrame = 0;
 let gridGuideUntil = 0;
+let curiosityFrame = 0;
+let curiosityLastTime = 0;
+let curiosityPopTimer = 0;
+let curiosityMode = 'label';
+let curiosityParticles = [];
+const curiosityLabel = { element: curiosityTrigger, x: 0, y: 0, vx: 34, vy: -23, width: 0, height: 0 };
 
 function drawGridGuides() {
   const selectors = {
-    about: '.identity, .site-nav, .about-mark, .about-title, .about-bio p, .about-curiosities summary, .about-curiosities[open] li',
+    about: '.identity, .site-nav, .about-mark, .about-title, .about-bio p',
     works: '.identity, .site-nav, .project-trigger, .project-details.is-open, .detail-row',
     cv: '.identity, .site-nav, .cv-title, .cv-intro h2, .cv-disciplines, .cv-group > h2, .cv-entry, .cv-project'
   };
@@ -62,6 +72,152 @@ function queueGridGuides(duration = 0) {
     gridGuideFrame = performance.now() < gridGuideUntil ? requestAnimationFrame(tick) : 0;
   };
   gridGuideFrame = requestAnimationFrame(tick);
+}
+
+function placeCuriosity(entity) {
+  entity.element.style.transform = `translate3d(${entity.x}px, ${entity.y}px, 0)`;
+}
+
+function curiosityBounds(entity) {
+  const inset = innerWidth <= 560 ? 20 : 24;
+  return {
+    minX: inset,
+    maxX: Math.max(inset, innerWidth - entity.width - inset),
+    minY: 72,
+    maxY: Math.max(72, innerHeight - entity.height - inset)
+  };
+}
+
+function clampCuriosity(value, min, max) {
+  return Math.max(min, Math.min(value, max));
+}
+
+function moveCuriosity(entity, elapsed) {
+  const bounds = curiosityBounds(entity);
+  entity.x += entity.vx * elapsed;
+  entity.y += entity.vy * elapsed;
+  if (entity.x <= bounds.minX || entity.x >= bounds.maxX) {
+    entity.x = clampCuriosity(entity.x, bounds.minX, bounds.maxX);
+    entity.vx *= -1;
+  }
+  if (entity.y <= bounds.minY || entity.y >= bounds.maxY) {
+    entity.y = clampCuriosity(entity.y, bounds.minY, bounds.maxY);
+    entity.vy *= -1;
+  }
+  placeCuriosity(entity);
+}
+
+function curiosityDestination(entity, index) {
+  const desktop = [[.12, .18], [.65, .15], [.35, .33], [.72, .43], [.08, .58], [.48, .68], [.21, .84], [.68, .82]];
+  const mobile = [[.04, .12], [.62, .21], [.14, .32], [.59, .43], [.05, .55], [.45, .66], [.13, .78], [.54, .89]];
+  const [horizontal, vertical] = (innerWidth <= 640 ? mobile : desktop)[index];
+  const bounds = curiosityBounds(entity);
+  return {
+    x: bounds.minX + horizontal * (bounds.maxX - bounds.minX),
+    y: bounds.minY + vertical * (bounds.maxY - bounds.minY)
+  };
+}
+
+function animateCuriosities(now) {
+  if (document.body.dataset.route !== 'about' || curiosityMotionPreference.matches) {
+    curiosityFrame = 0;
+    return;
+  }
+  const elapsed = Math.min((now - curiosityLastTime) / 1000, .05);
+  curiosityLastTime = now;
+  if (curiosityMode === 'label') moveCuriosity(curiosityLabel, elapsed);
+  else for (const particle of curiosityParticles) {
+    if (!particle.arrived) {
+      const progress = clampCuriosity((now - particle.start) / 780, 0, 1);
+      const eased = 1 - (1 - progress) ** 3;
+      particle.x = particle.originX + (particle.targetX - particle.originX) * eased;
+      particle.y = particle.originY + (particle.targetY - particle.originY) * eased;
+      particle.element.style.opacity = String(Math.min(1, progress * 1.7));
+      if (progress === 1) particle.arrived = true;
+      placeCuriosity(particle);
+    } else moveCuriosity(particle, elapsed);
+  }
+  curiosityFrame = requestAnimationFrame(animateCuriosities);
+}
+
+function startCuriosityMotion() {
+  if (curiosityFrame || curiosityMotionPreference.matches || document.body.dataset.route !== 'about') return;
+  curiosityLastTime = performance.now();
+  curiosityFrame = requestAnimationFrame(animateCuriosities);
+}
+
+function stopCuriosityMotion() {
+  cancelAnimationFrame(curiosityFrame);
+  curiosityFrame = 0;
+}
+
+function resetCuriosities() {
+  clearTimeout(curiosityPopTimer);
+  curiosityMode = 'label';
+  curiosityParticles = [];
+  curiosityTrigger.hidden = false;
+  curiosityTrigger.classList.remove('is-popping');
+  curiosityTrigger.setAttribute('aria-expanded', 'false');
+  curiosityWords.hidden = true;
+  for (const term of curiosityTerms) term.style.opacity = '';
+}
+
+function enterCuriosities() {
+  resetCuriosities();
+  curiosityLabel.width = curiosityTrigger.offsetWidth;
+  curiosityLabel.height = curiosityTrigger.offsetHeight;
+  const bounds = curiosityBounds(curiosityLabel);
+  curiosityLabel.x = clampCuriosity(innerWidth * .1578, bounds.minX, bounds.maxX);
+  curiosityLabel.y = clampCuriosity(innerHeight * .4639, bounds.minY, bounds.maxY);
+  placeCuriosity(curiosityLabel);
+  startCuriosityMotion();
+}
+
+function burstCuriosities() {
+  if (curiosityMode !== 'label') return;
+  const label = curiosityTrigger.getBoundingClientRect();
+  const centerX = label.left + label.width / 2;
+  const centerY = label.top + label.height / 2;
+  curiosityMode = 'words';
+  curiosityTrigger.setAttribute('aria-expanded', 'true');
+  curiosityTrigger.classList.add('is-popping');
+  curiosityWords.hidden = false;
+  const now = performance.now();
+  curiosityParticles = curiosityTerms.map((element, index) => {
+    const particle = {
+      element,
+      width: element.offsetWidth,
+      height: element.offsetHeight,
+      x: 0, y: 0,
+      vx: (index % 2 ? -1 : 1) * (18 + index * 3),
+      vy: (index % 3 ? 1 : -1) * (16 + index * 2),
+      start: now + index * 42,
+      arrived: false
+    };
+    particle.originX = centerX - particle.width / 2;
+    particle.originY = centerY - particle.height / 2;
+    const target = curiosityDestination(particle, index);
+    particle.targetX = target.x;
+    particle.targetY = target.y;
+    particle.x = particle.originX;
+    particle.y = particle.originY;
+    element.style.opacity = '0';
+    placeCuriosity(particle);
+    return particle;
+  });
+  if (curiosityMotionPreference.matches) {
+    for (const particle of curiosityParticles) {
+      particle.x = particle.targetX;
+      particle.y = particle.targetY;
+      particle.arrived = true;
+      particle.element.style.opacity = '1';
+      placeCuriosity(particle);
+    }
+  } else startCuriosityMotion();
+  curiosityPopTimer = setTimeout(() => {
+    curiosityTrigger.hidden = true;
+    curiosityWords.focus();
+  }, curiosityMotionPreference.matches ? 0 : 300);
 }
 
 function cvItemKey(item) {
@@ -118,7 +274,7 @@ function animateRoute(view) {
     addLane(view.querySelectorAll('.project-trigger'), 0, 85);
     addLane(view.querySelectorAll('.project-navigation'), 0, 85);
   } else {
-    addLane(view.querySelectorAll('.about-mark, .about-title, .about-bio p, .about-curiosities summary'), 0, 75);
+    addLane(view.querySelectorAll('.about-mark, .about-title, .about-bio p'), 0, 75);
   }
   entranceTimer = setTimeout(() => shown.forEach(item => item.classList.remove('route-enter')), 1850);
 }
@@ -128,8 +284,14 @@ function showRoute() {
   const selected = routes.has(route) ? route : 'works';
   document.body.dataset.route = selected;
   if (selected !== 'works') worksEmblem.classList.remove('is-wiped');
+  if (selected !== 'about') {
+    stopCuriosityMotion();
+    resetCuriosities();
+  }
   customCursor.classList.remove('is-visible', 'is-about-note', 'is-about-action');
   for (const view of views) view.hidden = view.dataset.view !== selected;
+  aboutCuriosities.hidden = selected !== 'about';
+  if (selected === 'about') enterCuriosities();
   for (const link of navLinks) {
     if (link.dataset.nav === selected) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -279,26 +441,48 @@ for (const [index, item] of projectItems.entries()) {
 for (const button of [previousButton, nextButton]) {
   button.addEventListener('click', () => showProject(activeProject + Number(button.dataset.step), true));
 }
-aboutCuriosities.addEventListener('toggle', () => {
-  queueGridGuides(350);
-  if (customCursor.classList.contains('is-about-action')) customCursor.textContent = aboutCuriosities.open ? 'PACK' : 'UNPACK';
+curiosityTrigger.addEventListener('click', burstCuriosities);
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || curiosityMode !== 'words' || document.body.dataset.route !== 'about') return;
+  resetCuriosities();
+  curiosityTrigger.focus();
+  startCuriosityMotion();
 });
-aboutCuriosities.querySelectorAll('button').forEach(button => {
-  button.addEventListener('click', () => {
-    aboutCuriosities.open = false;
-    aboutCuriosities.querySelector('summary').focus();
-  });
-});
-aboutCuriosities.addEventListener('keydown', event => {
-  if (event.key !== 'Escape' || !aboutCuriosities.open) return;
-  aboutCuriosities.open = false;
-  aboutCuriosities.querySelector('summary').focus();
+curiosityMotionPreference.addEventListener('change', () => {
+  if (curiosityMotionPreference.matches) {
+    stopCuriosityMotion();
+    for (const particle of curiosityParticles) {
+      particle.x = particle.targetX;
+      particle.y = particle.targetY;
+      particle.arrived = true;
+      particle.element.style.opacity = '1';
+      placeCuriosity(particle);
+    }
+  } else startCuriosityMotion();
 });
 window.addEventListener('hashchange', showRoute);
 window.addEventListener('hashchange', () => cvScrollPanels.forEach(updateCvBlockOpacity));
 window.addEventListener('resize', () => {
   alignDetails();
   cvScrollPanels.forEach(updateCvBlockOpacity);
+  curiosityLabel.width = curiosityTrigger.offsetWidth;
+  curiosityLabel.height = curiosityTrigger.offsetHeight;
+  if (curiosityMode === 'label') {
+    const bounds = curiosityBounds(curiosityLabel);
+    curiosityLabel.x = clampCuriosity(curiosityLabel.x, bounds.minX, bounds.maxX);
+    curiosityLabel.y = clampCuriosity(curiosityLabel.y, bounds.minY, bounds.maxY);
+    placeCuriosity(curiosityLabel);
+  } else for (const [index, particle] of curiosityParticles.entries()) {
+    particle.width = particle.element.offsetWidth;
+    particle.height = particle.element.offsetHeight;
+    const bounds = curiosityBounds(particle);
+    const target = curiosityDestination(particle, index);
+    particle.targetX = target.x;
+    particle.targetY = target.y;
+    particle.x = clampCuriosity(particle.x, bounds.minX, bounds.maxX);
+    particle.y = clampCuriosity(particle.y, bounds.minY, bounds.maxY);
+    placeCuriosity(particle);
+  }
   queueGridGuides();
 });
 document.fonts?.ready.then(() => {
@@ -324,7 +508,7 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const target = event.target;
     const trigger = target.closest('.project-trigger');
     const aboutBrand = document.body.dataset.route === 'about' && target.closest('.about-brand');
-    const aboutAction = document.body.dataset.route === 'about' && target.closest('.about-curiosities summary, .about-curiosities button');
+    const aboutAction = document.body.dataset.route === 'about' && target.closest('.about-curiosities__trigger');
     worksEmblem.classList.toggle('is-wiped', document.body.dataset.route === 'works' && !!target.closest('.project-trigger, .project-details, .project-navigation'));
     if (!document.querySelector('[data-view="works"]').hidden) {
       if (trigger) {
@@ -347,7 +531,7 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
       customCursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`;
     }
     if (aboutBrand) customCursor.textContent = 'CHAEP.ZIP is both an archive and a home.\nFEEL FREE TO UNPACK';
-    else if (aboutAction) customCursor.textContent = aboutCuriosities.open ? 'PACK' : 'UNPACK';
+    else if (aboutAction) customCursor.textContent = 'UNPACK';
     else if (trigger) customCursor.textContent = projectCursorLabel(trigger);
     else if (target.closest('[data-step="-1"]')) customCursor.textContent = '←';
     else if (target.closest('[data-step="1"]')) customCursor.textContent = '→';
