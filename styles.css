@@ -62,15 +62,21 @@ body[data-route="works"] .works-emblem { display: block; }
 .custom-cursor.is-about-note { font-size: 12px; line-height: 1.3; white-space: pre; text-align: left; }
 .custom-cursor.is-about-action { font-size: 12px; line-height: 1.3; }
 
-.about-view { position: relative; min-height: max(100svh, 680px); padding-top: max(100svh, 680px); }
+.about-view { --gallery-peek: clamp(44px, 7svh, 72px); position: relative; min-height: 100svh; padding-top: calc(100svh - var(--gallery-peek)); }
 .about-brand { position: fixed; top: 139px; left: 50%; z-index: 3; display: flex; flex-direction: column; align-items: center; width: max-content; mix-blend-mode: difference; transform: translateX(-50%); }
 .about-mark { display: block; flex: none; filter: invert(1); }
 .about-title { margin: 12px 0 0; color: var(--tone-strong); font-size: 28px; line-height: 1.8; font-weight: 400; letter-spacing: -.003em; }
 .about-bio { position: fixed; top: 288px; left: 50%; z-index: 3; width: 450.25px; color: var(--tone-strong); mix-blend-mode: difference; transform: translateX(-50%); font-size: 18px; line-height: 1.3; font-weight: 400; letter-spacing: -.003em; text-align: justify; }
 .about-bio p { margin: 0; }
 .about-bio p + p { margin-top: 24px; }
-.about-gallery { columns: 5; column-gap: 12px; margin: 0 24px; padding: 0 0 96px; list-style: none; }
-.about-gallery li { display: block; width: 100%; margin: 0 0 12px; break-inside: avoid; -webkit-column-break-inside: avoid; }
+.about-bio__intro { transition: opacity .5s ease, transform .65s cubic-bezier(.22, 1, .36, 1); }
+.about-bio__photo { position: absolute; top: 0; left: 0; width: 100%; opacity: 0; transform: translateY(14px); text-align: left; transition: opacity .5s ease, transform .65s cubic-bezier(.22, 1, .36, 1); }
+.about-bio.is-photo-mode .about-bio__intro { opacity: 0; transform: translateY(-14px); }
+.about-bio.is-photo-mode .about-bio__photo { opacity: 1; transform: translateY(0); }
+.about-gallery { columns: 5; column-gap: 8px; margin: 0 24px; padding: 0 0 96px; list-style: none; }
+.about-gallery li { display: block; width: 100%; margin: 0 0 8px; break-inside: avoid; -webkit-column-break-inside: avoid; }
+.about-gallery.is-ready li { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.22, 1, .36, 1); transition-delay: var(--gallery-delay, 0ms); }
+.about-gallery.is-ready li.is-visible { opacity: 1; transform: translateY(0); }
 .about-gallery img { display: block; width: 100%; height: auto; }
 .about-curiosities { position: fixed; inset: 0; z-index: 2; mix-blend-mode: difference; pointer-events: none; }
 .about-curiosities__trigger { position: absolute; top: 0; left: 0; padding: 0; border: 0; background: none; color: var(--tone-strong); font-size: 10px; line-height: 1.3; font-weight: 400; letter-spacing: -.003em; white-space: nowrap; pointer-events: auto; cursor: pointer; will-change: transform; }
@@ -198,6 +204,8 @@ body[data-route="works"] .works-emblem { display: block; }
   .cv-left-column, .cv-right-column { scroll-snap-type: none; }
   .cv-entry, .cv-project { opacity: 1; }
   .about-curiosities__trigger.is-popping span { animation: none; opacity: 0; }
+  .about-bio__intro, .about-bio__photo, .about-gallery.is-ready li { transition: none; }
+  .about-gallery.is-ready li { opacity: 1; transform: none; }
 }
 @media (max-width: 560px) {
   .identity { left: 20px; }
@@ -211,13 +219,13 @@ body[data-route="works"] .works-emblem { display: block; }
 }
 
 @media (max-width: 1100px) {
-  .about-view { min-height: 100svh; padding: 100svh 24px 72px; }
+  .about-view { min-height: 100svh; padding: calc(100svh - var(--gallery-peek)) 24px 72px; }
   .about-brand { top: 112px; }
   .about-bio { top: 240px; width: min(450.25px, calc(100vw - 48px)); }
   .about-gallery { columns: 3; margin: 0; padding: 0; }
 }
 @media (max-width: 560px) {
-  .about-view { padding: 100svh 20px 72px; }
+  .about-view { padding: calc(100svh - var(--gallery-peek)) 20px 72px; }
   .about-brand { top: 104px; }
   .about-title { font-size: 24px; }
   .about-bio { top: 228px; width: calc(100vw - 40px); font-size: 15px; line-height: 1.4; }

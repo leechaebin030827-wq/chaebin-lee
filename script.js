@@ -10,6 +10,10 @@ const echoZip = projectItems[0].querySelector('.project-ext');
 const customCursor = document.querySelector('.custom-cursor');
 const worksEmblem = document.querySelector('.works-emblem');
 const aboutCuriosities = document.querySelector('.about-curiosities');
+const aboutGallery = document.querySelector('.about-gallery');
+const aboutBio = document.querySelector('.about-bio');
+const aboutBioIntro = aboutBio.querySelector('.about-bio__intro');
+const aboutBioPhoto = aboutBio.querySelector('.about-bio__photo');
 const curiosityTrigger = aboutCuriosities.querySelector('.about-curiosities__trigger');
 const curiosityWords = aboutCuriosities.querySelector('.about-curiosities__words');
 const curiosityTerms = [...curiosityWords.children];
@@ -37,7 +41,7 @@ const curiosityLabel = { element: curiosityTrigger, x: 0, y: 0, vx: 34, vy: -23,
 
 function drawGridGuides() {
   const selectors = {
-    about: '.identity, .site-nav, .about-mark, .about-title, .about-bio p',
+    about: '.identity, .site-nav, .about-mark, .about-title, .about-bio__intro p, .about-bio__photo',
     works: '.identity, .site-nav, .project-trigger, .project-details.is-open, .detail-row',
     cv: '.identity, .site-nav, .cv-title, .cv-intro h2, .cv-disciplines, .cv-group > h2, .cv-entry, .cv-project'
   };
@@ -278,9 +282,32 @@ function animateRoute(view) {
     addLane(view.querySelectorAll('.project-trigger'), 0, 85);
     addLane(view.querySelectorAll('.project-navigation'), 0, 85);
   } else {
-    addLane(view.querySelectorAll('.about-mark, .about-title, .about-bio p'), 0, 75);
+    addLane(view.querySelectorAll('.about-mark, .about-title, .about-bio__intro p'), 0, 75);
   }
   entranceTimer = setTimeout(() => shown.forEach(item => item.classList.remove('route-enter')), 1850);
+}
+
+function updateAboutBio() {
+  const photoMode = document.body.dataset.route === 'about' && aboutGallery.getBoundingClientRect().top <= 0;
+  aboutBio.classList.toggle('is-photo-mode', photoMode);
+  aboutBioIntro.setAttribute('aria-hidden', String(photoMode));
+  aboutBioPhoto.setAttribute('aria-hidden', String(!photoMode));
+}
+
+function revealAboutGallery() {
+  if (!('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(entries => {
+    const galleryLeft = aboutGallery.getBoundingClientRect().left;
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const column = Math.max(0, Math.min(4, Math.round((entry.boundingClientRect.left - galleryLeft) / (entry.boundingClientRect.width + 8))));
+      entry.target.style.setProperty('--gallery-delay', `${column * 45}ms`);
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: .01 });
+  aboutGallery.classList.add('is-ready');
+  aboutGallery.querySelectorAll('li').forEach(item => observer.observe(item));
 }
 
 function showRoute() {
@@ -303,6 +330,7 @@ function showRoute() {
   }
   if (selected === 'works') alignDetails();
   document.title = `${selected.toUpperCase()} — Chaebin Lee`;
+  updateAboutBio();
   animateRoute(views.find(view => view.dataset.view === selected));
   queueGridGuides(1850);
 }
@@ -470,6 +498,7 @@ window.addEventListener('hashchange', showRoute);
 window.addEventListener('hashchange', () => cvScrollPanels.forEach(updateCvBlockOpacity));
 window.addEventListener('resize', () => {
   alignDetails();
+  updateAboutBio();
   cvScrollPanels.forEach(updateCvBlockOpacity);
   curiosityLabel.width = curiosityTrigger.offsetWidth;
   curiosityLabel.height = curiosityTrigger.offsetHeight;
@@ -495,7 +524,10 @@ document.fonts?.ready.then(() => {
   alignDetails();
   queueGridGuides();
 });
-document.addEventListener('scroll', () => queueGridGuides(), { capture: true, passive: true });
+document.addEventListener('scroll', () => {
+  updateAboutBio();
+  queueGridGuides();
+}, { capture: true, passive: true });
 document.addEventListener('keydown', event => {
   if (event.key.toLowerCase() !== 'g' || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.target.closest?.('input, textarea, select, [contenteditable]')) return;
   gridGuides.hidden = !gridGuides.hidden;
@@ -552,6 +584,7 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
   });
 }
 
+revealAboutGallery();
 showRoute();
 showProject(0, false);
 alignDetails();
