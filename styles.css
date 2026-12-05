@@ -32,7 +32,7 @@ body[data-route="about"] .site-header, body[data-route="embodied-echo"] .site-he
 .site-nav { position: absolute; top: 20px; right: 24px; display: flex; align-items: flex-start; gap: clamp(14px, 1.6667vw, 32px); font-size: clamp(11px, .78125vw, 15px); line-height: 1.8; letter-spacing: -.003em; white-space: nowrap; }
 .site-nav a { font-weight: 300; }
 .site-nav a[aria-current="page"] { font-weight: 400; }
-.project-trigger, .detail-row, .custom-cursor { color: var(--tone-strong); mix-blend-mode: difference; }
+.project-trigger, .detail-row { color: var(--tone-strong); mix-blend-mode: difference; }
 .site-nav a:not([aria-current="page"]) { color: var(--tone-mid); }
 .site-nav a:hover { color: var(--tone-strong); }
 
@@ -67,8 +67,7 @@ body[data-route="works"] .works-emblem { display: block; }
 .project-navigation button:disabled { opacity: .3; cursor: default; }
 .project-navigation img { display: block; filter: invert(1); }
 .project-navigation button:first-child img { transform: scaleX(-1); }
-.custom-cursor { display: none; position: fixed; top: 0; left: 0; z-index: 10; color: #111; mix-blend-mode: normal; pointer-events: none; font-size: 18px; line-height: 1; font-weight: 500; white-space: nowrap; transform: translate3d(-100px, -100px, 0) translate(-50%, -50%); }
-body[data-route="about"]:has(.about-bio.is-photo-mode) .custom-cursor { color: #fff; mix-blend-mode: difference; }
+.custom-cursor { display: none; position: fixed; top: 0; left: 0; z-index: 10; color: #fff; mix-blend-mode: difference; pointer-events: none; font-size: 18px; line-height: 1; font-weight: 500; white-space: nowrap; transform: translate3d(-100px, -100px, 0) translate(-50%, -50%); }
 .custom-cursor__arrow, .custom-cursor__square, .custom-cursor__label { transition: transform .16s cubic-bezier(.22, 1, .36, 1); }
 .custom-cursor__arrow { display: none; width: 20px; height: 20px; }
 .custom-cursor__arrow { transform-origin: 0 0; }
@@ -174,7 +173,6 @@ body[data-route="about"]:has(.about-bio.is-photo-mode) .custom-cursor { color: #
 .echo-related h2 { margin-bottom: clamp(8px, .625cqw, 12px); font-size: inherit; line-height: 1.3; font-weight: 400; }
 .echo-related a { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; width: 100%; min-height: clamp(17px, 1.3021cqw, 25px); line-height: 1.8; font-weight: 300; letter-spacing: -.003em; cursor: pointer; transition: opacity .18s ease; }
 .echo-related a span:last-child { text-align: right; }
-.echo-related a:hover, .echo-related a:focus-visible { opacity: .62; }
 .echo-related a:hover span, .echo-related a:focus-visible span { text-decoration: underline; text-underline-offset: .14em; }
 .project-case-view:not([data-view="project-echo"]) .echo-related { width: min(100%, 535px); }
 .echo-story { width: min(100%, 27.8646cqw); max-width: 535px; margin-top: clamp(50px, 3.90625cqw, 75px); }
@@ -280,13 +278,6 @@ body[data-route="about"]:has(.about-bio.is-photo-mode) .custom-cursor { color: #
 .detail-v2 .echo-related { grid-column: 2; grid-row: 1 / 3; align-self: start; width: 100%; margin-top: clamp(30px, 2.65625cqw, 51px); font-size: clamp(10px, .625cqw, 12px); }
 .detail-v2 .echo-related h2 { margin-bottom: 4px; }
 .detail-v2 .echo-related a { min-height: 22px; gap: 12px; }
-.echo-view:not([data-view="embodied-echo"]) .echo-related a:hover,
-.echo-view:not([data-view="embodied-echo"]) .echo-related a:focus-visible { opacity: 1; }
-.echo-view:not([data-view="embodied-echo"]) .echo-related a:hover span,
-.echo-view:not([data-view="embodied-echo"]) .echo-related a:focus-visible span { text-decoration: none; }
-.echo-view:not([data-view="embodied-echo"]) .echo-related a span { transition: opacity .18s ease; }
-.echo-view:not([data-view="embodied-echo"]) .echo-related a:hover span:hover,
-.echo-view:not([data-view="embodied-echo"]) .echo-related a:focus-visible span:first-child { opacity: .62; text-decoration: underline; text-underline-offset: .14em; }
 .detail-v2 .echo-media { position: relative; top: auto; grid-column: 1 / -1; grid-row: 3; align-self: start; width: 100%; aspect-ratio: auto; margin-top: 20px; }
 .detail-v2 .echo-media__rectangle { width: 100%; margin: 0; }
 .detail-v2[data-view="on-echo"] .echo-media__rectangle { --echo-image-ratio: 1886 / 1198; }
