@@ -549,7 +549,7 @@ function updateEchoBlockOpacity() {
     echoProgressFill.style.transform = `scaleX(${progress})`;
     echoProgress.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
   }
-  if (document.body.dataset.route !== 'embodied-echo' || curiosityMotionPreference.matches) {
+  if (document.body.dataset.route !== 'embodied-echo' || curiosityMotionPreference.matches || innerWidth <= 1200) {
     echoFadeBlocks.forEach(block => block.style.removeProperty('--echo-block-opacity'));
     return;
   }
@@ -681,7 +681,9 @@ function scheduleEchoSnap() {
 }
 
 function updateAboutBio() {
-  const photoMode = document.body.dataset.route === 'about' && aboutGallery.getBoundingClientRect().top <= 0;
+  const galleryTop = aboutGallery.getBoundingClientRect().top;
+  const photoMode = document.body.dataset.route === 'about'
+    && galleryTop <= (aboutBio.classList.contains('is-photo-mode') ? 40 : 0);
   aboutBio.classList.toggle('is-photo-mode', photoMode);
   aboutBioIntro.setAttribute('aria-hidden', String(photoMode));
   aboutBioPhoto.setAttribute('aria-hidden', String(!photoMode));
