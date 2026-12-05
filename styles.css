@@ -66,7 +66,8 @@ body[data-route="works"] .works-emblem { display: block; }
 .project-navigation button:disabled { opacity: .3; cursor: default; }
 .project-navigation img { display: block; filter: invert(1); }
 .project-navigation button:first-child img { transform: scaleX(-1); }
-.custom-cursor { display: none; position: fixed; top: 0; left: 0; z-index: 10; pointer-events: none; font-size: 18px; line-height: 1; font-weight: 500; white-space: nowrap; transform: translate3d(-100px, -100px, 0) translate(-50%, -50%); }
+.custom-cursor { display: none; position: fixed; top: 0; left: 0; z-index: 10; color: #111; mix-blend-mode: normal; pointer-events: none; font-size: 18px; line-height: 1; font-weight: 500; white-space: nowrap; transform: translate3d(-100px, -100px, 0) translate(-50%, -50%); }
+body[data-route="about"]:has(.about-bio.is-photo-mode) .custom-cursor { color: #fff; mix-blend-mode: difference; }
 .custom-cursor__arrow, .custom-cursor__square, .custom-cursor__label { transition: transform .16s cubic-bezier(.22, 1, .36, 1); }
 .custom-cursor__arrow { display: none; width: 20px; height: 20px; }
 .custom-cursor__arrow { transform-origin: 0 0; }

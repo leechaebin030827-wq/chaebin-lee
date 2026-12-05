@@ -34,6 +34,7 @@ const aboutLightboxImage = aboutLightbox.querySelector('.about-lightbox__image')
 const aboutLightboxCount = aboutLightbox.querySelector('.about-lightbox__count');
 const aboutLightboxClose = aboutLightbox.querySelector('.about-lightbox__close');
 const aboutBio = document.querySelector('.about-bio');
+const aboutCenter = document.querySelector('.about-center');
 const aboutBioIntro = aboutBio.querySelector('.about-bio__intro');
 const aboutBioPhoto = aboutBio.querySelector('.about-bio__photo');
 const aboutLinks = aboutBio.querySelector('.about-links');
@@ -191,6 +192,8 @@ function clampCuriosity(value, min, max) {
 
 function moveCuriosity(entity, elapsed) {
   const bounds = curiosityBounds(entity);
+  const previousX = entity.x;
+  const previousY = entity.y;
   entity.x += entity.vx * elapsed;
   entity.y += entity.vy * elapsed;
   if (entity.x <= bounds.minX || entity.x >= bounds.maxX) {
@@ -200,6 +203,29 @@ function moveCuriosity(entity, elapsed) {
   if (entity.y <= bounds.minY || entity.y >= bounds.maxY) {
     entity.y = clampCuriosity(entity.y, bounds.minY, bounds.maxY);
     entity.vy *= -1;
+  }
+  if (entity === curiosityLabel && innerWidth >= 900) {
+    const center = aboutCenter.getBoundingClientRect();
+    const gap = 16;
+    const left = center.left - gap;
+    const right = center.right + gap;
+    const top = center.top - gap;
+    const bottom = center.bottom + gap;
+    const overlaps = entity.x < right && entity.x + entity.width > left
+      && entity.y < bottom && entity.y + entity.height > top;
+    if (overlaps) {
+      if (previousX + entity.width <= left || previousX >= right) {
+        entity.x = previousX < left ? left - entity.width : right;
+        entity.vx *= -1;
+      } else if (previousY + entity.height <= top || previousY >= bottom) {
+        entity.y = previousY < top ? top - entity.height : bottom;
+        entity.vy *= -1;
+      } else {
+        const leaveLeft = Math.abs(entity.x - (left - entity.width)) < Math.abs(entity.x - right);
+        entity.x = leaveLeft ? left - entity.width : right;
+        entity.vx = Math.abs(entity.vx) * (leaveLeft ? -1 : 1);
+      }
+    }
   }
   placeCuriosity(entity);
 }
