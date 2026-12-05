@@ -95,6 +95,7 @@ const selectedCvTags = new Set(allCvTags);
 
 let activeProject = 0;
 let projectExpanded = false;
+let projectHoverAnchor = null;
 let filterTimer;
 let entranceTimer;
 let gridGuideFrame = 0;
@@ -797,6 +798,7 @@ function showRoute() {
   if (routeChanged) {
     cancelEchoSnap();
     cancelEchoReturn();
+    projectHoverAnchor = null;
   }
   if (selected !== 'about') closeAboutPhoto(false);
   const previousRoute = document.body.dataset.route;
@@ -1219,13 +1221,19 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const relatedWork = document.body.dataset.route === 'embodied-echo' && target.closest('.echo-related a');
     const isSquare = !aboutBrand && !relatedWork && !!target.closest('a, [data-step="-1"], [data-step="1"], .about-gallery__open, .about-lightbox button');
     const inWorks = document.body.dataset.route === 'works';
-    worksEmblem.classList.toggle('is-wiped', inWorks && !!target.closest('.project-trigger, .project-details, .project-navigation'));
+    worksEmblem.classList.toggle('is-wiped', inWorks && !!target.closest('.projects-shell'));
     if (!document.querySelector('[data-view="works"]').hidden) {
       if (trigger) {
         const index = Number(trigger.closest('[data-project]').dataset.project);
-        if (index !== activeProject || !projectExpanded) showProject(index, true);
-      } else if (!target.closest('.project-details, .project-navigation') && projectExpanded) {
+        const movedFromAnchor = !projectHoverAnchor
+          || Math.hypot(event.clientX - projectHoverAnchor.x, event.clientY - projectHoverAnchor.y) > 24;
+        if (!projectExpanded || (index !== activeProject && movedFromAnchor)) {
+          showProject(index, true);
+          projectHoverAnchor = { x: event.clientX, y: event.clientY };
+        }
+      } else if (!target.closest('.projects-shell') && projectExpanded) {
         showProject(activeProject, false);
+        projectHoverAnchor = null;
       }
     }
     customCursor.classList.add('is-visible');
@@ -1255,6 +1263,7 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     customCursor.classList.remove('is-about-note', 'is-about-action', 'is-default', 'is-square', 'is-pressed');
     worksEmblem.classList.remove('is-wiped');
     if (!document.querySelector('[data-view="works"]').hidden && projectExpanded) showProject(activeProject, false);
+    projectHoverAnchor = null;
   });
 }
 
