@@ -36,7 +36,7 @@ body[data-route="about"] .site-header, body[data-route="embodied-echo"] .site-he
 .site-nav a:not([aria-current="page"]) { color: var(--tone-mid); }
 .site-nav a:hover { color: var(--tone-strong); }
 
-.works-emblem { display: none; position: absolute; top: 15.2svh; left: 50%; width: min(clamp(140px, 20.5729cqw, 520px), 36.8svh); height: auto; overflow: visible; transform: translateX(-50%); pointer-events: none; }
+.works-emblem { display: none; position: absolute; top: 24svh; left: 50%; width: min(clamp(140px, 20.5729cqw, 520px), 36.8svh); height: auto; overflow: visible; transform: translateX(-50%); pointer-events: none; }
 body[data-route="works"] .works-emblem { display: block; }
 .works-emblem__wipe { stroke-dashoffset: 0; transition: stroke-dashoffset .62s cubic-bezier(.45, 0, .55, 1); }
 .works-emblem.is-wiped .works-emblem__wipe { stroke-dashoffset: 100; }
