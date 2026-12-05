@@ -1,19 +1,42 @@
-const routes = new Set(['about', 'works', 'cv']);
+if (location.hash.toLowerCase() === '#embodied-echo') {
+  history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
+}
+
+const workDetailRoutes = new Set(['embodied-echo', 'on-echo', 'project-echo', 'physical-ai-lieu', 'lieu-tools', 'lieu-website']);
+const routes = new Set(['about', 'works', 'cv', ...workDetailRoutes]);
 const navLinks = [...document.querySelectorAll('[data-nav]')];
 const views = [...document.querySelectorAll('[data-view]')];
+const lieuWebsiteViewport = document.querySelector('.lieu-website-preview__viewport');
+if (lieuWebsiteViewport) {
+  const resizeLieuWebsitePreview = () => {
+    const width = lieuWebsiteViewport.clientWidth;
+    if (width) lieuWebsiteViewport.style.setProperty('--lieu-website-scale', String(width / 1920));
+  };
+  new ResizeObserver(resizeLieuWebsitePreview).observe(lieuWebsiteViewport);
+  resizeLieuWebsitePreview();
+}
 const projectItems = [...document.querySelectorAll('[data-project]')];
 const previousButton = document.querySelector('[data-step="-1"]');
 const nextButton = document.querySelector('[data-step="1"]');
-const echoDetails = document.getElementById('echo-details');
-const echoTitle = projectItems[0].querySelector('.project-trigger > span:first-child');
-const echoZip = projectItems[0].querySelector('.project-ext');
 const customCursor = document.querySelector('.custom-cursor');
+const customCursorLabel = customCursor.querySelector('.custom-cursor__label');
+const dragTrail = document.querySelector('.drag-trail');
 const worksEmblem = document.querySelector('.works-emblem');
 const aboutCuriosities = document.querySelector('.about-curiosities');
+const cvDownloadFloat = document.querySelector('.cv-download-float');
+const cvDownloadTrigger = cvDownloadFloat.querySelector('.cv-download-float__trigger');
+const cvDownloadOptions = cvDownloadFloat.querySelector('.cv-download-float__options');
+const cvDownloadChoices = [...cvDownloadOptions.querySelectorAll('[data-cv-pdf]')];
 const aboutGallery = document.querySelector('.about-gallery');
+const aboutLightbox = document.querySelector('.about-lightbox');
+const aboutLightboxImage = aboutLightbox.querySelector('.about-lightbox__image');
+const aboutLightboxCount = aboutLightbox.querySelector('.about-lightbox__count');
+const aboutLightboxClose = aboutLightbox.querySelector('.about-lightbox__close');
 const aboutBio = document.querySelector('.about-bio');
 const aboutBioIntro = aboutBio.querySelector('.about-bio__intro');
 const aboutBioPhoto = aboutBio.querySelector('.about-bio__photo');
+const aboutLinks = aboutBio.querySelector('.about-links');
 const curiosityTrigger = aboutCuriosities.querySelector('.about-curiosities__trigger');
 const curiosityWords = aboutCuriosities.querySelector('.about-curiosities__words');
 const curiosityTerms = [...curiosityWords.children];
@@ -21,6 +44,49 @@ const curiosityMotionPreference = window.matchMedia('(prefers-reduced-motion: re
 const gridGuides = document.getElementById('grid-guides');
 const gridGuideRows = gridGuides.querySelector('.grid-guides__rows');
 const cvScrollPanels = [...document.querySelectorAll('.cv-left-column, .cv-right-column')];
+const mobileCvQuery = window.matchMedia('(max-width: 1200px)');
+const cvRevealObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    entry.target.classList.add('is-visible');
+    cvRevealObserver.unobserve(entry.target);
+  }
+}, { rootMargin: '0px 0px -8% 0px', threshold: 0 }) : null;
+const echoMedia = document.querySelector('.echo-media');
+const echoMediaCaption = echoMedia.querySelector('.echo-media__caption');
+const echoProgress = document.querySelector('.echo-progress');
+const echoProgressFill = echoProgress.querySelector('.echo-progress__fill');
+const echoMediaCaptions = [
+  '',
+  'PHYSICAL INFRASTRUCTURE / IMAGE SEQUENCE',
+  'ECHO / PHYSICAL FORM',
+  'FOUR-BAR LINKAGE / MOTION STUDY',
+  'AI-GENERATED STEP MODEL / SERVO HOLDER PROTOTYPE',
+  'WEB SIMULATOR / FOUR LEGS → SINGLE LEG → LINK DIMENSIONS · FUSION 360 / MODELING',
+  'FUSION 360 / JOINT MOTION · FULL ASSEMBLY',
+  'FABRICATION / PRINTING · ELECTRONICS · SURFACE FINISHING',
+  'THE EMBODIED ECHO / EXHIBITION'
+];
+const echoOpeningVideo = echoMedia.querySelector('.echo-media__opening-video');
+const echoVideo = echoMedia.querySelector('.echo-media__video');
+const echoFusionVideo = echoMedia.querySelector('.echo-media__fusion-video');
+const echoSimulatorVideo = echoMedia.querySelector('.echo-media__simulator-video');
+const echoToolModelingVideo = echoMedia.querySelector('.echo-media__tool-modeling-video');
+const echoInlineVideo = document.querySelector('.echo-story__inline-video');
+const echoSimulatorInlineVideo = document.querySelector('.echo-story__simulator-video');
+const echoSimulatorClips = [echoSimulatorVideo, echoSimulatorInlineVideo];
+echoSimulatorClips.forEach(video => video.addEventListener('timeupdate', () => {
+  const stage = video.currentTime < 2.3 ? '2' : video.currentTime < 4.5 ? '0' : video.currentTime < 7 ? '1' : '2';
+  video.closest('.echo-tool-window').dataset.stage = stage;
+}));
+const echoToolModelingInlineVideo = document.querySelector('.echo-story__tool-modeling-video');
+const echoToolInlineFigure = document.querySelector('.echo-story__tool-figure');
+const echoFusionInlineVideos = [...document.querySelectorAll('.echo-story__fusion-clip-video')];
+const echoFusionInlineFigure = document.querySelector('.echo-story__fusion-pair');
+const echoStorySections = [...document.querySelectorAll('.echo-story__section')];
+const echoProjectDetails = document.querySelector('[data-view="embodied-echo"] .echo-project-details');
+const echoFadeBlocks = [...document.querySelectorAll('.echo-media, .echo-summary, .echo-related, .echo-story__section')];
+const echoStickyTitle = document.querySelector('.echo-title');
 const cvFilterButtons = [...document.querySelectorAll('[data-cv-filter]')];
 const cvFilterGroups = [...document.querySelectorAll('.cv-projects, .cv-research')];
 const allCvTags = cvFilterButtons.map(button => button.dataset.cvFilter);
@@ -32,21 +98,48 @@ let filterTimer;
 let entranceTimer;
 let gridGuideFrame = 0;
 let gridGuideUntil = 0;
+let echoFadeFrame = 0;
+let echoSnapTimer = 0;
+let echoSnapFrame = 0;
+let echoSnapActive = false;
+let echoReturnTimer = 0;
+let echoReturnFrame = 0;
+let echoReturning = false;
+let echoLastScrollY = window.scrollY;
+let echoScrollDirection = 0;
+let echoLastSnapIndex = -1;
+let echoLastSnapY = 0;
+let echoImageSwitchTimer = 0;
+let pendingEchoImage = 0;
+let echoInlineVisible = false;
+let echoSimulatorInlineVisible = false;
+let echoFusionInlineVisible = false;
 let curiosityFrame = 0;
 let curiosityLastTime = 0;
 let curiosityPopTimer = 0;
 let curiosityMode = 'label';
 let curiosityParticles = [];
+let cvDownloadFrame = 0;
+let cvDownloadLastTime = 0;
+let cvDownloadPopTimer = 0;
+let cvDownloadExpanded = false;
+let galleryPhotoButtons = [];
+let activePhoto = 0;
+let photoReturnFocus = null;
 const curiosityLabel = { element: curiosityTrigger, x: 0, y: 0, vx: 34, vy: -23, width: 0, height: 0 };
+const cvDownloadLabel = { element: cvDownloadTrigger, x: 0, y: 0, vx: -28, vy: 21, width: 0, height: 0 };
 
 function drawGridGuides() {
   const selectors = {
     about: '.identity, .site-nav, .about-mark, .about-title, .about-bio__intro p, .about-bio__photo',
     works: '.identity, .site-nav, .project-trigger, .project-details.is-open, .detail-row',
-    cv: '.identity, .site-nav, .cv-title, .cv-intro h2, .cv-disciplines, .cv-group > h2, .cv-entry, .cv-project'
+    cv: '.identity, .site-nav, .cv-title, .cv-intro h2, .cv-disciplines, .cv-group > h2, .cv-entry, .cv-project',
+    'embodied-echo': '.identity, .site-nav, .echo-content h1, .echo-summary, .echo-media, .echo-related, .echo-story__section',
+    'on-echo': '.identity, .site-nav, .on-echo-view h1, .on-echo-view .echo-summary, .on-echo-media, .on-echo-view .echo-related'
   };
   const positions = new Set();
-  for (const element of document.querySelectorAll(selectors[document.body.dataset.route] || selectors.works)) {
+  const detailSelector = '.identity, .site-nav, .project-case-view h1, .project-case-view .echo-summary, .project-case-view .echo-media, .project-case-view .echo-related';
+  for (const element of document.querySelectorAll(selectors[document.body.dataset.route] || (workDetailRoutes.has(document.body.dataset.route) ? detailSelector : selectors.works))) {
     if (element.closest('[hidden], .project-details:not(.is-open)')) continue;
     const bounds = element.getBoundingClientRect();
     if (!bounds.width) continue;
@@ -148,7 +241,7 @@ function animateCuriosities(now) {
 }
 
 function startCuriosityMotion() {
-  if (curiosityFrame || curiosityMotionPreference.matches || document.body.dataset.route !== 'about') return;
+  if (curiosityFrame || (innerWidth <= 560 && curiosityMode === 'label') || curiosityMotionPreference.matches || document.body.dataset.route !== 'about') return;
   curiosityLastTime = performance.now();
   curiosityFrame = requestAnimationFrame(animateCuriosities);
 }
@@ -174,8 +267,8 @@ function enterCuriosities() {
   curiosityLabel.width = curiosityTrigger.offsetWidth;
   curiosityLabel.height = curiosityTrigger.offsetHeight;
   const bounds = curiosityBounds(curiosityLabel);
-  curiosityLabel.x = clampCuriosity(innerWidth * .1578, bounds.minX, bounds.maxX);
-  curiosityLabel.y = clampCuriosity(innerHeight * .4639, bounds.minY, bounds.maxY);
+  curiosityLabel.x = innerWidth <= 560 ? bounds.minX : clampCuriosity(innerWidth * .1578, bounds.minX, bounds.maxX);
+  curiosityLabel.y = innerWidth <= 560 ? bounds.minY : clampCuriosity(innerHeight * .4639, bounds.minY, bounds.maxY);
   placeCuriosity(curiosityLabel);
   startCuriosityMotion();
 }
@@ -228,6 +321,77 @@ function burstCuriosities() {
   }, curiosityMotionPreference.matches ? 0 : 420);
 }
 
+function animateCvDownload(now) {
+  if (document.body.dataset.route !== 'cv' || curiosityMotionPreference.matches || cvDownloadExpanded) {
+    cvDownloadFrame = 0;
+    return;
+  }
+  moveCuriosity(cvDownloadLabel, Math.min((now - cvDownloadLastTime) / 1000, .05));
+  cvDownloadLastTime = now;
+  cvDownloadFrame = requestAnimationFrame(animateCvDownload);
+}
+
+function startCvDownloadMotion() {
+  if (cvDownloadFrame || innerWidth <= 560 || curiosityMotionPreference.matches || document.body.dataset.route !== 'cv' || cvDownloadExpanded) return;
+  cvDownloadLastTime = performance.now();
+  cvDownloadFrame = requestAnimationFrame(animateCvDownload);
+}
+
+function stopCvDownloadMotion() {
+  cancelAnimationFrame(cvDownloadFrame);
+  cvDownloadFrame = 0;
+}
+
+function resetCvDownload() {
+  clearTimeout(cvDownloadPopTimer);
+  cvDownloadExpanded = false;
+  cvDownloadTrigger.hidden = false;
+  cvDownloadTrigger.classList.remove('is-bursting');
+  cvDownloadTrigger.setAttribute('aria-expanded', 'false');
+  cvDownloadOptions.classList.remove('is-open');
+  cvDownloadOptions.hidden = true;
+}
+
+function enterCvDownload() {
+  resetCvDownload();
+  cvDownloadLabel.width = cvDownloadTrigger.offsetWidth;
+  cvDownloadLabel.height = cvDownloadTrigger.offsetHeight;
+  const bounds = curiosityBounds(cvDownloadLabel);
+  cvDownloadLabel.x = innerWidth <= 560 ? bounds.minX : clampCuriosity(innerWidth * .68, bounds.minX, bounds.maxX);
+  cvDownloadLabel.y = innerWidth <= 560 ? bounds.maxY : clampCuriosity(innerHeight * .36, bounds.minY, bounds.maxY);
+  placeCuriosity(cvDownloadLabel);
+  startCvDownloadMotion();
+}
+
+function openCvDownload() {
+  if (cvDownloadExpanded) return;
+  stopCvDownloadMotion();
+  cvDownloadExpanded = true;
+  cvDownloadTrigger.setAttribute('aria-expanded', 'true');
+  cvDownloadTrigger.classList.add('is-bursting');
+  cvDownloadOptions.hidden = false;
+  const origin = cvDownloadTrigger.getBoundingClientRect();
+  const centerX = origin.left + origin.width / 2;
+  const centerY = origin.top + origin.height / 2;
+  const spread = innerWidth <= 560 ? 72 : 112;
+  cvDownloadChoices.forEach((choice, index) => {
+    const entity = { width: choice.offsetWidth, height: choice.offsetHeight };
+    const bounds = curiosityBounds(entity);
+    const originX = centerX - entity.width / 2;
+    const originY = centerY - entity.height / 2;
+    choice.style.setProperty('--origin-x', `${originX}px`);
+    choice.style.setProperty('--origin-y', `${originY}px`);
+    choice.style.setProperty('--target-x', `${clampCuriosity(originX + (index === 0 ? -spread : spread), bounds.minX, bounds.maxX)}px`);
+    choice.style.setProperty('--target-y', `${clampCuriosity(originY + (index === 0 ? -24 : 24), bounds.minY, bounds.maxY)}px`);
+  });
+  void cvDownloadOptions.offsetWidth;
+  requestAnimationFrame(() => cvDownloadOptions.classList.add('is-open'));
+  cvDownloadPopTimer = setTimeout(() => {
+    cvDownloadTrigger.hidden = true;
+    cvDownloadChoices[0].focus();
+  }, curiosityMotionPreference.matches ? 0 : 340);
+}
+
 function cvItemKey(item) {
   const section = item.closest('.cv-group').className.match(/\bcv-(projects|research)\b/)[1];
   return `${section}:${item.querySelector('h3').textContent.trim()}`;
@@ -275,16 +439,245 @@ function animateRoute(view) {
     shown.push(item);
   });
   if (view.dataset.view === 'cv') {
-    addLane(view.querySelectorAll('.cv-title, .cv-intro h2, .cv-disciplines li, .cv-download'), 0, 48);
+    addLane(view.querySelectorAll('.cv-title, .cv-intro h2, .cv-disciplines li'), 0, 48);
     addLane(view.querySelectorAll('.cv-left-column .cv-group > h2, .cv-left-column .cv-entry'), 390, 75);
     addLane(view.querySelectorAll('.cv-right-column .cv-group > h2, .cv-right-column .cv-project, .cv-right-column .cv-entry'), 390, 75);
   } else if (view.dataset.view === 'works') {
     addLane(view.querySelectorAll('.project-trigger'), 0, 85);
     addLane(view.querySelectorAll('.project-navigation'), 0, 85);
+  } else if (view.dataset.view === 'embodied-echo') {
+    addLane(view.querySelectorAll('.echo-content h1, .echo-summary, .echo-media, .echo-related, .echo-story__section'), 0, 80);
+  } else if (view.dataset.view === 'on-echo' || view.classList.contains('project-case-view')) {
+    addLane(view.querySelectorAll('.echo-content h1, .echo-summary, .echo-media, .echo-related'), 0, 80);
   } else {
     addLane(view.querySelectorAll('.about-mark, .about-title, .about-bio__intro p'), 0, 75);
   }
   entranceTimer = setTimeout(() => shown.forEach(item => item.classList.remove('route-enter')), 1850);
+}
+
+function prepareCvScrollReveal() {
+  if (!cvRevealObserver) return;
+  cvRevealObserver.disconnect();
+  const items = document.querySelectorAll('.cv-group > h2, .cv-entry, .cv-project');
+  items.forEach(item => item.classList.remove('cv-scroll-reveal', 'is-visible'));
+  if (document.body.dataset.route !== 'cv' || !mobileCvQuery.matches || curiosityMotionPreference.matches) return;
+  items.forEach(item => {
+    if (item.closest('[hidden]') || item.getBoundingClientRect().top < innerHeight * .9) return;
+    item.classList.add('cv-scroll-reveal');
+    cvRevealObserver.observe(item);
+  });
+}
+
+function syncEchoVideo() {
+  const onEcho = document.body.dataset.route === 'embodied-echo'
+    && !curiosityMotionPreference.matches;
+  const mediaBounds = echoMedia.getBoundingClientRect();
+  const mediaVisible = getComputedStyle(echoMedia).display !== 'none'
+    && mediaBounds.bottom > 0 && mediaBounds.top < innerHeight;
+  const openingActive = onEcho
+    && pendingEchoImage === 0
+    && echoMedia.dataset.imageSlot === '0'
+    && mediaVisible;
+  const active = onEcho
+    && pendingEchoImage === 3
+    && echoMedia.dataset.imageSlot === '3'
+    && mediaVisible;
+  const fusionActive = onEcho
+    && pendingEchoImage === 6
+    && echoMedia.dataset.imageSlot === '6'
+    && mediaVisible;
+  const simulatorActive = onEcho
+    && pendingEchoImage === 5
+    && echoMedia.dataset.imageSlot === '5'
+    && mediaVisible;
+  const inlineActive = onEcho && echoInlineVisible
+    && echoInlineVideo.getClientRects().length > 0;
+  const simulatorInlineActive = onEcho && echoSimulatorInlineVisible
+    && echoToolInlineFigure.getClientRects().length > 0;
+  const fusionInlineActive = onEcho && echoFusionInlineVisible
+    && echoFusionInlineFigure.getClientRects().length > 0;
+  [[echoOpeningVideo, openingActive], [echoVideo, active], [echoFusionVideo, fusionActive], [echoSimulatorVideo, simulatorActive], [echoToolModelingVideo, simulatorActive], [echoInlineVideo, inlineActive], [echoSimulatorInlineVideo, simulatorInlineActive], [echoToolModelingInlineVideo, simulatorInlineActive], ...echoFusionInlineVideos.map(video => [video, fusionInlineActive])].forEach(([video, shouldPlay]) => {
+    if (shouldPlay) {
+      if (video.paused) video.play().catch(() => {
+        if (video === echoInlineVideo || video === echoSimulatorInlineVideo || video === echoToolModelingInlineVideo || echoFusionInlineVideos.includes(video)) video.controls = true;
+      });
+    } else if (!video.paused) {
+      video.pause();
+      video.currentTime = 0;
+    }
+  });
+}
+
+function setEchoMediaSlot(slot) {
+  echoMedia.dataset.imageSlot = String(slot);
+  echoMediaCaption.textContent = echoMediaCaptions[slot] || '';
+}
+
+function updateEchoImage() {
+  const focusLine = echoStickyTitle.getBoundingClientRect().bottom + 120;
+  let nextImage = 0;
+  echoStorySections.forEach((section, index) => {
+    if (section.getBoundingClientRect().top <= focusLine) nextImage = index + 1;
+  });
+  if (echoProjectDetails?.getBoundingClientRect().top <= focusLine) nextImage = 9;
+  if (nextImage === pendingEchoImage) {
+    syncEchoVideo();
+    return;
+  }
+  pendingEchoImage = nextImage;
+  clearTimeout(echoImageSwitchTimer);
+  if (echoMedia.dataset.imageSlot === String(nextImage) || curiosityMotionPreference.matches) {
+    setEchoMediaSlot(nextImage);
+    echoMedia.classList.remove('is-switching');
+    syncEchoVideo();
+    return;
+  }
+  echoMedia.classList.add('is-switching');
+  syncEchoVideo();
+  echoImageSwitchTimer = setTimeout(() => {
+    setEchoMediaSlot(pendingEchoImage);
+    echoMedia.classList.remove('is-switching');
+    syncEchoVideo();
+  }, 210);
+}
+
+function updateEchoBlockOpacity() {
+  if (document.body.dataset.route === 'embodied-echo') {
+    updateEchoImage();
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    const progress = Math.max(0, Math.min(1, scrollY / maxScroll));
+    echoProgressFill.style.transform = `scaleX(${progress})`;
+    echoProgress.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
+  }
+  if (document.body.dataset.route !== 'embodied-echo' || curiosityMotionPreference.matches) {
+    echoFadeBlocks.forEach(block => block.style.removeProperty('--echo-block-opacity'));
+    return;
+  }
+  const titleBottom = echoStickyTitle.getBoundingClientRect().bottom;
+  const fadeScale = Math.max(.65, Math.min(1, innerWidth / 1920));
+  const values = echoFadeBlocks.map(block => {
+    const bounds = block.getBoundingClientRect();
+    const leaving = block.classList.contains('echo-story__section')
+      ? (bounds.bottom - titleBottom + 20 * fadeScale) / (160 * fadeScale)
+      : block.classList.contains('echo-summary')
+        ? (bounds.bottom - titleBottom + 100 * fadeScale) / (140 * fadeScale)
+        : block.classList.contains('echo-media')
+          ? (bounds.top + 90 * fadeScale) / (200 * fadeScale)
+          : (bounds.top - titleBottom + 140 * fadeScale) / (220 * fadeScale);
+    const entering = (innerHeight - bounds.top) / (120 * fadeScale);
+    return Math.max(0, Math.min(1, leaving, entering)).toFixed(3);
+  });
+  echoFadeBlocks.forEach((block, index) => block.style.setProperty('--echo-block-opacity', values[index]));
+}
+
+function queueEchoBlockOpacity() {
+  if (echoFadeFrame || document.body.dataset.route !== 'embodied-echo') return;
+  echoFadeFrame = requestAnimationFrame(() => {
+    echoFadeFrame = 0;
+    updateEchoBlockOpacity();
+  });
+}
+
+function cancelEchoSnap() {
+  clearTimeout(echoSnapTimer);
+  cancelAnimationFrame(echoSnapFrame);
+  echoSnapActive = false;
+  echoSnapFrame = 0;
+}
+
+function cancelEchoReturn() {
+  clearTimeout(echoReturnTimer);
+  cancelAnimationFrame(echoReturnFrame);
+  echoReturnTimer = 0;
+  echoReturnFrame = 0;
+  echoReturning = false;
+}
+
+function scheduleEchoReturn() {
+  if (document.body.dataset.route !== 'embodied-echo' || echoReturning) return;
+  const maxScroll = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+  if (maxScroll < 100 || scrollY < maxScroll - 2) {
+    clearTimeout(echoReturnTimer);
+    echoReturnTimer = 0;
+    return;
+  }
+  if (echoReturnTimer) return;
+  cancelEchoSnap();
+  echoReturnTimer = setTimeout(() => {
+    echoReturnTimer = 0;
+    const end = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+    if (document.body.dataset.route !== 'embodied-echo' || scrollY < end - 2) return;
+    const start = scrollY;
+    echoLastSnapIndex = -1;
+    echoLastSnapY = 0;
+    echoScrollDirection = 0;
+    if (curiosityMotionPreference.matches) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    echoReturning = true;
+    const began = performance.now();
+    const duration = 1100;
+    const step = now => {
+      if (!echoReturning) return;
+      const progress = Math.min(1, (now - began) / duration);
+      const eased = 1 - (1 - progress) ** 3;
+      window.scrollTo(0, start * (1 - eased));
+      if (progress < 1) echoReturnFrame = requestAnimationFrame(step);
+      else {
+        echoReturnFrame = 0;
+        echoReturning = false;
+        window.scrollTo(0, 0);
+      }
+    };
+    echoReturnFrame = requestAnimationFrame(step);
+  }, 850);
+}
+
+function scheduleEchoSnap() {
+  if (document.body.dataset.route !== 'embodied-echo' || curiosityMotionPreference.matches || echoSnapActive || echoReturnTimer || echoReturning) return;
+  clearTimeout(echoSnapTimer);
+  echoSnapTimer = setTimeout(() => {
+    if (scrollY < 40) return;
+    const offset = echoStickyTitle.getBoundingClientRect().bottom
+      + Math.min(48, Math.max(24, innerWidth * .025));
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+    const start = scrollY;
+    const captureDistance = Math.min(360, Math.max(180, innerHeight * .34));
+    if (echoLastSnapIndex >= 0 && Math.abs(start - echoLastSnapY) < 12) return;
+    if (Math.abs(start - echoLastSnapY) > captureDistance) echoLastSnapIndex = -1;
+    const targets = echoStorySections.map(section =>
+      Math.min(maxScroll, Math.max(0, start + section.getBoundingClientRect().top - offset))
+    );
+    const candidates = targets.map((target, index) => ({ target, index, distance: target - start }))
+      .filter(({ index, distance }) => index !== echoLastSnapIndex
+        && Math.abs(distance) >= 2
+        && Math.abs(distance) <= captureDistance
+        && (echoScrollDirection > 0 ? distance >= -80
+          : echoScrollDirection < 0 ? distance <= 80 : true));
+    if (!candidates.length) return;
+    const nearest = candidates.reduce((best, item) =>
+      Math.abs(item.distance) < Math.abs(best.distance) ? item : best
+    );
+    const { distance, index } = nearest;
+    echoSnapActive = true;
+    const began = performance.now();
+    const duration = Math.min(850, Math.max(480, 420 + Math.abs(distance) * 1.25));
+    const step = now => {
+      if (!echoSnapActive) return;
+      const progress = Math.min(1, (now - began) / duration);
+      const eased = progress * progress * progress * (progress * (progress * 6 - 15) + 10);
+      window.scrollTo(0, start + distance * eased);
+      if (progress < 1) echoSnapFrame = requestAnimationFrame(step);
+      else {
+        echoSnapActive = false;
+        echoSnapFrame = 0;
+        echoLastSnapIndex = index;
+        echoLastSnapY = nearest.target;
+      }
+    };
+    echoSnapFrame = requestAnimationFrame(step);
+  }, 170);
 }
 
 function updateAboutBio() {
@@ -292,6 +685,64 @@ function updateAboutBio() {
   aboutBio.classList.toggle('is-photo-mode', photoMode);
   aboutBioIntro.setAttribute('aria-hidden', String(photoMode));
   aboutBioPhoto.setAttribute('aria-hidden', String(!photoMode));
+  aboutLinks.inert = photoMode;
+  aboutLinks.setAttribute('aria-hidden', String(photoMode));
+}
+
+function applyAboutPhotoOrder() {
+  const items = [...aboutGallery.querySelectorAll('li')];
+  const byId = new Map(items.map(item => {
+    const filename = item.querySelector('img')?.getAttribute('src') || '';
+    return [Number(filename.match(/photo-(\d{3})\.jpg$/)?.[1]), item];
+  }));
+  const savedOrder = Array.isArray(window.ABOUT_PHOTO_ORDER) ? window.ABOUT_PHOTO_ORDER : [];
+  const order = [];
+  const seen = new Set();
+  for (const id of [...savedOrder, ...byId.keys()]) {
+    if (byId.has(id) && !seen.has(id)) {
+      order.push(id);
+      seen.add(id);
+    }
+  }
+  aboutGallery.replaceChildren(...order.map(id => byId.get(id)));
+}
+
+function showAboutPhoto(index) {
+  activePhoto = (index + galleryPhotoButtons.length) % galleryPhotoButtons.length;
+  const image = galleryPhotoButtons[activePhoto].querySelector('img');
+  aboutLightboxImage.src = image.getAttribute('src');
+  aboutLightboxImage.alt = image.alt;
+  aboutLightboxCount.textContent = `${String(activePhoto + 1).padStart(2, '0')} / ${String(galleryPhotoButtons.length).padStart(2, '0')}`;
+}
+
+function closeAboutPhoto(restoreFocus = true) {
+  if (aboutLightbox.hidden) return;
+  aboutLightbox.hidden = true;
+  document.body.classList.remove('is-lightbox-open');
+  aboutLightboxImage.removeAttribute('src');
+  if (restoreFocus) photoReturnFocus?.focus();
+}
+
+function setupAboutGallery() {
+  const images = [...aboutGallery.querySelectorAll('img')];
+  galleryPhotoButtons = images.map((image, index) => {
+    image.alt = `Archive photograph ${index + 1} of ${images.length}`;
+    image.draggable = false;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'about-gallery__open';
+    button.setAttribute('aria-label', `Open photograph ${index + 1} of ${images.length}`);
+    image.replaceWith(button);
+    button.append(image);
+    button.addEventListener('click', () => {
+      photoReturnFocus = button;
+      showAboutPhoto(index);
+      aboutLightbox.hidden = false;
+      document.body.classList.add('is-lightbox-open');
+      aboutLightboxClose.focus();
+    });
+    return button;
+  });
 }
 
 function revealAboutGallery() {
@@ -313,25 +764,53 @@ function revealAboutGallery() {
 function showRoute() {
   const route = location.hash.slice(1).toLowerCase();
   const selected = routes.has(route) ? route : 'works';
-  if (document.body.dataset.route && document.body.dataset.route !== selected) window.scrollTo(0, 0);
+  const initialRoute = !document.body.dataset.route;
+  const routeChanged = document.body.dataset.route !== selected;
+  if (routeChanged) {
+    cancelEchoSnap();
+    cancelEchoReturn();
+  }
+  if (selected !== 'about') closeAboutPhoto(false);
+  const previousRoute = document.body.dataset.route;
+  const resetScroll = previousRoute && previousRoute !== selected;
+  if (resetScroll && previousRoute !== 'cv') window.scrollTo(0, 0);
   document.body.dataset.route = selected;
+  if (resetScroll && previousRoute === 'cv') window.scrollTo(0, 0);
+  if (selected === 'embodied-echo' && routeChanged) {
+    clearTimeout(echoImageSwitchTimer);
+    pendingEchoImage = 0;
+    setEchoMediaSlot(0);
+    echoMedia.classList.remove('is-switching');
+  }
+  syncEchoVideo();
   if (selected !== 'works') worksEmblem.classList.remove('is-wiped');
   if (selected !== 'about') {
     stopCuriosityMotion();
     resetCuriosities();
   }
-  customCursor.classList.remove('is-visible', 'is-about-note', 'is-about-action');
+  customCursor.classList.remove('is-visible', 'is-about-note', 'is-about-action', 'is-default', 'is-square', 'is-pressed');
   for (const view of views) view.hidden = view.dataset.view !== selected;
   aboutCuriosities.hidden = selected !== 'about';
   if (selected === 'about') enterCuriosities();
+  cvDownloadFloat.hidden = selected !== 'cv';
+  if (selected === 'cv' && routeChanged) enterCvDownload();
+  else if (selected !== 'cv') {
+    stopCvDownloadMotion();
+    resetCvDownload();
+  }
   for (const link of navLinks) {
-    if (link.dataset.nav === selected) link.setAttribute('aria-current', 'page');
+    if (link.dataset.nav === selected || (workDetailRoutes.has(selected) && link.dataset.nav === 'works')) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
   if (selected === 'works') alignDetails();
-  document.title = `${selected.toUpperCase()} — Chaebin Lee`;
+  const pageTitle = workDetailRoutes.has(selected) ? views.find(view => view.dataset.view === selected)?.querySelector('h1')?.textContent : selected.toUpperCase();
+  document.title = `${pageTitle || selected.toUpperCase()} — Chaebin Lee`;
   updateAboutBio();
-  animateRoute(views.find(view => view.dataset.view === selected));
+  if (!(initialRoute && selected === 'embodied-echo')) {
+    animateRoute(views.find(view => view.dataset.view === selected));
+  }
+  if (routeChanged) prepareCvScrollReveal();
+  updateEchoBlockOpacity();
   queueGridGuides(1850);
 }
 
@@ -344,24 +823,31 @@ function showProject(index, expanded = false) {
     item.classList.toggle('is-active', selected);
     item.classList.toggle('is-open', open);
     const trigger = item.querySelector('.project-trigger');
-    if (itemIndex === 0) trigger.setAttribute('aria-expanded', String(open));
-    else trigger.setAttribute('aria-pressed', String(open));
+    const details = item.querySelector('.project-details');
+    if (details) {
+      trigger.setAttribute('aria-expanded', String(open));
+      details.classList.toggle('is-open', open);
+      details.setAttribute('aria-hidden', String(!open));
+    } else {
+      trigger.setAttribute('aria-pressed', String(open));
+    }
   }
-  const echoOpen = activeProject === 0 && projectExpanded;
-  echoDetails.classList.toggle('is-open', echoOpen);
-  echoDetails.setAttribute('aria-hidden', String(!echoOpen));
   previousButton.disabled = activeProject === 0;
   nextButton.disabled = activeProject === projectItems.length - 1;
   queueGridGuides(450);
 }
 
 function alignDetails() {
-  const item = projectItems[0].getBoundingClientRect();
-  const title = echoTitle.getBoundingClientRect();
-  const zip = echoZip.getBoundingClientRect();
-  if (!item.width || !title.width || !zip.width) return;
-  echoDetails.style.setProperty('--detail-left', `${title.right - item.left}px`);
-  echoDetails.style.setProperty('--detail-right', `${item.right - zip.left}px`);
+  for (const project of projectItems) {
+    const details = project.querySelector('.project-details');
+    if (!details) continue;
+    const item = project.getBoundingClientRect();
+    const title = project.querySelector('.project-trigger > span:first-child').getBoundingClientRect();
+    const zip = project.querySelector('.project-ext').getBoundingClientRect();
+    if (!item.width || !title.width || !zip.width) continue;
+    details.style.setProperty('--detail-left', `${title.right - item.left}px`);
+    details.style.setProperty('--detail-right', `${item.right - zip.left}px`);
+  }
 }
 
 function projectCursorLabel(trigger) {
@@ -392,44 +878,37 @@ function updateCvBlockOpacity(panel) {
 }
 
 for (const panel of cvScrollPanels) {
-  let lastWheelAt = 0;
-  let wrapLocked = false;
-  let releaseTimer;
+  let wrapTimer;
+  let wrapping = false;
   let opacityFrame;
 
   panel.addEventListener('scroll', () => {
-    if (opacityFrame) return;
-    opacityFrame = requestAnimationFrame(() => {
-      opacityFrame = 0;
-      updateCvBlockOpacity(panel);
-    });
+    if (!opacityFrame) {
+      opacityFrame = requestAnimationFrame(() => {
+        opacityFrame = 0;
+        updateCvBlockOpacity(panel);
+      });
+    }
+    clearTimeout(wrapTimer);
+    if (!wrapping && isDesktopCv() && panel.scrollTop > 0 && isAtScrollEnd(panel)) {
+      wrapTimer = setTimeout(() => {
+        if (!isDesktopCv() || !isAtScrollEnd(panel)) return;
+        wrapping = true;
+        panel.classList.add('is-wrapping');
+        const fadeDuration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 160;
+        setTimeout(() => {
+          panel.scrollTop = 0;
+          updateCvBlockOpacity(panel);
+          requestAnimationFrame(() => panel.classList.remove('is-wrapping'));
+          setTimeout(() => { wrapping = false; }, 320);
+        }, fadeDuration);
+      }, 180);
+    }
   }, { passive: true });
 
   panel.addEventListener('wheel', (event) => {
-    if (!isDesktopCv()) return;
-    const now = performance.now();
-    const nextGesture = now - lastWheelAt > 240;
-    lastWheelAt = now;
-
-    if (wrapLocked) {
-      event.preventDefault();
-      clearTimeout(releaseTimer);
-      releaseTimer = setTimeout(() => { wrapLocked = false; }, 180);
-      return;
-    }
-    if (event.deltaY <= 0 || !nextGesture || !isAtScrollEnd(panel)) return;
-
-    event.preventDefault();
-    wrapLocked = true;
-    panel.scrollTop = 0;
-    releaseTimer = setTimeout(() => { wrapLocked = false; }, 180);
+    if (wrapping) event.preventDefault();
   }, { passive: false });
-
-  panel.addEventListener('keydown', (event) => {
-    if (!isDesktopCv() || !['ArrowDown', 'PageDown', ' '].includes(event.key) || !isAtScrollEnd(panel)) return;
-    event.preventDefault();
-    panel.scrollTop = 0;
-  });
 }
 
 for (const button of cvFilterButtons) {
@@ -457,9 +936,21 @@ for (const button of cvFilterButtons) {
 }
 
 for (const link of document.querySelectorAll('[data-cv-pdf]')) {
-  link.addEventListener('click', event => {
+  link.addEventListener('click', async event => {
     event.preventDefault();
-    window.downloadCvPdf(link.dataset.cvPdf, selectedCvTags);
+    const label = link.textContent;
+    link.disabled = true;
+    link.textContent = 'PREPARING…';
+    try {
+      await window.downloadCvPdf(link.dataset.cvPdf, selectedCvTags);
+    } finally {
+      link.textContent = label;
+      link.disabled = false;
+      if (cvDownloadFloat.contains(link) && document.body.dataset.route === 'cv') {
+        enterCvDownload();
+        cvDownloadTrigger.focus();
+      }
+    }
   });
 }
 
@@ -468,22 +959,53 @@ for (const [index, item] of projectItems.entries()) {
   trigger.addEventListener('click', (event) => {
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && event.detail > 0) return;
     showProject(index, index === activeProject ? !projectExpanded : true);
-    customCursor.textContent = projectCursorLabel(trigger);
+    customCursorLabel.textContent = projectCursorLabel(trigger);
+    customCursor.classList.remove('is-default', 'is-square');
   });
 }
 for (const button of [previousButton, nextButton]) {
   button.addEventListener('click', () => showProject(activeProject + Number(button.dataset.step), true));
 }
 curiosityTrigger.addEventListener('click', burstCuriosities);
+cvDownloadTrigger.addEventListener('click', openCvDownload);
+aboutLightbox.addEventListener('click', event => {
+  const action = event.target.closest('[data-gallery-action]')?.dataset.galleryAction;
+  if (action === 'close') closeAboutPhoto();
+  else if (action === 'previous') showAboutPhoto(activePhoto - 1);
+  else if (action === 'next') showAboutPhoto(activePhoto + 1);
+  else if (!event.target.closest('.about-lightbox__image')) closeAboutPhoto();
+});
+document.addEventListener('keydown', event => {
+  if (aboutLightbox.hidden) return;
+  if (event.key === 'Escape') closeAboutPhoto();
+  else if (event.key === 'ArrowLeft') showAboutPhoto(activePhoto - 1);
+  else if (event.key === 'ArrowRight') showAboutPhoto(activePhoto + 1);
+  else if (event.key === 'Tab') {
+    const controls = [...aboutLightbox.querySelectorAll('button')];
+    const current = controls.indexOf(document.activeElement);
+    if (event.shiftKey && current <= 0) controls.at(-1).focus();
+    else if (!event.shiftKey && current === controls.length - 1) controls[0].focus();
+    else return;
+  } else return;
+  event.preventDefault();
+});
 document.addEventListener('keydown', event => {
   if (event.key !== 'Escape' || curiosityMode !== 'words' || document.body.dataset.route !== 'about') return;
   resetCuriosities();
   curiosityTrigger.focus();
   startCuriosityMotion();
 });
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || !cvDownloadExpanded || document.body.dataset.route !== 'cv') return;
+  enterCvDownload();
+  cvDownloadTrigger.focus();
+});
 curiosityMotionPreference.addEventListener('change', () => {
+  prepareCvScrollReveal();
+  queueEchoBlockOpacity();
   if (curiosityMotionPreference.matches) {
     stopCuriosityMotion();
+    stopCvDownloadMotion();
     for (const particle of curiosityParticles) {
       particle.x = particle.targetX;
       particle.y = particle.targetY;
@@ -492,20 +1014,36 @@ curiosityMotionPreference.addEventListener('change', () => {
       particle.element.style.opacity = '1';
       placeCuriosity(particle);
     }
-  } else startCuriosityMotion();
+  } else {
+    startCuriosityMotion();
+    startCvDownloadMotion();
+  }
 });
 window.addEventListener('hashchange', showRoute);
 window.addEventListener('hashchange', () => cvScrollPanels.forEach(updateCvBlockOpacity));
 window.addEventListener('resize', () => {
+  cancelEchoSnap();
   alignDetails();
   updateAboutBio();
   cvScrollPanels.forEach(updateCvBlockOpacity);
+  if (document.body.dataset.route === 'cv') {
+    if (cvDownloadExpanded || innerWidth <= 560) enterCvDownload();
+    else {
+      cvDownloadLabel.width = cvDownloadTrigger.offsetWidth;
+      cvDownloadLabel.height = cvDownloadTrigger.offsetHeight;
+      const bounds = curiosityBounds(cvDownloadLabel);
+      cvDownloadLabel.x = clampCuriosity(cvDownloadLabel.x, bounds.minX, bounds.maxX);
+      cvDownloadLabel.y = clampCuriosity(cvDownloadLabel.y, bounds.minY, bounds.maxY);
+      placeCuriosity(cvDownloadLabel);
+    }
+  }
+  prepareCvScrollReveal();
   curiosityLabel.width = curiosityTrigger.offsetWidth;
   curiosityLabel.height = curiosityTrigger.offsetHeight;
   if (curiosityMode === 'label') {
     const bounds = curiosityBounds(curiosityLabel);
-    curiosityLabel.x = clampCuriosity(curiosityLabel.x, bounds.minX, bounds.maxX);
-    curiosityLabel.y = clampCuriosity(curiosityLabel.y, bounds.minY, bounds.maxY);
+    curiosityLabel.x = innerWidth <= 560 ? bounds.minX : clampCuriosity(curiosityLabel.x, bounds.minX, bounds.maxX);
+    curiosityLabel.y = innerWidth <= 560 ? bounds.minY : clampCuriosity(curiosityLabel.y, bounds.minY, bounds.maxY);
     placeCuriosity(curiosityLabel);
   } else for (const [index, particle] of curiosityParticles.entries()) {
     particle.width = particle.element.offsetWidth;
@@ -519,15 +1057,33 @@ window.addEventListener('resize', () => {
     placeCuriosity(particle);
   }
   queueGridGuides();
+  queueEchoBlockOpacity();
 });
 document.fonts?.ready.then(() => {
   alignDetails();
   queueGridGuides();
 });
 document.addEventListener('scroll', () => {
+  if (!echoSnapActive && !echoReturning && scrollY !== echoLastScrollY) {
+    echoScrollDirection = Math.sign(scrollY - echoLastScrollY);
+  }
+  echoLastScrollY = scrollY;
   updateAboutBio();
+  queueEchoBlockOpacity();
+  scheduleEchoReturn();
+  scheduleEchoSnap();
   queueGridGuides();
 }, { capture: true, passive: true });
+function interruptEchoMotion() {
+  cancelEchoSnap();
+  if (echoReturning) cancelEchoReturn();
+}
+window.addEventListener('wheel', interruptEchoMotion, { passive: true });
+window.addEventListener('touchstart', interruptEchoMotion, { passive: true });
+window.addEventListener('pointerdown', interruptEchoMotion, { passive: true });
+window.addEventListener('keydown', event => {
+  if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) interruptEchoMotion();
+});
 document.addEventListener('keydown', event => {
   if (event.key.toLowerCase() !== 'g' || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.target.closest?.('input, textarea, select, [contenteditable]')) return;
   gridGuides.hidden = !gridGuides.hidden;
@@ -542,12 +1098,100 @@ document.addEventListener('keydown', event => {
 
 if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
   document.documentElement.classList.add('has-custom-cursor');
+  const trailText = 'HEY · REACH ME · LETS CREATE TOGETHER · ';
+  const trailSpacing = 14;
+  let trailPointerId = null;
+  let trailX = 0;
+  let trailY = 0;
+  let trailOffset = 0;
+  let trailCharacter = 0;
+  let trailClearTimer = 0;
+
+  function finishDragTrail() {
+    if (trailPointerId === null) return;
+    trailPointerId = null;
+    document.body.classList.remove('is-drawing-trail');
+    dragTrail.classList.add('is-fading');
+    clearTimeout(trailClearTimer);
+    trailClearTimer = setTimeout(() => {
+      if (trailPointerId !== null) return;
+      dragTrail.replaceChildren();
+      dragTrail.classList.remove('is-fading');
+    }, 220);
+  }
+
+  function extendDragTrail(x, y) {
+    const dx = x - trailX;
+    const dy = y - trailY;
+    const distance = Math.hypot(dx, dy);
+    if (!distance) return;
+    const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+    for (let step = trailSpacing - trailOffset; step <= distance; step += trailSpacing) {
+      const character = trailText[trailCharacter++ % trailText.length];
+      if (character !== ' ') {
+        const glyph = document.createElement('span');
+        glyph.className = 'drag-trail__glyph';
+        glyph.textContent = character;
+        glyph.style.transform = `translate3d(${trailX + dx * step / distance}px, ${trailY + dy * step / distance}px, 0) translate(-50%, -50%) rotate(${angle}deg)`;
+        dragTrail.append(glyph);
+        if (dragTrail.childElementCount > 120) dragTrail.firstElementChild.remove();
+      }
+    }
+    trailOffset = (trailOffset + distance) % trailSpacing;
+    trailX = x;
+    trailY = y;
+  }
+
+  function beginDragTrail(event, pointerId) {
+    if (event.target.closest('input, textarea, select, [contenteditable]')) return;
+    clearTimeout(trailClearTimer);
+    dragTrail.replaceChildren();
+    dragTrail.classList.remove('is-fading');
+    trailPointerId = pointerId;
+    trailX = event.clientX;
+    trailY = event.clientY;
+    trailOffset = 0;
+    trailCharacter = 0;
+    document.body.classList.add('is-drawing-trail');
+  }
+
+  document.addEventListener('pointerdown', event => {
+    if (event.button !== 0) return;
+    customCursor.classList.add('is-pressed');
+    beginDragTrail(event, event.pointerId);
+  });
+  document.addEventListener('mousedown', event => {
+    if (event.button === 0 && trailPointerId === null) beginDragTrail(event, -1);
+  });
+  document.addEventListener('dragstart', event => {
+    if (trailPointerId !== null) event.preventDefault();
+  });
+  window.addEventListener('pointerup', () => {
+    customCursor.classList.remove('is-pressed');
+    finishDragTrail();
+  });
+  window.addEventListener('mouseup', () => {
+    customCursor.classList.remove('is-pressed');
+    finishDragTrail();
+  });
+  window.addEventListener('pointercancel', () => {
+    customCursor.classList.remove('is-pressed');
+    finishDragTrail();
+  });
+  window.addEventListener('blur', () => {
+    customCursor.classList.remove('is-pressed');
+    finishDragTrail();
+  });
   document.addEventListener('pointermove', (event) => {
+    if (trailPointerId === event.pointerId) extendDragTrail(event.clientX, event.clientY);
     const target = event.target;
     const trigger = target.closest('.project-trigger');
     const aboutBrand = document.body.dataset.route === 'about' && target.closest('.about-brand');
     const aboutAction = document.body.dataset.route === 'about' && target.closest('.about-curiosities__trigger');
-    worksEmblem.classList.toggle('is-wiped', document.body.dataset.route === 'works' && !!target.closest('.project-trigger, .project-details, .project-navigation'));
+    const relatedWork = document.body.dataset.route === 'embodied-echo' && target.closest('.echo-related a');
+    const isSquare = !aboutBrand && !relatedWork && !!target.closest('a, [data-step="-1"], [data-step="1"], .about-gallery__open, .about-lightbox button');
+    const inWorks = document.body.dataset.route === 'works';
+    worksEmblem.classList.toggle('is-wiped', inWorks && !!target.closest('.project-trigger, .project-details, .project-navigation'));
     if (!document.querySelector('[data-view="works"]').hidden) {
       if (trigger) {
         const index = Number(trigger.closest('[data-project]').dataset.project);
@@ -559,31 +1203,54 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     customCursor.classList.add('is-visible');
     customCursor.classList.toggle('is-about-note', !!aboutBrand);
     customCursor.classList.toggle('is-about-action', !!aboutAction);
-    if (aboutBrand) {
-      const x = Math.max(16, Math.min(event.clientX + 18, innerWidth - 243));
-      customCursor.style.transform = `translate3d(${x}px, ${event.clientY + 10}px, 0)`;
-    } else if (aboutAction) {
-      const x = Math.min(event.clientX + 14, innerWidth - 65);
-      customCursor.style.transform = `translate3d(${x}px, ${event.clientY + 18}px, 0)`;
-    } else {
+    customCursor.classList.toggle('is-related-note', !!relatedWork);
+    let cursorLabel = null;
+    if (aboutBrand) cursorLabel = 'CHAEP.ZIP is both an archive and a home.\nFEEL FREE TO UNPACK';
+    else if (aboutAction) cursorLabel = 'UNPACK';
+    else if (relatedWork) cursorLabel = relatedWork.dataset.cursorLabel;
+    else if (trigger) cursorLabel = projectCursorLabel(trigger);
+    customCursor.classList.toggle('is-default', cursorLabel === null && !isSquare);
+    customCursor.classList.toggle('is-square', isSquare);
+    customCursorLabel.textContent = cursorLabel ?? '';
+    if (isSquare) {
       customCursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`;
+    } else {
+      customCursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
     }
-    if (aboutBrand) customCursor.textContent = 'CHAEP.ZIP is both an archive and a home.\nFEEL FREE TO UNPACK';
-    else if (aboutAction) customCursor.textContent = 'UNPACK';
-    else if (trigger) customCursor.textContent = projectCursorLabel(trigger);
-    else if (target.closest('[data-step="-1"]')) customCursor.textContent = '←';
-    else if (target.closest('[data-step="1"]')) customCursor.textContent = '→';
-    else if (target.closest('a')) customCursor.textContent = '↗';
-    else customCursor.textContent = '+';
+  });
+  document.addEventListener('mousemove', event => {
+    if (trailPointerId !== null) extendDragTrail(event.clientX, event.clientY);
   });
   document.addEventListener('pointerleave', () => {
+    finishDragTrail();
     customCursor.classList.remove('is-visible');
-    customCursor.classList.remove('is-about-note', 'is-about-action');
+    customCursor.classList.remove('is-about-note', 'is-about-action', 'is-default', 'is-square', 'is-pressed');
     worksEmblem.classList.remove('is-wiped');
     if (!document.querySelector('[data-view="works"]').hidden && projectExpanded) showProject(activeProject, false);
   });
 }
 
+if ('IntersectionObserver' in window) {
+  const echoInlineObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.target === echoInlineVideo) echoInlineVisible = entry.isIntersecting;
+      if (entry.target === echoToolInlineFigure) echoSimulatorInlineVisible = entry.isIntersecting;
+      if (entry.target === echoFusionInlineFigure) echoFusionInlineVisible = entry.isIntersecting;
+    }
+    syncEchoVideo();
+  }, { threshold: .25 });
+  echoInlineObserver.observe(echoInlineVideo);
+  echoInlineObserver.observe(echoToolInlineFigure);
+  echoInlineObserver.observe(echoFusionInlineFigure);
+} else {
+  echoInlineVideo.controls = true;
+  echoSimulatorInlineVideo.controls = true;
+  echoToolModelingInlineVideo.controls = true;
+  echoFusionInlineVideos.forEach(video => { video.controls = true; });
+}
+
+applyAboutPhotoOrder();
+setupAboutGallery();
 revealAboutGallery();
 showRoute();
 showProject(0, false);

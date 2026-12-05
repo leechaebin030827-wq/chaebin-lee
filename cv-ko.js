@@ -92,5 +92,5 @@ window.CV_KO = {
     description: '대학 연합 앱 개발 프로그램에서 UX/UI 디자이너로 참여해 기획자, 개발자와 함께 디지털 제품의 디자인과 구현을 진행했습니다.'
   },
   'Korean — Native': { title: '한국어 — 모국어' },
-  'English — IELTS 8.0 / TOEIC 970 / OPIc AL': { title: '영어 — IELTS 8.0 / TOEIC 970 / OPIc AL' }
+  'English — Advanced': { title: '영어 — 고급', description: 'IELTS 8.0 / TOEIC 970 / OPIc AL' }
 };

@@ -1,5 +1,5 @@
-// Self-contained A4 PDF export. Text is painted by the browser so Korean glyphs
-// render with the visitor's installed fonts; each page is embedded as JPEG.
+// Self-contained A4 PDF export. The browser paints English and Korean text with
+// installed fonts, then prefers lossless compression for each high-resolution page.
 (() => {
   const tagLabels = {
     'ux-design': 'UX Design',
@@ -10,12 +10,12 @@
   };
   const sections = [
     ['education', 'EDUCATION', '학력'],
-    ['experience', 'EXPERIENCE', '경력'],
-    ['exhibitions', 'EXHIBITIONS', '전시'],
-    ['projects', 'PROJECTS', '프로젝트'],
+    ['experience', 'WORK EXPERIENCE', '경력'],
+    ['projects', 'RELATED PROJECTS', '프로젝트'],
     ['research', 'RESEARCH', '연구'],
-    ['activities', 'ACTIVITIES', '활동'],
-    ['languages', 'LANGUAGES', '언어']
+    ['languages', 'SKILLS & LANGUAGES', '기술 및 언어'],
+    ['activities', 'EXTRACURRICULAR ACTIVITIES', '대외 활동'],
+    ['exhibitions', 'EXHIBITIONS', '전시']
   ];
   const filteredSections = new Set(['projects', 'research']);
   const decoder = new TextEncoder();
@@ -23,10 +23,12 @@
   function itemDetails(item) {
     const meta = item.querySelector('.cv-project__meta');
     const paragraphs = [...item.querySelectorAll('p')].map(p => p.textContent.trim());
+    const language = !!item.closest('.cv-languages');
     return {
       title: item.querySelector('h3').textContent.trim(),
+      sourceTitle: item.querySelector('h3').textContent.trim(),
       date: item.querySelector('.cv-date')?.textContent.trim() || meta?.querySelector('span')?.textContent.trim() || '',
-      location: meta?.querySelector('span:last-child')?.textContent.trim() || paragraphs.shift() || '',
+      location: language ? '' : meta?.querySelector('span:last-child')?.textContent.trim() || paragraphs.shift() || '',
       description: paragraphs.join(' ')
     };
   }
@@ -62,7 +64,15 @@
         }
         items.push(details);
       }
-      if (items.length) groups.push({ title: { en, ko }, items });
+      if (slug === 'languages') {
+        items.push({
+          title: lang === 'ko'
+            ? '기술: Three.js, JavaScript, p5.js, MediaPipe, Arduino, Blender, 3D 프린팅, Figma, Unity, TouchDesigner, Cinema 4D, Adobe Creative Cloud'
+            : 'Technical Skills: Three.js, JavaScript, p5.js, MediaPipe, Arduino, Blender, 3D printing, Figma, Unity, TouchDesigner, Cinema 4D, Adobe Creative Cloud',
+          date: '', location: '', description: ''
+        });
+      }
+      if (items.length) groups.push({ slug, title: { en, ko }, items });
     }
     return groups;
   }
@@ -86,95 +96,145 @@
     return lines;
   }
 
-  function pagesFor(groups, selected, lang) {
+  function pagesFor(groups, lang) {
     const pages = [];
     const pageWidth = 595.28;
     const pageHeight = 841.89;
-    const contentX = 177;
-    const contentWidth = pageWidth - contentX - 48;
+    const margin = 28;
+    const contentWidth = pageWidth - margin * 2;
+    const pageBottom = pageHeight - margin;
+    const scale = 4;
     let canvas;
     let ctx;
     let y;
 
-    function font(size, weight = 300) {
-      ctx.font = `${weight} ${size}px "Helvetica Neue", "Apple SD Gothic Neo", Arial, sans-serif`;
+    function font(size, weight = 400, italic = false) {
+      ctx.font = `${italic ? 'italic ' : ''}${weight} ${size}px "Helvetica Neue", "Apple SD Gothic Neo", Arial, sans-serif`;
+    }
+    function drawText(text, x, top, color = '#303030') {
+      ctx.fillStyle = color;
+      ctx.fillText(text, x, top);
+    }
+    function drawLines(lines, x, top, lineHeight, color) {
+      lines.forEach((line, index) => drawText(line, x, top + index * lineHeight, color));
     }
     function newPage() {
       canvas = document.createElement('canvas');
-      canvas.width = 1190;
-      canvas.height = 1684;
+      canvas.width = Math.ceil(pageWidth * scale);
+      canvas.height = Math.ceil(pageHeight * scale);
       ctx = canvas.getContext('2d', { alpha: false });
-      ctx.scale(2, 2);
+      ctx.scale(scale, scale);
       ctx.fillStyle = '#fff';
       ctx.fillRect(0, 0, pageWidth, pageHeight);
       ctx.textBaseline = 'top';
-      ctx.fillStyle = '#111';
-      font(11, 400);
-      ctx.fillText('CHAEBIN LEE', 48, 35);
-      ctx.textAlign = 'right';
-      ctx.fillText(lang === 'ko' ? '이력서' : 'CURRICULUM VITAE', pageWidth - 48, 35);
       ctx.textAlign = 'left';
-      font(8);
-      ctx.fillStyle = '#555';
-      const selectedText = selected.size === Object.keys(tagLabels).length
-        ? (lang === 'ko' ? '전체 분야' : 'All disciplines')
-        : [...selected].map(tag => tagLabels[tag]).join(' / ');
-      const selectedLines = wrap(ctx, selectedText, pageWidth - 96);
-      selectedLines.forEach((line, index) => ctx.fillText(line, 48, 59 + index * 11));
-      ctx.fillStyle = '#111';
-      ctx.fillRect(48, 90, pageWidth - 96, .7);
-      y = 113;
       pages.push(canvas);
+      y = margin;
+      if (pages.length !== 1) return;
+      font(28, 800);
+      drawText('Chaebin Lee', margin, y);
+      y += 38;
+      font(10);
+      drawText('Seoul, South Korea  |  +82-10-5638-0827  |  Chaebin0827@g.hongik.ac.kr', margin, y);
+      y += 15;
+      const intro = lang === 'ko'
+        ? '서울에 기반을 둔 인터랙션 디자이너이자 크리에이티브 테크놀로지스트입니다. 크리에이티브 코딩, 피지컬 컴퓨팅, 공간적 상호작용을 통해 몰입감 있는 경험을 만듭니다.'
+        : 'Interaction designer and creative technologist studying Design Convergence. I build immersive, responsive experiences with creative coding, physical computing and spatial interaction.';
+      const introLines = wrap(ctx, intro, contentWidth);
+      drawLines(introLines, margin, y, 12);
+      y += introLines.length * 12 + 18;
     }
-    function ensure(height) {
-      if (y + height > pageHeight - 55) newPage();
+
+    function sectionHeading(label, continued = false) {
+      font(12, 700);
+      drawText(continued ? `${label} ${lang === 'ko' ? '(계속)' : '(CONTINUED)'}` : label, margin, y);
+      y += 16;
+      ctx.fillStyle = '#303030';
+      ctx.fillRect(margin, y, contentWidth, .6);
+      y += 6;
     }
-    function drawLines(lines, x, start, lineHeight) {
-      lines.forEach((line, index) => ctx.fillText(line, x, start + index * lineHeight));
+
+    function itemLayout(item, slug) {
+      let title = item.title;
+      let subtitle = '';
+      if (slug === 'education') {
+        const comma = title.indexOf(', ');
+        if (comma !== -1) { subtitle = `${lang === 'ko' ? '전공: ' : 'Major: '}${title.slice(comma + 2)}`; title = title.slice(0, comma); }
+      } else if (slug === 'experience') {
+        const at = title.indexOf(' at ');
+        if (at !== -1) { subtitle = title.slice(0, at); title = title.slice(at + 4); }
+      } else if (slug === 'projects' || slug === 'research') {
+        const original = item.sourceTitle || item.title;
+        const tags = window.CV_TAGS?.[`${slug}:${original}`] || [];
+        subtitle = tags.map(tag => tagLabels[tag]).join(' / ');
+      }
+      const plain = slug === 'languages' || slug === 'education';
+      font(10, 600);
+      const locationWidth = item.location ? Math.min(190, Math.max(90, ctx.measureText(item.location).width + 5)) : 0;
+      const titleLines = wrap(ctx, title, contentWidth - locationWidth - (locationWidth ? 10 : 0));
+      font(10, 400, true);
+      const dateWidth = item.date ? Math.min(150, Math.max(90, ctx.measureText(item.date).width + 5)) : 0;
+      const subtitleLines = subtitle ? wrap(ctx, subtitle, contentWidth - dateWidth - (dateWidth ? 10 : 0)) : [];
+      font(10);
+      const descriptionLines = wrap(ctx, item.description, contentWidth - (plain ? 0 : 14));
+      const topHeight = titleLines.length * 12;
+      const subHeight = Math.max(subtitleLines.length, item.date ? 1 : 0) * 12;
+      const bodyHeight = descriptionLines.length * 11.7;
+      return { titleLines, subtitleLines, descriptionLines, topHeight, subHeight, bodyHeight, locationWidth, plain,
+        height: topHeight + subHeight + (bodyHeight ? bodyHeight + 3 : 0) + 10 };
     }
+
+    function drawItem(item, slug, layout) {
+      const { titleLines, subtitleLines, descriptionLines, topHeight, subHeight, bodyHeight, plain } = layout;
+      font(10, slug === 'languages' ? 400 : 600);
+      drawLines(titleLines, margin, y, 12);
+      if (item.location) {
+        ctx.textAlign = 'right';
+        drawText(item.location, pageWidth - margin, y);
+        ctx.textAlign = 'left';
+      }
+      y += topHeight;
+      font(10, 400, true);
+      drawLines(subtitleLines, margin, y, 12);
+      if (item.date) {
+        ctx.textAlign = 'right';
+        drawText(item.date, pageWidth - margin, y);
+        ctx.textAlign = 'left';
+      }
+      y += subHeight;
+      if (bodyHeight) {
+        y += 3;
+        font(10);
+        if (plain) drawLines(descriptionLines, margin, y, 11.7, '#444');
+        else {
+          drawText('•', margin + 6, y, '#444');
+          drawLines(descriptionLines, margin + 16, y, 11.7, '#444');
+        }
+        y += bodyHeight;
+      }
+      y += 10;
+    }
+
     newPage();
     for (const group of groups) {
-      ensure(115);
-      const groupY = y;
-      font(12, 400);
-      ctx.fillStyle = '#111';
-      drawLines(wrap(ctx, group.title[lang], 115), 48, groupY, 16);
-      y += 34;
+      const label = group.title[lang];
+      const firstLayout = itemLayout(group.items[0], group.slug);
+      if (y + 22 + firstLayout.height > pageBottom) newPage();
+      sectionHeading(label);
       for (const item of group.items) {
-        font(9);
-        const metaLines = wrap(ctx, [item.date, item.location].filter(Boolean).join('  /  '), contentWidth);
-        font(11, 400);
-        const titleLines = wrap(ctx, item.title, contentWidth);
-        font(9.5);
-        const descriptionLines = wrap(ctx, item.description, contentWidth);
-        const itemHeight = metaLines.length * 12 + titleLines.length * 15 + descriptionLines.length * 13 + 23;
-        ensure(itemHeight);
-        ctx.fillStyle = '#555';
-        font(9);
-        drawLines(metaLines, contentX, y, 12);
-        y += metaLines.length * 12 + (metaLines.length ? 7 : 0);
-        ctx.fillStyle = '#111';
-        font(11, 400);
-        drawLines(titleLines, contentX, y, 15);
-        y += titleLines.length * 15 + (descriptionLines.length ? 2 : 0);
-        ctx.fillStyle = '#555';
-        font(9.5);
-        drawLines(descriptionLines, contentX, y, 13);
-        y += descriptionLines.length * 13 + 23;
+        const layout = itemLayout(item, group.slug);
+        if (y + layout.height > pageBottom) {
+          newPage();
+          sectionHeading(label, true);
+        }
+        drawItem(item, group.slug, layout);
       }
-      y = Math.max(y, groupY + 72) + 20;
+      y += 12;
     }
-    pages.forEach((page, index) => {
-      const context = page.getContext('2d');
-      context.fillStyle = '#555';
-      context.font = '9px "Helvetica Neue", Arial, sans-serif';
-      context.textAlign = 'right';
-      context.fillText(`${index + 1} / ${pages.length}`, pageWidth - 48, pageHeight - 28);
-    });
     return pages;
   }
 
-  function pdfFromCanvases(canvases) {
+  async function pdfFromCanvases(canvases) {
     const chunks = [];
     const offsets = [0];
     let position = 0;
@@ -182,25 +242,49 @@
     const writeBytes = bytes => { chunks.push(bytes); position += bytes.length; };
     const begin = id => { offsets[id] = position; write(`${id} 0 obj\n`); };
     const end = () => write('endobj\n');
-    const count = 2 + canvases.length * 3;
+    const images = [];
+    for (const canvas of canvases) {
+      let bytes;
+      let filter;
+      if (typeof CompressionStream === 'function') {
+        try {
+          const rgba = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+          const rgb = new Uint8Array(canvas.width * canvas.height * 3);
+          for (let source = 0, target = 0; target < rgb.length; source += 4) {
+            rgb[target++] = rgba[source];
+            rgb[target++] = rgba[source + 1];
+            rgb[target++] = rgba[source + 2];
+          }
+          bytes = new Uint8Array(await new Response(new Blob([rgb]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer());
+          filter = 'FlateDecode';
+        } catch (error) { console.warn('Lossless PDF compression unavailable; using high-quality JPEG.', error); }
+      }
+      if (!bytes) {
+        bytes = Uint8Array.from(atob(canvas.toDataURL('image/jpeg', .98).split(',')[1]), char => char.charCodeAt(0));
+        filter = 'DCTDecode';
+      }
+      images.push({ bytes, filter, width: canvas.width, height: canvas.height });
+      canvas.width = 0;
+      canvas.height = 0;
+    }
+    const count = 2 + images.length * 3;
     write('%PDF-1.4\n%CVPDF\n');
     begin(1); write('<< /Type /Catalog /Pages 2 0 R >>\n'); end();
     begin(2);
-    write(`<< /Type /Pages /Kids [${canvases.map((_, i) => `${3 + i * 3} 0 R`).join(' ')}] /Count ${canvases.length} >>\n`);
+    write(`<< /Type /Pages /Kids [${images.map((_, i) => `${3 + i * 3} 0 R`).join(' ')}] /Count ${images.length} >>\n`);
     end();
-    canvases.forEach((canvas, index) => {
+    images.forEach((image, index) => {
       const pageId = 3 + index * 3;
       const contentId = pageId + 1;
       const imageId = pageId + 2;
       const content = 'q 595.28 0 0 841.89 0 0 cm /Im0 Do Q\n';
-      const jpeg = Uint8Array.from(atob(canvas.toDataURL('image/jpeg', .88).split(',')[1]), char => char.charCodeAt(0));
       begin(pageId);
       write(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ${imageId} 0 R >> >> /Contents ${contentId} 0 R >>\n`);
       end();
       begin(contentId); write(`<< /Length ${decoder.encode(content).length} >>\nstream\n${content}endstream\n`); end();
       begin(imageId);
-      write(`<< /Type /XObject /Subtype /Image /Width ${canvas.width} /Height ${canvas.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`);
-      writeBytes(jpeg); write('\nendstream\n'); end();
+      write(`<< /Type /XObject /Subtype /Image /Width ${image.width} /Height ${image.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /${image.filter} /Length ${image.bytes.length} >>\nstream\n`);
+      writeBytes(image.bytes); write('\nendstream\n'); end();
     });
     const startXref = position;
     write(`xref\n0 ${count + 1}\n0000000000 65535 f \n`);
@@ -212,8 +296,8 @@
   window.downloadCvPdf = async (lang, selectedTags) => {
     await document.fonts.ready;
     const selected = new Set(selectedTags);
-    const pages = pagesFor(collect(selected, lang), selected, lang);
-    const blob = pdfFromCanvases(pages);
+    const pages = pagesFor(collect(selected, lang), lang);
+    const blob = await pdfFromCanvases(pages);
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement('a');
     anchor.href = url;

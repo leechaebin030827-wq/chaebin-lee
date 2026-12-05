@@ -10,6 +10,7 @@
     <script src="cv-tags.js" defer></script>
     <script src="cv-ko.js" defer></script>
     <script src="cv-pdf.js" defer></script>
+    <script src="about-order.js" defer></script>
     <script src="script.js" defer></script>
   </head>
   <body>
@@ -51,62 +52,405 @@
         <path d="M-7.7196e-07 139L178 139L178 164L0 164L-7.7196e-07 139Z" fill="black" mask="url(#works-wipe-left)" />
       </svg>
       <section class="works-view" data-view="works" aria-label="Selected works">
-        <div class="project-navigation" aria-label="Choose project">
-          <button type="button" data-step="-1" aria-label="Previous project" disabled>
-            <img src="assets/figma-arrow-a.svg" width="20" height="20" alt="" />
-          </button>
-          <button type="button" data-step="1" aria-label="Next project">
-            <img src="assets/figma-arrow-a.svg" width="20" height="20" alt="" />
-          </button>
-        </div>
-        <ol class="projects">
-          <li class="project-item is-active" data-project="0">
-            <button class="project-trigger" type="button" aria-expanded="false" aria-controls="echo-details">
-              <span>PROJECT ECHO: MANIFESTATION OF OUR DISTRIBUTED SELVES (2026)</span>
-              <span class="project-ext">.ZIP</span>
+        <div class="projects-shell">
+          <div class="project-navigation" aria-label="Choose project">
+            <button type="button" data-step="-1" aria-label="Previous project" disabled>
+              <img src="assets/figma-arrow-a.svg" width="20" height="20" alt="" />
             </button>
-            <div class="project-details" id="echo-details" aria-hidden="true">
-              <div class="project-details__inner">
-                <div class="detail-row"><span>The Embodied ECHO</span><span>.Design &amp; Fabrication</span></div>
-                <div class="detail-row"><span>Project ECHO</span><span>.Interactive Media Art Installation</span></div>
-                <div class="detail-row"><span>On ECHO</span><span>.Exhibition Pamphlet Design</span></div>
+            <button type="button" data-step="1" aria-label="Next project">
+              <img src="assets/figma-arrow-a.svg" width="20" height="20" alt="" />
+            </button>
+          </div>
+          <ol class="projects">
+            <li class="project-item is-active" data-project="0">
+              <button class="project-trigger" type="button" aria-expanded="false" aria-controls="echo-details">
+                <span>PROJECT ECHO: MANIFESTATION OF OUR DISTRIBUTED SELVES (2026)</span>
+                <span class="project-ext">.ZIP</span>
+              </button>
+              <div class="project-details" id="echo-details" aria-hidden="true">
+                <div class="project-details__inner">
+                  <a class="detail-row" href="#project-echo"><span>Project ECHO</span><span>.Interactive Media Art Installation</span></a>
+                  <a class="detail-row" href="#embodied-echo"><span>The Embodied ECHO</span><span>.Design &amp; Fabrication</span></a>
+                  <a class="detail-row" href="#on-echo"><span>On ECHO</span><span>.Exhibition Pamphlet Design</span></a>
+                </div>
               </div>
+            </li>
+            <li class="project-item" data-project="1">
+              <button class="project-trigger" type="button" aria-expanded="false" aria-controls="lieu-details">
+                <span>LIEU: A PHYSICAL AI COMPANION FOR ROBOTAXIS (2026)</span>
+                <span class="project-ext">.ZIP</span>
+              </button>
+              <div class="project-details" id="lieu-details" aria-hidden="true">
+                <div class="project-details__inner">
+                  <a class="detail-row" href="#physical-ai-lieu"><span>Physical AI LIEU</span><span>.Physical AI &amp; HRI Research</span></a>
+                  <a class="detail-row" href="#lieu-tools"><span>Tools for LIEU Development</span><span>.Creative Coding &amp; Prototyping</span></a>
+                  <a class="detail-row" href="#lieu-website"><span>LIEU Website</span><span>.Art Direction &amp; Web Development</span></a>
+                </div>
+              </div>
+            </li>
+            <li class="project-item" data-project="2">
+              <button class="project-trigger" type="button" aria-pressed="false">
+                <span>P.EYE: HUMAN CODE 0.5 (2026)</span>
+                <span class="project-ext">.ZIP</span>
+              </button>
+            </li>
+            <li class="project-item" data-project="3">
+              <button class="project-trigger" type="button" aria-pressed="false">
+                <span>SAVY: MAKING SAVING FEEL REAL (2026)</span>
+                <span class="project-ext">.ZIP</span>
+              </button>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="echo-view" data-view="embodied-echo" hidden aria-labelledby="echo-page-title">
+        <div class="echo-media" data-image-slot="0">
+          <figure class="echo-media__rectangle">
+            <video class="echo-media__opening-video" autoplay muted loop playsinline preload="metadata" poster="assets/echo/echo-exhibition-opening-poster.jpg" aria-label="The completed ECHO object moving while suspended at the exhibition">
+              <source src="assets/echo/echo-exhibition-opening.mp4" type="video/mp4" />
+            </video>
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="assets/echo/cloud-infrastructure-poster.jpg" />
+              <img class="echo-media__image" src="assets/echo/cloud-infrastructure.gif" width="1044" height="434" alt="Black-and-white sequence of the Switch data center campus in Nevada, Google's Hamina data center, Teraco Isando in South Africa, and submarine cables on the Orkney shore" />
+            </picture>
+            <video class="echo-media__video" muted loop playsinline preload="metadata" poster="assets/echo/four-bar-to-robot-leg-poster.jpg" aria-label="Animation showing a four-bar linkage becoming a robot leg">
+              <source src="assets/echo/four-bar-to-robot-leg.mp4" type="video/mp4" />
+            </video>
+            <img class="echo-media__case-image" src="assets/echo/ai-generated-servo-holder-limitations.png" width="1294" height="502" alt="Fusion 360 view of fragmented generated STEP parts beside a 3D-printed servo holder prototype" />
+            <div class="echo-media__tool-pair" aria-label="Simulation beside direct Fusion 360 modeling">
+              <div class="echo-tool-window" data-stage="2">
+                <div class="echo-tool-window__header"><span>PROJECT ECHO / MOTION SIMULATOR</span><span>WEB TOOL</span></div>
+                <div class="echo-tool-window__tabs"><span>FOUR LEGS</span><span>ONE LEG</span><span>LINK LENGTHS</span></div>
+                <video class="echo-media__simulator-video" autoplay muted loop playsinline preload="auto" poster="assets/echo/linkage-simulator-workflow-poster.jpg" aria-label="Web simulator: four-leg movement, a close-up of one leg, and measured linkage lengths">
+                  <source src="assets/echo/linkage-simulator-workflow.mp4" type="video/mp4" />
+                </video>
+                <div class="echo-tool-window__controls" aria-label="Servo input angle from 15 to 80 degrees, used to preview the motion and measure the links">
+                  <div class="echo-tool-window__control-heading"><span>INPUT / SERVO ANGLE</span><strong>15° ↔ 80°</strong></div>
+                  <div class="echo-tool-window__angle-track" aria-hidden="true"><span>FOLDED</span><i></i><span>EXTENDED</span></div>
+                  <div class="echo-tool-window__readout"><span>PREVIEW 4 LEGS</span><span>MEASURE LINKS IN MM</span></div>
+                  <div class="echo-tool-window__measurements">H–A 20&nbsp;mm <span>·</span> A–B 92&nbsp;mm <span>·</span> K–B 22&nbsp;mm <span>·</span> K–T 115&nbsp;mm</div>
+                </div>
+              </div>
+              <video class="echo-media__tool-modeling-video" autoplay muted loop playsinline preload="auto" poster="assets/echo/fusion-modeling-hq-poster.jpg" aria-label="Fusion 360 timelapse of manually modeling the leg from the simulator measurements">
+                <source src="assets/echo/fusion-modeling-hq.mp4" type="video/mp4" />
+              </video>
             </div>
-          </li>
-          <li class="project-item" data-project="1">
-            <button class="project-trigger" type="button" aria-pressed="false">
-              <span>LIEU: A PHYSICAL AI COMPANION FOR ROBOTAXIS (2026)</span>
-              <span class="project-ext">.ZIP</span>
-            </button>
-          </li>
-          <li class="project-item" data-project="2">
-            <button class="project-trigger" type="button" aria-pressed="false">
-              <span>P.EYE: HUMAN CODE 0.5 (2026)</span>
-              <span class="project-ext">.ZIP</span>
-            </button>
-          </li>
-          <li class="project-item" data-project="3">
-            <button class="project-trigger" type="button" aria-pressed="false">
-              <span>SAVY: MAKING SAVING FEEL REAL (2026)</span>
-              <span class="project-ext">.ZIP</span>
-            </button>
-          </li>
-        </ol>
+            <div class="echo-media__fusion-stack">
+              <video class="echo-media__fusion-video" muted loop playsinline preload="metadata" poster="assets/echo/fusion-motion-wide-poster.jpg" aria-label="Original Fusion 360 screen recording of the leg joint moving">
+                <source src="assets/echo/fusion-motion-wide.mp4" type="video/mp4" />
+              </video>
+              <img class="echo-media__assembly-image" src="assets/echo/fusion-assembly-study.jpg" width="1490" height="404" alt="Fusion 360 four-leg assembly and electronics, a hand-drawn wiring plan, and a wireframe study of the cloud shell" />
+            </div>
+            <div class="echo-media__fabrication-grid" aria-label="Collage of 3D printing, surface finishing, electronics, and servo holder iterations">
+              <img src="assets/echo/fab-metallic-finish.jpg" alt="Silver finished ECHO cloud shell" />
+              <img src="assets/echo/fab-printing.jpg" alt="Cloud shell during 3D printing" />
+              <img src="assets/echo/fab-spray-painting.jpg" alt="Linkage parts suspended while being spray painted" />
+              <img src="assets/echo/fab-servo-holder-revisions.jpg" alt="Iterative 3D-printed servo holder prototypes" />
+              <img src="assets/echo/fab-coating.jpg" alt="Hand coating the shell during finishing" />
+              <img src="assets/echo/fab-electronics.jpg" alt="Arduino, servo motors, and wiring on the workbench" />
+              <img src="assets/echo/fab-white-finish.jpg" alt="White finished shell before metallic paint" />
+            </div>
+            <img class="echo-media__final-image" src="assets/echo/echo-exhibition.jpg" width="540" height="360" alt="Chaebin holding the completed ECHO robotic object at the exhibition" />
+            <figcaption class="echo-media__caption"></figcaption>
+            <a class="echo-media__credit" href="image-credits.html" target="_blank" rel="noopener">IMAGE CREDITS</a>
+          </figure>
+        </div>
+        <div class="echo-progress" role="progressbar" aria-label="Embodied ECHO reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span class="echo-progress__fill"></span>
+        </div>
+        <div class="echo-content">
+          <div class="echo-title"><h1 id="echo-page-title">THE EMBODIED ECHO</h1></div>
+          <p class="echo-summary">A kinetic robotic object that embodies the seemingly immaterial cloud through physical form and mechanical movement.</p>
+          <nav class="echo-related" aria-label="Related works">
+            <h2>RELATED WORKS</h2>
+            <a href="#project-echo" data-cursor-label="MAIN PROJECT"><span>Project ECHO</span><span>.Interactive Media Art Installation</span></a>
+            <a href="#on-echo" data-cursor-label="EDITORIAL WORK FOR PROJECT ECHO"><span>On ECHO</span><span>.Exhibition Pamphlet Design</span></a>
+          </nav>
+          <div class="echo-story">
+            <section class="echo-story__section">
+              <h2><span class="echo-story__number">1/8</span> <span>The Physicality of the Cloud</span></h2>
+              <p>Despite its seemingly immaterial nature, the cloud is entirely dependent on physical infrastructure, including data centers, communication networks, and energy systems.</p>
+              <p>This contradiction became a central theme of Project ECHO. I wanted to create a tangible symbol that would challenge the familiar perception of the cloud as something weightless, invisible, and detached from physical reality.</p>
+            </section>
+            <section class="echo-story__section">
+              <h2><span class="echo-story__number">2/8</span> <span>From Screen to Physical Space</span></h2>
+              <p>Within Project ECHO, a flying entity named ECHO appears as a representation of cloud infrastructure.</p>
+              <p>To extend the exhibition experience beyond the screen, I decided to bring this digital entity into physical space.</p>
+              <p>Its cloud-like silhouette references the familiar visual metaphor of cloud computing, while its metallic finish evokes the industrial and mechanical nature of the infrastructure behind it. The contrast between organic form and industrial materiality reflects the contradiction at the heart of the project.</p>
+            </section>
+            <section class="echo-story__section">
+              <h2><span class="echo-story__number">3/8</span> <span>Designing Organic Movement</span></h2>
+              <figure class="echo-story__inline-figure">
+                <video class="echo-story__inline-video" muted loop playsinline preload="metadata" poster="assets/echo/four-bar-to-robot-leg-poster.jpg" aria-label="Animation showing a four-bar linkage becoming a robot leg">
+                  <source src="assets/echo/four-bar-to-robot-leg.mp4" type="video/mp4" />
+                </video>
+                <figcaption>FOUR-BAR LINKAGE MOTION STUDY</figcaption>
+              </figure>
+              <p>I wanted ECHO's mechanical limbs to suggest a swimming-like motion, as though the object were moving through the air.</p>
+              <p>To achieve this, I explored a four-bar linkage mechanism, which translates the rotational motion of a motor into a more complex movement through interconnected rigid links.</p>
+              <p>Movement became an additional design material, allowing the object to express an organic quality through an entirely mechanical structure.</p>
+            </section>
+            <section class="echo-story__section">
+              <h2><span class="echo-story__number">4/8</span> <span>The Limitations of AI-Assisted Engineering</span></h2>
+              <figure class="echo-story__inline-figure">
+                <img class="echo-story__inline-image" src="assets/echo/ai-generated-servo-holder-limitations.png" width="1294" height="502" alt="Fusion 360 view of fragmented generated STEP parts beside a 3D-printed servo holder prototype" />
+                <figcaption>AI-GENERATED STEP MODEL AND PRINTED SERVO HOLDER</figcaption>
+              </figure>
+              <p>I initially asked ChatGPT to generate the four-bar linkage and its mounting parts. The design looked plausible on screen, but the servo holder lacked the strength and durability needed for a 3D-printed prototype. I requested design revisions three times; the holder still remained too fragile for reliable physical use.</p>
+              <p>The generated STEP file created another obstacle in Fusion 360. Rather than a clean, editable model built from sketches and parametric features, the imported parts had fragmented, irregular faces and tangled geometry. Selecting faces, adjusting dimensions, and repairing the holder were difficult without rebuilding it.</p>
+              <p>These failures exposed the gap between an AI-generated shape and a durable, editable mechanism. I changed my approach: instead of asking AI to produce the final structure, I used it to build a tool for exploring linkage motion, then modeled the physical parts myself in Fusion 360.</p>
+              <figure class="echo-process" aria-label="AI-generated parts failed in physical strength and editability, so the process changed to simulation followed by parametric modeling">
+                <div class="echo-process__source">AI-GENERATED PARTS</div>
+                <div class="echo-process__branches" aria-hidden="true"></div>
+                <div class="echo-process__issues">
+                  <div class="echo-process__issue">
+                    <span class="echo-process__eyebrow">PHYSICAL TEST</span>
+                    <strong>Fragile servo holder</strong>
+                    <span>Still weak after three design revisions</span>
+                  </div>
+                  <div class="echo-process__issue">
+                    <span class="echo-process__eyebrow">FUSION 360 IMPORT</span>
+                    <strong>Fragmented STEP faces</strong>
+                    <span>Difficult to select, edit, or repair</span>
+                  </div>
+                </div>
+                <div class="echo-process__pivot">REVISED PROCESS</div>
+                <div class="echo-process__path">
+                  <span>Motion simulator</span>
+                  <span aria-hidden="true">→</span>
+                  <span>Parametric sketches</span>
+                </div>
+                <figcaption>AI helped build a tool for exploring motion; the final geometry stayed editable and under direct design control.</figcaption>
+              </figure>
+            </section>
+            <section class="echo-story__section">
+              <h2><span class="echo-story__number">5/8</span> <span>Building a Tool to Design Movement</span></h2>
+              <figure class="echo-story__inline-figure echo-story__tool-figure">
+                <div class="echo-story__tool-pair">
+                  <div class="echo-tool-window" data-stage="2">
+                    <div class="echo-tool-window__header"><span>PROJECT ECHO / MOTION SIMULATOR</span><span>WEB TOOL</span></div>
+                    <div class="echo-tool-window__tabs"><span>FOUR LEGS</span><span>ONE LEG</span><span>LINK LENGTHS</span></div>
+                    <video class="echo-story__simulator-video" autoplay muted loop playsinline preload="auto" poster="assets/echo/linkage-simulator-workflow-poster.jpg" aria-label="Web simulator: four-leg movement, a close-up of one leg, and measured linkage lengths">
+                      <source src="assets/echo/linkage-simulator-workflow.mp4" type="video/mp4" />
+                    </video>
+                    <div class="echo-tool-window__controls" aria-label="Servo input angle from 15 to 80 degrees, used to preview the motion and measure the links">
+                      <div class="echo-tool-window__control-heading"><span>INPUT / SERVO ANGLE</span><strong>15° ↔ 80°</strong></div>
+                      <div class="echo-tool-window__angle-track" aria-hidden="true"><span>FOLDED</span><i></i><span>EXTENDED</span></div>
+                      <div class="echo-tool-window__readout"><span>PREVIEW 4 LEGS</span><span>MEASURE LINKS IN MM</span></div>
+                      <div class="echo-tool-window__measurements">H–A 20&nbsp;mm <span>·</span> A–B 92&nbsp;mm <span>·</span> K–B 22&nbsp;mm <span>·</span> K–T 115&nbsp;mm</div>
+                    </div>
+                  </div>
+                  <video class="echo-story__tool-modeling-video" autoplay muted loop playsinline preload="auto" poster="assets/echo/fusion-modeling-hq-poster.jpg" aria-label="Fusion 360 timelapse of manually modeling the leg from simulator measurements">
+                    <source src="assets/echo/fusion-modeling-hq.mp4" type="video/mp4" />
+                  </video>
+                </div>
+                <figcaption>SIMULATE MOVEMENT &amp; MEASURE LINKS / MODEL THE PARTS IN FUSION 360</figcaption>
+              </figure>
+              <p>Using ChatGPT, I developed a web-based 3D simulator to explore the geometry and motion of a four-bar linkage mechanism.</p>
+              <figure class="echo-tool-flow" aria-label="How the movement simulator informed physical modeling">
+                <div class="echo-tool-flow__step"><span>01 / PURPOSE</span><strong>Test swimming-like leg motion before committing to fabrication.</strong></div>
+                <div class="echo-tool-flow__step"><span>02 / MVP</span><strong>Change servo angle; view one or four legs; orbit, zoom, and inspect link lengths.</strong></div>
+                <div class="echo-tool-flow__step"><span>03 / OUTPUT</span><strong>Turn those dimensions into editable Fusion 360 sketches and parts.</strong></div>
+                <figcaption>QUESTION → SIMULATE &amp; MEASURE → MODEL BY HAND</figcaption>
+              </figure>
+              <p>The simulator allowed me to preview mechanical movement and experiment with the dimensions of individual links before fabrication. Hovering over the mechanism revealed precise measurements, providing a direct connection between visual experimentation and technical design.</p>
+              <p>By developing a tool tailored to the project, I was able to approach mechanical design through interactive exploration rather than relying solely on static drawings.</p>
+            </section>
+            <section class="echo-story__section">
+              <h2><span class="echo-story__number">6/8</span> <span>Translating Simulation into Structure</span></h2>
+              <figure class="echo-story__inline-figure echo-story__fusion-figure" aria-label="Fusion 360 joint motion and assembly studies">
+                <div class="echo-story__fusion-pair">
+                  <div class="echo-story__fusion-clip">
+                    <video class="echo-story__fusion-clip-video" muted loop playsinline preload="metadata" poster="assets/echo/fusion-motion-wide-poster.jpg" aria-label="Original Fusion 360 screen recording of the leg joint moving">
+                      <source src="assets/echo/fusion-motion-wide.mp4" type="video/mp4" />
+                    </video>
+                  </div>
+                </div>
+                <div class="echo-story__assembly-grid" aria-label="Full assembly, electronics plan, and cloud shell studies">
+                  <img src="assets/echo/fusion-assembly-mechanism.jpg" width="900" height="560" alt="Fusion 360 four-leg assembly with the lower mounting plate and electronics layout" />
+                  <img src="assets/echo/fusion-assembly-sketch.jpg" width="760" height="571" alt="Hand-drawn plan for the battery, controller, wiring, and shell" />
+                  <img src="assets/echo/fusion-assembly-shell.jpg" width="606" height="808" alt="Fusion 360 wireframe study of the cloud shell above the four-leg structure" />
+                </div>
+                <figcaption>FULL ASSEMBLY / ELECTRONICS · WIRING PLAN · CLOUD SHELL</figcaption>
+              </figure>
+              <p>Using the dimensions obtained from the simulator, I created sketches and developed parametric 3D models in Fusion 360.</p>
+              <p>The mechanical structure was designed around four servo motors, each driving a four-bar linkage assembly. I also designed a mounting plate to integrate the individual mechanisms and support the cloud-shaped body.</p>
+              <p>This stage involved translating simulated movement into a manufacturable structure while considering component dimensions, assembly, and motor placement.</p>
+            </section>
+            <section class="echo-story__section">
+              <h2><span class="echo-story__number">7/8</span> <span>Fabrication &amp; Physical Prototyping</span></h2>
+              <figure class="echo-story__inline-figure echo-story__fabrication-figure">
+                <div class="echo-story__fabrication-grid" aria-label="Fabrication process collage">
+                  <img src="assets/echo/fab-metallic-finish.jpg" alt="Silver finished ECHO cloud shell" loading="lazy" />
+                  <img src="assets/echo/fab-printing.jpg" alt="Cloud shell during 3D printing" loading="lazy" />
+                  <img src="assets/echo/fab-spray-painting.jpg" alt="Linkage parts suspended while being spray painted" loading="lazy" />
+                  <img src="assets/echo/fab-servo-holder-revisions.jpg" alt="Iterative 3D-printed servo holder prototypes" loading="lazy" />
+                  <img src="assets/echo/fab-coating.jpg" alt="Hand coating the shell during finishing" loading="lazy" />
+                  <img src="assets/echo/fab-electronics.jpg" alt="Arduino, servo motors, and wiring on the workbench" loading="lazy" />
+                  <img src="assets/echo/fab-white-finish.jpg" alt="White finished shell before metallic paint" loading="lazy" />
+                </div>
+                <figcaption>3D PRINTING / SERVO HOLDER ITERATIONS / ELECTRONICS / SURFACE FINISHING</figcaption>
+              </figure>
+              <p>The mechanical components were 3D-printed, painted, and assembled. Four servo motors controlled through Arduino brought the linkage mechanisms into motion.</p>
+              <p>Through physical testing, I refined the movement range and speed of the limbs to achieve the intended swimming-like motion.</p>
+              <p>The metallic finish completed the object's visual identity, bringing together its organic silhouette and mechanical construction.</p>
+            </section>
+            <section class="echo-story__section">
+              <h2><span class="echo-story__number">8/8</span> <span>Embodying the Intangible</span></h2>
+              <figure class="echo-story__inline-figure echo-story__final-figure">
+                <img class="echo-story__inline-image" src="assets/echo/echo-exhibition.jpg" width="540" height="360" alt="Chaebin holding the completed ECHO robotic object at the exhibition" loading="lazy" />
+                <figcaption>THE EMBODIED ECHO / EXHIBITION</figcaption>
+              </figure>
+              <p>The completed object was exhibited alongside the interactive installation of Project ECHO, extending its digital narrative into physical space.</p>
+              <p>What began as an investigation into the materiality of digital infrastructure became an exploration of how conceptual design, computational tools, and mechanical engineering could inform one another.</p>
+              <p>Just as the seemingly immaterial cloud depends on physical infrastructure, ECHO's seemingly organic movement emerges from a system of physical components and computational instructions.</p>
+            </section>
+          </div>
+          <section class="echo-project-details" aria-label="Project details">
+            <h2>PROJECT DETAILS</h2>
+            <dl>
+              <div><dt>Type</dt><dd>Individual / Graduation Project</dd></div>
+              <div><dt>Duration</dt><dd>Nov 2026 (2 Weeks)</dd></div>
+              <div><dt>Discipline</dt><dd>Creative Technology, Kinetic Art</dd></div>
+              <div><dt>Role</dt><dd>Concept, Design, Development &amp; Fabrication</dd></div>
+              <div><dt>Tools</dt><dd>Blender, Fusion 360, ChatGPT, Arduino</dd></div>
+              <div><dt>Techniques</dt><dd>Physical Computing, 3D Printing, Mechanical Design</dd></div>
+              <div><dt>Exhibition</dt><dd>Hongik University Graduation Exhibition</dd></div>
+            </dl>
+          </section>
+        </div>
+      </section>
+
+      <section class="echo-view on-echo-view detail-v2" data-view="on-echo" hidden aria-labelledby="on-echo-title">
+        <div class="echo-media on-echo-media">
+          <figure class="echo-media__rectangle on-echo-media__rectangle">
+            <img src="assets/echo/on-echo-pamphlet.png" width="1886" height="1198" alt="On ECHO exhibition pamphlet with a four-column Korean editorial layout about Project ECHO" />
+            <figcaption class="echo-media__caption">ON ECHO / EXHIBITION PAMPHLET DESIGN</figcaption>
+          </figure>
+        </div>
+        <div class="echo-content">
+          <div class="echo-title"><h1 id="on-echo-title">ON ECHO</h1></div>
+          <p class="echo-summary">An exhibition pamphlet for Project ECHO, exploring the physical infrastructure behind the cloud through editorial design.</p>
+          <nav class="echo-related" aria-label="Related works">
+            <h2>RELATED WORKS</h2>
+            <a href="#project-echo" data-cursor-label="MAIN PROJECT"><span>Project ECHO</span><span>.Interactive Media Art Installation</span></a>
+            <a href="#embodied-echo" data-cursor-label="KINETIC ROBOTIC OBJECT"><span>The Embodied ECHO</span><span>.Design &amp; Fabrication</span></a>
+          </nav>
+          <section class="echo-project-details" aria-label="Project details">
+            <h2>PROJECT DETAILS</h2>
+            <dl>
+              <div><dt>Type</dt><dd>Exhibition Pamphlet</dd></div>
+              <div><dt>Project</dt><dd>Project ECHO</dd></div>
+              <div><dt>Discipline</dt><dd>Editorial Design</dd></div>
+              <div><dt>Role</dt><dd>Design</dd></div>
+            </dl>
+          </section>
+        </div>
+      </section>
+
+      <section class="echo-view project-case-view" data-view="project-echo" hidden aria-labelledby="project-echo-title">
+        <div class="echo-media project-case-media">
+          <figure class="echo-media__rectangle project-case-media__rectangle">
+            <figcaption class="echo-media__caption">PROJECT ECHO / INTERACTIVE MEDIA ART INSTALLATION</figcaption>
+          </figure>
+        </div>
+        <div class="echo-content">
+          <div class="echo-title"><h1 id="project-echo-title">PROJECT ECHO</h1></div>
+          <p class="echo-summary">Manifestation of Our Distributed Selves: an interactive media art installation exploring digital ownership and the physical infrastructure of cloud data through web-based environments and a kinetic robotic object.</p>
+          <nav class="echo-related" aria-label="Related works">
+            <h2>RELATED WORKS</h2>
+            <a href="#embodied-echo"><span>The Embodied ECHO</span><span>.Design &amp; Fabrication</span></a>
+            <a href="#on-echo"><span>On ECHO</span><span>.Exhibition Pamphlet Design</span></a>
+          </nav>
+        </div>
+      </section>
+
+      <section class="echo-view project-case-view" data-view="physical-ai-lieu" hidden aria-labelledby="physical-ai-lieu-title">
+        <div class="echo-media project-case-media">
+          <figure class="echo-media__rectangle project-case-media__rectangle">
+            <figcaption class="echo-media__caption">PHYSICAL AI LIEU / DESIGN &amp; RESEARCH</figcaption>
+          </figure>
+        </div>
+        <div class="echo-content">
+          <div class="echo-title"><h1 id="physical-ai-lieu-title">PHYSICAL AI LIEU</h1></div>
+          <p class="echo-summary">A ceiling-mounted physical AI companion for autonomous vehicles, exploring human–robot interaction, user experience and expressive motion.</p>
+          <nav class="echo-related" aria-label="Related works">
+            <h2>RELATED WORKS</h2>
+            <a href="#lieu-tools"><span>Tools for LIEU Development</span><span>.Creative Coding &amp; Prototyping</span></a>
+            <a href="#lieu-website"><span>LIEU Website</span><span>.Art Direction &amp; Web Development</span></a>
+          </nav>
+        </div>
+      </section>
+
+      <section class="echo-view project-case-view" data-view="lieu-tools" hidden aria-labelledby="lieu-tools-title">
+        <div class="echo-media project-case-media">
+          <figure class="echo-media__rectangle project-case-media__rectangle">
+            <figcaption class="echo-media__caption">TOOLS FOR LIEU DEVELOPMENT / CREATIVE TECHNOLOGY</figcaption>
+          </figure>
+        </div>
+        <div class="echo-content">
+          <div class="echo-title"><h1 id="lieu-tools-title">TOOLS FOR LIEU DEVELOPMENT</h1></div>
+          <p class="echo-summary">Creative coding, system design and prototyping tools used to explore LIEU’s motion and interaction systems.</p>
+          <nav class="echo-related" aria-label="Related works">
+            <h2>RELATED WORKS</h2>
+            <a href="#physical-ai-lieu"><span>Physical AI LIEU</span><span>.Physical AI &amp; HRI Research</span></a>
+            <a href="#lieu-website"><span>LIEU Website</span><span>.Art Direction &amp; Web Development</span></a>
+          </nav>
+        </div>
+      </section>
+
+      <section class="echo-view project-case-view detail-v2" data-view="lieu-website" hidden aria-labelledby="lieu-website-title">
+        <div class="echo-media project-case-media lieu-website-media">
+          <figure class="echo-media__rectangle project-case-media__rectangle lieu-website-preview">
+            <div class="lieu-website-preview__viewport">
+              <iframe class="lieu-website-preview__frame" src="assets/lieu-website/site/index.html" title="Explore the complete LIEU website" loading="lazy"></iframe>
+            </div>
+            <figcaption class="echo-media__caption"><a href="assets/lieu-website/site/index.html" target="_blank" rel="noopener">OPEN FULL LIEU WEBSITE ↗</a></figcaption>
+          </figure>
+        </div>
+        <div class="echo-content">
+          <div class="echo-title"><h1 id="lieu-website-title">LIEU WEBSITE</h1></div>
+          <p class="echo-summary">LIEU’s digital presence through art direction, web design and development.</p>
+          <nav class="echo-related" aria-label="Related works">
+            <h2>RELATED WORKS</h2>
+            <a href="#physical-ai-lieu"><span>Physical AI LIEU</span><span>.Physical AI &amp; HRI Research</span></a>
+            <a href="#lieu-tools"><span>Tools for LIEU Development</span><span>.Creative Coding &amp; Prototyping</span></a>
+          </nav>
+          <section class="echo-project-details" aria-label="Project details">
+            <h2>PROJECT DETAILS</h2>
+            <dl>
+              <div><dt>Type</dt><dd>LIEU Project Website</dd></div>
+              <div><dt>Year</dt><dd>2026</dd></div>
+              <div><dt>Discipline</dt><dd>Art Direction, Web Design &amp; Development</dd></div>
+              <div><dt>Role</dt><dd>Design &amp; Development</dd></div>
+              <div><dt>Tools</dt><dd>HTML, CSS, JavaScript, Three.js</dd></div>
+            </dl>
+          </section>
+        </div>
       </section>
 
       <section class="about-view" data-view="about" hidden aria-label="About Chaebin Lee">
-        <a class="about-brand" href="#works" aria-label="CHAEP.ZIP — view works">
-          <img class="about-mark" src="assets/figma-about-mark.svg" width="112" height="47" alt="" />
-          <h1 class="about-title">CHAEP.ZIP</h1>
-        </a>
-        <div class="about-bio">
-          <div class="about-bio__intro">
-            <p>Hi, I'm Chaebin.</p>
-            <p>I'm a designer interested in the relationships between humans, technology, and the environments we inhabit.</p>
-            <p>My practice moves across interaction design, research, creative coding, and physical making. Rather than limiting myself to a particular discipline or medium, I enjoy exploring different ways of thinking and making, often learning whatever is necessary to bring an idea into reality.</p>
-            <p>I'm particularly drawn to things I don't quite understand yet, and I enjoy the process of figuring them out.</p>
+        <div class="about-center">
+          <a class="about-brand" href="#works" aria-label="CHAEP.ZIP — view works">
+            <img class="about-mark" src="assets/figma-about-mark.svg" width="112" height="47" alt="" />
+            <h1 class="about-title">CHAEP.ZIP</h1>
+          </a>
+          <div class="about-bio">
+            <div class="about-bio__intro">
+              <p>Hi, I'm Chaebin, a designer based in Seoul, South Korea.</p>
+              <p>I'm a designer interested in the relationships between humans, technology, and the environments we inhabit.</p>
+              <p>My practice moves across interaction design, research, creative coding, and physical making. Rather than limiting myself to a particular discipline or medium, I enjoy exploring different ways of thinking and making, often learning whatever is necessary to bring an idea into reality.</p>
+              <p>I'm particularly drawn to things I don't quite understand yet, and I enjoy the process of figuring them out.</p>
+            </div>
+            <p class="about-bio__photo" aria-hidden="true">And, I also love photography.</p>
+            <nav class="about-links" aria-label="Contact links">
+              <a href="https://www.instagram.com/jjjiinnchaep/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
+              <a href="https://www.linkedin.com/in/chaebin-lee-0971b2379/" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+              <a href="mailto:chaebinlee0827@gmail.com">EMAIL</a>
+              <a href="tel:+821056380827">PHONE</a>
+            </nav>
           </div>
-          <p class="about-bio__photo" aria-hidden="true">And, I also love photography.</p>
         </div>
         <ol class="about-gallery" aria-label="Photographs from Chaebin Lee's archive">
           <li><img src="assets/about/photo-001.jpg" width="1000" height="750" alt="Archive photograph 1 of 76" loading="lazy" decoding="async" /></li>
@@ -143,7 +487,6 @@
           <li><img src="assets/about/photo-032.jpg" width="1000" height="750" alt="Archive photograph 32 of 76" loading="lazy" decoding="async" /></li>
           <li><img src="assets/about/photo-033.jpg" width="750" height="1000" alt="Archive photograph 33 of 76" loading="lazy" decoding="async" /></li>
           <li><img src="assets/about/photo-034.jpg" width="1000" height="563" alt="Archive photograph 34 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-035.jpg" width="750" height="1000" alt="Archive photograph 35 of 76" loading="lazy" decoding="async" /></li>
           <li><img src="assets/about/photo-036.jpg" width="1000" height="750" alt="Archive photograph 36 of 76" loading="lazy" decoding="async" /></li>
           <li><img src="assets/about/photo-037.jpg" width="1000" height="750" alt="Archive photograph 37 of 76" loading="lazy" decoding="async" /></li>
           <li><img src="assets/about/photo-038.jpg" width="750" height="1000" alt="Archive photograph 38 of 76" loading="lazy" decoding="async" /></li>
@@ -186,6 +529,7 @@
           <li><img src="assets/about/photo-075.jpg" width="750" height="1000" alt="Archive photograph 75 of 76" loading="lazy" decoding="async" /></li>
           <li><img src="assets/about/photo-076.jpg" width="1000" height="750" alt="Archive photograph 76 of 76" loading="lazy" decoding="async" /></li>
         </ol>
+        <p class="about-gallery__follow"><a href="https://www.instagram.com/jjjiinnchaep/" target="_blank" rel="noopener noreferrer">FOLLOW FOR MORE PHOTOS</a></p>
       </section>
       <section class="cv-view" data-view="cv" hidden aria-label="Curriculum vitae">
         <h1 class="cv-title">CV</h1>
@@ -200,8 +544,6 @@
             <li><button type="button" data-cv-filter="research" aria-pressed="true">[-] Research</button></li>
           </ul>
         </div>
-        <p class="cv-download" hidden>DOWNLOAD CV in <a href="#" data-cv-pdf="en" aria-label="Download filtered CV as English PDF">PDF(EN)</a> / <a href="#" data-cv-pdf="ko" aria-label="Download filtered CV as Korean PDF">PDF(KR)</a></p>
-
         <div class="cv-columns">
           <div class="cv-left-column" role="region" aria-label="Education, experience and exhibitions" tabindex="0">
             <section class="cv-group cv-education" aria-labelledby="cv-education-title">
@@ -391,7 +733,7 @@
               <h2 id="cv-languages-title"><span>LANGUAGES</span></h2>
               <div class="cv-group__body">
                 <div class="cv-entry"><h3>Korean — Native</h3></div>
-                <div class="cv-entry"><h3>English — IELTS 8.0 / TOEIC 970 / OPIc AL</h3></div>
+                <div class="cv-entry"><h3>English — Advanced</h3><p>IELTS 8.0 / TOEIC 970 / OPIc AL</p></div>
               </div>
             </section>
             <span class="cv-scroll-end" aria-hidden="true"></span>
@@ -399,6 +741,15 @@
         </div>
       </section>
     </main>
+    <div class="about-lightbox" role="dialog" aria-modal="true" aria-label="Photograph viewer" hidden>
+      <button class="about-lightbox__close" type="button" data-gallery-action="close" aria-label="Close photograph"></button>
+      <button class="about-lightbox__step about-lightbox__step--previous" type="button" data-gallery-action="previous" aria-label="Previous photograph"><img src="assets/figma-arrow-a.svg" width="20" height="20" alt="" /></button>
+      <figure class="about-lightbox__figure">
+        <img class="about-lightbox__image" alt="" />
+        <figcaption class="about-lightbox__count"></figcaption>
+      </figure>
+      <button class="about-lightbox__step" type="button" data-gallery-action="next" aria-label="Next photograph"><img src="assets/figma-arrow-a.svg" width="20" height="20" alt="" /></button>
+    </div>
     <div class="about-curiosities" aria-label="Current curiosities" hidden>
       <button class="about-curiosities__trigger" type="button" aria-expanded="false" aria-controls="about-curiosity-words"><span>CURRENT CURIOSITIES.ZIP</span></button>
       <ul class="about-curiosities__words" id="about-curiosity-words" aria-label="Current curiosities" tabindex="-1" hidden>
@@ -412,10 +763,26 @@
         <li>Human–Technology Relationships</li>
       </ul>
     </div>
+    <div class="cv-download-float" aria-label="Download CV as PDF" hidden>
+      <button class="cv-download-float__trigger" type="button" aria-expanded="false" aria-controls="cv-download-options"><span>DOWNLOAD .PDF</span></button>
+      <div class="cv-download-float__options" id="cv-download-options" hidden>
+        <button type="button" data-cv-pdf="en" aria-label="Download filtered CV as English PDF">EN .PDF</button>
+        <button type="button" data-cv-pdf="ko" aria-label="Download filtered CV as Korean PDF">KR .PDF</button>
+      </div>
+    </div>
     <div class="grid-guides" id="grid-guides" aria-hidden="true" hidden>
       <div class="grid-guides__columns"><span></span><span></span><span></span><span></span><span></span></div>
       <div class="grid-guides__rows"></div>
     </div>
-    <div class="custom-cursor" aria-hidden="true"></div>
+    <div class="drag-trail" aria-hidden="true"></div>
+    <div class="custom-cursor" aria-hidden="true">
+      <svg class="custom-cursor__arrow" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M-1.83102e-05 -0.000469971L19.4738 7.33959L11.1121 11.1116L7.34007 19.4734L-1.83102e-05 -0.000469971Z" fill="currentColor" />
+      </svg>
+      <svg class="custom-cursor__square" width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="15" height="15" fill="currentColor" />
+      </svg>
+      <span class="custom-cursor__label"></span>
+    </div>
   </body>
 </html>

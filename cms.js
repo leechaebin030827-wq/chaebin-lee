@@ -13,7 +13,17 @@ const groupRoot = document.getElementById('cms-groups');
 const status = document.getElementById('cms-status');
 const search = document.getElementById('cms-search');
 const count = document.getElementById('cms-count');
+const photoGrid = document.getElementById('cms-photo-grid');
+const photoCount = document.getElementById('cms-gallery-count');
+const preview = document.getElementById('cms-preview');
+const footer = document.querySelector('.cms-footer');
+const saveButton = document.getElementById('cms-save');
+const resetButton = document.getElementById('cms-reset');
 let savedTags = structuredClone(window.CV_TAGS || {});
+let savedPhotoOrder = [...(window.ABOUT_PHOTO_ORDER || [])];
+let photoSources = new Map();
+let currentTab = 'tags';
+let draggedPhoto = null;
 
 function refreshCount() {
   const query = search.value.trim().toLocaleLowerCase();
@@ -74,12 +84,91 @@ function renderItems(source) {
   refreshCount();
 }
 
+function photoOrder() {
+  return [...photoGrid.querySelectorAll('.cms-photo')].map(item => Number(item.dataset.id));
+}
+
+function refreshPhotoNumbers() {
+  for (const [index, item] of [...photoGrid.children].entries()) {
+    item.querySelector('.cms-photo__number').textContent = String(index + 1).padStart(2, '0');
+    item.setAttribute('aria-label', `${index + 1}번 사진, 원본 ${item.dataset.id}번`);
+  }
+  photoCount.textContent = `${photoGrid.children.length}장`;
+}
+
+function renderPhotos(source) {
+  const images = [...source.querySelectorAll('.about-gallery img')];
+  photoSources = new Map(images.map(image => {
+    const id = Number(image.getAttribute('src').match(/photo-(\d{3})\.jpg$/)?.[1]);
+    return [id, { src: image.getAttribute('src'), alt: image.alt }];
+  }));
+  const sourceOrder = [...photoSources.keys()];
+  const validOrder = [];
+  const seen = new Set();
+  for (const id of [...savedPhotoOrder, ...sourceOrder]) {
+    if (photoSources.has(id) && !seen.has(id)) {
+      validOrder.push(id);
+      seen.add(id);
+    }
+  }
+  savedPhotoOrder = validOrder;
+  photoGrid.replaceChildren(...savedPhotoOrder.map(id => {
+    const item = document.createElement('li');
+    item.className = 'cms-photo';
+    item.dataset.id = id;
+    item.draggable = true;
+    const image = document.createElement('img');
+    image.src = photoSources.get(id).src;
+    image.alt = photoSources.get(id).alt;
+    image.loading = 'lazy';
+    image.draggable = false;
+    const meta = document.createElement('div');
+    meta.className = 'cms-photo__meta';
+    const number = document.createElement('span');
+    number.className = 'cms-photo__number';
+    const file = document.createElement('span');
+    file.className = 'cms-photo__file';
+    file.textContent = `PHOTO ${String(id).padStart(3, '0')}`;
+    meta.append(number, file);
+    const controls = document.createElement('div');
+    controls.className = 'cms-photo__controls';
+    for (const [direction, label, symbol] of [[-1, '앞 순서로 이동', '←'], [1, '뒤 순서로 이동', '→']]) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.move = direction;
+      button.setAttribute('aria-label', `${id}번 사진 ${label}`);
+      button.textContent = symbol;
+      controls.append(button);
+    }
+    item.append(image, meta, controls);
+    return item;
+  }));
+  refreshPhotoNumbers();
+}
+
+function setTab(tab) {
+  currentTab = ['tags', 'gallery', 'cursors'].includes(tab) ? tab : 'tags';
+  for (const button of document.querySelectorAll('[data-cms-tab]')) {
+    const active = button.dataset.cmsTab === currentTab;
+    button.setAttribute('aria-selected', String(active));
+    button.tabIndex = active ? 0 : -1;
+    document.getElementById(`cms-${button.dataset.cmsTab}-panel`).hidden = !active;
+  }
+  footer.hidden = currentTab === 'cursors';
+  preview.href = currentTab === 'tags' ? 'index.html#cv' : 'index.html#about';
+  preview.textContent = currentTab === 'tags' ? 'CV 미리보기 ↗' : 'About 미리보기 ↗';
+  saveButton.textContent = currentTab === 'gallery' ? '순서 저장' : '태그 저장';
+  status.textContent = currentTab === 'gallery' ? '사진을 드래그한 뒤 순서 저장을 누르세요.' : '태그를 선택한 뒤 저장하세요.';
+}
+
 async function loadContent() {
   try {
     const response = await fetch('index.html', { cache: 'no-store' });
     if (!response.ok) throw new Error('CV 파일을 열 수 없습니다.');
-    renderItems(new DOMParser().parseFromString(await response.text(), 'text/html'));
-    status.textContent = '태그를 선택한 뒤 저장하세요.';
+    const source = new DOMParser().parseFromString(await response.text(), 'text/html');
+    renderItems(source);
+    renderPhotos(source);
+    setTab(location.hash.slice(1));
   } catch (error) {
     status.textContent = `${error.message} 터미널에서 python3 cms_server.py를 실행해 주세요.`;
   }
@@ -93,26 +182,94 @@ function collectTags() {
   return result;
 }
 
-document.getElementById('cms-save').addEventListener('click', async () => {
-  const next = collectTags();
+saveButton.addEventListener('click', async () => {
+  const gallery = currentTab === 'gallery';
+  const next = gallery ? photoOrder() : collectTags();
   status.textContent = '저장 중...';
   try {
-    const response = await fetch('/api/tags', {
+    const response = await fetch(gallery ? '/api/about-order' : '/api/tags', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(next)
     });
     if (!response.ok) throw new Error('저장 서버에 연결할 수 없습니다.');
-    savedTags = structuredClone(next);
-    window.CV_TAGS = next;
-    status.textContent = '저장했습니다. CV 미리보기를 새로고침하면 필터와 PDF에 적용됩니다.';
+    if (gallery) {
+      savedPhotoOrder = [...next];
+      window.ABOUT_PHOTO_ORDER = [...next];
+      status.textContent = '사진 순서를 저장했습니다. About 미리보기를 새로고침하면 반영됩니다.';
+    } else {
+      savedTags = structuredClone(next);
+      window.CV_TAGS = next;
+      status.textContent = '저장했습니다. CV 미리보기를 새로고침하면 필터와 PDF에 적용됩니다.';
+    }
   } catch (error) {
     status.textContent = `${error.message} 터미널에서 python3 cms_server.py를 실행해 주세요.`;
   }
 });
-document.getElementById('cms-reset').addEventListener('click', () => {
-  for (const row of groupRoot.querySelectorAll('.cms-item')) {
-    for (const input of row.querySelectorAll('input')) input.checked = (savedTags[row.dataset.key] || []).includes(input.value);
+resetButton.addEventListener('click', () => {
+  if (currentTab === 'gallery') {
+    const byId = new Map([...photoGrid.children].map(item => [Number(item.dataset.id), item]));
+    photoGrid.replaceChildren(...savedPhotoOrder.map(id => byId.get(id)));
+    refreshPhotoNumbers();
+  } else {
+    for (const row of groupRoot.querySelectorAll('.cms-item')) {
+      for (const input of row.querySelectorAll('input')) input.checked = (savedTags[row.dataset.key] || []).includes(input.value);
+    }
   }
   status.textContent = '저장되지 않은 변경을 취소했습니다.';
 });
+
+function clearDropTargets() {
+  photoGrid.querySelectorAll('.drop-before, .drop-after').forEach(item => item.classList.remove('drop-before', 'drop-after'));
+}
+
+photoGrid.addEventListener('dragstart', event => {
+  draggedPhoto = event.target.closest?.('.cms-photo');
+  if (!draggedPhoto) return;
+  event.dataTransfer.effectAllowed = 'move';
+  event.dataTransfer.setData('text/plain', draggedPhoto.dataset.id);
+  requestAnimationFrame(() => draggedPhoto?.classList.add('is-dragging'));
+});
+photoGrid.addEventListener('dragover', event => {
+  if (!draggedPhoto) return;
+  event.preventDefault();
+  event.dataTransfer.dropEffect = 'move';
+  clearDropTargets();
+  const target = event.target.closest?.('.cms-photo');
+  if (!target || target === draggedPhoto) return;
+  const after = event.clientX > target.getBoundingClientRect().left + target.getBoundingClientRect().width / 2;
+  target.classList.add(after ? 'drop-after' : 'drop-before');
+});
+photoGrid.addEventListener('drop', event => {
+  if (!draggedPhoto) return;
+  event.preventDefault();
+  const target = event.target.closest?.('.cms-photo');
+  if (target && target !== draggedPhoto) {
+    photoGrid.insertBefore(draggedPhoto, target.classList.contains('drop-after') ? target.nextSibling : target);
+  } else if (!target) photoGrid.append(draggedPhoto);
+  clearDropTargets();
+  refreshPhotoNumbers();
+  status.textContent = '순서가 바뀌었습니다. 순서 저장을 눌러 적용하세요.';
+});
+photoGrid.addEventListener('dragend', () => {
+  draggedPhoto?.classList.remove('is-dragging');
+  draggedPhoto = null;
+  clearDropTargets();
+});
+photoGrid.addEventListener('click', event => {
+  const button = event.target.closest?.('[data-move]');
+  if (!button) return;
+  const item = button.closest('.cms-photo');
+  const other = Number(button.dataset.move) < 0 ? item.previousElementSibling : item.nextElementSibling;
+  if (!other) return;
+  if (Number(button.dataset.move) < 0) photoGrid.insertBefore(item, other);
+  else photoGrid.insertBefore(other, item);
+  refreshPhotoNumbers();
+  status.textContent = '순서가 바뀌었습니다. 순서 저장을 눌러 적용하세요.';
+  button.focus();
+});
+document.querySelectorAll('[data-cms-tab]').forEach(button => button.addEventListener('click', () => {
+  location.hash = button.dataset.cmsTab;
+  setTab(button.dataset.cmsTab);
+}));
+window.addEventListener('hashchange', () => setTab(location.hash.slice(1)));
 search.addEventListener('input', refreshCount);
 loadContent();

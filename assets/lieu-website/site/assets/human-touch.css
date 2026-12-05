@@ -1,0 +1,55 @@
+/* 휴먼 터치 장면 : 스토리(다크) 다음. 유기적인 허브와 십자 레일이 움직이며 화면 레이아웃을 바꾸고, 그 칸에 이미지와 글이 나온다. */
+#ht{--ht-ink:#F2F2F6;--ht-acc:#B4B7C8;position:fixed;inset:0;z-index:6;visibility:hidden;pointer-events:none;overflow:hidden;color:var(--ht-ink);font-family:var(--font-ui);-webkit-font-smoothing:antialiased}
+#ht .ht-bg{position:absolute;inset:0;background:#000;opacity:0}
+/* 프로모션 영상 자리 : 검정 면 + 아주 가는 테두리 (영상이 들어갈 자리, 16:9) */
+#ht .ht-promo{position:absolute;left:0;top:0;background:#000;border:1px solid rgba(242,242,246,.4);box-sizing:border-box;visibility:hidden;will-change:transform}
+#ht .ht-lt{position:absolute;inset:0;background:#fff;display:none}
+#ht .ht-rail{position:absolute;inset:0;width:100%;height:100%;overflow:visible;color:var(--ht-ink);shape-rendering:geometricPrecision}
+
+/* 엘라스틱 그리드 : 레일이 나눈 네 칸. 이미지가 들어갈 칸은 회색 면으로 허브 모서리에서부터 화면 끝까지 채운다. */
+#ht .ht-cells{position:absolute;inset:0}
+#ht .ht-cell{position:absolute;left:0;top:0;overflow:hidden;background:#000}
+#ht .ht-fill{position:absolute;inset:0;visibility:hidden;background:#2b2b30}
+/* 빔프로젝터로 쏜 듯한 사진 : 밝기가 아주 미세하게 불규칙적으로 깜빡이고, 옅은 밝은 띠가 천천히 위로 흐른다 */
+#ht .ht-proj{animation:ht-flick 2.3s steps(1,end) infinite}
+@keyframes ht-flick{0%{opacity:.97}6%{opacity:.945}11%{opacity:.985}17%{opacity:.955}24%{opacity:.975}31%{opacity:.94}37%{opacity:.98}46%{opacity:.96}52%{opacity:.985}61%{opacity:.95}69%{opacity:.975}77%{opacity:.945}84%{opacity:.98}92%{opacity:.96}100%{opacity:.97}}
+#ht .ht-fill:has(.ht-proj)::after{content:"";position:absolute;left:0;right:0;top:0;height:60%;pointer-events:none;background:linear-gradient(to bottom,transparent,rgba(255,255,255,.035) 50%,transparent);animation:ht-band 7s linear infinite;mix-blend-mode:screen}
+@keyframes ht-band{from{transform:translateY(160%)}to{transform:translateY(-110%)}}
+@media (prefers-reduced-motion:reduce){ #ht .ht-proj,#ht .ht-fill:has(.ht-proj)::after{animation:none} }
+/* 사진 위 그라디언트 (Figma 6064:309) : 허브 점 쪽 모서리가 밝고(원본 그대로), 가장 먼 모서리로 갈수록 검정으로 사라진다 */
+#ht .ht-fill:has(.ht-proj){--gm:linear-gradient(var(--gd),#000 0%,rgba(0,0,0,.74) 25%,rgba(0,0,0,.41) 50%,rgba(0,0,0,.14) 75%,rgba(0,0,0,0) 92%);-webkit-mask-image:var(--gm);mask-image:var(--gm)}
+#ht .ht-fill[data-q=TL]{--gd:to top left}
+#ht .ht-fill[data-q=TR]{--gd:to top right}
+#ht .ht-fill[data-q=BL]{--gd:to bottom left}
+#ht .ht-fill[data-q=BR]{--gd:to bottom right}
+#ht .ht-fl{position:absolute;left:18px;bottom:16px;font:500 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;color:#96969e;white-space:nowrap}
+
+/* 글 : H1 + 본문. 줄마다 마스크 안에서 올라온다 */
+#ht .tb{position:absolute;left:0;top:0;visibility:hidden;font-family:var(--font-ui)}
+#ht .tb .h,#ht .tb .p{display:flex;flex-direction:column}   /* 줄 상자의 음수 마진이 서로 겹쳐(collapse) 줄 사이가 행간보다 벌어지지 않게 */
+#ht .tb .h{font-weight:var(--w-regular);font-size:var(--fs,40px);line-height:var(--lh,42px);letter-spacing:var(--track-title);word-break:keep-all}
+#ht .tb .p{margin-top:var(--s-2);font-weight:var(--w-light);font-size:12px;line-height:var(--s-4);letter-spacing:var(--track-body);color:rgba(242,242,246,.62);word-break:keep-all}
+#ht .tb .p:empty,#ht .tb .n:empty{display:none}
+#ht .tb .n{margin-top:var(--s-3);font:var(--w-regular) 10px/var(--lh-label) var(--font-ui);letter-spacing:var(--track-label);color:rgba(242,242,246,.5)}
+#ht .ln{display:block;overflow:hidden;padding:.1em 0 .16em;margin:-.1em 0 -.16em}
+#ht .ln i{display:block;font-style:normal;will-change:transform;transform:translateY(110%)}
+#ht .tb em{font-style:normal;color:var(--ht-acc)}
+
+#ht .ht-ct{position:absolute;right:var(--margin);bottom:calc(var(--margin) * .8);font:var(--w-regular) 11px/var(--lh-label) var(--font-ui);letter-spacing:var(--track-label);color:rgba(242,242,246,.55);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){ #ht .ht-frame{transition:none} }
+
+#ht .ht-end{position:absolute;inset:0;pointer-events:none;font-family:var(--font-ui);color:var(--ink);overflow:hidden}
+#ht .ht-eh{position:absolute;left:0;top:0;transform-origin:0 0;white-space:nowrap;font-weight:var(--w-regular);font-size:clamp(24px,2.5vw,40px);line-height:var(--lh-head);letter-spacing:var(--track-head);word-break:keep-all}
+#ht .ht-ep{position:absolute;left:0;top:0}
+#ht .ht-ep .hr{display:none;height:1px;background:var(--ink);opacity:.9;transform:scaleX(0);transform-origin:0 50%;margin-bottom:18px}
+#ht .ht-ep .tx{font-weight:var(--w-regular);font-size:clamp(13px,.95vw,15px);line-height:1.42;letter-spacing:var(--track-body);color:rgba(23,26,24,.82);word-break:keep-all}
+:root:lang(ko) #ht .ht-ep .tx{line-height:1.52}
+#ht .ht-eh .ch{display:inline-block;overflow:hidden;vertical-align:top;padding:.1em 0 .16em;margin:-.1em 0 -.16em}
+#ht .ht-eh .ch i{display:block;font-style:normal;will-change:transform;transform:translateY(100%)}
+#ht .ht-eh .ch.sp{width:.26em}
+#ht .ht-ep .tx>span{white-space:nowrap}
+#ht .ht-vid{position:absolute;left:0;top:0;background:#E4E5E8;border-radius:6px;opacity:0}
+
+/* Original promotion film inside the existing 16:9 frame. */
+#ht .ht-promo{overflow:hidden;pointer-events:auto}
+#ht .ht-promo video{display:block;width:100%;height:100%;object-fit:contain;background:#000;pointer-events:auto}
