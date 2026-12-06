@@ -683,13 +683,6 @@ body.is-lightbox-open { overflow: hidden; }
 .project-echo-contrast > div strong { color: #111; font-size: clamp(15px, 1.25vw, 22px); line-height: 1.25; font-weight: 400; }
 .project-echo-contrast__arrow { display: grid; place-items: center; color: #111; font-size: 17px; }
 .project-echo-contrast figcaption { grid-column: 1 / -1; }
-.project-echo-story { width: min(100%, 27.8646cqw); max-width: 535px; margin-top: clamp(72px, 5.20833cqw, 100px); color: #111; }
-.project-echo-section + .project-echo-section { margin-top: clamp(80px, 6.25cqw, 120px); }
-.project-echo-section h2 { display: flex; flex-direction: column; gap: 12px; margin: 0 0 24px; color: #111; font-size: clamp(22px, 1.5625cqw, 30px); line-height: 1.22; font-weight: 400; }
-.project-echo-section h2 span { padding-top: 10px; border-top: 1px solid #111; color: #555; font-size: clamp(10px, .625cqw, 12px); line-height: 1.2; font-weight: 400; letter-spacing: .02em; }
-.project-echo-section p { margin: 0; color: #333; font-size: clamp(15px, .9375cqw, 18px); line-height: 1.48; font-weight: 300; }
-.project-echo-section p + p { margin-top: 20px; }
-.project-echo-section .project-echo-question { margin-top: 38px; padding-left: 18px; border-left: 2px solid #111; color: #111; font-size: clamp(18px, 1.25cqw, 24px); line-height: 1.34; font-weight: 400; }
 .project-echo-diagram { margin: 32px 0 0; }
 .project-echo-diagram figcaption { margin-top: 10px; color: #555; font-size: 10px; line-height: 1.4; font-weight: 300; }
 .project-echo-vocabulary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 32px; border-top: 1px solid #111; border-bottom: 1px solid #111; }
@@ -739,26 +732,16 @@ body.is-lightbox-open { overflow: hidden; }
 .project-echo-exhibitions strong { color: #111; font-weight: 400; }
 .project-echo-exhibitions span { color: #555; font-weight: 300; }
 .project-echo-closing { margin: clamp(96px, 7.8125cqw, 150px) 0 0 !important; color: #111; font-size: clamp(23px, 1.5625cqw, 30px); line-height: 1.25; font-weight: 400; }
-.project-echo-details { margin-top: 120px; }
 .project-echo-references { margin-top: 64px; }
 .project-echo-references h3 { margin: 0 0 14px; font-size: inherit; font-weight: 400; }
 .project-echo-references p { margin: 0; color: #555; line-height: 1.5; }
 .project-echo-references p + p { margin-top: 12px; }
 @media (max-width: 900px) {
-  .project-echo-story { order: 5; width: 100%; max-width: 535px; margin-top: 76px; }
-  .project-echo-details { order: 6; width: 100%; max-width: 535px; margin-top: 96px; }
-  .project-echo-section + .project-echo-section { margin-top: 88px; }
 }
 @media (max-width: 560px) {
-  .project-echo-story { margin-top: 64px; }
-  .project-echo-section + .project-echo-section { margin-top: 72px; }
-  .project-echo-section h2 { gap: 10px; margin-bottom: 20px; font-size: 22px; }
-  .project-echo-section p { font-size: 15px; line-height: 1.5; }
-  .project-echo-section .project-echo-question { font-size: 19px; }
   .project-echo-flow li { grid-template-columns: 82px minmax(0, 1fr); gap: 10px; }
   .project-echo-flow h3 { font-size: 15px; }
   .project-echo-flow p { font-size: 13px; }
   .project-echo-system__lane li, .project-echo-exhibition-map > div { grid-template-columns: 75px minmax(0, 1fr); }
   .project-echo-closing { font-size: 23px; }
-  .project-echo-details { margin-top: 72px; }
 }
