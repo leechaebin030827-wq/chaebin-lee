@@ -680,24 +680,6 @@ body.is-lightbox-open { overflow: hidden; }
 .project-echo-page .echo-story h2, .project-echo-page .echo-story p { color: #111; mix-blend-mode: normal; }
 .project-echo-page .echo-media { aspect-ratio: 16 / 9; }
 .project-echo-opening { --echo-image-ratio: 16 / 9; overflow: hidden; }
-.project-echo-opening__video { display: block; width: 100%; height: 100%; object-fit: contain; background: #d9d9d9; }
-.project-echo-study-image { margin: 26px 0 0; }
-.project-echo-study-image img { display: block; width: 100%; max-height: 360px; object-fit: contain; background: #dedede; }
-.project-echo-study-image figcaption { margin-top: 8px; color: #555; font-size: 10px; line-height: 1.3; font-weight: 300; text-align: center; }
-.project-echo-worlds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; margin-top: 32px; }
-.project-echo-worlds figure, .project-echo-interaction-media figure, .project-echo-inline-media { min-width: 0; margin: 0; }
-.project-echo-worlds img, .project-echo-worlds__empty > div { display: block; width: 100%; height: 248px; object-fit: contain; background: #dedede; }
-.project-echo-worlds__empty > div { border: 1px solid #c6c6c6; }
-.project-echo-worlds figcaption { display: flex; flex-direction: column; gap: 5px; margin-top: 9px; color: #111; font-size: 10px; line-height: 1.35; font-weight: 400; }
-.project-echo-worlds figcaption small { color: #555; font-size: inherit; font-weight: 300; }
-.project-echo-page .project-echo-media-note { margin-top: 16px; color: #555; font-size: 11px; line-height: 1.4; text-align: left; opacity: 1; }
-.project-echo-inline-media { margin-top: 28px; }
-.project-echo-inline-media video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #dedede; object-fit: contain; }
-.project-echo-inline-media figcaption, .project-echo-interaction-media figcaption { margin-top: 8px; color: #555; font-size: 10px; line-height: 1.3; font-weight: 300; text-align: center; }
-.project-echo-inline-media + p { margin-top: 25px; }
-.project-echo-interaction-media { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 28px 0 0; }
-.project-echo-interaction-media img { display: block; width: 100%; height: 245px; object-fit: contain; background: #dedede; }
-.project-echo-interaction-media + p { margin-top: 26px; }
 .project-echo-route__end { position: relative; margin-top: 28px; }
 .project-echo-route__end::before { content: ''; position: absolute; bottom: 100%; left: 50%; height: 14px; border-left: 1px solid #bdbdbd; }
 .project-echo-contrast { display: grid; grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr); align-items: stretch; gap: 0 8px; }
@@ -755,12 +737,6 @@ body.is-lightbox-open { overflow: hidden; }
   .project-echo-opening { --echo-image-ratio: 3 / 4; }
 }
 @media (max-width: 560px) {
-  .project-echo-worlds { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-inline: contain; padding-bottom: 12px; }
-  .project-echo-worlds figure { flex: 0 0 min(76vw, 290px); scroll-snap-align: start; }
-  .project-echo-worlds img, .project-echo-worlds__empty > div { height: 290px; }
-  .project-echo-interaction-media { grid-template-columns: 1fr; gap: 24px; }
-  .project-echo-interaction-media img { height: 290px; }
-  .project-echo-page .project-echo-media-note { font-size: 12px; }
   .project-echo-flow li { grid-template-columns: 70px minmax(0, 1fr); gap: 10px; }
   .project-echo-system__lane { min-height: 215px; }
   .project-echo-build__lane li { padding-left: 0; padding-top: 12px; }

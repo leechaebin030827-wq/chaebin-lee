@@ -54,7 +54,6 @@ const cvRevealObserver = 'IntersectionObserver' in window ? new IntersectionObse
   }
 }, { rootMargin: '0px 0px -8% 0px', threshold: 0 }) : null;
 const echoMedia = document.querySelector('.echo-media');
-const projectEchoOpeningVideo = document.querySelector('.project-echo-opening__video');
 const echoMediaCaption = echoMedia.querySelector('.echo-media__caption');
 const echoProgress = document.querySelector('.echo-progress');
 const echoProgressFill = echoProgress.querySelector('.echo-progress__fill');
@@ -821,12 +820,6 @@ function showRoute() {
   }
   customCursor.classList.remove('is-visible', 'is-about-note', 'is-about-action', 'is-default', 'is-square', 'is-pressed');
   for (const view of views) view.hidden = view.dataset.view !== selected;
-  if (selected === 'project-echo' && !curiosityMotionPreference.matches) {
-    projectEchoOpeningVideo.play().catch(() => { projectEchoOpeningVideo.controls = true; });
-  } else {
-    projectEchoOpeningVideo.pause();
-    projectEchoOpeningVideo.currentTime = 0;
-  }
   aboutCuriosities.hidden = selected !== 'about';
   if (selected === 'about') enterCuriosities();
   cvDownloadFloat.hidden = selected !== 'cv';
