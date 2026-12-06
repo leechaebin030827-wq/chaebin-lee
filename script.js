@@ -449,7 +449,7 @@ function applyCvFilters() {
 function animateRoute(view) {
   clearTimeout(entranceTimer);
   document.querySelectorAll('.route-enter').forEach(item => item.classList.remove('route-enter'));
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (innerWidth <= 560 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const isVisible = item => {
     if (item.hidden || item.closest('[hidden]')) return false;
     const rect = item.getBoundingClientRect();
@@ -487,7 +487,7 @@ function prepareCvScrollReveal() {
   cvRevealObserver.disconnect();
   const items = document.querySelectorAll('.cv-group > h2, .cv-entry, .cv-project');
   items.forEach(item => item.classList.remove('cv-scroll-reveal', 'is-visible'));
-  if (document.body.dataset.route !== 'cv' || !mobileCvQuery.matches || curiosityMotionPreference.matches) return;
+  if (document.body.dataset.route !== 'cv' || !mobileCvQuery.matches || innerWidth <= 560 || curiosityMotionPreference.matches) return;
   items.forEach(item => {
     if (item.closest('[hidden]') || item.getBoundingClientRect().top < innerHeight * .9) return;
     item.classList.add('cv-scroll-reveal');
@@ -553,7 +553,7 @@ function updateEchoImage() {
   }
   pendingEchoImage = nextImage;
   clearTimeout(echoImageSwitchTimer);
-  if (echoMedia.dataset.imageSlot === String(nextImage) || curiosityMotionPreference.matches) {
+  if (echoMedia.dataset.imageSlot === String(nextImage) || innerWidth <= 560 || curiosityMotionPreference.matches) {
     setEchoMediaSlot(nextImage);
     echoMedia.classList.remove('is-switching');
     syncEchoVideo();
@@ -621,7 +621,7 @@ function cancelEchoReturn() {
 }
 
 function scheduleEchoReturn() {
-  if (document.body.dataset.route !== 'embodied-echo' || echoReturning) return;
+  if (innerWidth <= 560 || document.body.dataset.route !== 'embodied-echo' || echoReturning) return;
   const maxScroll = Math.max(0, document.documentElement.scrollHeight - innerHeight);
   if (maxScroll < 100 || scrollY < maxScroll - 2) {
     clearTimeout(echoReturnTimer);
@@ -662,7 +662,7 @@ function scheduleEchoReturn() {
 }
 
 function scheduleEchoSnap() {
-  if (document.body.dataset.route !== 'embodied-echo' || curiosityMotionPreference.matches || echoSnapActive || echoReturnTimer || echoReturning) return;
+  if (innerWidth <= 560 || document.body.dataset.route !== 'embodied-echo' || curiosityMotionPreference.matches || echoSnapActive || echoReturnTimer || echoReturning) return;
   clearTimeout(echoSnapTimer);
   echoSnapTimer = setTimeout(() => {
     if (scrollY < 40) return;
@@ -709,7 +709,7 @@ function scheduleEchoSnap() {
 
 function updateAboutBio() {
   const galleryTop = aboutGallery.getBoundingClientRect().top;
-  const photoMode = document.body.dataset.route === 'about'
+  const photoMode = innerWidth > 560 && document.body.dataset.route === 'about'
     && galleryTop <= (aboutBio.classList.contains('is-photo-mode') ? 40 : 0);
   aboutBio.classList.toggle('is-photo-mode', photoMode);
   aboutBioIntro.setAttribute('aria-hidden', String(photoMode));
@@ -775,7 +775,7 @@ function setupAboutGallery() {
 }
 
 function revealAboutGallery() {
-  if (!('IntersectionObserver' in window)) return;
+  if (innerWidth <= 560 || !('IntersectionObserver' in window)) return;
   const observer = new IntersectionObserver(entries => {
     const galleryLeft = aboutGallery.getBoundingClientRect().left;
     for (const entry of entries) {
@@ -1053,6 +1053,7 @@ window.addEventListener('hashchange', showRoute);
 window.addEventListener('hashchange', () => cvScrollPanels.forEach(updateCvBlockOpacity));
 window.addEventListener('resize', () => {
   cancelEchoSnap();
+  if (innerWidth <= 560) cancelEchoReturn();
   alignDetails();
   updateAboutBio();
   cvScrollPanels.forEach(updateCvBlockOpacity);
