@@ -696,7 +696,7 @@ body.is-lightbox-open { overflow: hidden; }
 .project-echo-flow h3 { margin: 0 0 6px; color: #111; font-size: 12px; line-height: 1.3; font-weight: 400; }
 .project-echo-flow p { color: #555; font-size: 11px; line-height: 1.3; text-align: left; mix-blend-mode: normal; opacity: 1; }
 .project-echo-flow__role { margin-top: 9px; color: #555; font-size: 9px; line-height: 1.3; }
-.project-echo-system__lane { min-height: 225px; }
+.project-echo-system__lane { min-height: 205px; }
 .project-echo-system__lane h3 { margin: 0 0 14px; font-weight: 300; }
 .project-echo-system__lane ol, .project-echo-build__lane ol { margin: 0; padding: 0; list-style: none; }
 .project-echo-system__lane li + li { margin-top: 12px; }
@@ -717,12 +717,6 @@ body.is-lightbox-open { overflow: hidden; }
 .project-echo-build__result { position: relative; display: flex; flex-direction: column; gap: 5px; margin-top: 28px; }
 .project-echo-build__result span { color: #555; font-size: 9px; line-height: 1.3; }
 .project-echo-build__result strong { color: #111; font-size: 12px; line-height: 1.3; font-weight: 400; }
-.project-echo-deep-link { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 20px; padding: 12px 0; border-top: 1px solid #111; border-bottom: 1px solid #111; color: #111; font-size: 14px; line-height: 1.3; text-decoration: none; }
-.project-echo-deep-link:hover, .project-echo-deep-link:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
-.project-echo-exhibition-map__visitor { display: flex; flex-direction: column; gap: 5px; }
-.project-echo-exhibition-map__visitor span { color: #555; font-size: 9px; line-height: 1.3; }
-.project-echo-exhibition-map__visitor strong { color: #111; font-size: 12px; line-height: 1.3; font-weight: 400; }
-.project-echo-exhibition-map__outputs .echo-process__issue { min-height: 100px; }
 .project-echo-exhibitions { display: grid; gap: 18px; margin-top: 30px; }
 .project-echo-exhibitions > div { display: flex; flex-direction: column; gap: 5px; font-size: 12px; line-height: 1.4; }
 .project-echo-exhibitions strong { color: #111; font-weight: 400; }
@@ -734,7 +728,7 @@ body.is-lightbox-open { overflow: hidden; }
 .project-echo-references p + p { margin-top: 12px; }
 @media (max-width: 560px) {
   .project-echo-flow li { grid-template-columns: 70px minmax(0, 1fr); gap: 10px; }
-  .project-echo-system__lane { min-height: 250px; }
+  .project-echo-system__lane { min-height: 215px; }
   .project-echo-build__lane li { padding-left: 0; padding-top: 12px; }
   .project-echo-closing { font-size: 23px; }
 }
