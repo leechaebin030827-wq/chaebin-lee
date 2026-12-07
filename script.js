@@ -84,9 +84,9 @@ const echoToolModelingInlineVideo = document.querySelector('.echo-story__tool-mo
 const echoToolInlineFigure = document.querySelector('.echo-story__tool-figure');
 const echoFusionInlineVideos = [...document.querySelectorAll('.echo-story__fusion-clip-video')];
 const echoFusionInlineFigure = document.querySelector('.echo-story__fusion-pair');
-const echoStorySections = [...document.querySelectorAll('.echo-story__section')];
+const echoStorySections = [...document.querySelectorAll('[data-view="embodied-echo"] .echo-story__section')];
 const echoProjectDetails = document.querySelector('[data-view="embodied-echo"] .echo-project-details');
-const echoFadeBlocks = [...document.querySelectorAll('.echo-media, .echo-summary, .echo-related, .echo-story__section')];
+const echoFadeBlocks = [...document.querySelectorAll('[data-view="embodied-echo"] .echo-media, [data-view="embodied-echo"] .echo-summary, [data-view="embodied-echo"] .echo-related, [data-view="embodied-echo"] .echo-story__section')];
 const echoStickyTitle = document.querySelector('.echo-title');
 const cvFilterButtons = [...document.querySelectorAll('[data-cv-filter]')];
 const cvFilterGroups = [...document.querySelectorAll('.cv-projects, .cv-research')];
@@ -813,7 +813,8 @@ function showRoute() {
     echoMedia.classList.remove('is-switching');
   }
   syncEchoVideo();
-  if (selected !== 'works') worksEmblem.classList.remove('is-wiped');
+  if (selected === 'works' && innerWidth <= 560) worksEmblem.classList.toggle('is-wiped', projectExpanded);
+  else if (selected !== 'works') worksEmblem.classList.remove('is-wiped');
   if (selected !== 'about') {
     stopCuriosityMotion();
     resetCuriosities();
@@ -864,16 +865,9 @@ function showProject(index, expanded = false) {
   }
   previousButton.disabled = activeProject === 0;
   nextButton.disabled = activeProject === projectItems.length - 1;
+  if (innerWidth <= 560) worksEmblem.classList.toggle('is-wiped', projectExpanded);
   queueGridGuides(450);
 }
-
-function playMobileWorksEmblem() {
-  if (innerWidth > 560 || curiosityMotionPreference.matches) return;
-  worksEmblem.classList.remove('is-animating');
-  void worksEmblem.getBoundingClientRect();
-  worksEmblem.classList.add('is-animating');
-}
-worksEmblem.addEventListener('animationend', () => worksEmblem.classList.remove('is-animating'));
 
 function alignDetails() {
   for (const project of projectItems) {
@@ -997,7 +991,6 @@ for (const [index, item] of projectItems.entries()) {
   trigger.addEventListener('click', (event) => {
     if (innerWidth > 560 && window.matchMedia('(hover: hover) and (pointer: fine)').matches && event.detail > 0) return;
     showProject(index, index === activeProject ? !projectExpanded : true);
-    playMobileWorksEmblem();
     customCursorLabel.textContent = projectCursorLabel(trigger);
     customCursor.classList.remove('is-default', 'is-square');
   });
@@ -1063,6 +1056,7 @@ window.addEventListener('hashchange', () => cvScrollPanels.forEach(updateCvBlock
 window.addEventListener('resize', () => {
   cancelEchoSnap();
   if (innerWidth <= 560) cancelEchoReturn();
+  if (document.body.dataset.route === 'works') worksEmblem.classList.toggle('is-wiped', innerWidth <= 560 && projectExpanded);
   alignDetails();
   updateAboutBio();
   cvScrollPanels.forEach(updateCvBlockOpacity);
