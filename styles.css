@@ -581,7 +581,12 @@ body.is-lightbox-open { overflow: hidden; }
   .site-nav { top: 17px; gap: 15px; }
   .site-nav a:not([aria-current="page"]) { color: #666; }
 
-  .works-emblem { top: 27svh; width: min(30vw, 120px); }
+  .works-emblem {
+    top: 27svh;
+    width: min(30vw, 120px);
+    transition: transform .52s cubic-bezier(.22, 1, .36, 1), opacity .52s cubic-bezier(.22, 1, .36, 1);
+  }
+  .works-emblem.is-wiped { transform: translate(-50%, -18svh); opacity: 0; }
   .works-emblem__wipe { transition: stroke-dashoffset .52s cubic-bezier(.22, 1, .36, 1); }
   .works-view { --works-top: 46svh; --works-bottom: 20px; }
   .project-trigger {
@@ -670,7 +675,7 @@ body.is-lightbox-open { overflow: hidden; }
 }
 
 @media (max-width: 560px) and (prefers-reduced-motion: reduce) {
-  .works-emblem__wipe { transition: none; }
+  .works-emblem, .works-emblem__wipe { transition: none; }
   .project-trigger, .project-ext, .project-details, .detail-row { transition: none; }
   .about-bio__intro, .about-bio__photo, .about-links { transition: none; }
 }
