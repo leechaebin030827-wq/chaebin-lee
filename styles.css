@@ -559,6 +559,8 @@ body.is-lightbox-open { overflow: hidden; }
 @media (max-width: 560px) {
   html:has(body[data-route="cv"]) { scroll-snap-type: none; }
   .route-enter { animation: none; }
+  html.has-custom-cursor, html.has-custom-cursor * { cursor: auto !important; }
+  html.has-custom-cursor .custom-cursor { display: none !important; }
 
   .site-header,
   body[data-route="about"] .site-header,

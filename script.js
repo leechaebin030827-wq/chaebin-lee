@@ -1231,8 +1231,8 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const relatedWork = document.body.dataset.route === 'embodied-echo' && target.closest('.echo-related a');
     const isSquare = !aboutBrand && !relatedWork && !!target.closest('a, [data-step="-1"], [data-step="1"], .about-gallery__open, .about-lightbox button');
     const inWorks = document.body.dataset.route === 'works';
-    worksEmblem.classList.toggle('is-wiped', inWorks && !!target.closest('.projects-shell'));
-    if (!document.querySelector('[data-view="works"]').hidden) {
+    worksEmblem.classList.toggle('is-wiped', inWorks && innerWidth > 560 && !!target.closest('.projects-shell'));
+    if (innerWidth > 560 && !document.querySelector('[data-view="works"]').hidden) {
       if (trigger) {
         const index = Number(trigger.closest('[data-project]').dataset.project);
         const movedFromAnchor = !projectHoverAnchor
@@ -1272,7 +1272,7 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     customCursor.classList.remove('is-visible');
     customCursor.classList.remove('is-about-note', 'is-about-action', 'is-default', 'is-square', 'is-pressed');
     worksEmblem.classList.remove('is-wiped');
-    if (!document.querySelector('[data-view="works"]').hidden && projectExpanded) showProject(activeProject, false);
+    if (innerWidth > 560 && !document.querySelector('[data-view="works"]').hidden && projectExpanded) showProject(activeProject, false);
     projectHoverAnchor = null;
   });
 }
