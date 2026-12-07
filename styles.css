@@ -697,8 +697,9 @@ body.is-lightbox-open { overflow: hidden; }
 /* Project ECHO keeps the portfolio's two-column project layout. */
 .project-echo-page .echo-story { color: #111; }
 .project-echo-page .echo-story h2, .project-echo-page .echo-story p { color: #111; mix-blend-mode: normal; }
-.project-echo-page .echo-media { aspect-ratio: 16 / 9; }
-.project-echo-opening { --echo-image-ratio: 16 / 9; overflow: hidden; }
+.project-echo-page .echo-media { aspect-ratio: 4 / 3; }
+.project-echo-opening { --echo-image-ratio: 4 / 3; overflow: hidden; background: #000; }
+.project-echo-opening__video { display: block; width: 100%; height: 100%; border: 0; }
 .project-echo-route__end { position: relative; margin-top: 28px; }
 .project-echo-route__end::before { content: ''; position: absolute; bottom: 100%; left: 50%; height: 14px; border-left: 1px solid #bdbdbd; }
 .project-echo-contrast { display: grid; grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr); align-items: stretch; gap: 0 8px; }
@@ -752,8 +753,8 @@ body.is-lightbox-open { overflow: hidden; }
 .project-echo-references p { margin: 0; color: #555; line-height: 1.5; }
 .project-echo-references p + p { margin-top: 12px; }
 @media (max-width: 900px) {
-  .project-echo-page .echo-media { aspect-ratio: 3 / 4; }
-  .project-echo-opening { --echo-image-ratio: 3 / 4; }
+  .project-echo-page .echo-media { aspect-ratio: 4 / 3; }
+  .project-echo-opening { --echo-image-ratio: 4 / 3; }
 }
 @media (max-width: 560px) {
   .project-echo-flow li { grid-template-columns: 70px minmax(0, 1fr); gap: 10px; }
