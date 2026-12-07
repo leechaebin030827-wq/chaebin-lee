@@ -625,7 +625,7 @@ body.is-lightbox-open { overflow: hidden; }
   .about-brand { margin-inline: auto; pointer-events: auto; }
   .about-mark { filter: invert(1); }
   .about-title { margin-top: 12px; color: #fff; font-size: 22px; line-height: 1.2; }
-  .about-bio { margin-top: 40px; color: #fff; font-size: clamp(12px, 3.4vw, 15px); line-height: 1.4; text-align: left; }
+  .about-bio { margin-top: 72px; color: #fff; font-size: clamp(12px, 3.4vw, 15px); line-height: 1.4; text-align: left; }
   .about-bio p + p { margin-top: 14px; }
   .about-links { margin-top: 28px; gap: 8px; font-size: 10px; }
   .about-curiosities { display: none; }
@@ -682,7 +682,7 @@ body.is-lightbox-open { overflow: hidden; }
 
 @media (max-width: 360px) {
   .about-view { --gallery-peek: 36px; }
-  .about-bio { margin-top: 18px; font-size: 12px; line-height: 1.32; }
+  .about-bio { margin-top: 52px; font-size: 12px; line-height: 1.32; }
   .about-bio p + p { margin-top: 10px; }
   .about-links { margin-top: 14px; font-size: 9px; }
 }
