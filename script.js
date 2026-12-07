@@ -709,7 +709,7 @@ function scheduleEchoSnap() {
 
 function updateAboutBio() {
   const galleryTop = aboutGallery.getBoundingClientRect().top;
-  const photoMode = innerWidth > 560 && document.body.dataset.route === 'about'
+  const photoMode = document.body.dataset.route === 'about'
     && galleryTop <= (aboutBio.classList.contains('is-photo-mode') ? 40 : 0);
   aboutBio.classList.toggle('is-photo-mode', photoMode);
   aboutBioIntro.setAttribute('aria-hidden', String(photoMode));
@@ -867,6 +867,14 @@ function showProject(index, expanded = false) {
   queueGridGuides(450);
 }
 
+function playMobileWorksEmblem() {
+  if (innerWidth > 560 || curiosityMotionPreference.matches) return;
+  worksEmblem.classList.remove('is-animating');
+  void worksEmblem.getBoundingClientRect();
+  worksEmblem.classList.add('is-animating');
+}
+worksEmblem.addEventListener('animationend', () => worksEmblem.classList.remove('is-animating'));
+
 function alignDetails() {
   for (const project of projectItems) {
     const details = project.querySelector('.project-details');
@@ -987,8 +995,9 @@ for (const link of document.querySelectorAll('[data-cv-pdf]')) {
 for (const [index, item] of projectItems.entries()) {
   const trigger = item.querySelector('.project-trigger');
   trigger.addEventListener('click', (event) => {
-    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && event.detail > 0) return;
+    if (innerWidth > 560 && window.matchMedia('(hover: hover) and (pointer: fine)').matches && event.detail > 0) return;
     showProject(index, index === activeProject ? !projectExpanded : true);
+    playMobileWorksEmblem();
     customCursorLabel.textContent = projectCursorLabel(trigger);
     customCursor.classList.remove('is-default', 'is-square');
   });
