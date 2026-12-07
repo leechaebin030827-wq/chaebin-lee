@@ -7,6 +7,15 @@ const workDetailRoutes = new Set(['embodied-echo', 'on-echo', 'project-echo', 'p
 const routes = new Set(['about', 'works', 'cv', ...workDetailRoutes]);
 const navLinks = [...document.querySelectorAll('[data-nav]')];
 const views = [...document.querySelectorAll('[data-view]')];
+const projectEchoPlayer = document.querySelector(
+  location.protocol === 'file:'
+    ? '.project-echo-opening video'
+    : '.project-echo-opening iframe'
+);
+if (projectEchoPlayer) {
+  projectEchoPlayer.src = projectEchoPlayer.dataset.src;
+  projectEchoPlayer.hidden = false;
+}
 const lieuWebsiteViewport = document.querySelector('.lieu-website-preview__viewport');
 if (lieuWebsiteViewport) {
   const resizeLieuWebsitePreview = () => {
