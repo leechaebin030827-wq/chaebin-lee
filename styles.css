@@ -758,3 +758,124 @@ body.is-lightbox-open { overflow: hidden; }
   .project-echo-build__lane li { padding-left: 0; padding-top: 12px; }
   .project-echo-closing { font-size: 23px; }
 }
+
+/* Let the centered desktop layouts grow into the 1920px composition. */
+@media (min-width: 901px) {
+  .about-center { width: min(max(360px, 23.4505vw), calc(100vw - 48px)); }
+  .about-mark { width: max(90px, 5.8333vw); height: auto; }
+  .about-title { margin-top: max(9px, .625vw); font-size: max(22px, 1.4583vw); }
+  .about-bio { margin-top: max(32px, 2.0833vw); font-size: max(15px, .9375vw); }
+  .about-bio p + p { margin-top: max(18px, 1.25vw); }
+  .about-links { margin-top: max(21px, 1.4583vw); font-size: max(10px, .625vw); }
+  .detail-v2 { max-width: max(680px, 44.2708vw); }
+}
+
+/* Keep the 1920px composition proportional on larger desktop displays. */
+@media (min-width: 1921px) {
+  .screen { --wide-px: .052083333vw; }
+
+  .identity { top: calc(16 * var(--wide-px)); left: calc(24 * var(--wide-px)); font-size: calc(18 * var(--wide-px)); }
+  .site-nav { top: calc(20 * var(--wide-px)); right: calc(24 * var(--wide-px)); gap: calc(32 * var(--wide-px)); font-size: calc(15 * var(--wide-px)); }
+  .custom-cursor { font-size: calc(18 * var(--wide-px)); }
+  .custom-cursor.is-about-note, .custom-cursor.is-about-action, .custom-cursor.is-related-note { font-size: calc(12 * var(--wide-px)); }
+  .custom-cursor__arrow, .project-navigation button, .project-navigation img { width: calc(20 * var(--wide-px)); height: calc(20 * var(--wide-px)); }
+  .custom-cursor__square { width: calc(15 * var(--wide-px)); height: calc(15 * var(--wide-px)); }
+
+  .works-emblem { width: min(calc(395 * var(--wide-px)), 36.8svh); }
+  .works-view { --works-bottom: calc(24 * var(--wide-px)); right: calc(24 * var(--wide-px)); left: calc(24 * var(--wide-px)); }
+  .project-trigger { font-size: calc(28 * var(--wide-px)); }
+  .detail-row { gap: calc(24 * var(--wide-px)); font-size: calc(20 * var(--wide-px)); }
+  .project-navigation { top: calc(-30 * var(--wide-px)); gap: calc(10 * var(--wide-px)); }
+
+  .echo-view { gap: calc(24 * var(--wide-px)); padding: calc(39 * var(--wide-px)) calc(24 * var(--wide-px)) 0; }
+  .echo-media, .echo-progress { top: calc(111 * var(--wide-px)); margin-top: calc(154 * var(--wide-px)); }
+  .echo-progress { width: min(100%, calc(535 * var(--wide-px))); max-width: none; height: calc(2 * var(--wide-px)); }
+  .echo-media__caption { top: calc(100% + 8 * var(--wide-px)); font-size: calc(12 * var(--wide-px)); }
+  .echo-media__credit { top: calc(100% + 28 * var(--wide-px)); font-size: calc(10 * var(--wide-px)); }
+  .echo-tool-window__header, .echo-tool-window__tabs { padding: calc(5 * var(--wide-px)) calc(9 * var(--wide-px)); font-size: calc(11 * var(--wide-px)); }
+  .echo-tool-window__header { min-height: calc(24 * var(--wide-px)); }
+  .echo-tool-window__tabs { min-height: calc(27 * var(--wide-px)); gap: calc(20 * var(--wide-px)); }
+  .echo-tool-window__controls { gap: calc(14 * var(--wide-px)); min-height: calc(128 * var(--wide-px)); padding: calc(16 * var(--wide-px)); }
+  .echo-tool-window__control-heading { font-size: calc(13 * var(--wide-px)); }
+  .echo-tool-window__angle-track, .echo-tool-window__readout { font-size: calc(10 * var(--wide-px)); }
+  .echo-tool-window__measurements { font-size: calc(11 * var(--wide-px)); }
+  .echo-title { top: calc(39 * var(--wide-px)); margin-left: calc(-24 * var(--wide-px)); }
+  .echo-title::before { height: calc(39 * var(--wide-px)); }
+  .echo-content h1 { font-size: calc(40 * var(--wide-px)); }
+  .echo-summary { max-width: calc(802 * var(--wide-px)); font-size: calc(16 * var(--wide-px)); }
+  .echo-related { width: min(100%, calc(268 * var(--wide-px))); margin-top: calc(40 * var(--wide-px)); font-size: calc(14 * var(--wide-px)); }
+  .project-case-view:not([data-view="project-echo"]) .echo-related { width: min(100%, calc(535 * var(--wide-px))); }
+  .echo-related h2 { margin-bottom: calc(12 * var(--wide-px)); }
+  .echo-related a { gap: calc(20 * var(--wide-px)); min-height: calc(25 * var(--wide-px)); }
+  .echo-story, .echo-project-details { width: min(100%, calc(535 * var(--wide-px))); max-width: none; }
+  .echo-story { margin-top: calc(75 * var(--wide-px)); }
+  .echo-story__section + .echo-story__section { margin-top: calc(100 * var(--wide-px)); }
+  .echo-story h2 { margin-bottom: calc(24 * var(--wide-px)); font-size: calc(24 * var(--wide-px)); }
+  .echo-story p { font-size: calc(20 * var(--wide-px)); }
+  .echo-story p + p { margin-top: calc(26 * var(--wide-px)); }
+  .echo-project-details { margin-top: calc(150 * var(--wide-px)); font-size: calc(12 * var(--wide-px)); }
+  .echo-story__inline-figure figcaption { font-size: calc(10 * var(--wide-px)); }
+
+  .detail-v2 { gap: 0 calc(24 * var(--wide-px)); max-width: calc(850 * var(--wide-px)); padding: calc(39 * var(--wide-px)) calc(24 * var(--wide-px)) calc(100 * var(--wide-px)); }
+  .detail-v2 .echo-summary { max-width: calc(510 * var(--wide-px)); min-height: calc(46.8 * var(--wide-px)); font-size: calc(18 * var(--wide-px)); }
+  .detail-v2 .echo-related { margin-top: calc(51 * var(--wide-px)); font-size: calc(12 * var(--wide-px)); }
+  .detail-v2 .echo-related a { min-height: calc(22 * var(--wide-px)); gap: calc(12 * var(--wide-px)); }
+  .detail-v2 .echo-media { margin-top: calc(20 * var(--wide-px)); }
+  .detail-v2 .echo-project-details { margin-top: calc(114 * var(--wide-px)); }
+
+  .about-center { width: min(calc(450.25 * var(--wide-px)), calc(100vw - 48 * var(--wide-px))); }
+  .about-mark { width: calc(112 * var(--wide-px)); height: auto; }
+  .about-title { margin-top: calc(12 * var(--wide-px)); font-size: calc(28 * var(--wide-px)); }
+  .about-bio { margin-top: calc(40 * var(--wide-px)); font-size: calc(18 * var(--wide-px)); }
+  .about-bio p + p { margin-top: calc(24 * var(--wide-px)); }
+  .about-links { gap: calc(12 * var(--wide-px)); margin-top: calc(28 * var(--wide-px)); font-size: calc(12 * var(--wide-px)); }
+  .about-gallery { column-gap: calc(8 * var(--wide-px)); margin-inline: calc(24 * var(--wide-px)); }
+  .about-gallery li { margin-bottom: calc(8 * var(--wide-px)); }
+  .about-lightbox__image { max-width: min(75vw, calc(750 * var(--wide-px)), 100%); }
+
+  .cv-view { --cv-column: calc(20cqw - 9.6 * var(--wide-px)); --cv-label-width: calc(122 * var(--wide-px)); --cv-project-label-width: calc(104 * var(--wide-px)); margin-left: calc(24 * var(--wide-px) + var(--cv-column) - var(--cv-label-width)); margin-right: calc(24 * var(--wide-px)); padding-top: calc(79 * var(--wide-px)); }
+  .cv-title, .cv-intro h2 { font-size: calc(28 * var(--wide-px)); }
+  .cv-intro { top: calc(114 * var(--wide-px)); }
+  .cv-disciplines { gap: calc(8 * var(--wide-px)) calc(24 * var(--wide-px)); }
+  .cv-disciplines li { font-size: calc(16 * var(--wide-px)); }
+  .cv-columns { top: calc(149 * var(--wide-px)); }
+  .cv-left-column { padding-bottom: max(0px, calc(100svh - 149 * var(--wide-px))); }
+  .cv-right-column { margin-top: calc(213 * var(--wide-px)); padding-bottom: max(0px, calc(100svh - 362 * var(--wide-px))); }
+  .cv-group h2 { font-size: calc(20 * var(--wide-px)); }
+  .cv-group__body { padding-top: calc(36 * var(--wide-px)); }
+  .cv-left-column .cv-group__body { max-width: min(calc(374 * var(--wide-px)), var(--cv-column)); }
+  .cv-experience, .cv-exhibitions, .cv-right-column .cv-group + .cv-group { margin-top: calc(100 * var(--wide-px)); }
+  .cv-entry + .cv-entry, .cv-project + .cv-project { margin-top: calc(40 * var(--wide-px)); }
+  .cv-languages .cv-entry + .cv-entry { margin-top: calc(14 * var(--wide-px)); }
+  .cv-date, .cv-entry p, .cv-project__meta, .cv-project p { font-size: calc(16 * var(--wide-px)); }
+  .cv-entry h3, .cv-project h3 { margin-top: calc(12 * var(--wide-px)); font-size: calc(18 * var(--wide-px)); }
+  .cv-entry p + p { margin-top: calc(8 * var(--wide-px)); }
+  .cv-project__meta { gap: calc(16 * var(--wide-px)); }
+  .cv-entry, .cv-project { scroll-margin-top: calc(36 * var(--wide-px)); }
+
+  .echo-tool-flow__step, .echo-tool-flow figcaption, .echo-process figcaption, .echo-process__issue { font-size: calc(14 * var(--wide-px)); }
+  .echo-tool-flow { margin-block: calc(27 * var(--wide-px)); }
+  .echo-tool-flow__step { grid-template-columns: minmax(calc(85 * var(--wide-px)), .38fr) 1fr; gap: calc(12 * var(--wide-px)); padding-block: calc(11 * var(--wide-px)); }
+  .echo-tool-flow figcaption { margin-top: calc(9 * var(--wide-px)); }
+  .echo-process { margin-top: calc(40 * var(--wide-px)); }
+  .echo-process__branches { height: calc(28 * var(--wide-px)); }
+  .echo-process__branches::before, .echo-process__issue::before { height: calc(14 * var(--wide-px)); }
+  .echo-process__branches::after { top: calc(14 * var(--wide-px)); }
+  .echo-process__issues { gap: calc(10 * var(--wide-px)); }
+  .echo-process__issue { gap: calc(7 * var(--wide-px)); }
+  .echo-process__pivot { gap: calc(10 * var(--wide-px)); margin: calc(22 * var(--wide-px)) 0 calc(12 * var(--wide-px)); }
+  .echo-process__path { grid-template-columns: minmax(0, 1fr) calc(14 * var(--wide-px)) minmax(0, 1fr); gap: calc(8 * var(--wide-px)); }
+  .echo-process__source, .echo-process__path, .project-echo-flow p { font-size: calc(11 * var(--wide-px)); }
+  .echo-process__issue strong, .project-echo-flow h3 { font-size: calc(12 * var(--wide-px)); }
+  .echo-process__eyebrow, .echo-process__pivot, .project-echo-flow__index, .project-echo-flow__role { font-size: calc(9 * var(--wide-px)); }
+  .echo-process__issue, .echo-process__source, .project-echo-flow li { padding: calc(12 * var(--wide-px)); }
+  .echo-process__path span:first-child, .echo-process__path span:last-child { padding: calc(12 * var(--wide-px)) calc(6 * var(--wide-px)); }
+  .project-echo-flow { margin-block: calc(32 * var(--wide-px)); }
+  .project-echo-flow li { grid-template-columns: calc(98 * var(--wide-px)) minmax(0, 1fr); gap: 0 calc(12 * var(--wide-px)); }
+  .project-echo-flow li + li { margin-top: calc(23 * var(--wide-px)); }
+  .project-echo-system__lane { min-height: calc(205 * var(--wide-px)); }
+  .project-echo-process-title, .project-echo-system__lane li strong, .project-echo-build__lane li strong, .project-echo-build__lane li span { font-size: calc(11 * var(--wide-px)); }
+  .project-echo-system__lane li span, .project-echo-build__lane h3 span, .project-echo-build__lane li::before, .project-echo-build__result span { font-size: calc(9 * var(--wide-px)); }
+  .project-echo-build__lane h3, .project-echo-build__result strong, .project-echo-exhibitions > div { font-size: calc(12 * var(--wide-px)); }
+  .project-echo-closing { margin-top: calc(150 * var(--wide-px)) !important; font-size: calc(30 * var(--wide-px)); }
+}
