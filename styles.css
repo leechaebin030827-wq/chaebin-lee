@@ -574,6 +574,7 @@ body.is-lightbox-open { overflow: hidden; }
     mix-blend-mode: normal;
   }
   .identity { top: 14px; }
+  body:not([data-route="works"]):not([data-route="cv"]) .identity__name { display: none; }
   .site-nav { top: 17px; gap: 15px; }
   .site-nav a:not([aria-current="page"]) { color: #666; }
 
