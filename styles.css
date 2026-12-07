@@ -700,8 +700,14 @@ body.is-lightbox-open { overflow: hidden; }
 .project-echo-page .echo-media { aspect-ratio: 4 / 3; }
 .project-echo-opening { --echo-image-ratio: 4 / 3; overflow: hidden; background: #000; }
 .project-echo-opening__video { display: block; width: 100%; height: 100%; border: 0; }
-.project-echo-route__end { position: relative; margin-top: 28px; }
-.project-echo-route__end::before { content: ''; position: absolute; bottom: 100%; left: 50%; height: 14px; border-left: 1px solid #bdbdbd; }
+.project-echo-route { color: #111; }
+.project-echo-route__steps { position: relative; margin: 0; padding: 0 0 0 22px; list-style: none; }
+.project-echo-route__steps::before { content: ''; position: absolute; top: 7px; bottom: 7px; left: 3px; border-left: 1px solid #bdbdbd; }
+.project-echo-route__steps li { position: relative; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; padding: 0 0 22px; font-size: clamp(11px, .72917cqw, 14px); line-height: 1.3; font-weight: 300; }
+.project-echo-route__steps li:last-child { padding-bottom: 0; }
+.project-echo-route__steps li::before { content: ''; position: absolute; top: 5px; left: -22px; width: 7px; height: 7px; border: 1px solid #111; background: #fff; border-radius: 50%; }
+.project-echo-route__place { font-weight: 400; }
+.project-echo-route figcaption { color: #555; font-size: clamp(11px, .72917cqw, 14px); line-height: 1.3; font-weight: 300; }
 .project-echo-contrast { display: grid; grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr); align-items: stretch; gap: 0 8px; }
 .project-echo-contrast .echo-process__issue { min-height: 104px; }
 .project-echo-contrast .echo-process__issue::before { display: none; }
@@ -757,6 +763,7 @@ body.is-lightbox-open { overflow: hidden; }
   .project-echo-opening { --echo-image-ratio: 4 / 3; }
 }
 @media (max-width: 560px) {
+  .project-echo-route__steps li { grid-template-columns: 1fr; gap: 4px; font-size: 13px; }
   .project-echo-flow li { grid-template-columns: 70px minmax(0, 1fr); gap: 10px; }
   .project-echo-system__lane { min-height: 215px; }
   .project-echo-build__lane li { padding-left: 0; padding-top: 12px; }
