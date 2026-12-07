@@ -85,6 +85,7 @@ const echoToolInlineFigure = document.querySelector('.echo-story__tool-figure');
 const echoFusionInlineVideos = [...document.querySelectorAll('.echo-story__fusion-clip-video')];
 const echoFusionInlineFigure = document.querySelector('.echo-story__fusion-pair');
 const echoStorySections = [...document.querySelectorAll('[data-view="embodied-echo"] .echo-story__section')];
+const embodiedEchoStory = document.querySelector('[data-view="embodied-echo"] .echo-story');
 const echoProjectDetails = document.querySelector('[data-view="embodied-echo"] .echo-project-details');
 const echoFadeBlocks = [...document.querySelectorAll('[data-view="embodied-echo"] .echo-media, [data-view="embodied-echo"] .echo-summary, [data-view="embodied-echo"] .echo-related, [data-view="embodied-echo"] .echo-story__section')];
 const echoStickyTitle = document.querySelector('.echo-title');
@@ -101,6 +102,7 @@ let entranceTimer;
 let gridGuideFrame = 0;
 let gridGuideUntil = 0;
 let echoFadeFrame = 0;
+let echoStoryRevealObserver = null;
 let echoSnapTimer = 0;
 let echoSnapFrame = 0;
 let echoSnapActive = false;
@@ -473,7 +475,7 @@ function animateRoute(view) {
     addLane(view.querySelectorAll('.project-trigger'), 0, 85);
     addLane(view.querySelectorAll('.project-navigation'), 0, 85);
   } else if (view.dataset.view === 'embodied-echo') {
-    addLane(view.querySelectorAll('.echo-content h1, .echo-summary, .echo-media, .echo-related, .echo-story__section'), 0, 80);
+    addLane(view.querySelectorAll('.echo-content h1, .echo-summary, .echo-media, .echo-related'), 0, 80);
   } else if (view.dataset.view === 'on-echo' || view.classList.contains('project-case-view')) {
     addLane(view.querySelectorAll('.echo-content h1, .echo-summary, .echo-media, .echo-related'), 0, 80);
   } else {
@@ -592,7 +594,7 @@ function updateEchoBlockOpacity() {
           ? (bounds.top + 90 * fadeScale) / (200 * fadeScale)
           : (bounds.top - titleBottom + 140 * fadeScale) / (220 * fadeScale);
     const entering = (innerHeight - bounds.top) / (120 * fadeScale);
-    return Math.max(0, Math.min(1, leaving, entering)).toFixed(3);
+    return Math.max(0, Math.min(1, leaving, block.classList.contains('echo-story__section') ? 1 : entering)).toFixed(3);
   });
   echoFadeBlocks.forEach((block, index) => block.style.setProperty('--echo-block-opacity', values[index]));
 }
@@ -603,6 +605,26 @@ function queueEchoBlockOpacity() {
     echoFadeFrame = 0;
     updateEchoBlockOpacity();
   });
+}
+
+function prepareEchoStoryReveal() {
+  echoStoryRevealObserver?.disconnect();
+  embodiedEchoStory.classList.remove('is-reveal-ready');
+  echoStorySections.forEach(section => section.classList.remove('is-revealed'));
+  if (document.body.dataset.route !== 'embodied-echo'
+    || curiosityMotionPreference.matches
+    || !('IntersectionObserver' in window)) return;
+
+  embodiedEchoStory.classList.add('is-reveal-ready');
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('is-revealed');
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: .01 });
+  echoStoryRevealObserver = observer;
+  echoStorySections.forEach(section => observer.observe(section));
 }
 
 function cancelEchoSnap() {
@@ -821,6 +843,7 @@ function showRoute() {
   }
   customCursor.classList.remove('is-visible', 'is-about-note', 'is-about-action', 'is-default', 'is-square', 'is-pressed');
   for (const view of views) view.hidden = view.dataset.view !== selected;
+  if (routeChanged) prepareEchoStoryReveal();
   aboutCuriosities.hidden = selected !== 'about';
   if (selected === 'about') enterCuriosities();
   cvDownloadFloat.hidden = selected !== 'cv';
@@ -1034,6 +1057,7 @@ document.addEventListener('keydown', event => {
 });
 curiosityMotionPreference.addEventListener('change', () => {
   prepareCvScrollReveal();
+  prepareEchoStoryReveal();
   queueEchoBlockOpacity();
   if (curiosityMotionPreference.matches) {
     stopCuriosityMotion();
