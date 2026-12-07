@@ -522,6 +522,7 @@ body.is-lightbox-open { overflow: hidden; }
   body:has(.about-bio.is-photo-mode) .about-curiosities__trigger { color: #fff; text-shadow: none; }
   body:has(.about-bio.is-photo-mode) .about-curiosities__words li { color: #eee; text-shadow: none; }
   .about-lightbox { grid-template-columns: 28px minmax(0, 1fr) 28px; gap: 4px; padding: 12px; }
+  .about-lightbox__close { display: none; }
   .about-lightbox__image { max-width: 100%; max-height: 75svh; }
   .about-lightbox__step { width: 28px; height: 40px; }
   .about-curiosities__trigger, .about-curiosities__words li { font-size: 10px; }

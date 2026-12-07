@@ -768,7 +768,7 @@ function setupAboutGallery() {
       showAboutPhoto(index);
       aboutLightbox.hidden = false;
       document.body.classList.add('is-lightbox-open');
-      aboutLightboxClose.focus();
+      (innerWidth <= 560 ? aboutLightbox : aboutLightboxClose).focus();
     });
     return button;
   });
@@ -1020,7 +1020,7 @@ document.addEventListener('keydown', event => {
   else if (event.key === 'ArrowLeft') showAboutPhoto(activePhoto - 1);
   else if (event.key === 'ArrowRight') showAboutPhoto(activePhoto + 1);
   else if (event.key === 'Tab') {
-    const controls = [...aboutLightbox.querySelectorAll('button')];
+    const controls = [...aboutLightbox.querySelectorAll('button')].filter(button => button.getClientRects().length);
     const current = controls.indexOf(document.activeElement);
     if (event.shiftKey && current <= 0) controls.at(-1).focus();
     else if (!event.shiftKey && current === controls.length - 1) controls[0].focus();
