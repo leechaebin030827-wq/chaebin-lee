@@ -882,17 +882,19 @@ html.has-custom-cursor .custom-cursor.is-visible { display: block; }
 
 /* Project ECHO follows the Embodied ECHO reading grid and media rhythm. */
 .project-echo-page {
-  --echo-details-pin-top: calc(clamp(26px, 2.03125cqw, 39px) + clamp(41.4px, 3.75cqw, 72px) + clamp(18px, 1.25cqw, 24px));
-  --echo-story-snap-top: max(calc(var(--echo-details-pin-top) + clamp(24px, 2cqw, 38px)), min(calc(var(--echo-details-pin-top) + clamp(56px, 5cqw, 96px)), 35svh));
+  --echo-title-bottom: calc(clamp(26px, 2.03125cqw, 39px) + clamp(41.4px, 3.75cqw, 72px));
+  --echo-details-pin-top: calc(var(--echo-title-bottom) + clamp(18px, 1.25cqw, 24px));
+  --echo-story-snap-top: calc(var(--echo-title-bottom) + 64px);
   position: relative;
 }
 @media (min-width: 1921px) {
-  .project-echo-page { --echo-details-pin-top: calc(135 * var(--wide-px)); --echo-story-snap-top: max(calc(173 * var(--wide-px)), min(calc(231 * var(--wide-px)), 35svh)); }
+  .project-echo-page { --echo-title-bottom: calc(111 * var(--wide-px)); --echo-details-pin-top: calc(135 * var(--wide-px)); }
 }
 @media (min-width: 901px) {
   .project-echo-page { padding-left: clamp(70px, 5.4vw, 100px); }
 }
 .project-echo-page .echo-title { margin-left: 0; }
+.project-echo-page .echo-story__section + .echo-story__section { margin-top: 64px; }
 .project-echo-page .project-echo-media { height: min(62svh, 670px); aspect-ratio: auto; }
 .project-echo-page .project-echo-media[data-visual="gallery"] { visibility: hidden; }
 .project-echo-page .echo-content { padding-bottom: max(300px, 45svh); }
@@ -926,7 +928,7 @@ html.has-custom-cursor .custom-cursor.is-visible { display: block; }
 .project-echo-page .project-echo-media[data-visual="physical"]:not([data-visual="opening"]) .project-echo-opening { width: min(100%, 800px); aspect-ratio: 2048 / 1365; background: transparent; }
 .project-echo-page .project-echo-media[data-visual="system"]:not([data-visual="opening"]) .project-echo-opening { width: min(100%, 68svh, 650px); aspect-ratio: 1.02; background: #fff; }
 .project-echo-page .project-echo-media[data-visual]:not([data-visual="opening"]):has(.project-echo-media__world-video.is-active) .project-echo-opening { aspect-ratio: 9 / 16; background: #111; }
-.project-echo-page .project-echo-media .project-echo-opening picture { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.project-echo-page .project-echo-media .project-echo-opening picture { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
 .project-echo-media__hero { position: absolute; top: 0; left: 0; display: block; width: 33.333333%; height: 100%; object-fit: cover; }
 .project-echo-media__hero--visitors { left: 33.333333%; width: 66.666667%; }
 .project-echo-media[data-visual="opening"] .project-echo-media__hero { position: static; flex: 0 0 33.333333%; width: 33.333333%; height: auto; object-fit: contain; }
@@ -1050,7 +1052,6 @@ html.project-echo-story-snapping:has(body[data-route="project-echo"]) { scroll-s
 .project-echo-page .project-echo-section { scroll-margin-top: var(--echo-story-snap-top); }
 .project-echo-page .project-echo-details { scroll-margin-top: var(--echo-details-pin-top); }
 @media (max-width: 560px) {
-  .project-echo-page :is(.project-echo-section, .project-echo-details) { scroll-snap-align: start; scroll-margin-top: 72px; }
   .project-echo-page .project-echo-opening, .project-echo-page .project-echo-media[data-visual]:not([data-visual="opening"]) .project-echo-opening { width: 100%; }
   .project-echo-page .project-echo-inline { width: min(78%, 300px); }
   .project-echo-page .project-echo-inline--video { width: 100%; }
@@ -1266,7 +1267,6 @@ html:has(body[data-route="physical-ai-lieu"]), html:has(body[data-route="lieu-to
   .project-echo-page .echo-related { width: 100%; max-width: 480px; margin-top: 28px; font-size: 12px; }
   .project-echo-page .echo-related a { min-height: 28px; white-space: normal; }
   .project-echo-page .echo-story { width: 100%; max-width: 680px; margin-top: 68px; }
-  .project-echo-page .echo-story__section + .echo-story__section { margin-top: 80px; }
   .project-echo-page .echo-story h2, .project-echo-page .echo-story p { color: #111; mix-blend-mode: normal; }
   .project-echo-page .echo-story h2 { margin-bottom: 18px; font-size: clamp(21px, 3vw, 27px); line-height: 1.2; }
   .project-echo-page .echo-story p { font-size: clamp(15px, 2vw, 18px); line-height: 1.5; text-align: left; -webkit-hyphens: none; hyphens: none; }
@@ -1291,7 +1291,6 @@ html:has(body[data-route="physical-ai-lieu"]), html:has(body[data-route="lieu-to
   .project-echo-page .project-echo-media[data-visual="opening"] .project-echo-opening { flex-direction: column; }
   .project-echo-page .project-echo-media[data-visual="opening"] .project-echo-media__hero { flex: none; width: 100%; height: auto; object-fit: contain; }
   .project-echo-page .echo-story { margin-top: 56px; }
-  .project-echo-page .echo-story__section + .echo-story__section { margin-top: 68px; }
   .project-echo-page .echo-story h2 { font-size: 22px; }
   .project-echo-page .echo-story p { font-size: 15px; line-height: 1.55; text-align: left; }
   .project-echo-inline--portrait-video .project-echo-media__sequence-pair { grid-template-columns: 1fr; gap: 24px; justify-items: center; }
