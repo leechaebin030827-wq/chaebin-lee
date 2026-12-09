@@ -1124,8 +1124,8 @@ html.project-echo-story-snapping:has(body[data-route="project-echo"]) { scroll-s
 
   .echo-view .echo-progress {
     position: fixed;
-    top: auto;
-    bottom: 0;
+    top: 0;
+    bottom: auto;
     right: 0;
     left: 0;
     z-index: 20;
@@ -1277,8 +1277,8 @@ html:has(body[data-route="physical-ai-lieu"]), html:has(body[data-route="lieu-to
   .echo-view .echo-progress {
     display: block;
     position: fixed;
-    top: auto;
-    bottom: 0;
+    top: 0;
+    bottom: auto;
     right: 0;
     left: 0;
     z-index: 20;
