@@ -986,7 +986,7 @@ body.is-lightbox-open { overflow: hidden; }
 .project-echo-system > figcaption { flex: 0 0 auto; margin-top: 2.2%; color: #555; font-size: clamp(8px, 1.4cqw, 10px); line-height: 1.25; text-align: center; }
 .project-echo-gallery-section { position: absolute; top: 0; left: 24px; z-index: 3; overflow: visible; background: #fff; opacity: 0; visibility: hidden; pointer-events: none; }
 .project-echo-page:has(.project-echo-media[data-visual="gallery"]) > .project-echo-gallery-section { opacity: 1; visibility: visible; pointer-events: auto; }
-.project-echo-gallery-feature { margin-bottom: 8px; }
+.project-echo-gallery-feature { margin-top: 8px; }
 .project-echo-gallery-feature img { display: block; width: 100%; height: auto; }
 .project-echo-photo-grid { display: flex; flex-direction: column; gap: 8px; width: 100%; height: auto; margin: 0; }
 .project-echo-photo-row { display: flex; gap: 8px; width: 100%; }
