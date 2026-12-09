@@ -26,6 +26,7 @@ let savedCaptions = structuredClone(window.PROJECT_ECHO_CAPTIONS || {});
 let photoSources = new Map();
 let currentTab = 'tags';
 let draggedPhoto = null;
+let loadError = '';
 
 function refreshCount() {
   const query = search.value.trim().toLocaleLowerCase();
@@ -194,7 +195,7 @@ function setTab(tab) {
   preview.href = currentTab === 'tags' ? 'index.html#cv' : currentTab === 'captions' ? 'index.html#project-echo' : 'index.html#about';
   preview.textContent = currentTab === 'tags' ? 'CV 미리보기 ↗' : currentTab === 'captions' ? 'Project ECHO 미리보기 ↗' : 'About 미리보기 ↗';
   saveButton.textContent = currentTab === 'gallery' ? '순서 저장' : currentTab === 'captions' ? '코멘트 저장' : '태그 저장';
-  status.textContent = currentTab === 'gallery' ? '사진을 드래그한 뒤 순서 저장을 누르세요.' : currentTab === 'captions' ? '코멘트를 입력한 뒤 저장하세요. 한국어 번역에는 인터넷 연결이 필요합니다.' : '태그를 선택한 뒤 저장하세요.';
+  status.textContent = loadError || (currentTab === 'gallery' ? '사진을 드래그한 뒤 순서 저장을 누르세요.' : currentTab === 'captions' ? '코멘트를 입력한 뒤 저장하세요. 한국어 번역에는 인터넷 연결이 필요합니다.' : '태그를 선택한 뒤 저장하세요.');
 }
 
 async function loadContent() {
@@ -207,7 +208,8 @@ async function loadContent() {
     renderCaptions(source);
     setTab(location.hash.slice(1));
   } catch (error) {
-    status.textContent = `${error.message} 터미널에서 python3 cms_server.py를 실행해 주세요.`;
+    loadError = `${error.message} 터미널에서 python3 cms_server.py를 실행해 주세요.`;
+    setTab(location.hash.slice(1));
   }
 }
 
@@ -326,4 +328,8 @@ document.querySelectorAll('[data-cms-tab]').forEach(button => button.addEventLis
 }));
 window.addEventListener('hashchange', () => setTab(location.hash.slice(1)));
 search.addEventListener('input', refreshCount);
-loadContent();
+if (location.protocol === 'file:') {
+  document.getElementById('cms-file-notice').hidden = false;
+  loadError = '파일로 연 CMS에서는 사진을 불러오거나 저장할 수 없습니다. 위의 작동하는 CMS 링크를 여세요.';
+  setTab(location.hash.slice(1));
+} else loadContent();
