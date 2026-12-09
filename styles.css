@@ -402,13 +402,19 @@ body.is-lightbox-open { overflow: hidden; }
 .cv-entry h3, .cv-project h3 { color: var(--tone-strong); }
 .cv-date, .cv-entry p, .cv-project p, .cv-project__meta span { color: var(--tone-mid); }
 
-@media (min-width: 1201px) {
+@media (min-width: 961px) {
   .cv-left-column, .cv-right-column { scroll-snap-type: y proximity; }
   .cv-entry, .cv-project { scroll-snap-align: start; scroll-margin-top: 36px; }
   .cv-group > h2 { grid-column: 1; grid-row: 1; }
   .cv-group__body { grid-column: 2; grid-row: 1; }
 }
-@media (max-width: 1200px) {
+@media (min-width: 961px) and (max-width: 1200px) {
+  .cv-title, .cv-intro h2, .cv-disciplines li, .cv-group > h2,
+  .cv-entry, .cv-project { mix-blend-mode: normal; }
+  .cv-title, .cv-intro h2, .cv-group > h2, .cv-entry h3, .cv-project h3 { color: #111; }
+  .cv-disciplines li, .cv-date, .cv-entry p, .cv-project p, .cv-project__meta span { color: #555; }
+}
+@media (max-width: 960px) {
   body[data-route="cv"] { height: auto; overflow: visible; }
   html:has(body[data-route="cv"]) { scroll-snap-type: y proximity; scroll-padding-top: 72px; }
   .cv-view { color: #111; scroll-snap-align: start; }
@@ -421,8 +427,7 @@ body.is-lightbox-open { overflow: hidden; }
   .cv-scroll-reveal { transform: translateY(18px); transition: transform .65s cubic-bezier(.22, 1, .36, 1); }
   .cv-scroll-reveal.is-visible { transform: translateY(0); }
   .cv-view { display: flex; flex-direction: column; height: auto; min-height: 100svh; overflow: visible; margin-inline: 24px; padding-top: 90px; padding-bottom: 72px; }
-  .cv-view .cv-title { margin-left: calc(var(--cv-column) - var(--cv-label-width)); }
-  .cv-left-column .cv-group > h2 { margin-left: calc(var(--cv-column) - var(--cv-label-width)); }
+  .cv-view .cv-title, .cv-left-column .cv-group > h2 { margin-left: 0; }
   .cv-intro { position: static; }
   .cv-intro { width: auto; margin-top: 24px; }
   .cv-intro h2 { text-align: left; }
@@ -434,6 +439,7 @@ body.is-lightbox-open { overflow: hidden; }
   .cv-group { grid-template-columns: var(--cv-column) minmax(0, 1fr); }
   .cv-group__body { padding-top: 29px; }
   .cv-right-column .cv-group { grid-template-columns: var(--cv-column) minmax(0, 1fr); }
+  .cv-right-column .cv-group > h2 { justify-self: start; }
   .cv-experience, .cv-exhibitions { margin-top: 72px; }
   .cv-right-column .cv-group + .cv-group { margin-top: 72px; }
 }

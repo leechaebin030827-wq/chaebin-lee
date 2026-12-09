@@ -67,7 +67,7 @@ const curiosityMotionPreference = window.matchMedia('(prefers-reduced-motion: re
 const gridGuides = document.getElementById('grid-guides');
 const gridGuideRows = gridGuides.querySelector('.grid-guides__rows');
 const cvScrollPanels = [...document.querySelectorAll('.cv-left-column, .cv-right-column')];
-const mobileCvQuery = window.matchMedia('(max-width: 1200px)');
+const mobileCvQuery = window.matchMedia('(max-width: 960px)');
 const cvRevealObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
   for (const entry of entries) {
     if (!entry.isIntersecting) continue;
@@ -1249,7 +1249,7 @@ function projectCursorLabel(trigger) {
 }
 
 function isDesktopCv() {
-  return document.body.dataset.route === 'cv' && window.innerWidth > 1200;
+  return document.body.dataset.route === 'cv' && window.innerWidth > 960;
 }
 
 function isAtScrollEnd(panel) {
