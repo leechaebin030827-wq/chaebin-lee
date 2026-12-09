@@ -116,10 +116,13 @@ const projectEchoMediaCaption = projectEchoMedia.querySelector('.echo-media__cap
 const projectEchoDetails = projectEchoPage.querySelector('.project-echo-details');
 const projectEchoGallerySection = projectEchoPage.querySelector('.project-echo-gallery-section');
 const projectEchoGalleryMobileHost = projectEchoPage.querySelector('[data-echo-gallery-mobile]');
+let projectEchoDetailsOffset = 0;
 function placeProjectEchoGallery() {
   const host = innerWidth <= 900 ? projectEchoGalleryMobileHost : projectEchoPage;
   if (projectEchoGallerySection.parentElement !== host) host.append(projectEchoGallerySection);
   if (innerWidth <= 900) {
+    projectEchoDetailsOffset = 0;
+    projectEchoDetails.style.transform = '';
     projectEchoGallerySection.style.top = '';
     projectEchoGallerySection.style.left = '';
     projectEchoGallerySection.style.width = '';
@@ -134,7 +137,7 @@ function alignProjectEchoGallery() {
   const pageRect = projectEchoPage.getBoundingClientRect();
   const detailsRect = projectEchoDetails.getBoundingClientRect();
   const mediaRect = projectEchoMedia.getBoundingClientRect();
-  const galleryTop = detailsRect.top - pageRect.top;
+  const galleryTop = detailsRect.top - pageRect.top - projectEchoDetailsOffset;
   projectEchoGallerySection.style.top = `${galleryTop}px`;
   projectEchoGallerySection.style.left = `${mediaRect.left - pageRect.left}px`;
   projectEchoGallerySection.style.width = `${mediaRect.width}px`;
@@ -741,6 +744,8 @@ function updateEchoImage() {
 
 function updateProjectEchoMedia() {
   if (document.body.dataset.route !== 'project-echo') {
+    projectEchoDetailsOffset = 0;
+    projectEchoDetails.style.transform = '';
     syncProjectEchoSystemFlow();
     pauseProjectEchoSequence(projectEchoSequenceVideos);
     pauseProjectEchoSequence(projectEchoInlineSequenceVideos);
@@ -752,7 +757,8 @@ function updateProjectEchoMedia() {
   }
   const focusLine = projectEchoStickyTitle.getBoundingClientRect().bottom + 120;
   const detailsSnapTop = parseFloat(getComputedStyle(projectEchoDetails).scrollMarginTop) || 0;
-  const detailsSnapped = projectEchoDetails.getBoundingClientRect().top <= detailsSnapTop + 12;
+  const detailsNaturalTop = projectEchoDetails.getBoundingClientRect().top - projectEchoDetailsOffset;
+  const detailsSnapped = detailsNaturalTop <= detailsSnapTop + 12;
   document.documentElement.classList.toggle('project-echo-story-snapping',
     scrollY > 0 && projectEchoStorySections[0].getBoundingClientRect().top <= focusLine && !detailsSnapped);
   let visual = 'opening';
@@ -764,6 +770,11 @@ function updateProjectEchoMedia() {
     if (detailsSnapped) visual = 'gallery';
   }
   if (visual === 'gallery' && projectEchoMedia.dataset.visual !== 'gallery') alignProjectEchoGallery();
+  const nextDetailsOffset = innerWidth > 900 && detailsSnapped ? Math.max(0, detailsSnapTop - detailsNaturalTop) : 0;
+  if (nextDetailsOffset !== projectEchoDetailsOffset) {
+    projectEchoDetailsOffset = nextDetailsOffset;
+    projectEchoDetails.style.transform = nextDetailsOffset ? `translateY(${nextDetailsOffset}px)` : '';
+  }
   if (projectEchoMedia.dataset.visual !== visual) {
     if (projectEchoMedia.dataset.visual === 'exhibition') resetProjectEchoVideo();
     if (projectEchoMedia.dataset.visual === 'character') pauseProjectEchoSequence(projectEchoSequenceVideos);
