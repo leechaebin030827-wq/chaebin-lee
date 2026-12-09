@@ -882,6 +882,10 @@ html.has-custom-cursor .custom-cursor.is-visible { display: block; }
 
 /* Project ECHO follows the Embodied ECHO reading grid and media rhythm. */
 .project-echo-page { position: relative; }
+@media (min-width: 901px) {
+  .project-echo-page { padding-left: clamp(70px, 5.4vw, 100px); }
+  body[data-route="project-echo"] .identity { left: clamp(70px, 5.4vw, 100px); }
+}
 .project-echo-page .project-echo-media { height: min(62svh, 670px); aspect-ratio: auto; }
 .project-echo-page .project-echo-media[data-visual="gallery"] { visibility: hidden; }
 .project-echo-page .echo-content { padding-bottom: max(300px, 45svh); }
