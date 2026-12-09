@@ -320,7 +320,7 @@ function drawGridGuides() {
     'on-echo': '.identity, .site-nav, .on-echo-view h1, .on-echo-view .echo-summary, .on-echo-media, .on-echo-view .echo-related'
   };
   const positions = new Set();
-  const detailSelector = '.identity, .site-nav, .project-case-view h1, .project-case-view .echo-summary, .project-case-view .lieu-process-line, .project-case-view .echo-media, .project-case-view .echo-related';
+  const detailSelector = '.identity, .site-nav, .project-case-view h1, .project-case-view .echo-summary, .project-case-view .echo-media, .project-case-view .echo-related';
   for (const element of document.querySelectorAll(selectors[document.body.dataset.route] || (workDetailRoutes.has(document.body.dataset.route) ? detailSelector : selectors.works))) {
     if (element.closest('[hidden], .project-details:not(.is-open)')) continue;
     const bounds = element.getBoundingClientRect();
@@ -655,7 +655,7 @@ function animateRoute(view) {
   } else if (view.dataset.view === 'embodied-echo') {
     addLane(view.querySelectorAll('.echo-content h1, .echo-summary, .echo-media, .echo-related'), 0, 80);
   } else if (view.dataset.view === 'on-echo' || view.classList.contains('project-case-view')) {
-    addLane(view.querySelectorAll('.echo-content h1, .echo-summary, .lieu-process-line, .echo-media, .echo-related'), 0, 80);
+    addLane(view.querySelectorAll('.echo-content h1, .echo-summary, .echo-media, .echo-related'), 0, 80);
   } else {
     addLane(view.querySelectorAll('.about-mark, .about-title, .about-bio__intro p'), 0, 75);
   }
@@ -831,6 +831,7 @@ function updateLieuCaseMedia() {
   for (const section of view.querySelectorAll('[data-lieu-visual]')) {
     if (section.getBoundingClientRect().top <= focusLine) visual = section.dataset.lieuVisual;
   }
+  if (innerWidth <= 560) visual = 'opening';
   if (media.dataset.lieuCurrent !== visual) {
     media.dataset.lieuCurrent = visual;
     media.querySelectorAll('[data-lieu-panel]').forEach(panel => {
@@ -844,6 +845,7 @@ function updateLieuCaseMedia() {
     });
     const captions = {
       opening: document.body.dataset.route === 'lieu-tools' ? 'LIEU / EXPRESSION STUDY' : 'LIEU / ROBOTAXI PHYSICAL AI COMPANION',
+      research: 'REFERENCE STUDY / VEHICLE AND CABIN INTERFACE',
       gap: 'DRIVING AND NON-DRIVING ROLES',
       form: 'LIEU / CEILING-MOUNTED SPATIAL CONCEPT',
       behavior: 'LIEU / CORE BEHAVIOR LOOP',
