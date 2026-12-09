@@ -764,8 +764,10 @@ function updateProjectEchoMedia() {
   const detailsSnapTop = parseFloat(getComputedStyle(projectEchoDetails).scrollMarginTop) || 0;
   const detailsNaturalTop = projectEchoPage.getBoundingClientRect().top + projectEchoDetailsNaturalOffset();
   const detailsSnapped = detailsNaturalTop <= detailsSnapTop + 12;
+  const firstStoryTop = projectEchoStorySections[0].getBoundingClientRect().top;
+  const snapCaptureLine = focusLine + Math.min(200, innerHeight * .2);
   document.documentElement.classList.toggle('project-echo-story-snapping',
-    innerWidth > 900 && scrollY > 0 && projectEchoStorySections[0].getBoundingClientRect().top <= focusLine && !detailsSnapped);
+    innerWidth > 900 && scrollY > 0 && firstStoryTop <= snapCaptureLine && !detailsSnapped);
   let visual = 'opening';
   if (innerWidth > 900) {
     for (const marker of projectEchoStorySections) {
