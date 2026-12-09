@@ -7,7 +7,8 @@
     <link rel="stylesheet" href="cms.css" />
     <script src="cv-tags.js" defer></script>
     <script src="about-order.js" defer></script>
-    <script src="project-echo-captions.js" defer></script>
+    <script src="about-captions.js" defer></script>
+    <script src="project-echo-captions.js?v=20261210-ko" defer></script>
     <script src="cms.js" defer></script>
   </head>
   <body>
@@ -15,19 +16,20 @@
       <div>
         <span class="cms-eyebrow">CHAEBIN LEE / CONTENT MANAGER</span>
         <h1>콘텐츠 관리</h1>
-        <p>CV 태그, About 사진 순서, Project ECHO 사진 코멘트를 관리합니다.</p>
+        <p>CV 태그, About 사진 순서와 사진별 한국어 코멘트, Project ECHO 사진 코멘트를 관리합니다.</p>
       </div>
       <a id="cms-preview" href="index.html#cv" target="_blank" rel="noopener">CV 미리보기 ↗</a>
     </header>
     <div class="cms-file-notice" id="cms-file-notice" hidden>
       이 파일을 직접 열면 사진을 불러오거나 저장할 수 없습니다.
-      <a href="http://127.0.0.1:8765/cms.html#captions">작동하는 CMS 열기 ↗</a>
+      <a href="http://127.0.0.1:8765/cms.html#about-captions">작동하는 CMS 열기 ↗</a>
       <span>연결되지 않으면 터미널에서 <code>python3 cms_server.py</code>를 실행하세요.</span>
     </div>
     <main class="cms-main">
       <div class="cms-tabs" role="tablist" aria-label="콘텐츠 종류">
         <button type="button" id="cms-tags-tab" role="tab" aria-controls="cms-tags-panel" aria-selected="true" data-cms-tab="tags">CV 태그</button>
         <button type="button" id="cms-gallery-tab" role="tab" aria-controls="cms-gallery-panel" aria-selected="false" data-cms-tab="gallery">About 사진 순서</button>
+        <button type="button" id="cms-about-captions-tab" role="tab" aria-controls="cms-about-captions-panel" aria-selected="false" data-cms-tab="about-captions">About 코멘트</button>
         <button type="button" id="cms-captions-tab" role="tab" aria-controls="cms-captions-panel" aria-selected="false" data-cms-tab="captions">Project ECHO 코멘트</button>
         <button type="button" id="cms-cursors-tab" role="tab" aria-controls="cms-cursors-panel" aria-selected="false" data-cms-tab="cursors">커서 프리뷰</button>
       </div>
@@ -46,8 +48,12 @@
         </div>
         <ol class="cms-photo-grid" id="cms-photo-grid" aria-label="About 사진 순서"></ol>
       </section>
+      <section id="cms-about-captions-panel" role="tabpanel" aria-labelledby="cms-about-captions-tab" hidden>
+        <div class="cms-gallery-intro"><p>About 사진을 크게 열었을 때 표시할 코멘트를 입력하세요. 한국어와 영어 모두 저장할 수 있습니다. 빈칸으로 두면 코멘트가 표시되지 않습니다.</p></div>
+        <div class="cms-caption-grid" id="cms-about-caption-grid"></div>
+      </section>
       <section id="cms-captions-panel" role="tabpanel" aria-labelledby="cms-captions-tab" hidden>
-        <div class="cms-gallery-intro"><p>각 사진을 크게 열었을 때 왼쪽 아래에 표시할 코멘트를 입력하세요. 한국어는 저장할 때 영어로 번역됩니다. 영어로 입력하면 그대로 표시됩니다. 빈칸은 코멘트를 숨깁니다.</p></div>
+        <div class="cms-gallery-intro"><p>각 사진을 크게 열었을 때 왼쪽 아래에 표시할 코멘트를 입력하세요. 한국어와 영어 모두 입력한 그대로 표시됩니다. 빈칸으로 두면 코멘트가 표시되지 않습니다.</p></div>
         <div class="cms-caption-grid" id="cms-caption-grid"></div>
       </section>
       <section id="cms-cursors-panel" role="tabpanel" aria-labelledby="cms-cursors-tab" hidden>

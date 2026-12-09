@@ -433,16 +433,11 @@ function animateCuriosities(now) {
   else for (const particle of curiosityParticles) {
     if (!particle.arrived) {
       const progress = clampCuriosity((now - particle.start) / 1150, 0, 1);
-      const eased = progress * progress * (3 - 2 * progress);
-      particle.x = particle.originX + (particle.targetX - particle.originX) * eased;
-      particle.y = particle.originY + (particle.targetY - particle.originY) * eased;
-      particle.element.style.opacity = String(Math.min(1, progress * 1.35));
-      if (progress === 1) {
-        particle.arrived = true;
-        particle.settledAt = now;
-      }
+      particle.x = particle.originX + (particle.targetX - particle.originX) * progress;
+      particle.y = particle.originY + (particle.targetY - particle.originY) * progress;
+      if (progress === 1) particle.arrived = true;
       placeCuriosity(particle);
-    } else moveCuriosity(particle, elapsed * Math.min(1, (now - particle.settledAt) / 900));
+    } else moveCuriosity(particle, elapsed);
   }
   curiosityFrame = requestAnimationFrame(animateCuriosities);
 }
@@ -498,7 +493,7 @@ function burstCuriosities() {
       x: 0, y: 0,
       vx: (index % 2 ? -1 : 1) * (18 + index * 3),
       vy: (index % 3 ? 1 : -1) * (16 + index * 2),
-      start: now + index * 12,
+      start: now,
       arrived: false
     };
     particle.originX = centerX - particle.width / 2;
@@ -508,7 +503,7 @@ function burstCuriosities() {
     particle.targetY = target.y;
     particle.x = particle.originX;
     particle.y = particle.originY;
-    element.style.opacity = '0';
+    element.style.opacity = '1';
     placeCuriosity(particle);
     return particle;
   });
@@ -1066,9 +1061,10 @@ function showAboutPhoto(index) {
   aboutLightboxImage.alt = image.alt;
   aboutLightboxCount.textContent = `${String(activePhoto + 1).padStart(2, '0')} / ${String(activeGalleryButtons.length).padStart(2, '0')}`;
   const filename = image.getAttribute('src').split('/').pop();
-  const comment = activeGalleryButtons === projectEchoPhotoButtons
-    ? window.PROJECT_ECHO_CAPTIONS?.[filename]?.english?.trim()
-    : '';
+  const captions = activeGalleryButtons === projectEchoPhotoButtons
+    ? window.PROJECT_ECHO_CAPTIONS
+    : window.ABOUT_PHOTO_CAPTIONS;
+  const comment = captions?.[filename]?.korean?.trim() || '';
   aboutLightboxComment.textContent = comment || '';
   aboutLightboxComment.hidden = !comment;
   requestAnimationFrame(alignLightboxComment);
@@ -1147,6 +1143,34 @@ function revealAboutGallery() {
   aboutGallery.querySelectorAll('li').forEach(item => observer.observe(item));
 }
 
+function alignWorkDetailTitle() {
+  const route = document.body.dataset.route;
+  if (!workDetailRoutes.has(route) || route === 'embodied-echo') return;
+
+  const title = document.querySelector(`[data-view="${route}"] .echo-title`);
+  const referenceView = document.querySelector('[data-view="embodied-echo"]');
+  const referenceTitle = referenceView.querySelector('.echo-title');
+  const screen = document.querySelector('.screen');
+  if (!title || !screen) return;
+
+  title.style.translate = 'none';
+  const referenceStyle = getComputedStyle(referenceView);
+  const leftPadding = parseFloat(referenceStyle.paddingLeft);
+  let referenceX;
+  if (innerWidth <= 900) {
+    referenceX = leftPadding + parseFloat(getComputedStyle(referenceTitle).marginLeft);
+  } else if (route === 'project-echo' || route === 'physical-ai-lieu' || route === 'lieu-tools') {
+    // These pages place the title on the right edge of the opening media.
+    referenceX = document.querySelector(`[data-view="${route}"] .echo-media`).getBoundingClientRect().right;
+  } else {
+    const rightPadding = parseFloat(referenceStyle.paddingRight);
+    const gap = parseFloat(referenceStyle.columnGap);
+    referenceX = screen.getBoundingClientRect().left + leftPadding
+      + (screen.clientWidth - leftPadding - rightPadding - gap) * 1045 / 1848;
+  }
+  title.style.translate = `${referenceX - title.getBoundingClientRect().left}px 0`;
+}
+
 function showRoute() {
   const route = location.hash.slice(1).toLowerCase();
   const selected = routes.has(route) ? route : 'works';
@@ -1182,6 +1206,7 @@ function showRoute() {
   }
   customCursor.classList.remove('is-visible', 'is-about-note', 'is-about-action', 'is-default', 'is-square', 'is-pressed');
   for (const view of views) view.hidden = view.dataset.view !== selected;
+  alignWorkDetailTitle();
   if (routeChanged) prepareEchoStoryReveal();
   aboutCuriosities.hidden = selected !== 'about';
   if (selected === 'about') enterCuriosities();
@@ -1419,6 +1444,7 @@ curiosityMotionPreference.addEventListener('change', () => {
 window.addEventListener('hashchange', showRoute);
 window.addEventListener('hashchange', () => cvScrollPanels.forEach(updateCvBlockOpacity));
 window.addEventListener('resize', () => {
+  alignWorkDetailTitle();
   cancelEchoSnap();
   placeProjectEchoGallery();
   if (innerWidth <= 560) cancelEchoReturn();
@@ -1642,7 +1668,9 @@ document.addEventListener('keydown', event => {
     customCursor.classList.toggle('is-default', cursorLabel === null && !isSquare);
     customCursor.classList.toggle('is-square', isSquare);
     customCursorLabel.textContent = cursorLabel ?? '';
-    if (isSquare) {
+    if (aboutBrand) {
+      customCursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
+    } else if (isSquare) {
       customCursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`;
     } else {
       customCursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;

@@ -62,7 +62,7 @@ h1 { margin: 20px 0 10px; font-size: clamp(32px, 4vw, 60px); line-height: 1; fon
 .cms-caption-card__fields { min-width: 0; }
 .cms-caption-card label { display: block; margin-bottom: 8px; font-size: 13px; color: #555; }
 .cms-caption-card textarea { display: block; width: 100%; min-height: 96px; padding: 10px; border: 1px solid #aaa; border-radius: 0; resize: vertical; line-height: 1.45; }
-.cms-caption-card__english { margin: 10px 0 0; color: #555; font-size: 13px; line-height: 1.5; }
+.cms-caption-card__display { margin: 10px 0 0; color: #555; font-size: 13px; line-height: 1.5; }
 .cms-cursor-intro { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-bottom: 24px; }
 .cms-cursor-intro h2 { margin: 0; font-size: 24px; font-weight: 400; }
 .cms-cursor-intro p { max-width: 570px; margin: 0; color: #555; line-height: 1.6; }

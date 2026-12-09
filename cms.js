@@ -16,6 +16,7 @@ const count = document.getElementById('cms-count');
 const photoGrid = document.getElementById('cms-photo-grid');
 const photoCount = document.getElementById('cms-gallery-count');
 const captionGrid = document.getElementById('cms-caption-grid');
+const aboutCaptionGrid = document.getElementById('cms-about-caption-grid');
 const preview = document.getElementById('cms-preview');
 const footer = document.querySelector('.cms-footer');
 const saveButton = document.getElementById('cms-save');
@@ -23,6 +24,7 @@ const resetButton = document.getElementById('cms-reset');
 let savedTags = structuredClone(window.CV_TAGS || {});
 let savedPhotoOrder = [...(window.ABOUT_PHOTO_ORDER || [])];
 let savedCaptions = structuredClone(window.PROJECT_ECHO_CAPTIONS || {});
+let savedAboutCaptions = structuredClone(window.ABOUT_PHOTO_CAPTIONS || {});
 let photoSources = new Map();
 let currentTab = 'tags';
 let draggedPhoto = null;
@@ -149,9 +151,17 @@ function renderPhotos(source) {
   refreshPhotoNumbers();
 }
 
-function renderCaptions(source) {
-  const images = [...source.querySelectorAll('.project-echo-gallery-section img')];
-  captionGrid.replaceChildren(...images.map((image, index) => {
+function renderCaptionCards(source, selector, grid, saved, idPrefix) {
+  const images = [...source.querySelectorAll(selector)];
+  if (grid === aboutCaptionGrid) {
+    const rank = new Map(savedPhotoOrder.map((id, index) => [id, index]));
+    images.sort((a, b) => {
+      const idA = Number(a.getAttribute('src').match(/photo-(\d{3})\.jpg$/)?.[1]);
+      const idB = Number(b.getAttribute('src').match(/photo-(\d{3})\.jpg$/)?.[1]);
+      return (rank.get(idA) ?? Infinity) - (rank.get(idB) ?? Infinity);
+    });
+  }
+  grid.replaceChildren(...images.map((image, index) => {
     const filename = image.getAttribute('src').split('/').pop();
     const card = document.createElement('article');
     card.className = 'cms-caption-card';
@@ -163,28 +173,33 @@ function renderCaptions(source) {
     const fields = document.createElement('div');
     fields.className = 'cms-caption-card__fields';
     const label = document.createElement('label');
-    label.htmlFor = `cms-caption-${index}`;
+    label.htmlFor = `${idPrefix}-${index}`;
     label.textContent = `${String(index + 1).padStart(2, '0')} / ${filename}`;
     const input = document.createElement('textarea');
     input.id = label.htmlFor;
     input.maxLength = 500;
-    input.placeholder = '코멘트 입력 (한국어 또는 영어)';
-    input.value = savedCaptions[filename]?.source || '';
-    const english = document.createElement('p');
-    english.className = 'cms-caption-card__english';
-    english.textContent = savedCaptions[filename]?.english ? `표시 문구: ${savedCaptions[filename].english}` : '표시 문구 없음';
-    fields.append(label, input, english);
+    input.placeholder = '코멘트 입력';
+    input.value = saved[filename]?.korean || '';
+    const display = document.createElement('p');
+    display.className = 'cms-caption-card__display';
+    display.textContent = input.value ? `표시 문구: ${input.value}` : '표시 문구 없음';
+    fields.append(label, input, display);
     card.append(previewImage, fields);
     return card;
   }));
 }
 
-function collectCaptions() {
-  return Object.fromEntries([...captionGrid.children].map(card => [card.dataset.filename, card.querySelector('textarea').value.trim()]));
+function renderCaptions(source) {
+  renderCaptionCards(source, '.project-echo-gallery-section img', captionGrid, savedCaptions, 'cms-caption');
+  renderCaptionCards(source, '.about-gallery img', aboutCaptionGrid, savedAboutCaptions, 'cms-about-caption');
+}
+
+function collectCaptions(grid) {
+  return Object.fromEntries([...grid.children].map(card => [card.dataset.filename, card.querySelector('textarea').value.trim()]));
 }
 
 function setTab(tab) {
-  currentTab = ['tags', 'gallery', 'captions', 'cursors'].includes(tab) ? tab : 'tags';
+  currentTab = ['tags', 'gallery', 'about-captions', 'captions', 'cursors'].includes(tab) ? tab : 'tags';
   for (const button of document.querySelectorAll('[data-cms-tab]')) {
     const active = button.dataset.cmsTab === currentTab;
     button.setAttribute('aria-selected', String(active));
@@ -194,8 +209,8 @@ function setTab(tab) {
   footer.hidden = currentTab === 'cursors';
   preview.href = currentTab === 'tags' ? 'index.html#cv' : currentTab === 'captions' ? 'index.html#project-echo' : 'index.html#about';
   preview.textContent = currentTab === 'tags' ? 'CV 미리보기 ↗' : currentTab === 'captions' ? 'Project ECHO 미리보기 ↗' : 'About 미리보기 ↗';
-  saveButton.textContent = currentTab === 'gallery' ? '순서 저장' : currentTab === 'captions' ? '코멘트 저장' : '태그 저장';
-  status.textContent = loadError || (currentTab === 'gallery' ? '사진을 드래그한 뒤 순서 저장을 누르세요.' : currentTab === 'captions' ? '코멘트를 입력한 뒤 저장하세요. 한국어 번역에는 인터넷 연결이 필요합니다.' : '태그를 선택한 뒤 저장하세요.');
+  saveButton.textContent = currentTab === 'gallery' ? '순서 저장' : ['captions', 'about-captions'].includes(currentTab) ? '코멘트 저장' : '태그 저장';
+  status.textContent = loadError || (currentTab === 'gallery' ? '사진을 드래그한 뒤 순서 저장을 누르세요.' : ['captions', 'about-captions'].includes(currentTab) ? '한국어 코멘트를 입력한 뒤 저장하세요.' : '태그를 선택한 뒤 저장하세요.');
 }
 
 async function loadContent() {
@@ -223,11 +238,15 @@ function collectTags() {
 
 saveButton.addEventListener('click', async () => {
   const gallery = currentTab === 'gallery';
-  const captions = currentTab === 'captions';
-  const next = gallery ? photoOrder() : captions ? collectCaptions() : collectTags();
+  const aboutCaptions = currentTab === 'about-captions';
+  const projectCaptions = currentTab === 'captions';
+  const captions = aboutCaptions || projectCaptions;
+  const grid = aboutCaptions ? aboutCaptionGrid : captionGrid;
+  const next = gallery ? photoOrder() : captions ? collectCaptions(grid) : collectTags();
   status.textContent = '저장 중...';
   try {
-    const response = await fetch(gallery ? '/api/about-order' : captions ? '/api/project-echo-captions' : '/api/tags', {
+    const endpoint = gallery ? '/api/about-order' : aboutCaptions ? '/api/about-captions' : projectCaptions ? '/api/project-echo-captions' : '/api/tags';
+    const response = await fetch(endpoint, {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(next)
     });
     if (!response.ok) {
@@ -240,13 +259,19 @@ saveButton.addEventListener('click', async () => {
       status.textContent = '사진 순서를 저장했습니다. About 미리보기를 새로고침하면 반영됩니다.';
     } else if (captions) {
       const result = await response.json();
-      savedCaptions = structuredClone(result.captions);
-      window.PROJECT_ECHO_CAPTIONS = savedCaptions;
-      for (const card of captionGrid.children) {
-        const english = savedCaptions[card.dataset.filename]?.english;
-        card.querySelector('.cms-caption-card__english').textContent = english ? `표시 문구: ${english}` : '표시 문구 없음';
+      if (aboutCaptions) {
+        savedAboutCaptions = structuredClone(result.captions);
+        window.ABOUT_PHOTO_CAPTIONS = savedAboutCaptions;
+      } else {
+        savedCaptions = structuredClone(result.captions);
+        window.PROJECT_ECHO_CAPTIONS = savedCaptions;
       }
-      status.textContent = '코멘트를 저장했습니다. Project ECHO 미리보기를 새로고침하면 적용됩니다.';
+      const saved = aboutCaptions ? savedAboutCaptions : savedCaptions;
+      for (const card of grid.children) {
+        const korean = saved[card.dataset.filename]?.korean;
+        card.querySelector('.cms-caption-card__display').textContent = korean ? `표시 문구: ${korean}` : '표시 문구 없음';
+      }
+      status.textContent = `코멘트를 저장했습니다. ${aboutCaptions ? 'About' : 'Project ECHO'} 미리보기를 새로고침하면 적용됩니다.`;
     } else {
       savedTags = structuredClone(next);
       window.CV_TAGS = next;
@@ -263,8 +288,10 @@ resetButton.addEventListener('click', () => {
     const byId = new Map([...photoGrid.children].map(item => [Number(item.dataset.id), item]));
     photoGrid.replaceChildren(...savedPhotoOrder.map(id => byId.get(id)));
     refreshPhotoNumbers();
-  } else if (currentTab === 'captions') {
-    for (const card of captionGrid.children) card.querySelector('textarea').value = savedCaptions[card.dataset.filename]?.source || '';
+  } else if (currentTab === 'captions' || currentTab === 'about-captions') {
+    const grid = currentTab === 'about-captions' ? aboutCaptionGrid : captionGrid;
+    const saved = currentTab === 'about-captions' ? savedAboutCaptions : savedCaptions;
+    for (const card of grid.children) card.querySelector('textarea').value = saved[card.dataset.filename]?.korean || '';
   } else {
     for (const row of groupRoot.querySelectorAll('.cms-item')) {
       for (const input of row.querySelectorAll('input')) input.checked = (savedTags[row.dataset.key] || []).includes(input.value);
