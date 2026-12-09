@@ -1041,8 +1041,7 @@ html.has-custom-cursor .custom-cursor.is-visible { display: block; }
   .project-echo-photo-item { display: block; margin-bottom: 8px; break-inside: avoid; -webkit-column-break-inside: avoid; }
 }
 html.project-echo-story-snapping:has(body[data-route="project-echo"]) { scroll-snap-type: y mandatory; }
-.project-echo-page :is(.project-echo-section, .project-echo-details) { scroll-snap-align: start; scroll-snap-stop: always; scroll-margin-top: clamp(78px, 5.5cqw, 105px); }
-.project-echo-page .project-echo-details { scroll-margin-top: var(--echo-details-pin-top); }
+.project-echo-page :is(.project-echo-section, .project-echo-details) { scroll-snap-align: start; scroll-snap-stop: always; scroll-margin-top: var(--echo-details-pin-top); }
 @media (max-width: 560px) {
   .project-echo-page :is(.project-echo-section, .project-echo-details) { scroll-snap-align: start; scroll-margin-top: 72px; }
   .project-echo-page .project-echo-opening, .project-echo-page .project-echo-media[data-visual]:not([data-visual="opening"]) .project-echo-opening { width: 100%; }
