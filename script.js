@@ -7,15 +7,27 @@ const workDetailRoutes = new Set(['embodied-echo', 'on-echo', 'project-echo', 'p
 const routes = new Set(['about', 'works', 'cv', ...workDetailRoutes]);
 const navLinks = [...document.querySelectorAll('[data-nav]')];
 const views = [...document.querySelectorAll('[data-view]')];
-const projectEchoPlayer = document.querySelector(
-  location.protocol === 'file:'
-    ? '.project-echo-opening video'
-    : '.project-echo-opening iframe'
-);
-if (projectEchoPlayer) {
-  projectEchoPlayer.src = projectEchoPlayer.dataset.src;
-  projectEchoPlayer.hidden = false;
+const projectEchoPoster = document.querySelector('.project-echo-opening__poster');
+const projectEchoIframe = document.querySelector('.project-echo-opening iframe');
+const projectEchoLocalVideo = document.querySelector('.project-echo-opening video');
+const projectEchoInlineVideo = document.querySelector('.project-echo-inline--video video');
+function resetProjectEchoVideo() {
+  projectEchoPoster.hidden = false;
+  projectEchoIframe.hidden = true;
+  projectEchoIframe.removeAttribute('src');
+  projectEchoLocalVideo.pause();
+  projectEchoLocalVideo.hidden = true;
+  projectEchoLocalVideo.removeAttribute('src');
+  projectEchoLocalVideo.load();
 }
+projectEchoPoster?.addEventListener('click', () => {
+  const player = location.protocol === 'file:' ? projectEchoLocalVideo : projectEchoIframe;
+  if (!player) return;
+  player.src = player.dataset.src + (player === projectEchoIframe ? '&autoplay=1' : '');
+  player.hidden = false;
+  projectEchoPoster.hidden = true;
+  if (player === projectEchoLocalVideo) player.play().catch(() => {});
+});
 const lieuWebsiteViewport = document.querySelector('.lieu-website-preview__viewport');
 if (lieuWebsiteViewport) {
   const resizeLieuWebsitePreview = () => {
@@ -37,7 +49,7 @@ const cvDownloadFloat = document.querySelector('.cv-download-float');
 const cvDownloadTrigger = cvDownloadFloat.querySelector('.cv-download-float__trigger');
 const cvDownloadOptions = cvDownloadFloat.querySelector('.cv-download-float__options');
 const cvDownloadChoices = [...cvDownloadOptions.querySelectorAll('[data-cv-pdf]')];
-const aboutGallery = document.querySelector('.about-gallery');
+const aboutGallery = document.querySelector('[data-view="about"] .about-gallery');
 const aboutLightbox = document.querySelector('.about-lightbox');
 const aboutLightboxImage = aboutLightbox.querySelector('.about-lightbox__image');
 const aboutLightboxCount = aboutLightbox.querySelector('.about-lightbox__count');
@@ -98,6 +110,152 @@ const embodiedEchoStory = document.querySelector('[data-view="embodied-echo"] .e
 const echoProjectDetails = document.querySelector('[data-view="embodied-echo"] .echo-project-details');
 const echoFadeBlocks = [...document.querySelectorAll('[data-view="embodied-echo"] .echo-media, [data-view="embodied-echo"] .echo-summary, [data-view="embodied-echo"] .echo-related, [data-view="embodied-echo"] .echo-story__section')];
 const echoStickyTitle = document.querySelector('.echo-title');
+const projectEchoPage = document.querySelector('[data-view="project-echo"]');
+const projectEchoMedia = projectEchoPage.querySelector('.project-echo-media');
+const projectEchoMediaCaption = projectEchoMedia.querySelector('.echo-media__caption');
+const projectEchoDetails = projectEchoPage.querySelector('.project-echo-details');
+const projectEchoGallerySection = projectEchoPage.querySelector('.project-echo-gallery-section');
+const projectEchoGalleryMobileHost = projectEchoPage.querySelector('[data-echo-gallery-mobile]');
+function placeProjectEchoGallery() {
+  const host = innerWidth <= 900 ? projectEchoGalleryMobileHost : projectEchoPage;
+  if (projectEchoGallerySection.parentElement !== host) host.append(projectEchoGallerySection);
+  if (innerWidth <= 900) {
+    projectEchoGallerySection.style.top = '';
+    projectEchoGallerySection.style.left = '';
+    projectEchoGallerySection.style.width = '';
+    projectEchoPage.querySelector('.echo-content').style.minHeight = '';
+    projectEchoPage.style.paddingBottom = '';
+  } else if (!projectEchoPage.hidden) {
+    alignProjectEchoGallery();
+  }
+}
+function alignProjectEchoGallery() {
+  if (innerWidth <= 900 || projectEchoPage.hidden) return;
+  const pageRect = projectEchoPage.getBoundingClientRect();
+  const detailsRect = projectEchoDetails.getBoundingClientRect();
+  const mediaRect = projectEchoMedia.getBoundingClientRect();
+  const galleryTop = detailsRect.top - pageRect.top;
+  projectEchoGallerySection.style.top = `${galleryTop}px`;
+  projectEchoGallerySection.style.left = `${mediaRect.left - pageRect.left}px`;
+  projectEchoGallerySection.style.width = `${mediaRect.width}px`;
+  const content = projectEchoPage.querySelector('.echo-content');
+  const contentTop = content.getBoundingClientRect().top - pageRect.top;
+  content.style.minHeight = `${Math.max(0, galleryTop + projectEchoGallerySection.offsetHeight - contentTop + 40)}px`;
+  projectEchoPage.style.paddingBottom = '';
+}
+const projectEchoSystemDesktop = projectEchoMedia.querySelector('[data-echo-system]');
+const projectEchoSystemMobile = projectEchoSystemDesktop.cloneNode(true);
+projectEchoSystemMobile.classList.remove('project-echo-media__still');
+projectEchoSystemMobile.classList.add('project-echo-system--mobile');
+projectEchoSystemMobile.removeAttribute('data-visual-image');
+projectEchoPage.querySelector('[data-echo-system-mobile]').append(projectEchoSystemMobile);
+const projectEchoImages = [...projectEchoMedia.querySelectorAll('[data-visual-image]')];
+const projectEchoSequenceVideos = [...projectEchoMedia.querySelectorAll('[data-visual-image="character"] video')];
+const projectEchoInlineSequenceVideos = [...projectEchoPage.querySelectorAll('.project-echo-inline--portrait-video video')];
+const activeProjectEchoSequences = new WeakSet();
+[projectEchoSequenceVideos, projectEchoInlineSequenceVideos].forEach(videos => {
+  const [entryVideo, worldVideo] = videos;
+  entryVideo.addEventListener('ended', () => {
+    if (!activeProjectEchoSequences.has(entryVideo)) return;
+    worldVideo.currentTime = 0;
+    worldVideo.play().catch(() => {});
+  });
+});
+let projectEchoInlineSequenceInView = false;
+function pauseProjectEchoSequence(videos) {
+  activeProjectEchoSequences.delete(videos[0]);
+  videos.forEach(video => video.pause());
+}
+function startProjectEchoSequence(videos) {
+  const [entryVideo] = videos;
+  activeProjectEchoSequences.add(entryVideo);
+  videos.forEach(video => {
+    video.pause();
+    video.currentTime = 0;
+  });
+  entryVideo.play().catch(() => {});
+}
+function syncProjectEchoSystemFlow() {
+  const activeRoute = document.body.dataset.route === 'project-echo';
+  const mobile = innerWidth <= 900;
+  const rect = projectEchoSystemMobile.getBoundingClientRect();
+  projectEchoSystemDesktop.classList.toggle('is-running', activeRoute && !mobile && projectEchoMedia.dataset.visual === 'system');
+  projectEchoSystemMobile.classList.toggle('is-running', activeRoute && mobile && rect.top < innerHeight * .9 && rect.bottom > innerHeight * .1);
+}
+const projectEchoStorySections = [...projectEchoPage.querySelectorAll('.echo-story__section')];
+const projectEchoWorldSection = projectEchoPage.querySelector('[data-echo-visual="worlds"]');
+const projectEchoWorldVideos = [...projectEchoMedia.querySelectorAll('.project-echo-media__world-video')];
+const projectEchoMobileWorldVideos = [...projectEchoWorldSection.querySelectorAll('[data-world-video]')];
+const projectEchoWorldCarousel = projectEchoPage.querySelector('.project-echo-route__worlds');
+const projectEchoWorldSlides = [...projectEchoWorldCarousel.querySelectorAll('[data-world-visual]')];
+const projectEchoWorldPrev = projectEchoPage.querySelector('[data-world-prev]');
+const projectEchoWorldNext = projectEchoPage.querySelector('[data-world-next]');
+const projectEchoMediaWorldPrev = projectEchoMedia.querySelector('[data-media-world-prev]');
+const projectEchoMediaWorldNext = projectEchoMedia.querySelector('[data-media-world-next]');
+let projectEchoWorldIndex = 0;
+let projectEchoMobileWorldInView = false;
+let projectEchoMobileWorldVisual = 'nevada';
+function pauseProjectEchoWorldVideos(videos) {
+  videos.forEach(video => video.pause());
+}
+function syncProjectEchoMobileWorldVideo() {
+  const rect = projectEchoWorldSection.getBoundingClientRect();
+  const inView = document.body.dataset.route === 'project-echo' && innerWidth <= 900 &&
+    rect.top < innerHeight * .85 && rect.bottom > innerHeight * .15;
+  if (!inView) {
+    if (projectEchoMobileWorldInView) pauseProjectEchoWorldVideos(projectEchoMobileWorldVideos);
+    projectEchoMobileWorldInView = false;
+    return;
+  }
+  const visual = projectEchoWorldSlides[projectEchoWorldIndex].dataset.worldVisual;
+  if (projectEchoMobileWorldInView && projectEchoMobileWorldVisual === visual) return;
+  projectEchoMobileWorldVideos.forEach(video => {
+    const active = video.dataset.worldVideo === visual;
+    video.classList.toggle('is-active', active);
+    if (!active) video.pause();
+  });
+  const activeVideo = projectEchoMobileWorldVideos.find(video => video.dataset.worldVideo === visual);
+  activeVideo.currentTime = 0;
+  activeVideo.play().catch(() => {});
+  projectEchoMobileWorldVisual = visual;
+  projectEchoMobileWorldInView = true;
+}
+function showProjectEchoWorld(index, scrollToSlide = true) {
+  projectEchoWorldIndex = Math.max(0, Math.min(projectEchoWorldSlides.length - 1, index));
+  projectEchoWorldSlides.forEach((slide, i) => {
+    if (i === projectEchoWorldIndex) slide.setAttribute('aria-current', 'true');
+    else slide.removeAttribute('aria-current');
+  });
+  projectEchoWorldPrev.disabled = projectEchoWorldIndex === 0;
+  projectEchoWorldNext.disabled = projectEchoWorldIndex === projectEchoWorldSlides.length - 1;
+  projectEchoMediaWorldPrev.disabled = projectEchoWorldPrev.disabled;
+  projectEchoMediaWorldNext.disabled = projectEchoWorldNext.disabled;
+  if (scrollToSlide) projectEchoWorldCarousel.scrollTo({
+    left: projectEchoWorldSlides[projectEchoWorldIndex].offsetLeft,
+    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+  });
+  updateProjectEchoMedia();
+}
+projectEchoWorldPrev.addEventListener('click', () => showProjectEchoWorld(projectEchoWorldIndex - 1));
+projectEchoWorldNext.addEventListener('click', () => showProjectEchoWorld(projectEchoWorldIndex + 1));
+projectEchoMediaWorldPrev.addEventListener('click', () => showProjectEchoWorld(projectEchoWorldIndex - 1));
+projectEchoMediaWorldNext.addEventListener('click', () => showProjectEchoWorld(projectEchoWorldIndex + 1));
+projectEchoWorldSlides.forEach((slide, i) => slide.addEventListener('click', () => showProjectEchoWorld(i)));
+let projectEchoWorldScrollTimer;
+projectEchoWorldCarousel.addEventListener('scroll', () => {
+  clearTimeout(projectEchoWorldScrollTimer);
+  projectEchoWorldScrollTimer = setTimeout(() => {
+    const closest = projectEchoWorldSlides.reduce((best, slide, index) =>
+      Math.abs(slide.offsetLeft - projectEchoWorldCarousel.scrollLeft) <
+      Math.abs(projectEchoWorldSlides[best].offsetLeft - projectEchoWorldCarousel.scrollLeft) ? index : best, 0);
+    showProjectEchoWorld(closest, false);
+  }, 100);
+}, { passive: true });
+const projectEchoStory = projectEchoPage.querySelector('.echo-story');
+const projectEchoStickyTitle = projectEchoPage.querySelector('.echo-title');
+const projectEchoProgress = projectEchoPage.querySelector('.echo-progress');
+const projectEchoProgressFill = projectEchoProgress.querySelector('.echo-progress__fill');
+const lieuCaseViews = new Map(['physical-ai-lieu', 'lieu-tools'].map(route => [route, document.querySelector(`[data-view="${route}"]`)]));
 const cvFilterButtons = [...document.querySelectorAll('[data-cv-filter]')];
 const cvFilterGroups = [...document.querySelectorAll('.cv-projects, .cv-research')];
 const allCvTags = cvFilterButtons.map(button => button.dataset.cvFilter);
@@ -137,6 +295,8 @@ let cvDownloadLastTime = 0;
 let cvDownloadPopTimer = 0;
 let cvDownloadExpanded = false;
 let galleryPhotoButtons = [];
+let projectEchoPhotoButtons = [];
+let activeGalleryButtons = [];
 let activePhoto = 0;
 let photoReturnFocus = null;
 const curiosityLabel = { element: curiosityTrigger, x: 0, y: 0, vx: 34, vy: -23, width: 0, height: 0 };
@@ -151,7 +311,7 @@ function drawGridGuides() {
     'on-echo': '.identity, .site-nav, .on-echo-view h1, .on-echo-view .echo-summary, .on-echo-media, .on-echo-view .echo-related'
   };
   const positions = new Set();
-  const detailSelector = '.identity, .site-nav, .project-case-view h1, .project-case-view .echo-summary, .project-case-view .echo-media, .project-case-view .echo-related';
+  const detailSelector = '.identity, .site-nav, .project-case-view h1, .project-case-view .echo-summary, .project-case-view .lieu-process-line, .project-case-view .echo-media, .project-case-view .echo-related';
   for (const element of document.querySelectorAll(selectors[document.body.dataset.route] || (workDetailRoutes.has(document.body.dataset.route) ? detailSelector : selectors.works))) {
     if (element.closest('[hidden], .project-details:not(.is-open)')) continue;
     const bounds = element.getBoundingClientRect();
@@ -486,7 +646,7 @@ function animateRoute(view) {
   } else if (view.dataset.view === 'embodied-echo') {
     addLane(view.querySelectorAll('.echo-content h1, .echo-summary, .echo-media, .echo-related'), 0, 80);
   } else if (view.dataset.view === 'on-echo' || view.classList.contains('project-case-view')) {
-    addLane(view.querySelectorAll('.echo-content h1, .echo-summary, .echo-media, .echo-related'), 0, 80);
+    addLane(view.querySelectorAll('.echo-content h1, .echo-summary, .lieu-process-line, .echo-media, .echo-related'), 0, 80);
   } else {
     addLane(view.querySelectorAll('.about-mark, .about-title, .about-bio__intro p'), 0, 75);
   }
@@ -577,6 +737,115 @@ function updateEchoImage() {
     echoMedia.classList.remove('is-switching');
     syncEchoVideo();
   }, 210);
+}
+
+function updateProjectEchoMedia() {
+  if (document.body.dataset.route !== 'project-echo') {
+    syncProjectEchoSystemFlow();
+    pauseProjectEchoSequence(projectEchoSequenceVideos);
+    pauseProjectEchoSequence(projectEchoInlineSequenceVideos);
+    pauseProjectEchoWorldVideos(projectEchoWorldVideos);
+    pauseProjectEchoWorldVideos(projectEchoMobileWorldVideos);
+    projectEchoMobileWorldInView = false;
+    projectEchoInlineSequenceInView = false;
+    return;
+  }
+  const focusLine = projectEchoStickyTitle.getBoundingClientRect().bottom + 120;
+  const detailsSnapTop = parseFloat(getComputedStyle(projectEchoDetails).scrollMarginTop) || 0;
+  const detailsSnapped = projectEchoDetails.getBoundingClientRect().top <= detailsSnapTop + 12;
+  document.documentElement.classList.toggle('project-echo-story-snapping',
+    scrollY > 0 && projectEchoStorySections[0].getBoundingClientRect().top <= focusLine && !detailsSnapped);
+  let visual = 'opening';
+  if (innerWidth > 900) {
+    for (const marker of projectEchoStorySections) {
+      if (marker.getBoundingClientRect().top <= focusLine) visual = marker.dataset.echoVisual;
+    }
+    if (visual === 'worlds') visual = projectEchoWorldSlides[projectEchoWorldIndex].dataset.worldVisual;
+    if (detailsSnapped) visual = 'gallery';
+  }
+  if (visual === 'gallery' && projectEchoMedia.dataset.visual !== 'gallery') alignProjectEchoGallery();
+  if (projectEchoMedia.dataset.visual !== visual) {
+    if (projectEchoMedia.dataset.visual === 'exhibition') resetProjectEchoVideo();
+    if (projectEchoMedia.dataset.visual === 'character') pauseProjectEchoSequence(projectEchoSequenceVideos);
+    pauseProjectEchoWorldVideos(projectEchoWorldVideos);
+    projectEchoMedia.dataset.visual = visual;
+    projectEchoImages.forEach(image => image.classList.toggle('is-active', image.dataset.visualImage === visual));
+    if (visual === 'character') startProjectEchoSequence(projectEchoSequenceVideos);
+    const worldVideo = projectEchoWorldVideos.find(video => video.dataset.visualImage === visual);
+    if (worldVideo && innerWidth > 900) {
+      worldVideo.currentTime = 0;
+      worldVideo.play().catch(() => {});
+    }
+    const captions = {
+      opening: 'PROJECT ECHO',
+      witnessing: 'ICLOUD ACCESS ERROR',
+      infrastructure: 'CLOUD INFRASTRUCTURE',
+      nevada: 'NEVADA, USA',
+      hamina: 'HAMINA, FINLAND',
+      pacific: 'PACIFIC OCEAN',
+      kobe: 'KOBE, JAPAN',
+      character: '',
+      'cape-town': 'CAPE TOWN, SOUTH AFRICA',
+      physical: 'PHYSICAL ECHO / EXHIBITION',
+      system: 'SYSTEM FLOW',
+      exhibition: 'EXHIBITION VIDEO',
+      gallery: ''
+    };
+    projectEchoMediaCaption.textContent = captions[visual] || '';
+  }
+  syncProjectEchoSystemFlow();
+  const inlineRect = projectEchoInlineSequenceVideos[0].getBoundingClientRect();
+  const inlineInView = innerWidth <= 900 && inlineRect.top < innerHeight * .85 && inlineRect.bottom > innerHeight * .15;
+  if (inlineInView !== projectEchoInlineSequenceInView) {
+    projectEchoInlineSequenceInView = inlineInView;
+    if (inlineInView) startProjectEchoSequence(projectEchoInlineSequenceVideos);
+    else pauseProjectEchoSequence(projectEchoInlineSequenceVideos);
+  }
+  syncProjectEchoMobileWorldVideo();
+  const maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  const progress = Math.max(0, Math.min(1, scrollY / maxScroll));
+  projectEchoProgressFill.style.transform = `scaleX(${progress})`;
+  projectEchoProgress.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
+}
+
+function updateLieuCaseMedia() {
+  const view = lieuCaseViews.get(document.body.dataset.route);
+  if (!view) return;
+  const title = view.querySelector('.echo-title');
+  const media = view.querySelector('.lieu-case-media');
+  const focusLine = title.getBoundingClientRect().bottom + 120;
+  let visual = 'opening';
+  for (const section of view.querySelectorAll('[data-lieu-visual]')) {
+    if (section.getBoundingClientRect().top <= focusLine) visual = section.dataset.lieuVisual;
+  }
+  if (media.dataset.lieuCurrent !== visual) {
+    media.dataset.lieuCurrent = visual;
+    media.querySelectorAll('[data-lieu-panel]').forEach(panel => {
+      const active = panel.dataset.lieuPanel === visual;
+      panel.classList.toggle('is-active', active);
+      const video = panel.querySelector('video');
+      if (video) {
+        if (active && window.matchMedia('(min-width: 561px)').matches) video.play().catch(() => {});
+        else video.pause();
+      }
+    });
+    const captions = {
+      opening: document.body.dataset.route === 'lieu-tools' ? 'LIEU / EXPRESSION STUDY' : 'LIEU / ROBOTAXI PHYSICAL AI COMPANION',
+      gap: 'DRIVING AND NON-DRIVING ROLES',
+      form: 'LIEU / CEILING-MOUNTED SPATIAL CONCEPT',
+      behavior: 'LIEU / CORE BEHAVIOR LOOP',
+      scenarios: 'LIEU / THREE SERVICE SCENARIOS',
+      prototype: 'LIEU / EXPRESSION AND PHYSICAL PRESENCE',
+      eyes: 'ROBOT EYE MOTION EDITOR / EXPORTED ANIMATION',
+      controller: 'LIEU SEQUENCE EDITOR / SCREEN RECORDING'
+    };
+    media.querySelector('[data-lieu-caption]').textContent = captions[visual] || '';
+  }
+  const maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  const progress = Math.max(0, Math.min(1, scrollY / maxScroll));
+  const bar = view.querySelector('.echo-progress');
+  bar.querySelector('.echo-progress__fill').style.transform = `scaleX(${progress})`;
+  bar.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
 }
 
 function updateEchoBlockOpacity() {
@@ -768,11 +1037,11 @@ function applyAboutPhotoOrder() {
 }
 
 function showAboutPhoto(index) {
-  activePhoto = (index + galleryPhotoButtons.length) % galleryPhotoButtons.length;
-  const image = galleryPhotoButtons[activePhoto].querySelector('img');
+  activePhoto = (index + activeGalleryButtons.length) % activeGalleryButtons.length;
+  const image = activeGalleryButtons[activePhoto].querySelector('img');
   aboutLightboxImage.src = image.getAttribute('src');
   aboutLightboxImage.alt = image.alt;
-  aboutLightboxCount.textContent = `${String(activePhoto + 1).padStart(2, '0')} / ${String(galleryPhotoButtons.length).padStart(2, '0')}`;
+  aboutLightboxCount.textContent = `${String(activePhoto + 1).padStart(2, '0')} / ${String(activeGalleryButtons.length).padStart(2, '0')}`;
 }
 
 function closeAboutPhoto(restoreFocus = true) {
@@ -795,6 +1064,33 @@ function setupAboutGallery() {
     image.replaceWith(button);
     button.append(image);
     button.addEventListener('click', () => {
+      activeGalleryButtons = galleryPhotoButtons;
+      photoReturnFocus = button;
+      showAboutPhoto(index);
+      aboutLightbox.hidden = false;
+      document.body.classList.add('is-lightbox-open');
+      (innerWidth <= 560 ? aboutLightbox : aboutLightboxClose).focus();
+    });
+    return button;
+  });
+}
+
+function setupProjectEchoGallery() {
+  const images = [...projectEchoGallerySection.querySelectorAll('img')];
+  images[0].addEventListener('load', alignProjectEchoGallery, { once: true });
+  projectEchoPhotoButtons = images.map((image, index) => {
+    image.draggable = false;
+    if (image.parentElement.classList.contains('project-echo-photo-item')) {
+      image.parentElement.style.setProperty('--photo-ratio', String(Number(image.getAttribute('width')) / Number(image.getAttribute('height'))));
+    }
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'about-gallery__open';
+    button.setAttribute('aria-label', `Open Project ECHO image ${index + 1} of ${images.length}`);
+    image.replaceWith(button);
+    button.append(image);
+    button.addEventListener('click', () => {
+      activeGalleryButtons = projectEchoPhotoButtons;
       photoReturnFocus = button;
       showAboutPhoto(index);
       aboutLightbox.hidden = false;
@@ -831,8 +1127,12 @@ function showRoute() {
     cancelEchoReturn();
     projectHoverAnchor = null;
   }
-  if (selected !== 'about') closeAboutPhoto(false);
+  if (routeChanged) closeAboutPhoto(false);
   const previousRoute = document.body.dataset.route;
+  if (previousRoute === 'project-echo' && selected !== 'project-echo') {
+    resetProjectEchoVideo();
+    projectEchoInlineVideo?.pause();
+  }
   const resetScroll = previousRoute && previousRoute !== selected;
   if (resetScroll && previousRoute !== 'cv') window.scrollTo(0, 0);
   document.body.dataset.route = selected;
@@ -874,6 +1174,8 @@ function showRoute() {
   }
   if (routeChanged) prepareCvScrollReveal();
   updateEchoBlockOpacity();
+  updateProjectEchoMedia();
+  updateLieuCaseMedia();
   queueGridGuides(1850);
 }
 
@@ -1088,6 +1390,7 @@ window.addEventListener('hashchange', showRoute);
 window.addEventListener('hashchange', () => cvScrollPanels.forEach(updateCvBlockOpacity));
 window.addEventListener('resize', () => {
   cancelEchoSnap();
+  placeProjectEchoGallery();
   if (innerWidth <= 560) cancelEchoReturn();
   if (document.body.dataset.route === 'works') worksEmblem.classList.toggle('is-wiped', innerWidth <= 560 && projectExpanded);
   alignDetails();
@@ -1125,6 +1428,8 @@ window.addEventListener('resize', () => {
   }
   queueGridGuides();
   queueEchoBlockOpacity();
+  updateProjectEchoMedia();
+  updateLieuCaseMedia();
 });
 document.fonts?.ready.then(() => {
   alignDetails();
@@ -1137,6 +1442,8 @@ document.addEventListener('scroll', () => {
   echoLastScrollY = scrollY;
   updateAboutBio();
   queueEchoBlockOpacity();
+  updateProjectEchoMedia();
+  updateLieuCaseMedia();
   scheduleEchoReturn();
   scheduleEchoSnap();
   queueGridGuides();
@@ -1325,6 +1632,8 @@ if ('IntersectionObserver' in window) {
 
 applyAboutPhotoOrder();
 setupAboutGallery();
+placeProjectEchoGallery();
+setupProjectEchoGallery();
 revealAboutGallery();
 showRoute();
 showProject(0, false);

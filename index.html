@@ -22,12 +22,12 @@
     <meta name="twitter:image" content="https://www.chaebinlee.com/assets/social-preview-v2.png" />
     <title>Works — Chaebin Lee</title>
     <link rel="icon" type="image/png" sizes="80x80" href="assets/favicon.png" />
-    <link rel="stylesheet" href="styles.css?v=20261207-project-echo-diagrams" />
+    <link rel="stylesheet" href="styles.css?v=20261209-echo-gallery-sticky" />
     <script src="cv-tags.js" defer></script>
     <script src="cv-ko.js" defer></script>
     <script src="cv-pdf.js" defer></script>
     <script src="about-order.js" defer></script>
-    <script src="script.js?v=20261207-project-echo-local-video" defer></script>
+    <script src="script.js?v=20261209-echo-gallery-sticky" defer></script>
   </head>
   <body>
     <main class="screen">
@@ -186,7 +186,7 @@
           </nav>
           <div class="echo-story">
             <section class="echo-story__section">
-              <h2><span class="echo-story__number">1/8</span> <span>The Physicality of the Cloud</span></h2>
+              <h2><span>The Physicality of the Cloud</span></h2>
               <p>Despite its seemingly immaterial nature, the cloud is entirely dependent on physical infrastructure, including data centers, communication networks, and energy systems.</p>
               <p>This contradiction became a central theme of Project ECHO. I wanted to create a tangible symbol that would challenge the familiar perception of the cloud as something weightless, invisible, and detached from physical reality.</p>
               <figure class="echo-story__inline-figure">
@@ -198,7 +198,7 @@
               </figure>
             </section>
             <section class="echo-story__section">
-              <h2><span class="echo-story__number">2/8</span> <span>From Screen to Physical Space</span></h2>
+              <h2><span>From Screen to Physical Space</span></h2>
               <p>Within Project ECHO, a flying entity named ECHO appears as a representation of cloud infrastructure.</p>
               <p>To extend the exhibition experience beyond the screen, I decided to bring this digital entity into physical space.</p>
               <p>Its cloud-like silhouette references the familiar visual metaphor of cloud computing, while its metallic finish evokes the industrial and mechanical nature of the infrastructure behind it. The contrast between organic form and industrial materiality reflects the contradiction at the heart of the project.</p>
@@ -208,7 +208,7 @@
               </figure>
             </section>
             <section class="echo-story__section">
-              <h2><span class="echo-story__number">3/8</span> <span>Designing Organic Movement</span></h2>
+              <h2><span>Designing Organic Movement</span></h2>
               <figure class="echo-story__inline-figure">
                 <video class="echo-story__inline-video" muted loop playsinline preload="metadata" poster="assets/echo/four-bar-to-robot-leg-poster.jpg" aria-label="Animation showing a four-bar linkage becoming a robot leg">
                   <source src="assets/echo/four-bar-to-robot-leg.mp4" type="video/mp4" />
@@ -220,7 +220,7 @@
               <p>Movement became an additional design material, allowing the object to express an organic quality through an entirely mechanical structure.</p>
             </section>
             <section class="echo-story__section">
-              <h2><span class="echo-story__number">4/8</span> <span>The Limitations of AI-Assisted Engineering</span></h2>
+              <h2><span>The Limitations of AI-Assisted Engineering</span></h2>
               <figure class="echo-story__inline-figure">
                 <img class="echo-story__inline-image" src="assets/echo/ai-generated-servo-holder-limitations.png" width="1294" height="502" alt="Fusion 360 view of fragmented generated STEP parts beside a 3D-printed servo holder prototype" />
                 <figcaption>AI-GENERATED STEP MODEL AND PRINTED SERVO HOLDER</figcaption>
@@ -253,7 +253,7 @@
               </figure>
             </section>
             <section class="echo-story__section">
-              <h2><span class="echo-story__number">5/8</span> <span>Building a Tool to Design Movement</span></h2>
+              <h2><span>Building a Tool to Design Movement</span></h2>
               <figure class="echo-story__inline-figure echo-story__tool-figure">
                 <div class="echo-story__tool-pair">
                   <div class="echo-tool-window" data-stage="2">
@@ -286,7 +286,7 @@
               <p>By developing a tool tailored to the project, I was able to approach mechanical design through interactive exploration rather than relying solely on static drawings.</p>
             </section>
             <section class="echo-story__section">
-              <h2><span class="echo-story__number">6/8</span> <span>Translating Simulation into Structure</span></h2>
+              <h2><span>Translating Simulation into Structure</span></h2>
               <figure class="echo-story__inline-figure echo-story__fusion-figure" aria-label="Fusion 360 joint motion and assembly studies">
                 <div class="echo-story__fusion-pair">
                   <div class="echo-story__fusion-clip">
@@ -307,7 +307,7 @@
               <p>This stage involved translating simulated movement into a manufacturable structure while considering component dimensions, assembly, and motor placement.</p>
             </section>
             <section class="echo-story__section">
-              <h2><span class="echo-story__number">7/8</span> <span>Fabrication &amp; Physical Prototyping</span></h2>
+              <h2><span>Fabrication &amp; Physical Prototyping</span></h2>
               <figure class="echo-story__inline-figure echo-story__fabrication-figure">
                 <div class="echo-story__fabrication-grid" aria-label="Fabrication process collage">
                   <img src="assets/echo/fab-metallic-finish.jpg" alt="Silver finished ECHO cloud shell" loading="lazy" />
@@ -325,7 +325,7 @@
               <p>The metallic finish completed the object's visual identity, bringing together its organic silhouette and mechanical construction.</p>
             </section>
             <section class="echo-story__section">
-              <h2><span class="echo-story__number">8/8</span> <span>Embodying the Intangible</span></h2>
+              <h2><span>Embodying the Intangible</span></h2>
               <figure class="echo-story__inline-figure echo-story__final-figure">
                 <img class="echo-story__inline-image" src="assets/echo/echo-exhibition.jpg" width="540" height="360" alt="Chaebin holding the completed ECHO robotic object at the exhibition" loading="lazy" />
                 <figcaption>THE EMBODIED ECHO / EXHIBITION</figcaption>
@@ -378,113 +378,181 @@
       </section>
 
       <section class="echo-view project-case-view project-echo-page" data-view="project-echo" hidden aria-labelledby="project-echo-title">
-        <div class="echo-media project-case-media">
+        <div class="echo-media project-case-media project-echo-media" data-visual="opening">
           <figure class="echo-media__rectangle project-case-media__rectangle project-echo-opening">
-            <iframe class="project-echo-opening__video" data-src="https://www.youtube-nocookie.com/embed/wrmAnoNnmqk?rel=0" title="Project ECHO exhibition documentation" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen hidden></iframe>
+            <img class="project-echo-media__hero" src="assets/echo/project-echo-exhibition-hero.png" width="1418" height="1890" alt="Project ECHO installation with the suspended ECHO object, vertical display, and visitor interaction stand" />
+            <img class="project-echo-media__hero project-echo-media__hero--visitors" src="assets/echo/project-echo-exhibition-visitors.jpg" width="3000" height="2000" alt="Visitors gathered around the Project ECHO screen and suspended physical ECHO at the exhibition" />
+            <button class="project-echo-opening__poster" type="button" aria-label="Play Project ECHO exhibition video">
+              <img src="assets/echo/project-echo-youtube-thumbnail.jpg" width="1280" height="720" alt="Project ECHO exhibition video thumbnail" />
+              <span class="project-echo-opening__play" aria-hidden="true">▶</span>
+            </button>
+            <iframe class="project-echo-opening__video" data-src="https://www.youtube.com/embed/wrmAnoNnmqk?rel=0" title="Project ECHO exhibition documentation" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen hidden></iframe>
             <video class="project-echo-opening__video" data-src="assets/echo/project-echo-exhibition.mp4" poster="assets/echo/project-echo-exhibition-poster.jpg" controls playsinline preload="metadata" hidden aria-label="Project ECHO exhibition documentation"></video>
+            <img class="project-echo-media__still project-echo-media__witnessing" data-visual-image="witnessing" src="assets/echo/icloud-access-unavailable.svg" width="1200" height="750" alt="Illustration of an iCloud access error saying photos and files are temporarily unavailable" />
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="assets/echo/cloud-infrastructure-poster.jpg" />
+              <img class="project-echo-media__still project-echo-media__infrastructure" data-visual-image="infrastructure" src="assets/echo/cloud-infrastructure.gif" width="1044" height="434" alt="Black-and-white sequence of a Nevada data center area, a Hamina data center, a Johannesburg data center, and submarine cables on the Orkney shore" />
+            </picture>
+            <video class="project-echo-media__still project-echo-media__world-video" data-visual-image="nevada" src="assets/echo/project-echo-worlds/nevada-highlight.mp4" poster="assets/echo/project-echo-worlds/nevada-highlight-poster.jpg" width="450" height="800" muted playsinline controls preload="none" aria-label="Project ECHO Nevada world highlight"></video>
+            <video class="project-echo-media__still project-echo-media__world-video" data-visual-image="pacific" src="assets/echo/project-echo-worlds/pacific-highlight.mp4" poster="assets/echo/project-echo-worlds/pacific-highlight-poster.jpg" width="450" height="800" muted playsinline controls preload="none" aria-label="Project ECHO Pacific world highlight"></video>
+            <video class="project-echo-media__still project-echo-media__world-video" data-visual-image="hamina" src="assets/echo/project-echo-worlds/hamina-highlight.mp4" poster="assets/echo/project-echo-worlds/hamina-highlight-poster.jpg" width="450" height="800" muted playsinline controls preload="none" aria-label="Project ECHO Hamina world highlight"></video>
+            <video class="project-echo-media__still project-echo-media__world-video" data-visual-image="kobe" src="assets/echo/project-echo-worlds/kobe-highlight.mp4" poster="assets/echo/project-echo-worlds/kobe-highlight-poster.jpg" width="450" height="800" muted playsinline controls preload="none" aria-label="Project ECHO Kobe world highlight"></video>
+            <div class="project-echo-media__still project-echo-media__sequence-pair" data-visual-image="character">
+              <div class="project-echo-sequence-clip"><video src="assets/echo/project-echo-post-capture-entry.mp4" poster="assets/echo/project-echo-post-capture-entry-poster.jpg" width="720" height="1280" muted playsinline controls preload="metadata" aria-label="Project ECHO portrait entry after webcam capture"></video><span>PORTRAIT / WORLD ENTRY</span></div>
+              <div class="project-echo-sequence-clip"><video src="assets/echo/project-echo-nevada-interactions-web.mp4" poster="assets/echo/project-echo-nevada-interactions-poster.jpg" width="540" height="960" muted playsinline controls preload="metadata" aria-label="Project ECHO Nevada character interactions"></video><span>NEVADA / FIRST WORLD</span></div>
+            </div>
+            <video class="project-echo-media__still project-echo-media__world-video" data-visual-image="cape-town" src="assets/echo/project-echo-worlds/cape-town-highlight.mp4" poster="assets/echo/project-echo-worlds/cape-town-highlight-poster.jpg" width="450" height="800" muted playsinline controls preload="none" aria-label="Project ECHO South Africa world highlight"></video>
+            <nav class="project-echo-media__world-controls" aria-label="Five worlds video navigation">
+              <button type="button" data-media-world-prev aria-label="Previous world video" disabled>←</button>
+              <button type="button" data-media-world-next aria-label="Next world video">→</button>
+            </nav>
+            <img class="project-echo-media__still project-echo-media__physical" data-visual-image="physical" src="assets/echo/project-echo-physical-echo.jpg" width="2048" height="1365" alt="Metallic ECHO object beside the vertical Project ECHO display as visitors watch" />
+            <figure class="project-echo-media__still project-echo-system" data-visual-image="system" data-echo-system aria-label="Project ECHO technical workflow from visitor portrait to the live exhibition screen">
+              <div class="project-echo-system__source"><span>INPUT</span><strong>Confirmed visitor portrait</strong><small>Webcam capture → portrait confirmation</small></div>
+              <div class="project-echo-system__split" aria-hidden="true"></div>
+              <div class="project-echo-system__inputs">
+                <div><span>FACE ANALYSIS</span><strong>MediaPipe facial landmarks</strong><small>Feature coordinates · facial proportions</small></div>
+                <div><span>PREPARED ASSETS</span><strong>UV-mapped face meshes</strong><small>Base skin textures · animated GLB cast</small></div>
+              </div>
+              <div class="project-echo-system__join" aria-hidden="true"></div>
+              <div class="project-echo-system__mapping"><span>IMAGE-TO-CHARACTER MAPPING</span><strong>Landmark alignment → piecewise UV warp</strong><small>Texture compositing · optional mesh adjustment</small></div>
+              <div class="project-echo-system__pivot">RUNTIME EXPERIENCE</div>
+              <div class="project-echo-system__controller"><span>EXPERIENCE CONTROLLER</span><strong>Scene state, camera &amp; transitions</strong><small>One portrait maps onto the prepared cast across worlds</small></div>
+              <div class="project-echo-system__split project-echo-system__split--three" aria-hidden="true"></div>
+              <div class="project-echo-system__outputs">
+                <div><span>WORLD</span><strong>Five 3D scenes</strong><small>GLB assets · textures</small></div>
+                <div><span>INTERACTION</span><strong>Camera &amp; character focus</strong><small>Pointer · scene objects</small></div>
+                <div><span>NARRATIVE</span><strong>Audio &amp; captions</strong><small>Scene-specific cues</small></div>
+              </div>
+              <div class="project-echo-system__join project-echo-system__join--three" aria-hidden="true"></div>
+              <div class="project-echo-system__screen"><span>LIVE OUTPUT</span><strong>Three.js rendering / WebGL → vertical display</strong></div>
+              <figcaption>The visitor's image moves through authored worlds; it is not a 3D scan.</figcaption>
+            </figure>
             <figcaption class="echo-media__caption">PROJECT ECHO</figcaption>
+            <p class="project-echo-media__sources">SOURCES: <a href="https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer" target="_blank" rel="noopener noreferrer">USGS</a> · <a href="https://commons.wikimedia.org/wiki/File:Googlen_palvelinkeskus_Hamina_1.jpg" target="_blank" rel="noopener noreferrer">IA</a> · <a href="https://commons.wikimedia.org/wiki/File:Isando_data_centre.jpg" target="_blank" rel="noopener noreferrer">OSSEWA</a> · <a href="https://commons.wikimedia.org/wiki/File:Submarine_Telephone_Cables_PICT8182_1.JPG" target="_blank" rel="noopener noreferrer">JMB</a> / <a href="image-credits.html#cloud-infrastructure" target="_blank" rel="noopener noreferrer">LICENSES ↗</a></p>
+            <p class="project-echo-media__witnessing-credit">ORIGINAL ILLUSTRATION · NOT AN APPLE SCREENSHOT / <a href="https://support.apple.com/en-us/118446" target="_blank" rel="noopener noreferrer">APPLE SUPPORT REFERENCE ↗</a></p>
+            <a class="project-echo-opening__youtube" href="https://youtu.be/wrmAnoNnmqk" target="_blank" rel="noopener">WATCH ON YOUTUBE ↗</a>
           </figure>
+        <section class="project-echo-gallery-section" aria-label="Project ECHO exhibition gallery">
+          <div class="project-echo-gallery-feature"><img src="assets/echo/project-echo-world-montage.jpg" width="3000" height="2666" alt="Montage of Project ECHO scenes from the five virtual worlds" loading="lazy" decoding="async" /></div>
+          <div class="project-echo-photo-grid" role="group" aria-label="Project ECHO exhibition photographs">
+            <div class="project-echo-photo-row">
+              <div class="project-echo-photo-item"><img src="assets/echo/project-echo-gallery/gallery-01.jpg" width="1800" height="1193" alt="Project ECHO exhibition photograph 1 of 12" loading="lazy" decoding="async" /></div>
+              <div class="project-echo-photo-item"><img src="assets/echo/project-echo-gallery/gallery-02.jpg" width="1800" height="1350" alt="Project ECHO exhibition photograph 2 of 12" loading="lazy" decoding="async" /></div>
+              <div class="project-echo-photo-item"><img src="assets/echo/project-echo-gallery/gallery-03.jpg" width="1800" height="1200" alt="Project ECHO exhibition photograph 3 of 12" loading="lazy" decoding="async" /></div>
+            </div>
+            <div class="project-echo-photo-row">
+              <div class="project-echo-photo-item"><img src="assets/echo/project-echo-gallery/gallery-04.jpg" width="1013" height="1800" alt="Project ECHO exhibition photograph 4 of 12" loading="lazy" decoding="async" /></div>
+              <div class="project-echo-photo-item"><img src="assets/echo/project-echo-gallery/gallery-05.jpg" width="1350" height="1800" alt="Project ECHO exhibition photograph 5 of 12" loading="lazy" decoding="async" /></div>
+              <div class="project-echo-photo-item"><img src="assets/echo/project-echo-gallery/gallery-06.jpg" width="1800" height="1350" alt="Project ECHO exhibition photograph 6 of 12" loading="lazy" decoding="async" /></div>
+            </div>
+            <div class="project-echo-photo-row">
+              <div class="project-echo-photo-item"><img src="assets/echo/project-echo-gallery/gallery-07.jpg" width="1350" height="1800" alt="Project ECHO exhibition photograph 7 of 12" loading="lazy" decoding="async" /></div>
+              <div class="project-echo-photo-item"><img src="assets/echo/project-echo-gallery/gallery-08.jpg" width="1455" height="1800" alt="Project ECHO exhibition photograph 8 of 12" loading="lazy" decoding="async" /></div>
+              <div class="project-echo-photo-item"><img src="assets/echo/project-echo-gallery/gallery-09.jpg" width="1350" height="1800" alt="Project ECHO exhibition photograph 9 of 12" loading="lazy" decoding="async" /></div>
+            </div>
+            <div class="project-echo-photo-row">
+              <div class="project-echo-photo-item"><img src="assets/echo/project-echo-gallery/gallery-10.jpg" width="1200" height="1800" alt="Project ECHO exhibition photograph 10 of 12" loading="lazy" decoding="async" /></div>
+              <div class="project-echo-photo-item"><img src="assets/echo/project-echo-gallery/gallery-11.jpg" width="1800" height="1200" alt="Project ECHO exhibition photograph 11 of 12" loading="lazy" decoding="async" /></div>
+              <div class="project-echo-photo-item"><img src="assets/echo/project-echo-gallery/gallery-12.jpg" width="1757" height="1800" alt="Contact sheet of visitors at the Project ECHO exhibition" loading="lazy" decoding="async" /></div>
+            </div>
+          </div>
+        </section>
         </div>
+        <div class="echo-progress project-echo-progress" role="progressbar" aria-label="Project ECHO reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="echo-progress__fill"></span></div>
         <div class="echo-content">
           <div class="echo-title"><h1 id="project-echo-title">PROJECT ECHO</h1></div>
-          <p class="echo-summary">An interactive installation about the distance between personal digital records and the physical systems that store them. After taking a portrait, visitors encounter their likeness on animated characters while moving through five imagined environments shaped by cloud infrastructure.</p>
+          <p class="echo-summary">Project ECHO brings a visitor's portrait into five imagined cloud landscapes. As the same face appears across unfamiliar places, visitors experience the distance between a personal image and the systems that sustain it.</p>
           <nav class="echo-related" aria-label="Related works">
             <h2>RELATED WORKS</h2>
             <a href="#embodied-echo"><span>The Embodied ECHO</span><span>.Design &amp; Fabrication</span></a>
             <a href="#on-echo"><span>On ECHO</span><span>.Exhibition Pamphlet Design</span></a>
           </nav>
           <div class="echo-story project-echo-story">
-            <section class="echo-story__section project-echo-section" aria-labelledby="project-echo-overview">
-              <h2 id="project-echo-overview"><span class="echo-story__number">1/6</span> <span>When a digital place is lost</span></h2>
-              <p>I began this project after seeing someone cry when they lost access to their cloud storage. The space was invisible, but the loss was deeply personal. Photographs, conversations, and documents had become part of how they remembered their life.</p>
-              <p>We call these records ours, even though we may never see the places where they are kept or control the systems that make them available. Project ECHO asks what it means to possess something under those conditions.</p>
+            <section class="echo-story__section project-echo-section" data-echo-visual="witnessing" aria-labelledby="project-echo-overview">
+              <h2 id="project-echo-overview"><span>How Losing Cloud Access Began the Project</span></h2>
+              <p>I once watched someone cry after losing access to their cloud storage. Their photos and conversations still existed, but suddenly felt unreachable. That moment made me question what it means to call digital records ours when the systems holding them remain out of sight.</p>
+              <figure class="echo-story__inline-figure project-echo-inline project-echo-inline--witnessing"><img class="echo-story__inline-image" src="assets/echo/icloud-access-unavailable.svg" width="1200" height="750" alt="Illustration of an iCloud access error saying photos and files are temporarily unavailable" loading="lazy" /><figcaption>ORIGINAL ILLUSTRATION · NOT AN APPLE SCREENSHOT / <a href="https://support.apple.com/en-us/118446" target="_blank" rel="noopener noreferrer">APPLE SUPPORT REFERENCE ↗</a></figcaption></figure>
             </section>
 
-            <section class="echo-story__section project-echo-section" aria-labelledby="project-echo-context">
-              <h2 id="project-echo-context"><span class="echo-story__number">2/6</span> <span>What the interface conceals</span></h2>
-              <p>A cloud icon makes storage feel immediate and without a location. Research into digital possession and cloud infrastructure pointed me toward the systems behind that image: data centers, networks, electricity, cooling, and the decisions that keep them running.</p>
-              <p>The question became how to make this distance perceptible. I chose to build a space that visitors could enter, rather than present the infrastructure as a map or a collection of facts.</p>
-              <p class="project-echo-question">How can the physical conditions of something we experience as immaterial become an encounter?</p>
+            <section class="echo-story__section project-echo-section" data-echo-visual="infrastructure" aria-labelledby="project-echo-context">
+              <h2 id="project-echo-context"><span>How Cloud Storage Depends on Physical Infrastructure</span></h2>
+              <p>A photograph can be opened instantly on a screen, while its storage and movement depend on data centers, communication networks, electricity, and cooling. The interface gives us a clear view of the file but almost no sense of the places and resources that keep it available.</p>
+              <p>I first considered explaining that infrastructure through information and images. But looking at a diagram would still leave the visitor outside the system. I shifted toward a journey through fictional spaces, informed by real infrastructure, where location, distance, and movement could be felt through navigation. The project does not trace a visitor's actual files.</p>
+              <figure class="echo-story__inline-figure project-echo-inline project-echo-inline--infrastructure"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/echo/cloud-infrastructure-poster.jpg" /><img class="echo-story__inline-image" src="assets/echo/cloud-infrastructure.gif" width="1044" height="434" alt="Black-and-white sequence of a Nevada data center area, a Hamina data center, a Johannesburg data center, and submarine cables on the Orkney shore" loading="lazy" /></picture><figcaption>CLOUD INFRASTRUCTURE<span class="project-echo-inline__sources">SOURCES: <a href="https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer" target="_blank" rel="noopener noreferrer">USGS</a> · <a href="https://commons.wikimedia.org/wiki/File:Googlen_palvelinkeskus_Hamina_1.jpg" target="_blank" rel="noopener noreferrer">IA</a> · <a href="https://commons.wikimedia.org/wiki/File:Isando_data_centre.jpg" target="_blank" rel="noopener noreferrer">OSSEWA</a> · <a href="https://commons.wikimedia.org/wiki/File:Submarine_Telephone_Cables_PICT8182_1.JPG" target="_blank" rel="noopener noreferrer">JMB</a> / <a href="image-credits.html#cloud-infrastructure" target="_blank" rel="noopener noreferrer">LICENSES ↗</a></span></figcaption></figure>
               <figure class="echo-process project-echo-diagram project-echo-contrast" aria-label="The perceived cloud contrasted with its physical infrastructure">
-                <div class="echo-process__issue"><span class="echo-process__eyebrow">THE CLOUD AS EXPERIENCED</span><strong>Personal<br />Immediate<br />“Mine”</strong></div>
-                <span class="project-echo-contrast__arrow" aria-hidden="true">↔</span>
-                <div class="echo-process__issue"><span class="echo-process__eyebrow">THE CLOUD AS BUILT</span><strong>Places<br />Networks<br />Resources</strong></div>
-                <figcaption>The work begins in the gap between a personal sense of possession and the physical systems that sustain it.</figcaption>
+                <table class="project-echo-contrast__table">
+                  <thead><tr><th scope="col">THE CLOUD WE EXPERIENCE</th><th scope="col">THE INFRASTRUCTURE BEHIND IT</th></tr></thead>
+                  <tbody>
+                    <tr><td>Personal</td><td>Physical places</td></tr>
+                    <tr><td>Immediate</td><td>Across networks</td></tr>
+                    <tr><td>“Mine”</td><td>Needs resources</td></tr>
+                  </tbody>
+                </table>
               </figure>
             </section>
 
-            <section class="echo-story__section project-echo-section" aria-labelledby="project-echo-concept">
-              <h2 id="project-echo-concept"><span class="echo-story__number">3/6</span> <span>Making a distributed self visible</span></h2>
-              <p>I chose the visitor's face as the point of entry because it is both personal data and an immediately recognizable image. After taking a portrait, visitors meet their likeness on multiple animated characters. Looking closely at one produces recognition; stepping back reveals repetition. This shift from a single image to moving presences is what I mean by manifestation.</p>
-              <p>ECHO, a metallic cloud-shaped guide, leads them between places. Its familiar silhouette and industrial surface hold the project's contradiction in one form, while the journey turns location, distance, orientation, and movement into questions the visitor can explore.</p>
-              <figure class="echo-process project-echo-diagram project-echo-vocabulary" aria-label="A visitor portrait becomes a spatial encounter across the installation">
-                <div class="echo-process__source project-echo-vocabulary__source">ONE VISITOR PORTRAIT</div>
-                <div class="echo-process__branches" aria-hidden="true"></div>
-                <div class="echo-process__issues project-echo-vocabulary__questions">
-                  <div class="echo-process__issue"><span class="echo-process__eyebrow">01 LOCATION</span><strong>Where does my image appear?</strong></div>
-                  <div class="echo-process__issue"><span class="echo-process__eyebrow">02 DISTANCE</span><strong>How far away is that place?</strong></div>
-                  <div class="echo-process__issue"><span class="echo-process__eyebrow">03 ORIENTATION</span><strong>Which presence is mine?</strong></div>
-                  <div class="echo-process__issue"><span class="echo-process__eyebrow">04 MOVEMENT</span><strong>What connects these places?</strong></div>
-                </div>
-                <div class="echo-process__source project-echo-vocabulary__translation">A DISTRIBUTED SELF</div>
-                <figcaption>These prompts shape an artistic encounter; they do not identify the location of a visitor's actual files.</figcaption>
-              </figure>
+            <section class="echo-story__section project-echo-section" data-echo-visual="character" aria-labelledby="project-echo-concept">
+              <h2 id="project-echo-concept"><span>How a Webcam Portrait Enters the 3D Worlds</span></h2>
+              <p>The visitor captures and confirms a portrait, then follows ECHO into the first imagined world. As they approach a character, they recognize their own face. It appears again on another figure farther away, turning one familiar image into a recurring presence.</p>
+              <p>That repetition drives Project ECHO's journey. The metallic, cloud-shaped guide leads the visitor through unfamiliar spaces, where their portrait seems to exist beyond the screen and beyond their control.</p>
+              <figure class="echo-story__inline-figure project-echo-inline project-echo-inline--portrait-video"><div class="project-echo-media__sequence-pair"><div class="project-echo-sequence-clip"><video src="assets/echo/project-echo-post-capture-entry.mp4" poster="assets/echo/project-echo-post-capture-entry-poster.jpg" width="720" height="1280" muted playsinline controls preload="metadata" aria-label="Project ECHO portrait entry after webcam capture"></video><span>PORTRAIT / WORLD ENTRY</span></div><div class="project-echo-sequence-clip"><video src="assets/echo/project-echo-nevada-interactions-web.mp4" poster="assets/echo/project-echo-nevada-interactions-poster.jpg" width="540" height="960" muted playsinline controls preload="metadata" aria-label="Project ECHO Nevada character interactions"></video><span>NEVADA / FIRST WORLD</span></div></div></figure>
             </section>
 
-            <section class="echo-story__section project-echo-section" aria-labelledby="project-echo-experience">
-              <h2 id="project-echo-experience"><span class="echo-story__number">4/6</span> <span>Following the trace</span></h2>
-              <p>An opening narrative leads to a camera encounter and a portrait confirmation. The visitor then follows ECHO through five worlds in a changing order. Each place foregrounds a different condition that a seamless cloud interface tends to hide.</p>
+            <section class="echo-story__section project-echo-section" data-echo-visual="worlds" aria-labelledby="project-echo-experience">
+              <h2 id="project-echo-experience"><span>How Visitors Move Through Five 3D Worlds</span></h2>
+              <p>After confirming the portrait, the visitor follows ECHO through five worlds in a changing order. They look around, approach characters, and encounter places that suggest different parts of the systems behind a digital image.</p>
               <figure class="project-echo-diagram project-echo-route" aria-label="Five worlds encountered in a different order on each journey">
-                <div class="project-echo-route__heading">FIVE WORLDS / ORDER VARIES</div>
-                <div class="project-echo-route__worlds">
-                  <div><strong>CAPE TOWN</strong><span>Being seen beyond the cloud</span></div>
-                  <div><strong>HAMINA</strong><span>Cooling, environmental cost</span></div>
-                  <div><strong>KOBE</strong><span>Movement toward infrastructure</span></div>
-                  <div><strong>NEVADA</strong><span>Replication, ownership, resources</span></div>
-                  <div><strong>PACIFIC</strong><span>Undersea cables, distance</span></div>
+                <div class="project-echo-route__heading"><span>FIVE WORLDS</span><div class="project-echo-route__controls"><button class="project-echo-route__arrow" type="button" data-world-prev aria-label="Previous world" disabled>←</button><button class="project-echo-route__arrow" type="button" data-world-next aria-label="Next world">→</button></div></div>
+                <div class="project-echo-route__worlds" role="region" aria-roledescription="carousel" aria-label="Project ECHO worlds">
+                  <button type="button" data-world-visual="nevada" aria-current="true"><strong>NEVADA, USA</strong><span>DATA CENTER</span></button>
+                  <button type="button" data-world-visual="pacific"><strong>PACIFIC OCEAN</strong><span>SUBMARINE CABLE</span></button>
+                  <button type="button" data-world-visual="hamina"><strong>HAMINA, FINLAND</strong><span>DATA CENTER</span></button>
+                  <button type="button" data-world-visual="kobe"><strong>KOBE, JAPAN</strong><span>TUNNEL TO BECOME A DATA CENTER</span></button>
+                  <button type="button" data-world-visual="cape-town"><strong>CAPE TOWN, SOUTH AFRICA</strong><span>DATA CENTER</span></button>
                 </div>
-                <div class="project-echo-route__return">↘ &nbsp; RETURN TO THE EXHIBITION ROOM</div>
-                <figcaption>The diagram shows the five possible worlds, not a fixed route or the location of a visitor's personal data.</figcaption>
+                <div class="project-echo-route__mobile-media" aria-label="Selected Project ECHO world video">
+                  <video class="is-active" data-world-video="nevada" src="assets/echo/project-echo-worlds/nevada-highlight.mp4" poster="assets/echo/project-echo-worlds/nevada-highlight-poster.jpg" width="450" height="800" muted playsinline controls preload="none" aria-label="Nevada, USA world highlight"></video>
+                  <video data-world-video="pacific" src="assets/echo/project-echo-worlds/pacific-highlight.mp4" poster="assets/echo/project-echo-worlds/pacific-highlight-poster.jpg" width="450" height="800" muted playsinline controls preload="none" aria-label="Pacific Ocean world highlight"></video>
+                  <video data-world-video="hamina" src="assets/echo/project-echo-worlds/hamina-highlight.mp4" poster="assets/echo/project-echo-worlds/hamina-highlight-poster.jpg" width="450" height="800" muted playsinline controls preload="none" aria-label="Hamina, Finland world highlight"></video>
+                  <video data-world-video="kobe" src="assets/echo/project-echo-worlds/kobe-highlight.mp4" poster="assets/echo/project-echo-worlds/kobe-highlight-poster.jpg" width="450" height="800" muted playsinline controls preload="none" aria-label="Kobe, Japan world highlight"></video>
+                  <video data-world-video="cape-town" src="assets/echo/project-echo-worlds/cape-town-highlight.mp4" poster="assets/echo/project-echo-worlds/cape-town-highlight-poster.jpg" width="450" height="800" muted playsinline controls preload="none" aria-label="Cape Town, South Africa world highlight"></video>
+                </div>
               </figure>
-              <p>The environments draw on real infrastructure and geography, but their scenes, characters, and transitions are artistic interpretations. The return sequence asks whether the presences encountered along the way were truly the visitor's own.</p>
+              <p>These are not documentary reconstructions of the named places. Architecture, characters, sound, and transitions let the visitor experience a set of physical conditions that a cloud interface normally compresses into a single icon.</p>
             </section>
 
-            <section class="echo-story__section project-echo-section" aria-labelledby="project-echo-realization">
-              <h2 id="project-echo-realization"><span class="echo-story__number">5/6</span> <span>How one face becomes many</span></h2>
-              <p>I built the experience as a portrait-oriented, real-time 3D application. The opening experience collects and confirms a camera portrait before handing control to the world experience. Its central controller coordinates scene changes, character appearances, camera movement, interactions, sound, and captions.</p>
-              <p>MediaPipe landmarks align the portrait with canonical UV coordinates on prepared character assets. Skin tone and recognizable features are blended into each base texture. Supported face meshes adapt to measured proportions when capture quality allows it; otherwise, the original geometry remains.</p>
-              <p>Using an authored cast rather than reconstructing a whole person from one photograph kept animation and movement intact. It also let a single image appear repeatedly without losing the small differences between characters.</p>
-              <figure class="echo-process project-echo-diagram project-echo-architecture" aria-label="Technical framework from portrait capture through world control to real-time output">
-                <div class="echo-process__source">INTRO / CAMERA CAPTURE → PORTRAIT CONFIRMATION</div>
-                <div class="project-echo-architecture__arrow" aria-hidden="true">↓</div>
-                <div class="echo-process__source">EXPERIENCE CONTROLLER / STATE &amp; RANDOM WORLD ORDER</div>
-                <div class="project-echo-architecture__modules">
-                  <div><span class="echo-process__eyebrow">IDENTITY</span><strong>MediaPipe landmarks → UV texture → optional face shape</strong></div>
-                  <div><span class="echo-process__eyebrow">WORLDS</span><strong>Scene selection → transitions → spatial encounters</strong></div>
-                  <div><span class="echo-process__eyebrow">INTERACTION</span><strong>Animated characters → camera → visitor focus</strong></div>
-                  <div><span class="echo-process__eyebrow">NARRATIVE</span><strong>Audio → captions → interface cues</strong></div>
-                </div>
-                <div class="project-echo-architecture__arrow" aria-hidden="true">↓</div>
-                <div class="echo-process__source">THREE.JS + WEBGL / LIVE EXHIBITION OUTPUT</div>
-                <figcaption>One confirmed portrait feeds the prepared cast while the controller coordinates each real-time scene. The portrait stays in the browser.</figcaption>
-              </figure>
-              <p>Character focus, camera movement, environmental interaction, and sound connect that technical process to the visitor's experience. The portrait is processed in the browser; the installation does not access or map the visitor's private cloud files.</p>
+            <section class="echo-story__section project-echo-section" data-echo-visual="physical" aria-labelledby="project-echo-physical">
+              <h2 id="project-echo-physical"><span>How ECHO Becomes a Physical Guide</span></h2>
+              <p>The metallic, cloud-shaped ECHO brings the guide from the 3D worlds into the exhibition room. Suspended beside the vertical display, it gives visitors a physical point of reference for the journey on screen. Its form, movement, and construction are documented in <a class="project-echo-embodied-link" href="#embodied-echo">The Embodied ECHO ↗</a>.</p>
+              <figure class="echo-story__inline-figure project-echo-inline project-echo-inline--physical"><img class="echo-story__inline-image" src="assets/echo/project-echo-physical-echo.jpg" width="2048" height="1365" alt="Physical ECHO object beside the Project ECHO display and visitors" loading="lazy" /><figcaption>PHYSICAL ECHO / EXHIBITION</figcaption></figure>
             </section>
 
-            <section class="echo-story__section project-echo-section" aria-labelledby="project-echo-exhibition">
-              <h2 id="project-echo-exhibition"><span class="echo-story__number">6/6</span> <span>Returning to the physical room</span></h2>
-              <p>The installation brought together a vertical display, webcam, sound, and a moving physical ECHO. A visitor offered a portrait, met its dispersed versions in the virtual worlds, and returned to a room where the guide also occupied physical space.</p>
-              <p>The work does not reveal the actual location of anyone's data. It uses an interactive fiction to make the relationship between an intimate image and the infrastructure behind it open to question. Building it led me to treat narrative, interface, real-time systems, and physical form as parts of the same inquiry. The physical ECHO's fabrication is documented in The Embodied ECHO.</p>
+            <section class="echo-story__section project-echo-section" data-echo-visual="system" aria-labelledby="project-echo-realization">
+              <h2 id="project-echo-realization"><span>Technical Workflow: From Portrait to Live 3D</span></h2>
+              <p>I built the experience as a real-time Three.js application for a vertical display. A visitor confirms a webcam portrait before the application enters the worlds. An experience controller coordinates scene loading, camera movement, character focus, object interactions, audio, captions, and transitions.</p>
+              <p>MediaPipe landmarks locate facial features in the portrait. A piecewise UV mapping transfers the image onto prepared face textures, which are blended with the characters' existing skin. When the capture and mesh allow it, measured facial proportions also inform a subtle mesh adjustment. The result is a recognizable face on an authored character, not a 3D scan of the visitor.</p>
+              <p>Animated GLB characters, world models, textures, sound, and caption content remain separate assets. This structure allows the same portrait to appear in different scenes while each world keeps its own setting, interactions, and rhythm.</p>
+              <figure class="echo-story__inline-figure project-echo-inline"><img class="echo-story__inline-image" src="assets/echo/project-echo-worlds/character.jpg" width="405" height="698" alt="Character asset in the running Nevada scene" loading="lazy" /><figcaption>CHARACTER</figcaption></figure>
+              <div class="project-echo-system-host" data-echo-system-mobile></div>
+              <p>The technical challenge was to carry a recognizable image between different character assets without breaking the worlds' motion or pacing. Camera, sound, and interaction then had to make that transformation readable to the visitor.</p>
+            </section>
+
+            <section class="echo-story__section project-echo-section" data-echo-visual="exhibition" aria-labelledby="project-echo-exhibition">
+              <h2 id="project-echo-exhibition"><span>How the Virtual Journey Returns to the Exhibition Room</span></h2>
+              <p>The exhibition brings together a vertical display, webcam, sound, and a moving physical ECHO. After seeing their image recur across the virtual worlds, visitors return to a room where the guide also occupies physical space.</p>
+              <p>Project ECHO cannot show the true location of anyone's data. Instead, it uses a personal image and an imagined journey to make the distance between digital possession and physical infrastructure perceptible.</p>
+              <figure class="echo-story__inline-figure project-echo-inline project-echo-inline--video"><video src="assets/echo/project-echo-exhibition.mp4" poster="assets/echo/project-echo-exhibition-poster.jpg" controls playsinline preload="metadata" aria-label="Project ECHO exhibition documentation"></video><figcaption>EXHIBITION VIDEO · <a href="https://youtu.be/wrmAnoNnmqk" target="_blank" rel="noopener noreferrer">YOUTUBE ↗</a></figcaption></figure>
               <div class="project-echo-exhibitions" aria-label="Exhibition history">
                 <div><strong>Hongik University Graduation Exhibition</strong><span>Seongsu, Seoul · November 2026</span></div>
                 <div><strong>DDP NEXT DESIGN 2026</strong><span>Dongdaemun Design Plaza, Seoul · December 2026</span></div>
               </div>
             </section>
 
-            <p class="project-echo-closing">If an image of us can persist, multiply, and appear elsewhere, what do we mean when we call it ours?</p>
           </div>
           <section class="echo-project-details project-echo-details" aria-label="Project details">
             <h2>PROJECT DETAILS</h2>
+            <div class="project-echo-gallery-mobile-host" data-echo-gallery-mobile></div>
             <dl>
               <div><dt>Artist</dt><dd>Chaebin Lee</dd></div>
               <div><dt>Year / Type</dt><dd>2026 · Independent Graduation Project</dd></div>
@@ -502,37 +570,174 @@
         </div>
       </section>
 
-      <section class="echo-view project-case-view" data-view="physical-ai-lieu" hidden aria-labelledby="physical-ai-lieu-title">
-        <div class="echo-media project-case-media">
+      <section class="echo-view project-case-view lieu-case-view" data-view="physical-ai-lieu" hidden aria-labelledby="physical-ai-lieu-title">
+        <div class="echo-media project-case-media lieu-case-media" data-lieu-current="opening">
           <figure class="echo-media__rectangle project-case-media__rectangle">
-            <figcaption class="echo-media__caption">PHYSICAL AI LIEU / DESIGN &amp; RESEARCH</figcaption>
+            <div class="lieu-visual lieu-visual--color-edges is-active" data-lieu-panel="opening"><img src="assets/lieu/lieu-hero.jpg" alt="LIEU robotaxi physical AI companion, shown in a blue product render" fetchpriority="high" /></div>
+            <div class="lieu-visual lieu-diagram lieu-gap" data-lieu-panel="gap" aria-label="Driving tasks are automated, while hospitality, explanation, and care need a new form">
+              <span class="lieu-diagram__label">THE ROLE OF A DRIVER</span>
+              <div class="lieu-gap__columns"><div><small>01 DRIVING</small><strong>Navigation<br />Vehicle control</strong><span>Automated by the vehicle</span></div><div><small>02 NON-DRIVING</small><strong>Welcome<br />Explanation<br />Care</strong><span>The service gap LIEU addresses</span></div></div>
+            </div>
+            <div class="lieu-visual lieu-diagram lieu-principles" data-lieu-panel="principles" aria-label="Research observations translated into four behavior rules">
+              <span class="lieu-diagram__label">OBSERVATION → BEHAVIOR RULE</span>
+              <div><small>01 UNCERTAINTY</small><strong>Make the vehicle's intent legible</strong></div>
+              <div><small>02 SHARED CABIN</small><strong>Address the relevant passenger</strong></div>
+              <div><small>03 PHYSICAL PRESENCE</small><strong>Use position and orientation</strong></div>
+              <div><small>04 PERSONAL SPACE</small><strong>Withdraw after helping</strong></div>
+            </div>
+            <div class="lieu-visual" data-lieu-panel="form"><img src="assets/lieu-website/site/assets/render-scenes/environment03.jpg" alt="Four-seat robotaxi layout with LIEU on the ceiling rail" /></div>
+            <div class="lieu-visual lieu-diagram lieu-behavior" data-lieu-panel="behavior" aria-label="LIEU behavior loop: notice, approach, assist, withdraw">
+              <span class="lieu-diagram__label">CORE BEHAVIOR LOOP</span>
+              <div class="lieu-behavior__steps"><div><small>01</small><strong>Notice</strong><span>Read the situation</span></div><div><small>02</small><strong>Approach</strong><span>Move toward the person</span></div><div><small>03</small><strong>Assist</strong><span>Offer a clear response</span></div><div><small>04</small><strong>Withdraw</strong><span>Return personal space</span></div></div>
+            </div>
+            <div class="lieu-visual lieu-diagram lieu-scenarios" data-lieu-panel="scenarios" aria-label="Three service scenarios, each moving from passenger need to a spatial response and a clear ending">
+              <span class="lieu-diagram__label">ONE BEHAVIOR MODEL / THREE SERVICE MOMENTS</span>
+              <div><small>01 BOARDING</small><strong>Find a welcome</strong><span>Orient + project</span><em>→ Settle overhead</em></div><div><small>02 UNEXPECTED STOP</small><strong>Understand the pause</strong><span>Turn + explain</span><em>→ Return to neutral</em></div><div><small>03 SEATBELT</small><strong>Receive a private cue</strong><span>Approach + address</span><em>→ Withdraw</em></div>
+            </div>
+            <div class="lieu-visual lieu-visual--color-edges" data-lieu-panel="prototype"><img src="assets/lieu/lieu-roboworld-exhibition.jpg" alt="LIEU prototype and robotaxi installation at ROBOWORLD 2026" /></div>
+            <figcaption class="echo-media__caption" data-lieu-caption>LIEU / ROBOTAXI PHYSICAL AI COMPANION</figcaption>
           </figure>
         </div>
+        <div class="echo-progress" role="progressbar" aria-label="Physical AI LIEU reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="echo-progress__fill"></span></div>
         <div class="echo-content">
           <div class="echo-title"><h1 id="physical-ai-lieu-title">PHYSICAL AI LIEU</h1></div>
-          <p class="echo-summary">A ceiling-mounted physical AI companion for autonomous vehicles, exploring human–robot interaction, user experience and expressive motion.</p>
+          <p class="echo-summary">A ceiling-mounted companion for autonomous rides, developed from research into the driver's non-driving roles and tested through spatial behavior scenarios.</p>
+          <p class="lieu-process-line" aria-label="Design process">OBSERVE <span>→</span> FRAME <span>→</span> MODEL <span>→</span> PROTOTYPE</p>
           <nav class="echo-related" aria-label="Related works">
             <h2>RELATED WORKS</h2>
             <a href="#lieu-tools"><span>Tools for LIEU Development</span><span>.Creative Coding &amp; Prototyping</span></a>
             <a href="https://lieu-phi.vercel.app/" target="_blank" rel="noopener noreferrer"><span>LIEU Website</span><span>.Art Direction &amp; Web Development</span></a>
           </nav>
+          <div class="echo-story lieu-story">
+            <section class="echo-story__section lieu-section" data-lieu-visual="opening">
+              <h2><span>What Disappears With the Driver</span></h2>
+              <p>I began by separating the driver's work into two parts. Navigation and vehicle control can be automated. Welcoming someone, explaining an unexpected stop and noticing who needs help are also part of the ride, but have no obvious place in a driverless cabin.</p>
+              <p>I reviewed existing robotaxi interfaces and public ride footage to understand how passengers seek reassurance. Screens, voice prompts and remote support deliver information; the question for LIEU was how that information might also have a visible source and a sense of direction within the vehicle.</p>
+              <figure class="lieu-evidence lieu-evidence--research"><div class="lieu-evidence__grid"><img src="assets/lieu/research-robotaxi.png" alt="Robotaxi exterior in the reference research" loading="lazy" /><img src="assets/lieu/research-cabin-interface.png" alt="Passenger using an existing robotaxi cabin screen" loading="lazy" /></div><figcaption>REFERENCE STUDY / VEHICLE AND CABIN INTERFACE</figcaption></figure>
+            </section>
+            <section class="echo-story__section lieu-section" data-lieu-visual="gap">
+              <h2><span>Framing the Question</span></h2>
+              <p>How might a physical robot carry some of the human attention missing from an autonomous ride? I focused on four questions: what the passenger needs to know, who needs the response, when the robot should approach and when it should leave them alone.</p>
+              <p>My working hypothesis was that position and movement could make service feel directed and understandable before a word was spoken. This gave the project a testable design problem rather than a character to decorate the cabin.</p>
+            </section>
+            <section class="echo-story__section lieu-section" data-lieu-visual="principles">
+              <h2><span>From Findings to Behavior Rules</span></h2>
+              <p>The research became four criteria for the interaction. Make a change in the vehicle's behavior legible. Address one passenger when the situation concerns one passenger. Use the robot's distance and orientation to show attention. Withdraw once the intervention is complete.</p>
+              <p>These rules guided form, motion and the timing of each scenario. They also gave us a way to judge whether a gesture was doing service work or merely adding movement.</p>
+              <div class="lieu-inline-sequence" aria-label="Four behavior rules"><span>01 EXPLAIN</span><span>02 ADDRESS</span><span>03 ORIENT</span><span>04 WITHDRAW</span></div>
+            </section>
+            <section class="echo-story__section lieu-section" data-lieu-visual="form">
+              <h2><span>Placing the Interface Overhead</span></h2>
+              <p>A ceiling rail allows LIEU to move between passengers in a four-seat cabin while leaving seats and floor space clear. The body can rotate and tilt toward a person, making the recipient of a message visible to everyone in the vehicle.</p>
+              <p>Its eyes and light ring indicate state and attention; speech carries the specific explanation. Downward projection places information in the shared space when a visual cue is useful. Each output has a distinct job in the same encounter.</p>
+              <figure class="echo-story__inline-figure lieu-inline"><img class="echo-story__inline-image" src="assets/lieu-website/site/assets/render-scenes/environment03.jpg" alt="Four-seat robotaxi layout with LIEU positioned on the ceiling" loading="lazy" /><figcaption>CEILING-MOUNTED SPATIAL CONCEPT</figcaption></figure>
+            </section>
+            <section class="echo-story__section lieu-section" data-lieu-visual="behavior">
+              <h2><span>Choreographing a Response</span></h2>
+              <p>I modeled the interaction as a four-part sequence: notice a situation, approach the person concerned, assist with a clear cue, and withdraw. The sequence asks what the robot does with its body before deciding what it says.</p>
+              <p>Withdrawal is a design decision. It closes the encounter, returns personal space and keeps the robot from turning every moment of the journey into an interruption.</p>
+              <div class="lieu-story-diagram lieu-response-map" role="img" aria-label="Response logic: recognize the service need, identify the intended passenger, make the response spatially legible, then withdraw">
+                <div><small>01 NOTICE</small><strong>Identify the service need and its recipient.</strong></div>
+                <div><small>02 APPROACH</small><strong>Move and orient toward that passenger.</strong></div>
+                <div><small>03 ASSIST</small><strong>Pair the physical cue with a clear explanation.</strong></div>
+                <div><small>04 WITHDRAW</small><strong>Return to neutral when the need is resolved.</strong></div>
+                <span class="lieu-story-diagram__footer">SITUATION → POSITION → CUE → PERSONAL SPACE</span>
+              </div>
+            </section>
+            <section class="echo-story__section lieu-section" data-lieu-visual="scenarios">
+              <h2><span>Rehearsing Three Service Moments</span></h2>
+              <p>I used three scenarios to exercise the same behavior model under different demands. At boarding, a welcome tests whether orientation and projection establish a host. At an unexpected stop, a pause and explanation test whether motion and voice clarify the vehicle's decision. A seatbelt reminder tests whether LIEU can address one passenger without broadcasting the request to everyone.</p>
+              <p>Each scenario links a specific service need to a recipient, a spatial action and a reason to end the interaction.</p>
+              <div class="lieu-story-diagram lieu-scenario-map" role="img" aria-label="Shared response model branches into boarding, unexpected stop, and seatbelt reminder; each combines a passenger need with LIEU's spatial cue">
+                <div class="lieu-scenario-map__source">ONE RESPONSE MODEL<br /><small>Notice → approach → assist → withdraw</small></div>
+                <div class="lieu-scenario-map__branches">
+                  <div><small>01 BOARDING</small><strong>Where do I begin?</strong><span>Orient + project a welcome</span></div>
+                  <div><small>02 UNEXPECTED STOP</small><strong>Why did we stop?</strong><span>Turn + explain the pause</span></div>
+                  <div><small>03 SEATBELT</small><strong>Is this for me?</strong><span>Approach + address one seat</span></div>
+                </div>
+                <span class="lieu-story-diagram__footer">THE RECIPIENT AND TIMING CHANGE; THE SERVICE LOGIC STAYS CONSISTENT.</span>
+              </div>
+              <figure class="lieu-evidence lieu-evidence--storyboards"><div class="lieu-evidence__grid"><div><img src="assets/lieu/storyboard-boarding.png" alt="Storyboard: LIEU turns to greet a boarding passenger" loading="lazy" /><span>01 BOARDING</span></div><div><img src="assets/lieu/storyboard-stop.png" alt="Storyboard: LIEU projects a route explanation during an unexpected stop" loading="lazy" /><span>02 UNEXPECTED STOP</span></div><div><img src="assets/lieu/storyboard-seatbelt.png" alt="Storyboard: LIEU approaches one passenger for a seatbelt reminder" loading="lazy" /><span>03 SEATBELT</span></div></div><figcaption>THREE SERVICE MOMENTS / SCENARIO STORYBOARDS</figcaption></figure>
+            </section>
+            <section class="echo-story__section lieu-section" data-lieu-visual="prototype">
+              <h2><span>Reviewing the Prototype</span></h2>
+              <p>The exhibition prototype combined a ceiling-mounted body, motor-driven movement, eye and light displays, projection, voice and a driving scene. It allowed the team to review the timing and readability of the proposed responses in physical space.</p>
+              <p>This stage demonstrates a service concept and a coordinated behavior system. Passenger testing in a moving vehicle remains the next step for understanding comfort, trust and the appropriate distance of an intervention.</p>
+              <figure class="lieu-evidence lieu-evidence--prototype"><img src="assets/lieu/lieu-prototype-eyes.png" alt="Physical LIEU prototype with illuminated eyes and light ring during development" loading="lazy" /><figcaption>PHYSICAL PROTOTYPE / EYES AND LIGHT</figcaption></figure>
+              <p><a class="lieu-story__text-link" href="#lieu-tools">Explore the design tools ↗</a></p>
+            </section>
+          </div>
+          <section class="echo-project-details" aria-label="Project details">
+            <h2>PROJECT DETAILS</h2><dl>
+              <div><dt>Type</dt><dd>Research Lab Team Project / Exhibition Prototype</dd></div>
+              <div><dt>Year</dt><dd>2026</dd></div>
+              <div><dt>Fields</dt><dd>Human–Robot Interaction, Mobility UX, Service Design</dd></div>
+              <div><dt>Exhibition</dt><dd>ROBOWORLD 2026, KINTEX</dd></div>
+              <div><dt>Role</dt><dd>UX/UI Design, Creative Technology</dd></div>
+            </dl>
+          </section>
         </div>
       </section>
 
-      <section class="echo-view project-case-view" data-view="lieu-tools" hidden aria-labelledby="lieu-tools-title">
-        <div class="echo-media project-case-media">
+      <section class="echo-view project-case-view lieu-case-view" data-view="lieu-tools" hidden aria-labelledby="lieu-tools-title">
+        <div class="echo-media project-case-media lieu-case-media" data-lieu-current="opening">
           <figure class="echo-media__rectangle project-case-media__rectangle">
-            <figcaption class="echo-media__caption">TOOLS FOR LIEU DEVELOPMENT / CREATIVE TECHNOLOGY</figcaption>
+            <div class="lieu-visual lieu-visual--color-edges is-active" data-lieu-panel="opening"><img src="assets/lieu-website/site/assets/render-scenes/eyes.jpg" alt="LIEU's eye display on the suspended robot body" /></div>
+            <div class="lieu-visual lieu-visual--color-edges" data-lieu-panel="eyes"><video src="assets/lieu/lieu-eye-editor-output.mp4" poster="assets/lieu/lieu-eye-editor-output-poster.jpg" muted loop playsinline preload="metadata" aria-label="Eye animation exported from the working Robot Eye Motion Editor"></video></div>
+            <div class="lieu-visual lieu-visual--color-edges" data-lieu-panel="controller"><video src="assets/lieu/lieu-sequence-editor-screen.mp4" poster="assets/lieu/lieu-sequence-editor-poster.jpg" muted loop playsinline preload="metadata" aria-label="Screen recording of the working LIEU Sequence Editor, with 3D preview and moving timeline"></video></div>
+            <figcaption class="echo-media__caption" data-lieu-caption>LIEU / EXPRESSION STUDY</figcaption>
           </figure>
         </div>
+        <div class="echo-progress" role="progressbar" aria-label="Tools for LIEU Development reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="echo-progress__fill"></span></div>
         <div class="echo-content">
           <div class="echo-title"><h1 id="lieu-tools-title">TOOLS FOR LIEU DEVELOPMENT</h1></div>
-          <p class="echo-summary">Creative coding, system design and prototyping tools used to explore LIEU’s motion and interaction systems.</p>
+          <p class="echo-summary">Two browser-based tools turn LIEU's expressions and multi-channel behavior into sequences that can be composed, previewed and revised.</p>
           <nav class="echo-related" aria-label="Related works">
             <h2>RELATED WORKS</h2>
             <a href="#physical-ai-lieu"><span>Physical AI LIEU</span><span>.Physical AI &amp; HRI Research</span></a>
             <a href="https://lieu-phi.vercel.app/" target="_blank" rel="noopener noreferrer"><span>LIEU Website</span><span>.Art Direction &amp; Web Development</span></a>
           </nav>
+          <div class="echo-story lieu-story">
+            <section class="echo-story__section lieu-section" data-lieu-visual="opening">
+              <h2><span>What a Static Mockup Could Not Show</span></h2>
+              <p>LIEU's service depends on timing: how its eyes respond, when the body turns, and whether light, projection and speech arrive together. A still image could define the form, but it could not answer whether a sequence felt attentive or distracting.</p>
+              <p>I therefore treated the design tools as part of the UX process. One tool isolates expression; the other lets the full encounter be rehearsed in time and space.</p>
+              <div class="lieu-story-diagram lieu-tools-map" role="img" aria-label="A static render cannot test behavior; the eye motion editor isolates expression, while the sequence editor rehearses a complete service encounter">
+                <div class="lieu-tools-map__source">STATIC RENDER<br /><small>Form is visible; timing and attention are not.</small></div>
+                <div class="lieu-tools-map__branches"><div><small>EXPRESSION STUDY</small><strong>Robot Eye Motion Editor</strong><span>How does LIEU look and respond?</span></div><div><small>ENCOUNTER STUDY</small><strong>LIEU Sequence Editor</strong><span>How do motion, light and media arrive together?</span></div></div>
+                <span class="lieu-story-diagram__footer">ISOLATE A GESTURE → REHEARSE THE WHOLE ENCOUNTER</span>
+              </div>
+            </section>
+            <section class="echo-story__section lieu-section" data-lieu-visual="eyes">
+              <h2><span>Editing the Language of the Eyes</span></h2>
+              <p>The Robot Eye Motion Editor lets me compare eye styles, choose expressions and gaze directions, and arrange them on a timeline. Spacing, glow and the transition between expressions can be adjusted before exporting a sequence.</p>
+              <p>This separates a concrete question from the rest of the robot: what can a restrained eye movement communicate at the moment LIEU notices, welcomes or reassures someone? The video shows an expression sequence exported from the working editor.</p>
+              <figure class="echo-story__inline-figure lieu-inline"><video class="lieu-inline-video" src="assets/lieu/lieu-eye-editor-output.mp4" poster="assets/lieu/lieu-eye-editor-output-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="LIEU eye expression sequence"></video><figcaption>EXPRESSION SEQUENCE / EDITOR OUTPUT</figcaption></figure>
+              <div class="lieu-inline-sequence" aria-label="Expression states"><span>01 EXPRESSION</span><span>02 GAZE</span><span>03 TIMING</span><span>04 EXPORT</span></div>
+              <p><a class="lieu-story__text-link" href="https://robot-eye-extractor.vercel.app/" target="_blank" rel="noopener noreferrer">OPEN ROBOT EYE MOTION EDITOR ↗</a></p>
+            </section>
+            <section class="echo-story__section lieu-section" data-lieu-visual="controller">
+              <h2><span>Rehearsing the Whole Encounter</span></h2>
+              <p>The LIEU Sequence Editor combines a 3D view with a timeline for rail movement, body rotation, yaw and tilt. Separate tracks describe eye states, the LED ring, screen footage, projection, sound and events.</p>
+              <p>Placing these tracks against the same time axis makes a service response inspectable as a sequence. I can preview an approach, adjust its pace, check what the passenger sees and hear when the explanation begins.</p>
+              <figure class="echo-story__inline-figure lieu-inline"><video class="lieu-inline-video lieu-inline-video--sequence" src="assets/lieu/lieu-sequence-editor-screen.mp4" poster="assets/lieu/lieu-sequence-editor-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="LIEU Sequence Editor screen recording"></video><figcaption>SEQUENCE EDITOR / LIVE SCREEN RECORDING</figcaption></figure>
+              <div class="lieu-inline-sequence" aria-label="Sequence editor tracks"><span>01 MOTION</span><span>02 EXPRESSION</span><span>03 LIGHT</span><span>04 MEDIA</span><span>05 PROJECTION</span><span>06 SOUND</span></div>
+              <p><a class="lieu-story__text-link" href="https://lieu-simulator.vercel.app/" target="_blank" rel="noopener noreferrer">OPEN LIEU SEQUENCE EDITOR ↗</a></p>
+            </section>
+            <section class="echo-story__section lieu-section" data-lieu-visual="controller">
+              <h2><span>Refining the Service Choreography</span></h2>
+              <p>I used the timeline to move between a scenario and its details: which passenger is addressed, what the body does first, how the eyes and light reinforce that motion, and when the robot returns to a neutral state.</p>
+              <p>The editor makes the proposed experience easier to review and revise before physical calibration. It gives the team a shared representation of the encounter across design, media and hardware work.</p>
+              <figure class="lieu-evidence lieu-evidence--installation"><img src="assets/lieu/lieu-prototype-installation.png" alt="LIEU prototype installed over the robotaxi display during development" loading="lazy" /><figcaption>PROTOTYPE INSTALLATION / PHYSICAL CALIBRATION</figcaption></figure>
+              <p><a class="lieu-story__text-link" href="#physical-ai-lieu">Return to Physical AI LIEU ↗</a></p>
+            </section>
+          </div>
+          <section class="echo-project-details" aria-label="Project details"><h2>PROJECT DETAILS</h2><dl>
+            <div><dt>Type</dt><dd>Custom Design Tools for LIEU</dd></div>
+            <div><dt>Year</dt><dd>2026</dd></div>
+            <div><dt>Focus</dt><dd>Expression Design, Simulation, Exhibition Control</dd></div>
+            <div><dt>Tools &amp; Technologies</dt><dd>HTML, CSS, JavaScript, Three.js, Arduino, Serial Communication</dd></div>
+          </dl></section>
         </div>
       </section>
 
@@ -553,6 +758,7 @@
             <a href="#physical-ai-lieu"><span>Physical AI LIEU</span><span>.Physical AI &amp; HRI Research</span></a>
             <a href="#lieu-tools"><span>Tools for LIEU Development</span><span>.Creative Coding &amp; Prototyping</span></a>
           </nav>
+          <div class="lieu-website-story"><p>The website gives LIEU a second setting beyond the exhibition. It introduces the robot's form, movement and service role through a sequence of interactive scenes, then connects visitors to the project research and development process.</p><figure class="lieu-evidence lieu-evidence--website"><img src="assets/lieu/lieu-website-overview.png" alt="Overview of the LIEU website's interactive scenes" loading="lazy" /><figcaption>LIEU WEBSITE / INTERACTIVE SCENES</figcaption></figure></div>
           <section class="echo-project-details" aria-label="Project details">
             <h2>PROJECT DETAILS</h2>
             <dl>

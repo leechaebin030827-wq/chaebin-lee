@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-labelledby="title description">
+  <title id="title">Illustration of an iCloud access error</title>
+  <desc id="description">An original illustrative dialog says iCloud is unavailable and photos and files cannot be reached. This is not an Apple screenshot.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#d8dcdf"/>
+      <stop offset=".55" stop-color="#e7e8e8"/>
+      <stop offset="1" stop-color="#cbd2d6"/>
+    </linearGradient>
+    <linearGradient id="cloud" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#86d8f4"/>
+      <stop offset="1" stop-color="#3e83e9"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-35%" width="130%" height="180%">
+      <feDropShadow dx="0" dy="15" stdDeviation="18" flood-color="#4f5960" flood-opacity=".23"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="750" fill="url(#background)"/>
+  <circle cx="91" cy="82" r="180" fill="#f7f8f8" opacity=".28"/>
+  <circle cx="1125" cy="675" r="260" fill="#a8bdc9" opacity=".22"/>
+  <rect x="65" y="196" width="1070" height="357" rx="24" fill="#fff" filter="url(#shadow)"/>
+  <rect x="119" y="256" width="133" height="133" rx="28" fill="#f8fafc" stroke="#dce3e8" stroke-width="2"/>
+  <path d="M153 345c-18 0-28-12-28-27 0-15 11-27 26-28 7-21 25-34 45-34 24 0 42 17 46 39 13 2 23 13 23 26 0 14-11 24-25 24z" fill="url(#cloud)"/>
+  <text x="299" y="316" fill="#161a1e" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="600">Cannot access iCloud</text>
+  <text x="300" y="374" fill="#4a5259" font-family="Arial, Helvetica, sans-serif" font-size="28">Your photos and files are temporarily unavailable.</text>
+  <text x="300" y="413" fill="#4a5259" font-family="Arial, Helvetica, sans-serif" font-size="28">Check the connection and try again.</text>
+  <line x1="120" y1="452" x2="1080" y2="452" stroke="#e5e9ec" stroke-width="2"/>
+  <text x="880" y="510" fill="#3478dc" font-family="Arial, Helvetica, sans-serif" font-size="25">Try Again</text>
+  <text x="1010" y="510" fill="#59636c" font-family="Arial, Helvetica, sans-serif" font-size="25">Close</text>
+</svg>
