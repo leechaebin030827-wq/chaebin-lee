@@ -1048,6 +1048,14 @@ function applyAboutPhotoOrder() {
   aboutGallery.replaceChildren(...order.map(id => byId.get(id)));
 }
 
+function alignLightboxComment() {
+  const imageWidth = aboutLightboxImage.getBoundingClientRect().width;
+  if (imageWidth) aboutLightboxComment.style.width = `${imageWidth}px`;
+}
+
+aboutLightboxImage.addEventListener('load', alignLightboxComment);
+window.addEventListener('resize', alignLightboxComment);
+
 function showAboutPhoto(index) {
   activePhoto = (index + activeGalleryButtons.length) % activeGalleryButtons.length;
   const image = activeGalleryButtons[activePhoto].querySelector('img');
@@ -1060,6 +1068,7 @@ function showAboutPhoto(index) {
     : '';
   aboutLightboxComment.textContent = comment || '';
   aboutLightboxComment.hidden = !comment;
+  requestAnimationFrame(alignLightboxComment);
 }
 
 function closeAboutPhoto(restoreFocus = true) {
