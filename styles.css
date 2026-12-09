@@ -881,13 +881,18 @@ html.has-custom-cursor .custom-cursor.is-visible { display: block; }
 }
 
 /* Project ECHO follows the Embodied ECHO reading grid and media rhythm. */
-.project-echo-page { --echo-details-pin-top: calc(clamp(26px, 2.03125cqw, 39px) + clamp(41.4px, 3.75cqw, 72px) + clamp(18px, 1.25cqw, 24px)); position: relative; }
+.project-echo-page {
+  --echo-details-pin-top: calc(clamp(26px, 2.03125cqw, 39px) + clamp(41.4px, 3.75cqw, 72px) + clamp(18px, 1.25cqw, 24px));
+  --echo-story-snap-top: max(calc(var(--echo-details-pin-top) + clamp(24px, 2cqw, 38px)), min(calc(var(--echo-details-pin-top) + clamp(56px, 5cqw, 96px)), 35svh));
+  position: relative;
+}
 @media (min-width: 1921px) {
-  .project-echo-page { --echo-details-pin-top: calc(135 * var(--wide-px)); }
+  .project-echo-page { --echo-details-pin-top: calc(135 * var(--wide-px)); --echo-story-snap-top: max(calc(173 * var(--wide-px)), min(calc(231 * var(--wide-px)), 35svh)); }
 }
 @media (min-width: 901px) {
   .project-echo-page { padding-left: clamp(70px, 5.4vw, 100px); }
 }
+.project-echo-page .echo-title { margin-left: 0; }
 .project-echo-page .project-echo-media { height: min(62svh, 670px); aspect-ratio: auto; }
 .project-echo-page .project-echo-media[data-visual="gallery"] { visibility: hidden; }
 .project-echo-page .echo-content { padding-bottom: max(300px, 45svh); }
@@ -1041,7 +1046,9 @@ html.has-custom-cursor .custom-cursor.is-visible { display: block; }
   .project-echo-photo-item { display: block; margin-bottom: 8px; break-inside: avoid; -webkit-column-break-inside: avoid; }
 }
 html.project-echo-story-snapping:has(body[data-route="project-echo"]) { scroll-snap-type: y mandatory; }
-.project-echo-page :is(.project-echo-section, .project-echo-details) { scroll-snap-align: start; scroll-snap-stop: always; scroll-margin-top: var(--echo-details-pin-top); }
+.project-echo-page :is(.project-echo-section, .project-echo-details) { scroll-snap-align: start; scroll-snap-stop: always; }
+.project-echo-page .project-echo-section { scroll-margin-top: var(--echo-story-snap-top); }
+.project-echo-page .project-echo-details { scroll-margin-top: var(--echo-details-pin-top); }
 @media (max-width: 560px) {
   .project-echo-page :is(.project-echo-section, .project-echo-details) { scroll-snap-align: start; scroll-margin-top: 72px; }
   .project-echo-page .project-echo-opening, .project-echo-page .project-echo-media[data-visual]:not([data-visual="opening"]) .project-echo-opening { width: 100%; }
