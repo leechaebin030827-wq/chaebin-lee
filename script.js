@@ -53,6 +53,7 @@ const aboutGallery = document.querySelector('[data-view="about"] .about-gallery'
 const aboutLightbox = document.querySelector('.about-lightbox');
 const aboutLightboxImage = aboutLightbox.querySelector('.about-lightbox__image');
 const aboutLightboxCount = aboutLightbox.querySelector('.about-lightbox__count');
+const aboutLightboxComment = aboutLightbox.querySelector('.about-lightbox__comment');
 const aboutLightboxClose = aboutLightbox.querySelector('.about-lightbox__close');
 const aboutBio = document.querySelector('.about-bio');
 const aboutCenter = document.querySelector('.about-center');
@@ -1053,6 +1054,12 @@ function showAboutPhoto(index) {
   aboutLightboxImage.src = image.getAttribute('src');
   aboutLightboxImage.alt = image.alt;
   aboutLightboxCount.textContent = `${String(activePhoto + 1).padStart(2, '0')} / ${String(activeGalleryButtons.length).padStart(2, '0')}`;
+  const filename = image.getAttribute('src').split('/').pop();
+  const comment = activeGalleryButtons === projectEchoPhotoButtons
+    ? window.PROJECT_ECHO_CAPTIONS?.[filename]?.english?.trim()
+    : '';
+  aboutLightboxComment.textContent = comment || '';
+  aboutLightboxComment.hidden = !comment;
 }
 
 function closeAboutPhoto(restoreFocus = true) {
@@ -1350,7 +1357,7 @@ aboutLightbox.addEventListener('click', event => {
   if (action === 'close') closeAboutPhoto();
   else if (action === 'previous') showAboutPhoto(activePhoto - 1);
   else if (action === 'next') showAboutPhoto(activePhoto + 1);
-  else if (!event.target.closest('.about-lightbox__image')) closeAboutPhoto();
+  else if (!event.target.closest('.about-lightbox__image, .about-lightbox__comment')) closeAboutPhoto();
 });
 document.addEventListener('keydown', event => {
   if (aboutLightbox.hidden) return;

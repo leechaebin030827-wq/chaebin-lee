@@ -331,6 +331,7 @@ body.is-lightbox-open { overflow: hidden; }
 .about-lightbox__figure { display: flex; flex-direction: column; align-items: center; gap: 12px; min-width: 0; margin: 0; }
 .about-lightbox__image { display: block; max-width: min(75vw, 750px, 100%); max-height: 67.5svh; width: auto; height: auto; object-fit: contain; }
 .about-lightbox__count { position: fixed; bottom: 20px; left: 50%; color: #fff; mix-blend-mode: difference; font-size: 12px; line-height: 1.3; transform: translateX(-50%); }
+.about-lightbox__comment { position: fixed; bottom: 20px; left: 24px; z-index: 1; max-width: min(34vw, 430px); margin: 0; color: #111; font-size: 14px; line-height: 1.45; text-align: left; }
 .about-lightbox button { padding: 0; border: 0; background: none; color: #111; cursor: pointer; }
 .about-lightbox__close { position: absolute; top: 20px; right: 24px; width: 22px; height: 22px; }
 .about-lightbox__close::before, .about-lightbox__close::after { content: ''; position: absolute; top: 50%; left: 50%; width: 15px; height: 1px; background: #111; transform: translate(-50%, -50%) rotate(45deg); }
@@ -527,6 +528,7 @@ html.has-custom-cursor .custom-cursor.is-visible { display: block; }
   .about-lightbox { grid-template-columns: 28px minmax(0, 1fr) 28px; gap: 4px; padding: 12px; }
   .about-lightbox__close { display: none; }
   .about-lightbox__image { max-width: 100%; max-height: 75svh; }
+  .about-lightbox__comment { bottom: 48px; left: 16px; right: 16px; max-width: none; font-size: 12px; }
   .about-lightbox__step { width: 28px; height: 40px; }
   .about-curiosities__trigger, .about-curiosities__words li { font-size: 10px; }
 }

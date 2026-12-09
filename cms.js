@@ -15,12 +15,14 @@ const search = document.getElementById('cms-search');
 const count = document.getElementById('cms-count');
 const photoGrid = document.getElementById('cms-photo-grid');
 const photoCount = document.getElementById('cms-gallery-count');
+const captionGrid = document.getElementById('cms-caption-grid');
 const preview = document.getElementById('cms-preview');
 const footer = document.querySelector('.cms-footer');
 const saveButton = document.getElementById('cms-save');
 const resetButton = document.getElementById('cms-reset');
 let savedTags = structuredClone(window.CV_TAGS || {});
 let savedPhotoOrder = [...(window.ABOUT_PHOTO_ORDER || [])];
+let savedCaptions = structuredClone(window.PROJECT_ECHO_CAPTIONS || {});
 let photoSources = new Map();
 let currentTab = 'tags';
 let draggedPhoto = null;
@@ -146,8 +148,42 @@ function renderPhotos(source) {
   refreshPhotoNumbers();
 }
 
+function renderCaptions(source) {
+  const images = [...source.querySelectorAll('.project-echo-gallery-section img')];
+  captionGrid.replaceChildren(...images.map((image, index) => {
+    const filename = image.getAttribute('src').split('/').pop();
+    const card = document.createElement('article');
+    card.className = 'cms-caption-card';
+    card.dataset.filename = filename;
+    const previewImage = document.createElement('img');
+    previewImage.src = image.getAttribute('src');
+    previewImage.alt = image.alt;
+    previewImage.loading = 'lazy';
+    const fields = document.createElement('div');
+    fields.className = 'cms-caption-card__fields';
+    const label = document.createElement('label');
+    label.htmlFor = `cms-caption-${index}`;
+    label.textContent = `${String(index + 1).padStart(2, '0')} / ${filename}`;
+    const input = document.createElement('textarea');
+    input.id = label.htmlFor;
+    input.maxLength = 500;
+    input.placeholder = '코멘트 입력 (한국어 또는 영어)';
+    input.value = savedCaptions[filename]?.source || '';
+    const english = document.createElement('p');
+    english.className = 'cms-caption-card__english';
+    english.textContent = savedCaptions[filename]?.english ? `표시 문구: ${savedCaptions[filename].english}` : '표시 문구 없음';
+    fields.append(label, input, english);
+    card.append(previewImage, fields);
+    return card;
+  }));
+}
+
+function collectCaptions() {
+  return Object.fromEntries([...captionGrid.children].map(card => [card.dataset.filename, card.querySelector('textarea').value.trim()]));
+}
+
 function setTab(tab) {
-  currentTab = ['tags', 'gallery', 'cursors'].includes(tab) ? tab : 'tags';
+  currentTab = ['tags', 'gallery', 'captions', 'cursors'].includes(tab) ? tab : 'tags';
   for (const button of document.querySelectorAll('[data-cms-tab]')) {
     const active = button.dataset.cmsTab === currentTab;
     button.setAttribute('aria-selected', String(active));
@@ -155,10 +191,10 @@ function setTab(tab) {
     document.getElementById(`cms-${button.dataset.cmsTab}-panel`).hidden = !active;
   }
   footer.hidden = currentTab === 'cursors';
-  preview.href = currentTab === 'tags' ? 'index.html#cv' : 'index.html#about';
-  preview.textContent = currentTab === 'tags' ? 'CV 미리보기 ↗' : 'About 미리보기 ↗';
-  saveButton.textContent = currentTab === 'gallery' ? '순서 저장' : '태그 저장';
-  status.textContent = currentTab === 'gallery' ? '사진을 드래그한 뒤 순서 저장을 누르세요.' : '태그를 선택한 뒤 저장하세요.';
+  preview.href = currentTab === 'tags' ? 'index.html#cv' : currentTab === 'captions' ? 'index.html#project-echo' : 'index.html#about';
+  preview.textContent = currentTab === 'tags' ? 'CV 미리보기 ↗' : currentTab === 'captions' ? 'Project ECHO 미리보기 ↗' : 'About 미리보기 ↗';
+  saveButton.textContent = currentTab === 'gallery' ? '순서 저장' : currentTab === 'captions' ? '코멘트 저장' : '태그 저장';
+  status.textContent = currentTab === 'gallery' ? '사진을 드래그한 뒤 순서 저장을 누르세요.' : currentTab === 'captions' ? '코멘트를 입력한 뒤 저장하세요. 한국어 번역에는 인터넷 연결이 필요합니다.' : '태그를 선택한 뒤 저장하세요.';
 }
 
 async function loadContent() {
@@ -168,6 +204,7 @@ async function loadContent() {
     const source = new DOMParser().parseFromString(await response.text(), 'text/html');
     renderItems(source);
     renderPhotos(source);
+    renderCaptions(source);
     setTab(location.hash.slice(1));
   } catch (error) {
     status.textContent = `${error.message} 터미널에서 python3 cms_server.py를 실행해 주세요.`;
@@ -184,24 +221,39 @@ function collectTags() {
 
 saveButton.addEventListener('click', async () => {
   const gallery = currentTab === 'gallery';
-  const next = gallery ? photoOrder() : collectTags();
+  const captions = currentTab === 'captions';
+  const next = gallery ? photoOrder() : captions ? collectCaptions() : collectTags();
   status.textContent = '저장 중...';
   try {
-    const response = await fetch(gallery ? '/api/about-order' : '/api/tags', {
+    const response = await fetch(gallery ? '/api/about-order' : captions ? '/api/project-echo-captions' : '/api/tags', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(next)
     });
-    if (!response.ok) throw new Error('저장 서버에 연결할 수 없습니다.');
+    if (!response.ok) {
+      const result = await response.json().catch(() => ({}));
+      throw new Error(result.error || '저장 서버에 연결할 수 없습니다.');
+    }
     if (gallery) {
       savedPhotoOrder = [...next];
       window.ABOUT_PHOTO_ORDER = [...next];
       status.textContent = '사진 순서를 저장했습니다. About 미리보기를 새로고침하면 반영됩니다.';
+    } else if (captions) {
+      const result = await response.json();
+      savedCaptions = structuredClone(result.captions);
+      window.PROJECT_ECHO_CAPTIONS = savedCaptions;
+      for (const card of captionGrid.children) {
+        const english = savedCaptions[card.dataset.filename]?.english;
+        card.querySelector('.cms-caption-card__english').textContent = english ? `표시 문구: ${english}` : '표시 문구 없음';
+      }
+      status.textContent = '코멘트를 저장했습니다. Project ECHO 미리보기를 새로고침하면 적용됩니다.';
     } else {
       savedTags = structuredClone(next);
       window.CV_TAGS = next;
       status.textContent = '저장했습니다. CV 미리보기를 새로고침하면 필터와 PDF에 적용됩니다.';
     }
   } catch (error) {
-    status.textContent = `${error.message} 터미널에서 python3 cms_server.py를 실행해 주세요.`;
+    status.textContent = error instanceof TypeError
+      ? '저장 서버에 연결할 수 없습니다. 터미널에서 python3 cms_server.py를 실행해 주세요.'
+      : error.message;
   }
 });
 resetButton.addEventListener('click', () => {
@@ -209,6 +261,8 @@ resetButton.addEventListener('click', () => {
     const byId = new Map([...photoGrid.children].map(item => [Number(item.dataset.id), item]));
     photoGrid.replaceChildren(...savedPhotoOrder.map(id => byId.get(id)));
     refreshPhotoNumbers();
+  } else if (currentTab === 'captions') {
+    for (const card of captionGrid.children) card.querySelector('textarea').value = savedCaptions[card.dataset.filename]?.source || '';
   } else {
     for (const row of groupRoot.querySelectorAll('.cms-item')) {
       for (const input of row.querySelectorAll('input')) input.checked = (savedTags[row.dataset.key] || []).includes(input.value);
