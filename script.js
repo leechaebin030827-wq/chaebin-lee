@@ -81,7 +81,7 @@ const echoProgressFill = echoProgress.querySelector('.echo-progress__fill');
 const echoMediaCaptions = [
   '',
   'PHYSICAL INFRASTRUCTURE / IMAGE SEQUENCE',
-  'ECHO / PHYSICAL FORM',
+  'DIGITAL ECHO / NEVADA WORLD',
   'FOUR-BAR LINKAGE / MOTION STUDY',
   'AI-GENERATED STEP MODEL / SERVO HOLDER PROTOTYPE',
   'WEB SIMULATOR / FOUR LEGS → SINGLE LEG → LINK DIMENSIONS · FUSION 360 / MODELING',
@@ -1481,8 +1481,16 @@ document.addEventListener('keydown', event => {
   }
 });
 
-if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  document.documentElement.classList.add('has-custom-cursor');
+{
+  const finePointerMedia = window.matchMedia('(hover: hover) and (pointer: fine)');
+  if (finePointerMedia.matches) document.documentElement.classList.add('has-custom-cursor');
+  finePointerMedia.addEventListener?.('change', event => {
+    if (event.matches) document.documentElement.classList.add('has-custom-cursor');
+    else {
+      document.documentElement.classList.remove('has-custom-cursor');
+      customCursor.classList.remove('is-visible');
+    }
+  });
   const trailText = 'HEY · REACH ME · LETS CREATE TOGETHER · ';
   const trailSpacing = 14;
   let trailPointerId = null;
@@ -1491,6 +1499,7 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
   let trailOffset = 0;
   let trailCharacter = 0;
   let trailClearTimer = 0;
+  let lastTouchTime = 0;
 
   function finishDragTrail() {
     if (trailPointerId === null) return;
@@ -1541,12 +1550,23 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
   }
 
   document.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'touch') {
+      document.documentElement.classList.remove('has-custom-cursor');
+      customCursor.classList.remove('is-visible');
+      return;
+    }
     if (event.button !== 0) return;
+    document.documentElement.classList.add('has-custom-cursor');
     customCursor.classList.add('is-pressed');
     beginDragTrail(event, event.pointerId);
   });
+  document.addEventListener('touchstart', () => {
+    lastTouchTime = performance.now();
+    document.documentElement.classList.remove('has-custom-cursor');
+    customCursor.classList.remove('is-visible');
+  }, { passive: true });
   document.addEventListener('mousedown', event => {
-    if (event.button === 0 && trailPointerId === null) beginDragTrail(event, -1);
+    if (!window.PointerEvent && event.button === 0 && trailPointerId === null && performance.now() - lastTouchTime > 750) beginDragTrail(event, -1);
   });
   document.addEventListener('dragstart', event => {
     if (trailPointerId !== null) event.preventDefault();
@@ -1565,10 +1585,10 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
   });
   window.addEventListener('blur', () => {
     customCursor.classList.remove('is-pressed');
+    customCursor.classList.remove('is-visible');
     finishDragTrail();
   });
-  document.addEventListener('pointermove', (event) => {
-    if (trailPointerId === event.pointerId) extendDragTrail(event.clientX, event.clientY);
+  function updateCustomCursor(event) {
     const target = event.target;
     const trigger = target.closest('.project-trigger');
     const aboutBrand = document.body.dataset.route === 'about' && target.closest('.about-brand');
@@ -1608,18 +1628,35 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     } else {
       customCursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
     }
+  }
+  document.addEventListener('pointermove', event => {
+    if (event.pointerType === 'touch') {
+      document.documentElement.classList.remove('has-custom-cursor');
+      customCursor.classList.remove('is-visible');
+      return;
+    }
+    if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
+    document.documentElement.classList.add('has-custom-cursor');
+    if (trailPointerId === event.pointerId) extendDragTrail(event.clientX, event.clientY);
+    updateCustomCursor(event);
   });
   document.addEventListener('mousemove', event => {
-    if (trailPointerId !== null) extendDragTrail(event.clientX, event.clientY);
+    if (!window.PointerEvent && trailPointerId !== null) extendDragTrail(event.clientX, event.clientY);
+    if (!window.PointerEvent && performance.now() - lastTouchTime > 750) {
+      document.documentElement.classList.add('has-custom-cursor');
+      updateCustomCursor(event);
+    }
   });
-  document.addEventListener('pointerleave', () => {
+  function hideCustomCursor() {
     finishDragTrail();
     customCursor.classList.remove('is-visible');
     customCursor.classList.remove('is-about-note', 'is-about-action', 'is-default', 'is-square', 'is-pressed');
     if (innerWidth > 560) worksEmblem.classList.remove('is-wiped');
     if (innerWidth > 560 && !document.querySelector('[data-view="works"]').hidden && projectExpanded) showProject(activeProject, false);
     projectHoverAnchor = null;
-  });
+  }
+  document.addEventListener('pointerleave', hideCustomCursor);
+  if (!window.PointerEvent) document.addEventListener('mouseleave', hideCustomCursor);
 }
 
 if ('IntersectionObserver' in window) {

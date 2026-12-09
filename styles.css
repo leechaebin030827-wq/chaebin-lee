@@ -67,7 +67,7 @@ body[data-route="works"] .works-emblem { display: block; }
 .project-navigation button:disabled { opacity: .3; cursor: default; }
 .project-navigation img { display: block; filter: invert(1); }
 .project-navigation button:first-child img { transform: scaleX(-1); }
-.custom-cursor { display: none; position: fixed; top: 0; left: 0; z-index: 10; color: #fff; mix-blend-mode: difference; pointer-events: none; font-size: 18px; line-height: 1; font-weight: 500; white-space: nowrap; transform: translate3d(-100px, -100px, 0) translate(-50%, -50%); }
+.custom-cursor { display: none; position: fixed; top: 0; left: 0; z-index: 30; color: #fff; mix-blend-mode: difference; pointer-events: none; font-size: 18px; line-height: 1; font-weight: 500; white-space: nowrap; transform: translate3d(-100px, -100px, 0) translate(-50%, -50%); }
 .custom-cursor__arrow, .custom-cursor__square, .custom-cursor__label { transition: transform .16s cubic-bezier(.22, 1, .36, 1); }
 .custom-cursor__arrow { display: none; width: 20px; height: 20px; }
 .custom-cursor__arrow { transform-origin: 0 0; }
@@ -154,7 +154,7 @@ body[data-route="works"] .works-emblem { display: block; }
 .echo-media.is-switching .echo-media__rectangle { opacity: 0; }
 .echo-media[data-image-slot="0"] { --echo-image-width: 100%; --echo-image-ratio: 16 / 9; aspect-ratio: 16 / 9; }
 .echo-media[data-image-slot="1"] { --echo-image-width: 70%; --echo-image-ratio: 2; }
-.echo-media[data-image-slot="2"] { --echo-image-width: 68.9%; --echo-image-ratio: 2; }
+.echo-media[data-image-slot="2"] { --echo-image-width: 68.9%; --echo-image-ratio: 5 / 3; }
 .echo-media[data-image-slot="3"] { --echo-image-width: 70%; --echo-image-ratio: 16 / 9; }
 .echo-media[data-image-slot="4"] { --echo-image-width: 100%; --echo-image-ratio: 647 / 251; }
 .echo-media[data-image-slot="5"] { --echo-image-width: 100%; --echo-image-ratio: 2; }
@@ -463,10 +463,8 @@ body.is-lightbox-open { overflow: hidden; }
   .cv-download-float { mix-blend-mode: normal; }
   .cv-download-float__trigger, .cv-download-float__options button { color: #111; }
 }
-@media (hover: hover) and (pointer: fine) {
-  html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
-  html.has-custom-cursor .custom-cursor.is-visible { display: block; }
-}
+html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
+html.has-custom-cursor .custom-cursor.is-visible { display: block; }
 
 @media (max-width: 900px) {
   .works-view { --works-top: 52svh; }
@@ -565,8 +563,6 @@ body.is-lightbox-open { overflow: hidden; }
 @media (max-width: 560px) {
   html:has(body[data-route="cv"]) { scroll-snap-type: none; }
   .route-enter { animation: none; }
-  html.has-custom-cursor, html.has-custom-cursor * { cursor: auto !important; }
-  html.has-custom-cursor .custom-cursor { display: none !important; }
 
   .site-header,
   body[data-route="about"] .site-header,
@@ -989,11 +985,12 @@ body.is-lightbox-open { overflow: hidden; }
 .project-echo-system-host { display: none; }
 .project-echo-media__sources { position: absolute; top: calc(100% + 27px); right: 0; display: none; width: 100%; margin: 0; color: #555; font-size: 9px; line-height: 1.4; font-weight: 300; text-align: right; text-transform: uppercase; }
 .project-echo-media[data-visual="infrastructure"] .project-echo-media__sources { display: block; }
-.project-echo-media__witnessing-credit { position: absolute; top: calc(100% + 27px); right: 0; display: none; margin: 0; color: #555; font-size: 9px; line-height: 1.4; font-weight: 300; text-align: right; }
+.project-echo-media__witnessing-credit { position: absolute; top: calc(100% + 27px); right: 0; display: none; margin: 0; color: #555; font-size: 9px; line-height: 1.4; font-weight: 300; text-align: right; white-space: nowrap; }
 .project-echo-media[data-visual="witnessing"] .project-echo-media__witnessing-credit { display: block; }
 .project-echo-media__witnessing-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .project-echo-media__sources a, .project-echo-inline__sources a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .project-echo-inline__sources { display: block; margin-top: 6px; color: #555; font-size: 9px; line-height: 1.5; }
+.project-echo-inline--witnessing figcaption { font-size: clamp(8px, 1.25cqw, 10px); white-space: nowrap; }
 .project-echo-inline--infrastructure .echo-story__inline-image { outline: 0; }
 .project-echo-media__still.is-active { opacity: 1; visibility: visible; }
 .project-echo-media[data-visual="opening"] .project-echo-media__still,
