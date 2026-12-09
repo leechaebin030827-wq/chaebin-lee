@@ -998,6 +998,7 @@ html.has-custom-cursor .custom-cursor.is-visible { display: block; }
 .project-echo-media[data-visual="opening"] .project-echo-media__still,
 .project-echo-media[data-visual]:not([data-visual="exhibition"]) :is(.project-echo-opening__poster, .project-echo-opening__video, .project-echo-opening__youtube) { display: none; }
 .project-echo-page .project-echo-progress { width: min(100%, 27.8646cqw); }
+.project-echo-page .project-echo-details { position: sticky; top: clamp(78px, 5.5cqw, 105px); align-self: start; }
 .project-echo-page .project-echo-story { color: #fff; }
 .project-echo-page .project-echo-story h2, .project-echo-page .project-echo-story p { color: #fff; mix-blend-mode: difference; }
 .project-echo-embodied-link { text-decoration: underline; text-underline-offset: .14em; }
@@ -1006,6 +1007,7 @@ html.has-custom-cursor .custom-cursor.is-visible { display: block; }
 .project-echo-page .project-echo-inline { display: none; }
 
 @media (max-width: 900px) {
+  .project-echo-page .project-echo-details { position: static; }
   .project-echo-media__world-controls { display: none !important; }
   .project-echo-page .project-echo-media { height: auto; aspect-ratio: auto; }
   .project-echo-page .project-echo-media[data-visual="gallery"] { visibility: visible; }
