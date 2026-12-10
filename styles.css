@@ -1148,7 +1148,10 @@ html.project-echo-story-snapping:has(body[data-route="project-echo"]) { scroll-s
   .lieu-case-view[data-view="lieu-tools"] .echo-media__rectangle:has([data-lieu-panel="opening"].is-active) { width: min(calc(100% - clamp(40px, 5.2cqw, 100px)), 51.3svh, 554px); }
   .lieu-case-view[data-view="lieu-tools"] .echo-media__rectangle:has([data-lieu-panel="mockup"].is-active) { width: min(calc(100% - clamp(40px, 5.2cqw, 100px)), 46.5svh, 502px); }
 }
-.lieu-case-view[data-view="lieu-tools"] .echo-media__rectangle:has([data-lieu-panel="controller"].is-active) { --echo-image-ratio: 1222 / 776; aspect-ratio: 1222 / 776; }
+.lieu-case-view[data-view="lieu-tools"] .echo-media__rectangle:has([data-lieu-panel="controller"].is-active) { --echo-image-ratio: 586 / 1024; aspect-ratio: 586 / 1024; background: #fff; }
+@media (min-width: 901px) {
+  .lieu-case-view[data-view="lieu-tools"] .echo-media__rectangle:has([data-lieu-panel="controller"].is-active) { width: min(calc(100% - clamp(40px, 5.2cqw, 100px)), 35.5svh, 383px); }
+}
 .lieu-visual { position: absolute; inset: 0; display: none; overflow: hidden; }
 .lieu-visual.is-active { display: flex; }
 .lieu-visual:not(.is-active) { display: none; }
@@ -1240,7 +1243,7 @@ html:has(body[data-route="physical-ai-lieu"]), html:has(body[data-route="lieu-to
   .project-case-view.lieu-case-view .echo-related { width: 100%; max-width: 480px; margin-top: 28px; font-size: 12px; }
   .lieu-case-view .echo-related a { min-height: 28px; white-space: normal; }
   .lieu-case-media .echo-media__rectangle { width: 100%; aspect-ratio: 16 / 9; }
-  .lieu-case-view[data-view="lieu-tools"] .echo-media__rectangle:has([data-lieu-panel="controller"].is-active) { aspect-ratio: 1222 / 776; }
+  .lieu-case-view[data-view="lieu-tools"] .echo-media__rectangle:has([data-lieu-panel="controller"].is-active) { aspect-ratio: 586 / 1024; }
   .lieu-case-view[data-view="physical-ai-lieu"] .echo-media__rectangle { aspect-ratio: 4919 / 3369; }
   .lieu-case-view[data-view="physical-ai-lieu"] .echo-media__rectangle:has([data-lieu-panel="research"].is-active) { aspect-ratio: 3.887; }
   .lieu-case-view[data-view="physical-ai-lieu"] .echo-media__rectangle:has([data-lieu-panel="prototype"].is-active) { aspect-ratio: 4 / 3; }
