@@ -1828,9 +1828,10 @@ document.addEventListener('keydown', event => {
     const aboutBrand = document.body.dataset.route === 'about' && target.closest('.about-brand');
     const aboutAction = document.body.dataset.route === 'about' && target.closest('.about-curiosities__trigger');
     const cvDownloadAction = document.body.dataset.route === 'cv' && target.closest('.cv-download-float__trigger');
+    const cvExperienceLink = document.body.dataset.route === 'cv' && target.closest('.cv-experience .cv-entry h3 a[data-cursor-label]');
     const relatedWork = document.body.dataset.route === 'embodied-echo' && target.closest('.echo-related a');
     const lieuWebsiteLink = target.closest('.lieu-website-preview__open');
-    const isSquare = !aboutBrand && !relatedWork && !lieuWebsiteLink && !!target.closest('a, [data-step="-1"], [data-step="1"], .about-gallery__open, .about-lightbox button');
+    const isSquare = !aboutBrand && !relatedWork && !lieuWebsiteLink && !cvExperienceLink && !!target.closest('a, [data-step="-1"], [data-step="1"], .about-gallery__open, .about-lightbox button');
     const inWorks = document.body.dataset.route === 'works';
     if (innerWidth > 560) worksEmblem.classList.toggle('is-wiped', inWorks && !!target.closest('.projects-shell'));
     if (innerWidth > 560 && !document.querySelector('[data-view="works"]').hidden) {
@@ -1850,12 +1851,13 @@ document.addEventListener('keydown', event => {
     customCursor.classList.add('is-visible');
     customCursor.classList.toggle('is-about-note', !!aboutBrand);
     customCursor.classList.toggle('is-lieu-website-note', !!lieuWebsiteLink);
-    customCursor.classList.toggle('is-about-action', !!aboutAction || !!cvDownloadAction);
+    customCursor.classList.toggle('is-about-action', !!aboutAction || !!cvDownloadAction || !!cvExperienceLink);
     customCursor.classList.toggle('is-related-note', !!relatedWork);
     let cursorLabel = null;
     if (aboutBrand) cursorLabel = 'CHAEP.ZIP is both an archive and a home.\nFEEL FREE TO UNPACK';
     else if (aboutAction) cursorLabel = 'UNPACK';
     else if (cvDownloadAction) cursorLabel = 'UNPACK';
+    else if (cvExperienceLink) cursorLabel = cvExperienceLink.dataset.cursorLabel;
     else if (relatedWork) cursorLabel = relatedWork.dataset.cursorLabel;
     else if (lieuWebsiteLink) cursorLabel = 'Open Full LIEU Website';
     else if (trigger) cursorLabel = projectCursorLabel(trigger);
