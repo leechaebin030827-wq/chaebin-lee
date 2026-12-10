@@ -22,7 +22,7 @@
     <meta name="twitter:image" content="https://www.chaebinlee.com/assets/social-preview-v2.png" />
     <title>Works — Chaebin Lee</title>
     <link rel="icon" type="image/png" sizes="80x80" href="assets/favicon.png" />
-    <link rel="stylesheet" href="styles.css?v=20261210-lieu-media" />
+    <link rel="stylesheet" href="styles.css?v=20261210-lieu-questions" />
     <script src="cv-tags.js" defer></script>
     <script src="cv-ko.js" defer></script>
     <script src="cv-pdf.js" defer></script>
@@ -580,9 +580,15 @@
           <figure class="echo-media__rectangle project-case-media__rectangle">
             <div class="lieu-visual lieu-visual--color-edges is-active" data-lieu-panel="opening"><img src="assets/lieu/lieu-cover-closeup.png" alt="Close-up of the blue LIEU physical AI companion with its illuminated eyes and wordmark" fetchpriority="high" /></div>
             <div class="lieu-visual lieu-visual--research" data-lieu-panel="research" aria-label="Reference study of a robotaxi cabin interface and autonomous vehicle"><img src="assets/lieu/research-cabin-screen.png" alt="Passenger adjusting an existing robotaxi cabin screen" /><img src="assets/lieu/research-autonomous-vehicle.png" alt="Autonomous vehicle with passengers in the reference research" /></div>
-            <div class="lieu-visual lieu-diagram lieu-gap" data-lieu-panel="gap" aria-label="Driving tasks are automated, while hospitality, explanation, and care need a new form">
-              <span class="lieu-diagram__label">THE ROLE OF A DRIVER</span>
-              <div class="lieu-gap__columns"><div><small>01 DRIVING</small><strong>Navigation<br />Vehicle control</strong><span>Automated by the vehicle</span></div><div><small>02 NON-DRIVING</small><strong>Welcome<br />Explanation<br />Care</strong><span>The service gap LIEU addresses</span></div></div>
+            <div class="lieu-visual lieu-question-flow" data-lieu-panel="gap" role="group" aria-label="Four questions framing LIEU's role in a driverless ride">
+              <div class="echo-process__source lieu-question-flow__source"><small>SERVICE GAP</small><strong>Driverless rides still need human attention.</strong></div>
+              <div class="echo-process__branches" aria-hidden="true"></div>
+              <div class="echo-process__issues lieu-question-flow__groups">
+                <div class="echo-process__issue lieu-question-flow__group"><span class="echo-process__eyebrow">WHAT TO COMMUNICATE</span><ol><li><small>01 / INFORMATION</small><strong>What does the passenger need to know?</strong></li><li><small>02 / RECIPIENT</small><strong>Who is this response for?</strong></li></ol></div>
+                <div class="echo-process__issue lieu-question-flow__group"><span class="echo-process__eyebrow">WHEN TO MOVE</span><ol><li><small>03 / APPROACH</small><strong>When should LIEU move closer?</strong></li><li><small>04 / WITHDRAW</small><strong>When should LIEU step back?</strong></li></ol></div>
+              </div>
+              <div class="lieu-question-flow__join" aria-hidden="true"></div>
+              <div class="lieu-question-flow__outcome"><small>WORKING HYPOTHESIS</small><strong>Position and movement can make attention clear before words.</strong></div>
             </div>
             <div class="lieu-visual lieu-diagram lieu-principles" data-lieu-panel="principles" aria-label="Research observations translated into four behavior rules">
               <span class="lieu-diagram__label">OBSERVATION → BEHAVIOR RULE</span>
@@ -624,6 +630,16 @@
               <h2><span>Framing the Question</span></h2>
               <p>How might a physical robot carry some of the human attention missing from an autonomous ride? I focused on four questions: what the passenger needs to know, who needs the response, when the robot should approach and when it should leave them alone.</p>
               <p>My working hypothesis was that position and movement could make service feel directed and understandable before a word was spoken. This gave the project a testable design problem rather than a character to decorate the cabin.</p>
+              <figure class="lieu-evidence lieu-evidence--mobile lieu-question-flow lieu-question-flow--inline" aria-label="Four questions framing LIEU's role in a driverless ride">
+                <div class="echo-process__source lieu-question-flow__source"><small>SERVICE GAP</small><strong>Driverless rides still need human attention.</strong></div>
+                <div class="echo-process__branches" aria-hidden="true"></div>
+                <div class="echo-process__issues lieu-question-flow__groups">
+                  <div class="echo-process__issue lieu-question-flow__group"><span class="echo-process__eyebrow">WHAT TO COMMUNICATE</span><ol><li><small>01 / INFORMATION</small><strong>What does the passenger need to know?</strong></li><li><small>02 / RECIPIENT</small><strong>Who is this response for?</strong></li></ol></div>
+                  <div class="echo-process__issue lieu-question-flow__group"><span class="echo-process__eyebrow">WHEN TO MOVE</span><ol><li><small>03 / APPROACH</small><strong>When should LIEU move closer?</strong></li><li><small>04 / WITHDRAW</small><strong>When should LIEU step back?</strong></li></ol></div>
+                </div>
+                <div class="lieu-question-flow__join" aria-hidden="true"></div>
+                <div class="lieu-question-flow__outcome"><small>WORKING HYPOTHESIS</small><strong>Position and movement can make attention clear before words.</strong></div>
+              </figure>
             </section>
             <section class="echo-story__section lieu-section" data-lieu-visual="principles">
               <h2><span>From Findings to Behavior Rules</span></h2>
@@ -681,6 +697,17 @@
               <div><dt>Role</dt><dd>UX/UI Design, Creative Technology</dd></div>
               <div><dt>AI Coding Tool</dt><dd>Claude Code</dd></div>
             </dl>
+            <div class="project-echo-references lieu-references">
+              <h3>SELECTED REFERENCES</h3>
+              <ol>
+                <li><h4>01 — Autonomous Mobility UX</h4><p>Ham, J., &amp; Lee, K. (2026). “An Analysis of User Experience Based on the Customer Journey in On-Demand Autonomous Driving Services.” <cite>Journal of the Korea Institute of Spatial Design, 21</cite>(1), 655–668. <a href="https://doi.org/10.35216/kisd.2026.21.1.655" target="_blank" rel="noopener noreferrer">DOI ↗</a></p></li>
+                <li><h4>02 — Robotaxi Design</h4><p>Ha, J., Jeung, Y., &amp; Choi, J. (2023). “Analysis of Priority in the Robotaxi Design Elements: Focusing on Application of AHP Methodology.” <a href="https://doi.org/10.12815/kits.2023.22.4.179" target="_blank" rel="noopener noreferrer">DOI ↗</a></p></li>
+                <li><h4>03 — Industry Benchmarking</h4><p>Waymo One. <a href="https://support.google.com/waymo/answer/9172373" target="_blank" rel="noopener noreferrer">In-car Features ↗</a> · <a href="https://support.google.com/waymo/answer/9699657" target="_blank" rel="noopener noreferrer">Ride Interruptions ↗</a>.</p><p>Zoox. <a href="https://zoox.com/know-your-ride" target="_blank" rel="noopener noreferrer">Know Your Ride ↗</a> · <a href="https://zoox.com/support" target="_blank" rel="noopener noreferrer">Rider Support ↗</a>.</p></li>
+                <li><h4>04 — Physical Embodiment</h4><p>Bainbridge, W. A., et al. (2011). “The Benefits of Interactions with Physically Present Robots over Video-Displayed Agents.” <a href="https://doi.org/10.1007/s12369-010-0082-7" target="_blank" rel="noopener noreferrer">DOI ↗</a></p></li>
+                <li><h4>05 — Human–Robot Proxemics</h4><p>Mumm, J., &amp; Mutlu, B. (2011). “Human-Robot Proxemics: Physical and Psychological Distancing in Human-Robot Interaction.” <a href="https://doi.org/10.1145/1957656.1957786" target="_blank" rel="noopener noreferrer">DOI ↗</a></p></li>
+                <li><h4>06 — Robot Intent Communication</h4><p>Pascher, M., et al. (2023). “How to Communicate Robot Motion Intent: A Scoping Review.” <cite>CHI ’23.</cite> <a href="https://doi.org/10.1145/3544548.3580857" target="_blank" rel="noopener noreferrer">DOI ↗</a></p></li>
+              </ol>
+            </div>
           </section>
         </div>
       </section>

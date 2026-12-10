@@ -841,8 +841,8 @@ function updateLieuCaseMedia() {
     const captions = {
       opening: document.body.dataset.route === 'lieu-tools' ? 'LIEU / DESIGN TOOLS' : 'LIEU / ROBOTAXI PHYSICAL AI COMPANION',
       mockup: 'EARLY PHYSICAL PROTOTYPE / FORM STUDY',
-      research: 'REFERENCE STUDY / VEHICLE AND CABIN INTERFACE',
-      gap: 'DRIVING AND NON-DRIVING ROLES',
+      research: 'REFERENCE STUDY / CABIN INTERFACE AND VEHICLE',
+      gap: 'LIEU / FOUR DESIGN QUESTIONS',
       form: 'LIEU / CEILING-MOUNTED SPATIAL CONCEPT',
       behavior: 'LIEU / CORE BEHAVIOR LOOP',
       scenarios: 'LIEU / THREE SERVICE SCENARIOS',
