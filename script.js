@@ -843,7 +843,7 @@ function updateLieuCaseMedia() {
       mockup: 'EARLY PHYSICAL PROTOTYPE / FORM STUDY',
       research: 'REFERENCE STUDY / CABIN INTERFACE AND VEHICLE',
       interaction: 'LIEU / INFORMATION COMES TO THE PASSENGER',
-      scenarios: 'LIEU / SERVICE SCENARIO STORYBOARDS',
+      scenarios: 'LIEU / SERVICE SCENARIOS',
       prototype: 'LIEU / PHYSICAL PROTOTYPE',
       tools: 'LIEU / DESIGN TOOLS',
       exhibition: 'LIEU / ROBOWORLD 2026',
