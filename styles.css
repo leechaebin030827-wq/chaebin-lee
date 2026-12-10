@@ -1399,6 +1399,7 @@ html:has(body[data-route="physical-ai-lieu"]), html:has(body[data-route="lieu-to
   .detail-v2 .echo-related { grid-row: 2; margin-top: 0; }
   .echo-view .echo-media { padding-right: clamp(2px, .2cqw, 4px); }
   .echo-view:not(.detail-v2) { column-gap: 1.25cqw; padding-inline: 1.25cqw; }
+  .echo-view:not(.detail-v2):is(.project-echo-page, .lieu-case-view) { padding-left: clamp(70px, 5.4vw, 100px); }
   .echo-view:not(.detail-v2) .echo-story { width: min(100%, 26.3cqw); max-width: none; }
   .project-echo-page .project-echo-media { padding-left: 4.15cqw; }
   .echo-view:not(.detail-v2) .echo-story h2 { font-size: 17px; }
