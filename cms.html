@@ -4,11 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>콘텐츠 관리 — Chaebin Lee</title>
-    <link rel="stylesheet" href="cms.css" />
+    <link rel="stylesheet" href="design-system.css?v=20261210-1" />
+    <link rel="stylesheet" href="cms.css?v=20261210-1" />
     <script src="cv-tags.js" defer></script>
     <script src="about-order.js" defer></script>
     <script src="about-captions.js" defer></script>
     <script src="project-echo-captions.js?v=20261210-ko" defer></script>
+    <script src="lieu-gallery-data.js?v=20261210-opt-1" defer></script>
     <script src="cms.js" defer></script>
   </head>
   <body>
@@ -16,7 +18,7 @@
       <div>
         <span class="cms-eyebrow">CHAEBIN LEE / CONTENT MANAGER</span>
         <h1>콘텐츠 관리</h1>
-        <p>CV 태그, About 사진 순서와 사진별 한국어 코멘트, Project ECHO 사진 코멘트를 관리합니다.</p>
+        <p>CV 태그와 프로젝트 갤러리의 사진·영상, 사진별 코멘트를 관리합니다.</p>
       </div>
       <a id="cms-preview" href="index.html#cv" target="_blank" rel="noopener">CV 미리보기 ↗</a>
     </header>
@@ -31,6 +33,7 @@
         <button type="button" id="cms-gallery-tab" role="tab" aria-controls="cms-gallery-panel" aria-selected="false" data-cms-tab="gallery">About 사진 순서</button>
         <button type="button" id="cms-about-captions-tab" role="tab" aria-controls="cms-about-captions-panel" aria-selected="false" data-cms-tab="about-captions">About 코멘트</button>
         <button type="button" id="cms-captions-tab" role="tab" aria-controls="cms-captions-panel" aria-selected="false" data-cms-tab="captions">Project ECHO 코멘트</button>
+        <button type="button" id="cms-lieu-gallery-tab" role="tab" aria-controls="cms-lieu-gallery-panel" aria-selected="false" data-cms-tab="lieu-gallery">LIEU 갤러리</button>
         <button type="button" id="cms-cursors-tab" role="tab" aria-controls="cms-cursors-panel" aria-selected="false" data-cms-tab="cursors">커서 프리뷰</button>
       </div>
       <section id="cms-tags-panel" role="tabpanel" aria-labelledby="cms-tags-tab">
@@ -55,6 +58,10 @@
       <section id="cms-captions-panel" role="tabpanel" aria-labelledby="cms-captions-tab" hidden>
         <div class="cms-gallery-intro"><p>각 사진을 크게 열었을 때 왼쪽 아래에 표시할 코멘트를 입력하세요. 한국어와 영어 모두 입력한 그대로 표시됩니다. 빈칸으로 두면 코멘트가 표시되지 않습니다.</p></div>
         <div class="cms-caption-grid" id="cms-caption-grid"></div>
+      </section>
+      <section id="cms-lieu-gallery-panel" role="tabpanel" aria-labelledby="cms-lieu-gallery-tab" hidden>
+        <div class="cms-gallery-intro"><p>제외를 선택하면 해당 항목이 갤러리에서 숨겨집니다. 원본 파일은 남아 있어 언제든 다시 표시할 수 있습니다. 사진 코멘트는 확대 화면에 표시됩니다.</p><span id="cms-lieu-count" aria-live="polite"></span></div>
+        <div class="cms-lieu-grid" id="cms-lieu-grid"></div>
       </section>
       <section id="cms-cursors-panel" role="tabpanel" aria-labelledby="cms-cursors-tab" hidden>
         <div class="cms-cursor-intro">

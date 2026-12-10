@@ -1,5 +1,7 @@
 # Chaebin Lee — Portfolio
 
+공통 색상·타이포·갤러리 간격과 페이지별 CSS 소유 범위는 [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)에 정리했습니다.
+
 [Figma의 이 프레임](https://www.figma.com/design/QZPSrHLiwno6DysYVifS9R/2026-Portfilio---CV?node-id=100-105&m=dev) 한 장에서 확인한 요소와 값으로 웹 화면을 구현했습니다.
 
 CV 화면은 [별도 Figma 프레임](https://www.figma.com/design/QZPSrHLiwno6DysYVifS9R/2026-Portfilio---CV?node-id=107-312&m=dev)을 기준으로 구현했습니다.
@@ -51,6 +53,7 @@ ABOUT 화면은 [ABOUT 프레임](https://www.figma.com/design/QZPSrHLiwno6DysYV
 - **About 사진 순서**에서 사진 카드를 드래그하거나 좌우 이동 버튼을 누르고 **순서 저장**을 누르면 `about-order.js`에 저장됩니다. About 미리보기를 새로고침하면 새 순서가 적용됩니다.
 - **About 코멘트**에서 About 사진마다 한국어 코멘트를 입력하고 **코멘트 저장**을 누르면 `about-captions.js`에 저장됩니다. 사진을 크게 열면 코멘트가 나타납니다.
 - **Project ECHO 코멘트**에서도 전시 사진과 월드 몽타주에 한국어 코멘트를 입력합니다. 결과는 `project-echo-captions.js`에 저장됩니다. 빈칸인 사진은 확대 화면에서 코멘트를 표시하지 않습니다.
+- **LIEU 갤러리**에서 사진과 영상을 갤러리에서 제외하거나, 사진의 확대 화면 코멘트를 입력합니다. 결과는 `lieu-gallery-data.js`에 저장됩니다. 제외한 항목의 원본 파일은 남아 있어 다시 표시할 수 있습니다.
 - **커서 프리뷰**에서 현재 웹사이트에 적용된 8개 커서 상태를 실제 크기와 `difference` 색 반전으로 비교할 수 있습니다.
 
-CMS 서버는 로컬 컴퓨터의 `127.0.0.1`에서만 실행됩니다. GitHub의 정적 사이트에 변경을 반영하려면 저장 후 변경된 `cv-tags.js`, `about-order.js`, `about-captions.js`, 또는 `project-echo-captions.js`를 커밋해 푸시해야 합니다. 공개 사이트에서는 방문자가 태그로 필터링할 수 있으며, CMS 저장 기능은 로컬 서버에서만 동작합니다.
+CMS 서버는 로컬 컴퓨터의 `127.0.0.1`에서만 실행됩니다. GitHub의 정적 사이트에 변경을 반영하려면 저장 후 변경된 `cv-tags.js`, `about-order.js`, `about-captions.js`, `project-echo-captions.js`, 또는 `lieu-gallery-data.js`를 커밋해 푸시해야 합니다. 공개 사이트에서는 방문자가 태그로 필터링할 수 있으며, CMS 저장 기능은 로컬 서버에서만 동작합니다.

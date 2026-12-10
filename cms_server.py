@@ -24,6 +24,13 @@ def caption_filenames(path):
     return names
 
 
+def lieu_gallery_filenames():
+    directory = ROOT / "assets" / "lieu" / "process-gallery"
+    photos = {path.name for path in directory.glob("*.jpg") if not path.name.endswith("-poster.jpg")}
+    videos = {path.name for path in directory.glob("*.mp4")}
+    return photos, videos
+
+
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT), **kwargs)
@@ -41,7 +48,7 @@ class Handler(SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_POST(self):
-        if self.path not in ("/api/tags", "/api/about-order", *CAPTION_FILES) or self.headers.get("Content-Type", "").split(";", 1)[0] != "application/json":
+        if self.path not in ("/api/tags", "/api/about-order", "/api/lieu-gallery", *CAPTION_FILES) or self.headers.get("Content-Type", "").split(";", 1)[0] != "application/json":
             self.send_error(404)
             return
         if self.headers.get("Origin") not in (None, f"http://127.0.0.1:{PORT}", f"http://localhost:{PORT}"):
@@ -66,6 +73,20 @@ class Handler(SimpleHTTPRequestHandler):
                 expected = {int(path.stem[6:]) for path in (ROOT / "assets" / "about").glob("photo-*.jpg") if path.stem[6:].isdigit()}
                 if not isinstance(payload, list) or len(payload) != len(expected) or any(type(value) is not int for value in payload) or set(payload) != expected:
                     raise ValueError("Photo order must include each photo exactly once")
+            elif self.path == "/api/lieu-gallery":
+                photos, videos = lieu_gallery_filenames()
+                if not isinstance(payload, dict) or set(payload) != {"hidden", "captions"}:
+                    raise ValueError("Invalid gallery data")
+                hidden, captions = payload["hidden"], payload["captions"]
+                if (not isinstance(hidden, list) or len(hidden) != len(set(hidden))
+                    or any(not isinstance(name, str) or name not in photos | videos for name in hidden)):
+                    raise ValueError("Invalid hidden gallery items")
+                if (not isinstance(captions, dict) or any(
+                    name not in photos or not isinstance(value, dict) or set(value) != {"korean"}
+                    or not isinstance(value["korean"], str) or len(value["korean"]) > 500
+                    for name, value in captions.items()
+                )):
+                    raise ValueError("Invalid photo comments")
             else:
                 expected = caption_filenames(self.path)
                 if not isinstance(payload, dict) or set(payload) != expected or any(not isinstance(value, str) or len(value) > 500 for value in payload.values()):
@@ -74,7 +95,14 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_json(400, {"error": str(error)})
             return
 
-        if self.path in CAPTION_FILES:
+        if self.path == "/api/lieu-gallery":
+            filename, prefix = "lieu-gallery-data.js", ".lieu-gallery-data-"
+            gallery_data = {
+                "hidden": payload["hidden"],
+                "captions": {name: {"korean": value["korean"].strip()} for name, value in payload["captions"].items() if value["korean"].strip()},
+            }
+            content = "window.LIEU_GALLERY_DATA = " + json.dumps(gallery_data, ensure_ascii=False, indent=2) + ";\n"
+        elif self.path in CAPTION_FILES:
             filename, variable = CAPTION_FILES[self.path]
             captions = {name: {"korean": value.strip()} for name, value in payload.items() if value.strip()}
             content = variable + json.dumps(captions, ensure_ascii=False, indent=2) + ";\n"

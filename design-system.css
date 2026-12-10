@@ -1,0 +1,14 @@
+/* Shared portfolio and editor tokens. Keep page layouts in their own stylesheets. */
+:root {
+  color-scheme: light;
+  --color-paper: #fff;
+  --color-black: #000;
+  --color-ink: #111;
+  --color-quiet: #555;
+  --color-subtle: #aaa;
+  --color-line: #bdbdbd;
+  --color-rule: #d9d9d9;
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --motion-ease-out: cubic-bezier(.22, 1, .36, 1);
+  --gallery-gap: 8px;
+}

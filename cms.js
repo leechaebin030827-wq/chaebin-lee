@@ -17,6 +17,8 @@ const photoGrid = document.getElementById('cms-photo-grid');
 const photoCount = document.getElementById('cms-gallery-count');
 const captionGrid = document.getElementById('cms-caption-grid');
 const aboutCaptionGrid = document.getElementById('cms-about-caption-grid');
+const lieuGrid = document.getElementById('cms-lieu-grid');
+const lieuCount = document.getElementById('cms-lieu-count');
 const preview = document.getElementById('cms-preview');
 const footer = document.querySelector('.cms-footer');
 const saveButton = document.getElementById('cms-save');
@@ -25,6 +27,7 @@ let savedTags = structuredClone(window.CV_TAGS || {});
 let savedPhotoOrder = [...(window.ABOUT_PHOTO_ORDER || [])];
 let savedCaptions = structuredClone(window.PROJECT_ECHO_CAPTIONS || {});
 let savedAboutCaptions = structuredClone(window.ABOUT_PHOTO_CAPTIONS || {});
+let savedLieuGallery = structuredClone(window.LIEU_GALLERY_DATA || { hidden: [], captions: {} });
 let photoSources = new Map();
 let currentTab = 'tags';
 let draggedPhoto = null;
@@ -194,12 +197,70 @@ function renderCaptions(source) {
   renderCaptionCards(source, '.about-gallery img', aboutCaptionGrid, savedAboutCaptions, 'cms-about-caption');
 }
 
+function renderLieuGallery(source) {
+  const media = [...source.querySelectorAll('.lieu-gallery-section .project-echo-photo-item img, .lieu-gallery-section .project-echo-photo-item video')];
+  lieuGrid.replaceChildren(...media.map((entry, index) => {
+    const filename = entry.getAttribute('src').split('/').pop();
+    const card = document.createElement('article');
+    card.className = 'cms-lieu-card';
+    card.dataset.filename = filename;
+    const previewImage = document.createElement('img');
+    previewImage.src = entry.tagName === 'VIDEO' ? entry.getAttribute('poster') : entry.getAttribute('src');
+    if (entry.tagName === 'IMG' && entry.hasAttribute('srcset')) {
+      previewImage.srcset = entry.getAttribute('srcset');
+      previewImage.sizes = '255px';
+    }
+    previewImage.alt = entry.alt || entry.getAttribute('aria-label') || filename;
+    previewImage.loading = 'lazy';
+    const info = document.createElement('div');
+    info.className = 'cms-lieu-card__info';
+    const title = document.createElement('strong');
+    title.textContent = `${String(index + 1).padStart(2, '0')} / ${filename}${entry.tagName === 'VIDEO' ? ' · 영상' : ''}`;
+    const toggle = document.createElement('label');
+    toggle.className = 'cms-lieu-card__toggle';
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.checked = savedLieuGallery.hidden.includes(filename);
+    const toggleText = document.createElement('span');
+    toggleText.textContent = '갤러리에서 제외';
+    toggle.append(checkbox, toggleText);
+    info.append(title, toggle);
+    if (entry.tagName === 'IMG') {
+      const commentLabel = document.createElement('label');
+      commentLabel.textContent = '확대 화면 코멘트';
+      const textarea = document.createElement('textarea');
+      textarea.maxLength = 500;
+      textarea.placeholder = '코멘트 입력';
+      textarea.value = savedLieuGallery.captions[filename]?.korean || '';
+      commentLabel.append(textarea);
+      info.append(commentLabel);
+    }
+    card.append(previewImage, info);
+    return card;
+  }));
+  refreshLieuCount();
+}
+
+function refreshLieuCount() {
+  const hidden = lieuGrid.querySelectorAll('input:checked').length;
+  lieuCount.textContent = `전체 ${lieuGrid.children.length}개 · 제외 ${hidden}개`;
+}
+
+function collectLieuGallery() {
+  const cards = [...lieuGrid.children];
+  return {
+    hidden: cards.filter(card => card.querySelector('input').checked).map(card => card.dataset.filename),
+    captions: Object.fromEntries(cards.filter(card => card.querySelector('textarea')?.value.trim())
+      .map(card => [card.dataset.filename, { korean: card.querySelector('textarea').value.trim() }]))
+  };
+}
+
 function collectCaptions(grid) {
   return Object.fromEntries([...grid.children].map(card => [card.dataset.filename, card.querySelector('textarea').value.trim()]));
 }
 
 function setTab(tab) {
-  currentTab = ['tags', 'gallery', 'about-captions', 'captions', 'cursors'].includes(tab) ? tab : 'tags';
+  currentTab = ['tags', 'gallery', 'about-captions', 'captions', 'lieu-gallery', 'cursors'].includes(tab) ? tab : 'tags';
   for (const button of document.querySelectorAll('[data-cms-tab]')) {
     const active = button.dataset.cmsTab === currentTab;
     button.setAttribute('aria-selected', String(active));
@@ -207,10 +268,10 @@ function setTab(tab) {
     document.getElementById(`cms-${button.dataset.cmsTab}-panel`).hidden = !active;
   }
   footer.hidden = currentTab === 'cursors';
-  preview.href = currentTab === 'tags' ? 'index.html#cv' : currentTab === 'captions' ? 'index.html#project-echo' : 'index.html#about';
-  preview.textContent = currentTab === 'tags' ? 'CV 미리보기 ↗' : currentTab === 'captions' ? 'Project ECHO 미리보기 ↗' : 'About 미리보기 ↗';
-  saveButton.textContent = currentTab === 'gallery' ? '순서 저장' : ['captions', 'about-captions'].includes(currentTab) ? '코멘트 저장' : '태그 저장';
-  status.textContent = loadError || (currentTab === 'gallery' ? '사진을 드래그한 뒤 순서 저장을 누르세요.' : ['captions', 'about-captions'].includes(currentTab) ? '한국어 코멘트를 입력한 뒤 저장하세요.' : '태그를 선택한 뒤 저장하세요.');
+  preview.href = currentTab === 'tags' ? 'index.html#cv' : currentTab === 'captions' ? 'index.html#project-echo' : currentTab === 'lieu-gallery' ? 'index.html#physical-ai-lieu' : 'index.html#about';
+  preview.textContent = currentTab === 'tags' ? 'CV 미리보기 ↗' : currentTab === 'captions' ? 'Project ECHO 미리보기 ↗' : currentTab === 'lieu-gallery' ? 'LIEU 미리보기 ↗' : 'About 미리보기 ↗';
+  saveButton.textContent = currentTab === 'gallery' ? '순서 저장' : currentTab === 'lieu-gallery' ? '갤러리 저장' : ['captions', 'about-captions'].includes(currentTab) ? '코멘트 저장' : '태그 저장';
+  status.textContent = loadError || (currentTab === 'lieu-gallery' ? '제외할 항목과 사진 코멘트를 고른 뒤 갤러리 저장을 누르세요.' : currentTab === 'gallery' ? '사진을 드래그한 뒤 순서 저장을 누르세요.' : ['captions', 'about-captions'].includes(currentTab) ? '한국어 코멘트를 입력한 뒤 저장하세요.' : '태그를 선택한 뒤 저장하세요.');
 }
 
 async function loadContent() {
@@ -221,6 +282,7 @@ async function loadContent() {
     renderItems(source);
     renderPhotos(source);
     renderCaptions(source);
+    renderLieuGallery(source);
     setTab(location.hash.slice(1));
   } catch (error) {
     loadError = `${error.message} 터미널에서 python3 cms_server.py를 실행해 주세요.`;
@@ -240,12 +302,13 @@ saveButton.addEventListener('click', async () => {
   const gallery = currentTab === 'gallery';
   const aboutCaptions = currentTab === 'about-captions';
   const projectCaptions = currentTab === 'captions';
+  const lieuGallery = currentTab === 'lieu-gallery';
   const captions = aboutCaptions || projectCaptions;
   const grid = aboutCaptions ? aboutCaptionGrid : captionGrid;
-  const next = gallery ? photoOrder() : captions ? collectCaptions(grid) : collectTags();
+  const next = gallery ? photoOrder() : lieuGallery ? collectLieuGallery() : captions ? collectCaptions(grid) : collectTags();
   status.textContent = '저장 중...';
   try {
-    const endpoint = gallery ? '/api/about-order' : aboutCaptions ? '/api/about-captions' : projectCaptions ? '/api/project-echo-captions' : '/api/tags';
+    const endpoint = gallery ? '/api/about-order' : lieuGallery ? '/api/lieu-gallery' : aboutCaptions ? '/api/about-captions' : projectCaptions ? '/api/project-echo-captions' : '/api/tags';
     const response = await fetch(endpoint, {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(next)
     });
@@ -253,7 +316,11 @@ saveButton.addEventListener('click', async () => {
       const result = await response.json().catch(() => ({}));
       throw new Error(result.error || '저장 서버에 연결할 수 없습니다.');
     }
-    if (gallery) {
+    if (lieuGallery) {
+      savedLieuGallery = structuredClone(next);
+      window.LIEU_GALLERY_DATA = structuredClone(next);
+      status.textContent = 'LIEU 갤러리를 저장했습니다. 미리보기를 새로고침하면 반영됩니다.';
+    } else if (gallery) {
       savedPhotoOrder = [...next];
       window.ABOUT_PHOTO_ORDER = [...next];
       status.textContent = '사진 순서를 저장했습니다. About 미리보기를 새로고침하면 반영됩니다.';
@@ -284,7 +351,14 @@ saveButton.addEventListener('click', async () => {
   }
 });
 resetButton.addEventListener('click', () => {
-  if (currentTab === 'gallery') {
+  if (currentTab === 'lieu-gallery') {
+    for (const card of lieuGrid.children) {
+      card.querySelector('input').checked = savedLieuGallery.hidden.includes(card.dataset.filename);
+      const textarea = card.querySelector('textarea');
+      if (textarea) textarea.value = savedLieuGallery.captions[card.dataset.filename]?.korean || '';
+    }
+    refreshLieuCount();
+  } else if (currentTab === 'gallery') {
     const byId = new Map([...photoGrid.children].map(item => [Number(item.dataset.id), item]));
     photoGrid.replaceChildren(...savedPhotoOrder.map(id => byId.get(id)));
     refreshPhotoNumbers();
@@ -355,6 +429,7 @@ document.querySelectorAll('[data-cms-tab]').forEach(button => button.addEventLis
 }));
 window.addEventListener('hashchange', () => setTab(location.hash.slice(1)));
 search.addEventListener('input', refreshCount);
+lieuGrid.addEventListener('change', refreshLieuCount);
 if (location.protocol === 'file:') {
   document.getElementById('cms-file-notice').hidden = false;
   loadError = '파일로 연 CMS에서는 사진을 불러오거나 저장할 수 없습니다. 위의 작동하는 CMS 링크를 여세요.';

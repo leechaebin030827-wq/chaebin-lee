@@ -119,6 +119,12 @@ const lieuGalleryPage = document.querySelector('[data-view="physical-ai-lieu"]')
 const lieuGallerySection = lieuGalleryPage.querySelector('.lieu-gallery-section');
 const lieuGalleryMobileHost = lieuGalleryPage.querySelector('[data-lieu-gallery-mobile]');
 const lieuProjectDetails = lieuGalleryPage.querySelector('.echo-project-details');
+const lieuGalleryMedia = lieuGalleryPage.querySelector('.lieu-case-media');
+const hiddenLieuGalleryFiles = new Set(window.LIEU_GALLERY_DATA?.hidden || []);
+for (const item of lieuGallerySection.querySelectorAll('.project-echo-photo-item')) {
+  const filename = item.querySelector('img, video')?.getAttribute('src').split('/').pop();
+  if (hiddenLieuGalleryFiles.has(filename)) item.remove();
+}
 const lieuGalleryVideos = [...lieuGallerySection.querySelectorAll('video')];
 const lieuGalleryVideosInView = new Set();
 function lieuProjectDetailsNaturalOffset() {
@@ -128,7 +134,7 @@ function lieuProjectDetailsNaturalOffset() {
   return storyBottom - pageTop + detailsGap;
 }
 function syncLieuGalleryVideos() {
-  const galleryActive = innerWidth <= 900 || lieuGalleryPage.querySelector('.lieu-case-media').dataset.lieuCurrent === 'gallery';
+  const galleryActive = innerWidth <= 900 || lieuGalleryMedia.dataset.lieuCurrent === 'gallery';
   for (const video of lieuGalleryVideos) {
     const shouldPlay = document.body.dataset.route === 'physical-ai-lieu' && galleryActive && !document.hidden && lieuGalleryVideosInView.has(video);
     if (shouldPlay && video.paused) video.play().catch(() => {});
@@ -323,6 +329,9 @@ projectEchoWorldCarousel.addEventListener('scroll', () => {
 const projectEchoStory = projectEchoPage.querySelector('.echo-story');
 const projectEchoStickyTitle = projectEchoPage.querySelector('.echo-title');
 const lieuCaseViews = new Map(['physical-ai-lieu', 'lieu-tools'].map(route => [route, document.querySelector(`[data-view="${route}"]`)]));
+const lieuCaseSections = new Map([...lieuCaseViews].map(([route, view]) => [route, [...view.querySelectorAll('[data-lieu-visual]')]]));
+const lieuCasePanels = new Map([...lieuCaseViews].map(([route, view]) => [route, [...view.querySelectorAll('[data-lieu-panel]')]]));
+const lieuDesktopVideoQuery = matchMedia('(min-width: 561px)');
 const readingProgressViews = new Map(['embodied-echo', 'project-echo', 'physical-ai-lieu', 'lieu-tools'].map(route => {
   const view = document.querySelector(`[data-view="${route}"]`);
   const details = view.querySelector('.echo-project-details');
@@ -906,15 +915,24 @@ function updateProjectEchoMedia() {
   }
   syncProjectEchoMobileWorldVideo();
 }
+let projectEchoMediaFrame = 0;
+function queueProjectEchoMedia() {
+  if (projectEchoMediaFrame || document.body.dataset.route !== 'project-echo') return;
+  projectEchoMediaFrame = requestAnimationFrame(() => {
+    projectEchoMediaFrame = 0;
+    updateProjectEchoMedia();
+  });
+}
 
 function updateLieuCaseMedia() {
-  const view = lieuCaseViews.get(document.body.dataset.route);
+  const route = document.body.dataset.route;
+  const view = lieuCaseViews.get(route);
   if (!view) return;
   const title = view.querySelector('.echo-title');
   const media = view.querySelector('.lieu-case-media');
   const focusLine = title.getBoundingClientRect().bottom + 120;
   let visual = 'opening';
-  for (const section of view.querySelectorAll('[data-lieu-visual]')) {
+  for (const section of lieuCaseSections.get(route)) {
     if (section.getBoundingClientRect().top <= focusLine) visual = section.dataset.lieuVisual;
   }
   if (view === lieuGalleryPage && innerWidth > 900) {
@@ -926,12 +944,12 @@ function updateLieuCaseMedia() {
   if (innerWidth <= 560) visual = 'opening';
   if (media.dataset.lieuCurrent !== visual) {
     media.dataset.lieuCurrent = visual;
-    media.querySelectorAll('[data-lieu-panel]').forEach(panel => {
+    lieuCasePanels.get(route).forEach(panel => {
       const active = panel.dataset.lieuPanel === visual;
       panel.classList.toggle('is-active', active);
       const video = panel.querySelector('video');
       if (video) {
-        if (active && window.matchMedia('(min-width: 561px)').matches) video.play().catch(() => {});
+        if (active && lieuDesktopVideoQuery.matches) video.play().catch(() => {});
         else video.pause();
       }
     });
@@ -1121,9 +1139,12 @@ function scheduleEchoSnap() {
 }
 
 function updateAboutBio() {
+  if (document.body.dataset.route !== 'about' && !aboutBio.classList.contains('is-photo-mode')) return;
   const galleryTop = aboutGallery.getBoundingClientRect().top;
   const photoMode = document.body.dataset.route === 'about'
     && galleryTop <= (aboutBio.classList.contains('is-photo-mode') ? 40 : 0);
+  if (photoMode === aboutBio.classList.contains('is-photo-mode')
+    && aboutBioIntro.getAttribute('aria-hidden') === String(photoMode)) return;
   aboutBio.classList.toggle('is-photo-mode', photoMode);
   aboutBioIntro.setAttribute('aria-hidden', String(photoMode));
   aboutBioPhoto.setAttribute('aria-hidden', String(!photoMode));
@@ -1166,7 +1187,7 @@ function showAboutPhoto(index) {
   const filename = image.getAttribute('src').split('/').pop();
   const captions = activeGalleryButtons === projectEchoPhotoButtons
     ? window.PROJECT_ECHO_CAPTIONS
-    : activeGalleryButtons === lieuPhotoButtons ? null : window.ABOUT_PHOTO_CAPTIONS;
+    : activeGalleryButtons === lieuPhotoButtons ? window.LIEU_GALLERY_DATA?.captions : window.ABOUT_PHOTO_CAPTIONS;
   const comment = captions?.[filename]?.korean?.trim() || '';
   aboutLightboxComment.textContent = comment || '';
   aboutLightboxComment.hidden = !comment;
@@ -1234,7 +1255,7 @@ function setupLieuGallery() {
   for (const video of lieuGallerySection.querySelectorAll('video')) {
     video.parentElement.style.setProperty('--photo-ratio', String(Number(video.getAttribute('width')) / Number(video.getAttribute('height'))));
   }
-  images[0].addEventListener('load', alignLieuGallery, { once: true });
+  images[0]?.addEventListener('load', alignLieuGallery, { once: true });
   lieuPhotoButtons = images.map((image, index) => {
     image.draggable = false;
     image.parentElement.style.setProperty('--photo-ratio', String(Number(image.getAttribute('width')) / Number(image.getAttribute('height'))));
@@ -1631,17 +1652,20 @@ document.fonts?.ready.then(() => {
   queueGridGuides();
 });
 document.addEventListener('scroll', () => {
+  const route = document.body.dataset.route;
   if (!echoSnapActive && !echoReturning && scrollY !== echoLastScrollY) {
     echoScrollDirection = Math.sign(scrollY - echoLastScrollY);
   }
   echoLastScrollY = scrollY;
-  updateAboutBio();
-  queueEchoBlockOpacity();
-  if (document.body.dataset.route === 'project-echo') updateProjectEchoMedia();
-  queueLieuCaseMedia();
-  queueReadingProgress();
-  scheduleEchoReturn();
-  scheduleEchoSnap();
+  if (route === 'about') updateAboutBio();
+  if (route === 'embodied-echo') {
+    queueEchoBlockOpacity();
+    scheduleEchoReturn();
+    scheduleEchoSnap();
+  }
+  if (route === 'project-echo') queueProjectEchoMedia();
+  if (lieuCaseViews.has(route)) queueLieuCaseMedia();
+  if (readingProgressViews.has(route)) queueReadingProgress();
   queueGridGuides();
 }, { capture: true, passive: true });
 document.addEventListener('visibilitychange', syncLieuGalleryVideos);
