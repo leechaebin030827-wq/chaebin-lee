@@ -41,7 +41,7 @@ The main breakpoints are 560px for phone composition, 900px for stacked case stu
 ## Media and motion rules
 
 - Preserve intrinsic image and video ratios. Declare width and height in HTML to reserve space before media loads. For JPEGs with EXIF rotation, use the dimensions as displayed after rotation; the `srcset` width descriptors must follow that same visual width.
-- LIEU gallery images use 1000px thumbnails in the grid and original files in the lightbox. Keep thumbnail and source filenames paired when adding a photo.
+- LIEU gallery images use 1000px thumbnails in the grid and original files in the lightbox. Keep thumbnail and source filenames paired when adding a photo. The gallery distributes items by their declared visual aspect ratios into three desktop columns or two narrow-screen columns; it keeps those columns stable as lazy images load.
 - Keep video playback tied to visibility and pause media when its route is inactive.
 - Schedule scroll-driven DOM work once per animation frame. Read layout only for the active route.
 - Honor `prefers-reduced-motion` for decorative motion. Never make content availability depend on animation.

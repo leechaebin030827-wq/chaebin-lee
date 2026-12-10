@@ -125,6 +125,29 @@ for (const item of lieuGallerySection.querySelectorAll('.project-echo-photo-item
   const filename = item.querySelector('img, video')?.getAttribute('src').split('/').pop();
   if (hiddenLieuGalleryFiles.has(filename)) item.remove();
 }
+const lieuGalleryItems = [...lieuGallerySection.querySelectorAll('.project-echo-photo-item')];
+const lieuGalleryGrid = lieuGallerySection.querySelector('.project-echo-photo-grid');
+let lieuGalleryColumnCount = 0;
+function layoutLieuGalleryColumns() {
+  const count = innerWidth <= 900 ? 2 : 3;
+  if (count === lieuGalleryColumnCount) return;
+  const columns = Array.from({ length: count }, () => {
+    const column = document.createElement('div');
+    column.className = 'project-echo-photo-row';
+    return column;
+  });
+  const heights = Array(count).fill(0);
+  for (const item of lieuGalleryItems) {
+    const media = item.querySelector('img, video');
+    const width = Number(media?.getAttribute('width')) || 1;
+    const height = Number(media?.getAttribute('height')) || width;
+    const shortest = heights.indexOf(Math.min(...heights));
+    columns[shortest].append(item);
+    heights[shortest] += height / width + .02;
+  }
+  lieuGalleryGrid.replaceChildren(...columns);
+  lieuGalleryColumnCount = count;
+}
 const lieuGalleryVideos = [...lieuGallerySection.querySelectorAll('video')];
 const lieuGalleryVideosInView = new Set();
 function lieuProjectDetailsNaturalOffset() {
@@ -186,6 +209,7 @@ function alignProjectEchoGallery() {
   projectEchoPage.style.paddingBottom = '';
 }
 function placeLieuGallery() {
+  layoutLieuGalleryColumns();
   const host = innerWidth <= 900 ? lieuGalleryMobileHost : lieuGalleryPage;
   if (lieuGallerySection.parentElement !== host) host.append(lieuGallerySection);
   if (innerWidth <= 900) {
@@ -938,7 +962,7 @@ function updateLieuCaseMedia() {
   if (view === lieuGalleryPage && innerWidth > 900) {
     const detailsPinTop = parseFloat(getComputedStyle(lieuProjectDetails).top) || 0;
     if (lieuProjectDetails.getBoundingClientRect().top <= detailsPinTop + 1) {
-      visual = lieuGallerySection.getBoundingClientRect().bottom <= 0 ? 'references' : 'gallery';
+      visual = lieuGallerySection.getBoundingClientRect().bottom <= 1 ? 'references' : 'gallery';
     }
   }
   if (innerWidth <= 560) visual = 'opening';
@@ -1251,7 +1275,7 @@ function setupProjectEchoGallery() {
   });
 }
 function setupLieuGallery() {
-  const images = [...lieuGallerySection.querySelectorAll('img')];
+  const images = lieuGalleryItems.map(item => item.querySelector('img')).filter(Boolean);
   for (const video of lieuGallerySection.querySelectorAll('video')) {
     video.parentElement.style.setProperty('--photo-ratio', String(Number(video.getAttribute('width')) / Number(video.getAttribute('height'))));
   }
@@ -1929,8 +1953,8 @@ applyAboutPhotoOrder();
 setupAboutGallery();
 placeProjectEchoGallery();
 setupProjectEchoGallery();
-placeLieuGallery();
 setupLieuGallery();
+placeLieuGallery();
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
