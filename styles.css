@@ -1360,3 +1360,53 @@ html:has(body[data-route="physical-ai-lieu"]), html:has(body[data-route="lieu-to
   .project-echo-page, .lieu-case-view { padding-top: 90px; }
   .project-echo-page { padding-inline: 20px; }
 }
+
+/* Scale desktop spacing and type from the 1920px Figma composition. */
+@media (min-width: 1200px) {
+  .identity { top: .833333vw; left: 1.25vw; }
+  .site-nav { top: 1.041667vw; right: 1.25vw; gap: 1.666667vw; }
+  .works-view { right: 1.25vw; left: 1.25vw; --works-bottom: 1.25vw; }
+
+  .about-center { width: min(23.4505vw, calc(100vw - 2.5vw)); }
+  .about-mark { width: 5.833333vw; }
+  .about-title { margin-top: .625vw; font-size: 1.458333vw; }
+  .about-bio { margin-top: 2.083333vw; font-size: .9375vw; }
+  .about-bio p + p { margin-top: 1.25vw; }
+  .about-links { margin-top: 1.458333vw; font-size: .625vw; }
+  .detail-v2 { max-width: 44.270833vw; }
+
+  .echo-view[data-view="embodied-echo"] { column-gap: 1.25cqw; padding-inline: 1.25cqw; }
+  .echo-view[data-view="embodied-echo"] .echo-title { margin-left: -1.25cqw; }
+  .echo-view[data-view="embodied-echo"] .echo-media__rectangle { width: calc(100% - 6.40625cqw); }
+  .echo-view[data-view="embodied-echo"] .echo-related { width: min(100%, 13.958333cqw); }
+  .echo-view[data-view="embodied-echo"] .echo-related a { gap: 1.041667cqw; }
+
+}
+
+/* Desktop typography also applies to narrow laptop windows, never touch-only layouts. */
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+  .echo-view:not(.detail-v2) { column-gap: 1.25cqw; padding-inline: 1.25cqw; }
+  .echo-view:not(.detail-v2) .echo-story h2 { font-size: 18px; }
+  .echo-view:not(.detail-v2) .echo-story p { font-size: 16px; }
+  .echo-view:not(.detail-v2) .echo-related,
+  .echo-view:not(.detail-v2) .echo-project-details { font-size: 12px; }
+
+  /* Keep the reading hierarchy legible at laptop widths across every page. */
+  .identity { font-size: max(15px, .9375vw); }
+  .site-nav { font-size: max(12px, .78125vw); }
+  .detail-row { font-size: max(16px, 1.041667vw); }
+  .about-bio { font-size: clamp(16px, .9375vw, 18px); }
+  .about-links { font-size: 12px; }
+  .cv-disciplines li { font-size: 16px; }
+  .cv-date, .cv-entry p, .cv-project__meta, .cv-project p { font-size: 16px; }
+  .cv-entry h3, .cv-project h3 { font-size: 18px; }
+
+  .echo-view .echo-summary { font-size: 16px; }
+  .echo-view .echo-story h2 { font-size: 18px; }
+  .echo-view .echo-story p { font-size: 16px; }
+  .echo-view .echo-related,
+  .echo-view .echo-project-details { font-size: 12px; }
+  .echo-view .echo-project-details h2 { font-size: inherit; }
+  .echo-view[data-view="embodied-echo"] .echo-related { width: min(100%, 268px); }
+  .detail-v2 .lieu-website-story p { font-size: 16px; }
+}

@@ -976,8 +976,10 @@ function scheduleEchoSnap() {
   clearTimeout(echoSnapTimer);
   echoSnapTimer = setTimeout(() => {
     if (scrollY < 40) return;
-    const offset = echoStickyTitle.getBoundingClientRect().bottom
-      + Math.min(48, Math.max(24, innerWidth * .025));
+    const offset = innerWidth > 900
+      ? echoMedia.querySelector('.echo-media__rectangle').getBoundingClientRect().top
+      : echoStickyTitle.getBoundingClientRect().bottom
+        + Math.min(48, Math.max(24, innerWidth * .025));
     const maxScroll = Math.max(0, document.documentElement.scrollHeight - innerHeight);
     const start = scrollY;
     const captureDistance = Math.min(360, Math.max(180, innerHeight * .34));
@@ -1147,7 +1149,9 @@ function alignWorkDetailTitle() {
   const route = document.body.dataset.route;
   if (!workDetailRoutes.has(route) || route === 'embodied-echo') return;
 
-  const title = document.querySelector(`[data-view="${route}"] .echo-title`);
+  const view = document.querySelector(`[data-view="${route}"]`);
+  if (!view || view.classList.contains('detail-v2')) return;
+  const title = view.querySelector('.echo-title');
   const referenceView = document.querySelector('[data-view="embodied-echo"]');
   const referenceTitle = referenceView.querySelector('.echo-title');
   const screen = document.querySelector('.screen');
