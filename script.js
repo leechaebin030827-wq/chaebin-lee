@@ -120,6 +120,33 @@ const projectEchoGalleryMobileHost = projectEchoPage.querySelector('[data-echo-g
 const lieuGalleryPage = document.querySelector('[data-view="physical-ai-lieu"]');
 const lieuGallerySection = lieuGalleryPage.querySelector('.lieu-gallery-section');
 const lieuGalleryMobileHost = lieuGalleryPage.querySelector('[data-lieu-gallery-mobile]');
+const lieuProjectDetails = lieuGalleryPage.querySelector('.echo-project-details');
+const lieuGalleryRows = [...lieuGallerySection.querySelectorAll('.project-echo-photo-row')];
+function lieuProjectDetailsNaturalOffset() {
+  let top = 0;
+  let element = lieuProjectDetails;
+  while (element && element !== lieuGalleryPage) {
+    top += element.offsetTop;
+    element = element.offsetParent;
+  }
+  return top;
+}
+function sizeLieuGalleryRows() {
+  for (const row of lieuGalleryRows) {
+    if (innerWidth <= 900) {
+      row.style.height = '';
+      continue;
+    }
+    const items = [...row.children];
+    const ratios = items.map(item => {
+      const media = item.querySelector('img, video');
+      return Number(media.getAttribute('width')) / Number(media.getAttribute('height'));
+    });
+    const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
+    const availableWidth = row.clientWidth - gap * (items.length - 1);
+    row.style.height = `${availableWidth / ratios.reduce((sum, ratio) => sum + ratio, 0)}px`;
+  }
+}
 function projectEchoDetailsNaturalOffset() {
   let top = 0;
   let element = projectEchoDetails;
@@ -163,6 +190,7 @@ function placeLieuGallery() {
     lieuGallerySection.style.left = '';
     lieuGallerySection.style.width = '';
     lieuGalleryPage.querySelector('.echo-content').style.minHeight = '';
+    sizeLieuGalleryRows();
   } else if (!lieuGalleryPage.hidden) {
     alignLieuGallery();
   }
@@ -171,14 +199,17 @@ function alignLieuGallery() {
   if (innerWidth <= 900 || lieuGalleryPage.hidden) return;
   const pageRect = lieuGalleryPage.getBoundingClientRect();
   const mediaRect = lieuGalleryPage.querySelector('.lieu-case-media').getBoundingClientRect();
-  const details = lieuGalleryPage.querySelector('.echo-project-details');
-  const galleryTop = details.getBoundingClientRect().top - pageRect.top;
+  const galleryTop = lieuProjectDetailsNaturalOffset();
   lieuGallerySection.style.top = `${galleryTop}px`;
   lieuGallerySection.style.left = `${mediaRect.left - pageRect.left}px`;
   lieuGallerySection.style.width = `${mediaRect.width}px`;
+  sizeLieuGalleryRows();
   const content = lieuGalleryPage.querySelector('.echo-content');
   const contentTop = content.getBoundingClientRect().top - pageRect.top;
-  content.style.minHeight = `${Math.max(0, galleryTop + lieuGallerySection.offsetHeight - contentTop + 40)}px`;
+  const pinTop = parseFloat(getComputedStyle(lieuProjectDetails).top) || 0;
+  const stickyRoom = Math.max(40, lieuProjectDetails.offsetHeight + pinTop - innerHeight + 40);
+  const contentPaddingBottom = parseFloat(getComputedStyle(content).paddingBottom) || 0;
+  content.style.minHeight = `${Math.max(0, galleryTop + lieuGallerySection.offsetHeight - contentTop + stickyRoom + contentPaddingBottom)}px`;
 }
 const projectEchoSystemDesktop = projectEchoMedia.querySelector('[data-echo-system]');
 const projectEchoSystemMobile = projectEchoSystemDesktop.cloneNode(true);
@@ -855,6 +886,11 @@ function updateLieuCaseMedia() {
   for (const section of view.querySelectorAll('[data-lieu-visual]')) {
     if (section.getBoundingClientRect().top <= focusLine) visual = section.dataset.lieuVisual;
   }
+  if (view === lieuGalleryPage && innerWidth > 900) {
+    const detailsPinTop = parseFloat(getComputedStyle(lieuProjectDetails).top) || 0;
+    const detailsNaturalTop = view.getBoundingClientRect().top + lieuProjectDetailsNaturalOffset();
+    if (detailsNaturalTop <= detailsPinTop + 12) visual = 'gallery';
+  }
   if (innerWidth <= 560) visual = 'opening';
   if (media.dataset.lieuCurrent !== visual) {
     media.dataset.lieuCurrent = visual;
@@ -876,6 +912,7 @@ function updateLieuCaseMedia() {
       prototype: 'LIEU PROTOTYPE / ENGINEERING BY SEONGHYEOK SHIN',
       tools: 'LIEU / DESIGN TOOLS',
       exhibition: 'LIEU / ROBOWORLD 2026',
+      gallery: '',
       eyes: 'ROBOT EYE MOTION EDITOR / EXPORTED ANIMATION',
       controller: 'PROTOTYPE INSTALLATION / LIEU SEQUENCE EDITOR',
       refining: 'LIEU SEQUENCE EDITOR / MOTION, LIGHT AND EYES'

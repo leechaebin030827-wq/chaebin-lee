@@ -1018,9 +1018,18 @@ html.has-custom-cursor .custom-cursor.is-visible { display: block; }
 .project-echo-photo-row { display: flex; gap: 8px; width: 100%; }
 .project-echo-photo-item { flex: var(--photo-ratio, 1) 1 0; min-width: 0; }
 .project-echo-photo-item img { display: block; width: 100%; height: auto; }
-.lieu-gallery-section { position: absolute; top: 0; left: 0; z-index: 3; background: #fff; }
-.lieu-gallery-section .project-echo-photo-item video { display: block; width: 100%; height: auto; background: #111; }
+.lieu-gallery-section { position: absolute; top: 0; left: 0; z-index: 3; background: #fff; opacity: 0; visibility: hidden; pointer-events: none; }
+.lieu-case-view[data-view="physical-ai-lieu"]:has(.lieu-case-media[data-lieu-current="gallery"]) > .lieu-gallery-section { opacity: 1; visibility: visible; pointer-events: auto; }
+.lieu-gallery-section .project-echo-photo-item { overflow: hidden; }
+.lieu-gallery-section .project-echo-photo-item .about-gallery__open,
+.lieu-gallery-section .project-echo-photo-item img,
+.lieu-gallery-section .project-echo-photo-item video { display: block; width: 100%; height: 100%; }
+.lieu-gallery-section .project-echo-photo-item img { object-fit: cover; }
+.lieu-gallery-section .project-echo-photo-item video { object-fit: contain; background: #111; }
 .lieu-case-view[data-view="physical-ai-lieu"] { position: relative; }
+body[data-route="physical-ai-lieu"] .site-header { z-index: 5; }
+.lieu-case-view[data-view="physical-ai-lieu"] .echo-project-details { position: sticky; top: var(--echo-details-pin-top); align-self: start; scroll-snap-align: start; scroll-snap-stop: always; scroll-margin-top: var(--echo-details-pin-top); }
+.lieu-case-view[data-view="physical-ai-lieu"] .lieu-case-media[data-lieu-current="gallery"] { visibility: hidden; }
 .project-echo-system-host { display: none; }
 .project-echo-media__sources { position: absolute; top: calc(100% + 27px); right: 0; display: none; width: 100%; margin: 0; color: #555; font-size: 9px; line-height: 1.4; font-weight: 300; text-align: right; text-transform: uppercase; }
 .project-echo-media[data-visual="infrastructure"] .project-echo-media__sources { display: block; }
@@ -1068,7 +1077,12 @@ html.has-custom-cursor .custom-cursor.is-visible { display: block; }
   .project-echo-photo-grid { display: block; columns: 2; column-gap: 8px; width: 100%; }
   .project-echo-photo-row { display: contents; }
   .project-echo-photo-item { display: block; margin-bottom: 8px; break-inside: avoid; -webkit-column-break-inside: avoid; }
-  .lieu-gallery-section { position: static; width: 100%; }
+  .lieu-gallery-section { position: static; width: 100%; opacity: 1; visibility: visible; pointer-events: auto; }
+  .lieu-gallery-section .project-echo-photo-item .about-gallery__open,
+  .lieu-gallery-section .project-echo-photo-item img,
+  .lieu-gallery-section .project-echo-photo-item video { height: auto; }
+  .lieu-case-view[data-view="physical-ai-lieu"] .echo-project-details { position: static; scroll-snap-align: none; scroll-snap-stop: normal; scroll-margin-top: 0; }
+  .lieu-case-view[data-view="physical-ai-lieu"] .lieu-case-media[data-lieu-current="gallery"] { visibility: visible; }
   .lieu-gallery-mobile-host { margin: 24px 0 38px; }
 }
 html.project-echo-story-snapping:has(body[data-route="project-echo"]) { scroll-snap-type: y mandatory; }
@@ -1271,6 +1285,7 @@ html:has(body[data-route="physical-ai-lieu"]), html:has(body[data-route="lieu-to
   .lieu-case-view .echo-story { width: 100%; max-width: 680px; margin-top: 68px; }
   .lieu-case-view .echo-story h2 { margin-bottom: 18px; font-size: clamp(21px, 3vw, 27px); line-height: 1.2; }
   .lieu-case-view .echo-story p { font-size: clamp(15px, 2vw, 18px); line-height: 1.5; text-align: left; -webkit-hyphens: none; hyphens: none; }
+  .lieu-case-view[data-view="physical-ai-lieu"] .echo-project-details { max-width: 680px; }
   .lieu-evidence--mobile { display: block; }
   .project-case-view.lieu-case-view .echo-related { width: 100%; max-width: 480px; margin-top: 28px; font-size: 12px; }
   .lieu-case-view .echo-related a { min-height: 28px; white-space: normal; }
