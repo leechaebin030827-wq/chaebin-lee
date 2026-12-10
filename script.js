@@ -839,7 +839,7 @@ function updateLieuCaseMedia() {
       }
     });
     const captions = {
-      opening: document.body.dataset.route === 'lieu-tools' ? 'LIEU / EXPRESSION STUDY' : 'LIEU / ROBOTAXI PHYSICAL AI COMPANION',
+      opening: document.body.dataset.route === 'lieu-tools' ? 'LIEU / DESIGN TOOLS' : 'LIEU / ROBOTAXI PHYSICAL AI COMPANION',
       research: 'REFERENCE STUDY / VEHICLE AND CABIN INTERFACE',
       gap: 'DRIVING AND NON-DRIVING ROLES',
       form: 'LIEU / CEILING-MOUNTED SPATIAL CONCEPT',
