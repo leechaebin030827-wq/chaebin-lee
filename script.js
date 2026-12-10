@@ -1189,6 +1189,9 @@ function showRoute() {
   }
   if (routeChanged) closeAboutPhoto(false);
   const previousRoute = document.body.dataset.route;
+  if (previousRoute !== selected && lieuCaseViews.has(previousRoute)) {
+    lieuCaseViews.get(previousRoute).querySelectorAll('video').forEach(video => video.pause());
+  }
   if (previousRoute === 'project-echo' && selected !== 'project-echo') {
     resetProjectEchoVideo();
     projectEchoInlineVideo?.pause();
@@ -1748,6 +1751,22 @@ if (lieuPrototypeInlineVideo && 'IntersectionObserver' in window) {
     }
   }, { threshold: .25 });
   lieuPrototypeInlineObserver.observe(lieuPrototypeInlineVideo);
+}
+
+const lieuEyeInlineVideo = document.querySelector('[data-view="lieu-tools"] .lieu-inline-video');
+if (lieuEyeInlineVideo && 'IntersectionObserver' in window) {
+  const lieuEyeInlineObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting && document.body.dataset.route === 'lieu-tools' && !curiosityMotionPreference.matches) {
+        lieuEyeInlineVideo.play().catch(() => { lieuEyeInlineVideo.controls = true; });
+      } else {
+        lieuEyeInlineVideo.pause();
+      }
+    }
+  }, { threshold: .25 });
+  lieuEyeInlineObserver.observe(lieuEyeInlineVideo);
+} else if (lieuEyeInlineVideo) {
+  lieuEyeInlineVideo.controls = true;
 }
 
 applyAboutPhotoOrder();
