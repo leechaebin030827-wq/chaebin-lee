@@ -174,13 +174,10 @@ function preloadLieuGalleryFirstItems() {
   }
 }
 function projectEchoDetailsNaturalOffset() {
-  let top = 0;
-  let element = projectEchoDetails;
-  while (element && element !== projectEchoPage) {
-    top += element.offsetTop;
-    element = element.offsetParent;
-  }
-  return top;
+  const pageTop = projectEchoPage.getBoundingClientRect().top;
+  const storyBottom = projectEchoPage.querySelector('.project-echo-story').getBoundingClientRect().bottom;
+  const detailsGap = parseFloat(getComputedStyle(projectEchoDetails).marginTop) || 0;
+  return storyBottom - pageTop + detailsGap;
 }
 function placeProjectEchoGallery() {
   const host = innerWidth <= 900 ? projectEchoGalleryMobileHost : projectEchoPage;
@@ -205,7 +202,10 @@ function alignProjectEchoGallery() {
   projectEchoGallerySection.style.width = `${mediaRect.width}px`;
   const content = projectEchoPage.querySelector('.echo-content');
   const contentTop = content.getBoundingClientRect().top - pageRect.top;
-  content.style.minHeight = `${Math.max(0, galleryTop + projectEchoGallerySection.offsetHeight - contentTop + 40)}px`;
+  const pinTop = parseFloat(getComputedStyle(projectEchoDetails).top) || 0;
+  const stickyRoom = projectEchoDetails.offsetHeight + pinTop;
+  const contentPaddingBottom = parseFloat(getComputedStyle(content).paddingBottom) || 0;
+  content.style.minHeight = `${Math.max(0, galleryTop + projectEchoGallerySection.offsetHeight - contentTop + stickyRoom + contentPaddingBottom)}px`;
   projectEchoPage.style.paddingBottom = '';
 }
 function placeLieuGallery() {
@@ -1385,6 +1385,7 @@ function showRoute() {
   }
   customCursor.classList.remove('is-visible', 'is-about-note', 'is-about-action', 'is-default', 'is-square', 'is-pressed');
   for (const view of views) view.hidden = view.dataset.view !== selected;
+  placeProjectEchoGallery();
   placeLieuGallery();
   alignWorkDetailTitle();
   if (routeChanged) prepareEchoStoryReveal();
@@ -1960,7 +1961,11 @@ if ('IntersectionObserver' in window) {
 } else {
   lieuGalleryVideos.forEach(video => lieuGalleryVideosInView.add(video));
 }
-if ('ResizeObserver' in window) new ResizeObserver(alignLieuGallery).observe(lieuGallerySection);
+if ('ResizeObserver' in window) {
+  new ResizeObserver(alignProjectEchoGallery).observe(projectEchoGallerySection);
+  new ResizeObserver(alignLieuGallery).observe(lieuGallerySection);
+}
+document.fonts?.ready.then(alignProjectEchoGallery);
 document.fonts?.ready.then(alignLieuGallery);
 revealAboutGallery();
 showRoute();
