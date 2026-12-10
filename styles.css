@@ -402,7 +402,6 @@ body.is-lightbox-open { overflow: hidden; }
 .cv-date, .cv-entry p, .cv-project__meta, .cv-project p { font-size: clamp(13px, .8333vw, 16px); line-height: 1.3; font-weight: 300; letter-spacing: -.003em; }
 .cv-entry h3, .cv-project h3 { margin-top: 12px; font-size: clamp(15px, .9375vw, 18px); line-height: 1.3; letter-spacing: -.003em; }
 .cv-experience__link { display: block; color: inherit; text-decoration: none; }
-.cv-experience__link:hover h3, .cv-experience__link:focus-visible h3 { text-decoration: underline; text-underline-offset: .14em; }
 .cv-entry p, .cv-project p { margin-top: 0; }
 .cv-entry p + p { margin-top: 8px; }
 .cv-right-column .cv-group { grid-template-columns: var(--cv-column) minmax(0, 1fr); }
