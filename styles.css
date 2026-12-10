@@ -95,8 +95,8 @@ body[data-route="works"] .works-emblem { display: block; }
 .lieu-website-preview { --echo-image-ratio: 16 / 9; background: #fff; }
 .lieu-website-preview__viewport { position: absolute; inset: 0; overflow: hidden; }
 .lieu-website-preview__frame { position: absolute; top: 0; left: 0; display: block; width: 1920px; height: 1080px; border: 0; transform: scale(var(--lieu-website-scale, .5)); transform-origin: top left; }
-.lieu-website-preview .echo-media__caption a { color: inherit; text-decoration: none; }
-.lieu-website-preview .echo-media__caption a:hover, .lieu-website-preview .echo-media__caption a:focus-visible { text-decoration: underline; }
+.lieu-website-preview__open { position: absolute; inset: 0; z-index: 1; display: block; cursor: pointer; }
+.lieu-website-preview__open:focus-visible { outline: 2px solid #111; outline-offset: -2px; }
 .echo-media { position: sticky; top: clamp(74px, 5.78125cqw, 111px); grid-column: 1; grid-row: 1; align-self: start; width: 100%; aspect-ratio: 1045 / 435; margin-top: clamp(102px, 8.02083cqw, 154px); }
 .echo-progress { position: sticky; top: clamp(74px, 5.78125cqw, 111px); z-index: 2; grid-column: 2; grid-row: 1; align-self: start; width: min(100%, 27.8646cqw); max-width: 535px; height: 2px; margin-top: clamp(102px, 8.02083cqw, 154px); background: #d9d9d9; clip-path: inset(0 0 0 0); pointer-events: none; transition: clip-path .65s cubic-bezier(.22, 1, .36, 1); }
 .echo-media[data-image-slot="0"] + .echo-progress { clip-path: inset(0 100% 0 0); }
@@ -1385,7 +1385,7 @@ html:has(body[data-route="physical-ai-lieu"]), html:has(body[data-route="lieu-to
 
 /* Desktop typography also applies to narrow laptop windows, never touch-only layouts. */
 @media (min-width: 901px) and (hover: hover) and (pointer: fine) {
-  .detail-v2[data-view="on-echo"] { width: 66.4cqw; max-width: none; padding-inline: 0; }
+  .detail-v2:is([data-view="on-echo"], [data-view="lieu-website"]) { width: 66.4cqw; max-width: none; padding-inline: 0; }
   .echo-view:not(.detail-v2) { column-gap: 1.25cqw; padding-inline: 1.25cqw; }
   .echo-view:not(.detail-v2) .echo-story { width: min(100%, 26.3cqw); max-width: none; }
   .project-echo-page .project-echo-media { padding-left: 4.15cqw; }
@@ -1405,7 +1405,7 @@ html:has(body[data-route="physical-ai-lieu"]), html:has(body[data-route="lieu-to
   .cv-entry h3, .cv-project h3 { font-size: 16px; }
 
   .echo-view .echo-summary { font-size: 14px; }
-  .echo-view .echo-story h2 { font-size: 17px; }
+  .echo-view .echo-story h2 { margin-bottom: clamp(14.4px, 1.125cqw, 21.6px); font-size: 17px; }
   .echo-view .echo-story p { font-size: 14px; }
   .echo-view .echo-related,
   .echo-view .echo-project-details { font-size: 11px; }
