@@ -1,7 +1,7 @@
 /* Mechanism → Scenario bridge. Uses the site's existing cabin renderer verbatim.
    Two supplied Mixamo-rigged characters use authored seated gestures. */
 import { createCabinScene } from './cabin-scene.js?v=23';
-import { createFooter } from './footer.js?v=9';
+import { createFooter } from './footer.js?v=10';
 import * as director from './scenario-director.js?v=11';
 const root=document.createElement('section');root.id='scenario';root.setAttribute('aria-label','Scenario');
 root.innerHTML='<div class="scenario-label">SCENARIO</div><h2 class="scenario-title"></h2><div class="scenario-cabin"></div><div class="scenario-caption"><div class="scenario-number"></div><div class="scenario-heading"></div><div class="scenario-description"></div></div>';document.body.append(root);

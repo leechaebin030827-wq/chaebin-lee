@@ -140,7 +140,7 @@ function renderPhotos(source) {
     meta.append(number, file);
     const controls = document.createElement('div');
     controls.className = 'cms-photo__controls';
-    for (const [direction, label, symbol] of [[-1, '앞 순서로 이동', '←'], [1, '뒤 순서로 이동', '→']]) {
+    for (const [direction, label, symbol] of [[-1, '앞 순서로 이동', '←︎'], [1, '뒤 순서로 이동', '→︎']]) {
       const button = document.createElement('button');
       button.type = 'button';
       button.dataset.move = direction;
@@ -269,7 +269,7 @@ function setTab(tab) {
   }
   footer.hidden = currentTab === 'cursors';
   preview.href = currentTab === 'tags' ? 'index.html#cv' : currentTab === 'captions' ? 'index.html#project-echo' : currentTab === 'lieu-gallery' ? 'index.html#physical-ai-lieu' : 'index.html#about';
-  preview.textContent = currentTab === 'tags' ? 'CV 미리보기 ↗' : currentTab === 'captions' ? 'Project ECHO 미리보기 ↗' : currentTab === 'lieu-gallery' ? 'LIEU 미리보기 ↗' : 'About 미리보기 ↗';
+  preview.textContent = currentTab === 'tags' ? 'CV 미리보기 ↗︎' : currentTab === 'captions' ? 'Project ECHO 미리보기 ↗︎' : currentTab === 'lieu-gallery' ? 'LIEU 미리보기 ↗︎' : 'About 미리보기 ↗︎';
   saveButton.textContent = currentTab === 'gallery' ? '순서 저장' : currentTab === 'lieu-gallery' ? '갤러리 저장' : ['captions', 'about-captions'].includes(currentTab) ? '코멘트 저장' : '태그 저장';
   status.textContent = loadError || (currentTab === 'lieu-gallery' ? '제외할 항목과 사진 코멘트를 고른 뒤 갤러리 저장을 누르세요.' : currentTab === 'gallery' ? '사진을 드래그한 뒤 순서 저장을 누르세요.' : ['captions', 'about-captions'].includes(currentTab) ? '한국어 코멘트를 입력한 뒤 저장하세요.' : '태그를 선택한 뒤 저장하세요.');
 }

@@ -45,5 +45,6 @@ The main breakpoints are 560px for phone composition, 900px for stacked case stu
 - Keep video playback tied to visibility and pause media when its route is inactive.
 - Schedule scroll-driven DOM work once per animation frame. Read layout only for the active route.
 - Honor `prefers-reduced-motion` for decorative motion. Never make content availability depend on animation.
+- Keep the text presentation selector (U+FE0E) after visible arrow characters so mobile fonts do not replace them with emoji.
 
 LIEU gallery exclusions and captions live in `lieu-gallery-data.js` and are edited through the local CMS. Exclusion removes an item from the rendered gallery while keeping its source file available for restoration.

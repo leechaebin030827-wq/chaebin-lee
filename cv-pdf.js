@@ -50,12 +50,12 @@
           details.description = translated.description || details.description;
           details.location = ({
             'Online': '온라인',
-            'South Korea': '대한민국',
-            'Seoul, South Korea': '서울',
-            'Sejong, South Korea': '세종',
-            'Sejong & Seoul, South Korea': '세종·서울',
-            'Seongsu, Seoul, South Korea': '서울 성수',
-            'KINTEX, Goyang, South Korea': '경기 고양 킨텍스',
+            'Korea': '대한민국',
+            'Seoul, Korea': '서울',
+            'Sejong, Korea': '세종',
+            'Sejong & Seoul, Korea': '세종·서울',
+            'Seongsu, Seoul, Korea': '서울 성수',
+            'KINTEX, Goyang, Korea': '경기 고양 킨텍스',
             'West Orange, NJ, USA': '미국 뉴저지주 웨스트오렌지',
             'Los Angeles & New Jersey, USA': '미국 로스앤젤레스·뉴저지',
             'Hakodate, Japan': '일본 하코다테'
@@ -135,7 +135,7 @@
       drawText('Chaebin Lee', margin, y);
       y += 38;
       font(10);
-      drawText('Seoul, South Korea  |  +82-10-5638-0827  |  Chaebin0827@g.hongik.ac.kr', margin, y);
+      drawText('Seoul, Korea  |  +82-10-5638-0827  |  Chaebin0827@g.hongik.ac.kr', margin, y);
       y += 15;
       const intro = lang === 'ko'
         ? '서울에 기반을 둔 인터랙션 디자이너이자 크리에이티브 테크놀로지스트입니다. 크리에이티브 코딩, 피지컬 컴퓨팅, 공간적 상호작용을 통해 몰입감 있는 경험을 만듭니다.'
