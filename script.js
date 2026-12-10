@@ -1663,6 +1663,7 @@ document.addEventListener('keydown', event => {
     }
     customCursor.classList.add('is-visible');
     customCursor.classList.toggle('is-about-note', !!aboutBrand);
+    customCursor.classList.toggle('is-lieu-website-note', !!lieuWebsiteLink);
     customCursor.classList.toggle('is-about-action', !!aboutAction);
     customCursor.classList.toggle('is-related-note', !!relatedWork);
     let cursorLabel = null;
@@ -1703,7 +1704,7 @@ document.addEventListener('keydown', event => {
   function hideCustomCursor() {
     finishDragTrail();
     customCursor.classList.remove('is-visible');
-    customCursor.classList.remove('is-about-note', 'is-about-action', 'is-default', 'is-square', 'is-pressed');
+    customCursor.classList.remove('is-about-note', 'is-about-action', 'is-lieu-website-note', 'is-default', 'is-square', 'is-pressed');
     if (innerWidth > 560) worksEmblem.classList.remove('is-wiped');
     if (innerWidth > 560 && !document.querySelector('[data-view="works"]').hidden && projectExpanded) showProject(activeProject, false);
     projectHoverAnchor = null;
