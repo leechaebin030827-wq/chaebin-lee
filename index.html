@@ -22,14 +22,14 @@
     <meta name="twitter:image" content="https://www.chaebinlee.com/assets/social-preview-v2.png" />
     <title>Works — Chaebin Lee</title>
     <link rel="icon" type="image/png" sizes="80x80" href="assets/favicon.png" />
-    <link rel="stylesheet" href="styles.css?v=20261210-lieu-questions" />
+    <link rel="stylesheet" href="styles.css?v=20261210-lieu-story" />
     <script src="cv-tags.js" defer></script>
     <script src="cv-ko.js" defer></script>
     <script src="cv-pdf.js" defer></script>
     <script src="about-order.js" defer></script>
     <script src="about-captions.js?v=20261210" defer></script>
     <script src="project-echo-captions.js?v=20261210-ko" defer></script>
-    <script src="script.js?v=20261210-cv-hover" defer></script>
+    <script src="script.js?v=20261210-lieu-story" defer></script>
   </head>
   <body>
     <main class="screen">
@@ -580,40 +580,23 @@
           <figure class="echo-media__rectangle project-case-media__rectangle">
             <div class="lieu-visual lieu-visual--color-edges is-active" data-lieu-panel="opening"><img src="assets/lieu/lieu-cover-closeup.png" alt="Close-up of the blue LIEU physical AI companion with its illuminated eyes and wordmark" fetchpriority="high" /></div>
             <div class="lieu-visual lieu-visual--research" data-lieu-panel="research" aria-label="Reference study of a robotaxi cabin interface and autonomous vehicle"><img src="assets/lieu/research-cabin-screen.png" alt="Passenger adjusting an existing robotaxi cabin screen" /><img src="assets/lieu/research-autonomous-vehicle.png" alt="Autonomous vehicle with passengers in the reference research" /></div>
-            <div class="lieu-visual lieu-question-flow" data-lieu-panel="gap" role="group" aria-label="Four questions framing LIEU's role in a driverless ride">
-              <div class="echo-process__source lieu-question-flow__source"><small>SERVICE GAP</small><strong>Driverless rides still need human attention.</strong></div>
-              <div class="echo-process__branches" aria-hidden="true"></div>
-              <div class="echo-process__issues lieu-question-flow__groups">
-                <div class="echo-process__issue lieu-question-flow__group"><span class="echo-process__eyebrow">WHAT TO COMMUNICATE</span><ol><li><small>01 / INFORMATION</small><strong>What does the passenger need to know?</strong></li><li><small>02 / RECIPIENT</small><strong>Who is this response for?</strong></li></ol></div>
-                <div class="echo-process__issue lieu-question-flow__group"><span class="echo-process__eyebrow">WHEN TO MOVE</span><ol><li><small>03 / APPROACH</small><strong>When should LIEU move closer?</strong></li><li><small>04 / WITHDRAW</small><strong>When should LIEU step back?</strong></li></ol></div>
-              </div>
-              <div class="lieu-question-flow__join" aria-hidden="true"></div>
-              <div class="lieu-question-flow__outcome"><small>WORKING HYPOTHESIS</small><strong>Position and movement can make attention clear before words.</strong></div>
+            <div class="lieu-visual lieu-interaction-map" data-lieu-panel="interaction" role="img" aria-label="Current robotaxi service: passengers seek information on a screen or from remote support. LIEU concept: information moves toward the passenger through a physical presence that can respond to them.">
+              <div class="lieu-interaction-map__row"><small>CURRENT SERVICE</small><div class="lieu-interaction-map__flow"><strong>Passenger</strong><span aria-hidden="true">→</span><strong>Screen or remote support</strong></div><p>The passenger goes looking for an answer.</p></div>
+              <div class="lieu-interaction-map__turn" aria-hidden="true">↓</div>
+              <div class="lieu-interaction-map__row lieu-interaction-map__row--lieu"><small>WITH LIEU</small><div class="lieu-interaction-map__flow"><strong>LIEU brings information</strong><span aria-hidden="true">→</span><strong>Passenger</strong><span aria-hidden="true">↔</span><strong>LIEU</strong></div><p>Information approaches; the passenger can respond.</p></div>
+              <p class="lieu-interaction-map__question">Could that reversal make the ride feel more reassuring?</p>
             </div>
-            <div class="lieu-visual lieu-diagram lieu-principles" data-lieu-panel="principles" aria-label="Research observations translated into four behavior rules">
-              <span class="lieu-diagram__label">OBSERVATION → BEHAVIOR RULE</span>
-              <div><small>01 UNCERTAINTY</small><strong>Make the vehicle's intent legible</strong></div>
-              <div><small>02 SHARED CABIN</small><strong>Address the relevant passenger</strong></div>
-              <div><small>03 PHYSICAL PRESENCE</small><strong>Use position and orientation</strong></div>
-              <div><small>04 PERSONAL SPACE</small><strong>Withdraw after helping</strong></div>
-            </div>
-            <div class="lieu-visual" data-lieu-panel="form"><img src="assets/lieu-website/site/assets/render-scenes/environment03.jpg" alt="Four-seat robotaxi layout with LIEU on the ceiling rail" /></div>
-            <div class="lieu-visual lieu-diagram lieu-behavior" data-lieu-panel="behavior" aria-label="LIEU behavior loop: notice, approach, assist, withdraw">
-              <span class="lieu-diagram__label">CORE BEHAVIOR LOOP</span>
-              <div class="lieu-behavior__steps"><div><small>01</small><strong>Notice</strong><span>Read the situation</span></div><div><small>02</small><strong>Approach</strong><span>Move toward the person</span></div><div><small>03</small><strong>Assist</strong><span>Offer a clear response</span></div><div><small>04</small><strong>Withdraw</strong><span>Return personal space</span></div></div>
-            </div>
-            <div class="lieu-visual lieu-diagram lieu-scenarios" data-lieu-panel="scenarios" aria-label="Three service scenarios, each moving from passenger need to a spatial response and a clear ending">
-              <span class="lieu-diagram__label">ONE BEHAVIOR MODEL / THREE SERVICE MOMENTS</span>
-              <div><small>01 BOARDING</small><strong>Find a welcome</strong><span>Orient + project</span><em>→ Settle overhead</em></div><div><small>02 UNEXPECTED STOP</small><strong>Understand the pause</strong><span>Turn + explain</span><em>→ Return to neutral</em></div><div><small>03 SEATBELT</small><strong>Receive a private cue</strong><span>Approach + address</span><em>→ Withdraw</em></div>
-            </div>
-            <div class="lieu-visual lieu-visual--color-edges" data-lieu-panel="prototype"><img src="assets/lieu/lieu-roboworld-exhibition.jpg" alt="LIEU prototype and robotaxi installation at ROBOWORLD 2026" /></div>
+            <div class="lieu-visual lieu-visual--storyboards" data-lieu-panel="scenarios" aria-label="Storyboards for boarding, an unexpected stop, and a seatbelt reminder"><figure><img src="assets/lieu/storyboard-boarding.png" alt="LIEU greeting a boarding passenger" /><figcaption>BOARDING</figcaption></figure><figure><img src="assets/lieu/storyboard-stop.png" alt="LIEU explaining an unexpected stop" /><figcaption>UNEXPECTED STOP</figcaption></figure><figure><img src="assets/lieu/storyboard-seatbelt.png" alt="LIEU addressing one passenger about a seatbelt" /><figcaption>SEATBELT REMINDER</figcaption></figure></div>
+            <div class="lieu-visual" data-lieu-panel="prototype"><img src="assets/lieu/lieu-prototype-eyes.png" alt="Fabric-covered LIEU physical prototype with illuminated eyes" /></div>
+            <div class="lieu-visual lieu-visual--color-edges" data-lieu-panel="tools"><img src="assets/lieu/lieu-tools-overview-wide.png" alt="LIEU Sequence Editor and Robot Eye Motion Editor used to choreograph working interactions" /></div>
+            <div class="lieu-visual lieu-visual--color-edges" data-lieu-panel="exhibition"><img src="assets/lieu/lieu-roboworld-exhibition.jpg" alt="LIEU prototype installed at ROBOWORLD 2026" /></div>
             <figcaption class="echo-media__caption" data-lieu-caption>LIEU / ROBOTAXI PHYSICAL AI COMPANION</figcaption>
           </figure>
         </div>
         <div class="echo-progress" role="progressbar" aria-label="Physical AI LIEU reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="echo-progress__fill"></span></div>
         <div class="echo-content">
           <div class="echo-title"><h1 id="physical-ai-lieu-title">PHYSICAL AI LIEU</h1></div>
-          <p class="echo-summary">A ceiling-mounted companion for autonomous rides, developed from research into the driver's non-driving roles and tested through spatial behavior scenarios.</p>
+          <p class="echo-summary">A ceiling-mounted companion for autonomous rides that brings information toward passengers and makes the encounter physical and interactive.</p>
           <nav class="echo-related" aria-label="Related works">
             <h2>RELATED WORKS</h2>
             <a href="#lieu-tools"><span>LIEU Tools</span><span>.Creative Coding &amp; Prototyping</span></a>
@@ -622,70 +605,45 @@
           <div class="echo-story lieu-story">
             <section class="echo-story__section lieu-section" data-lieu-visual="research">
               <h2><span>What Disappears With the Driver</span></h2>
-              <p>I began by separating the driver's work into two parts. Navigation and vehicle control can be automated. Welcoming someone, explaining an unexpected stop and noticing who needs help are also part of the ride, but have no obvious place in a driverless cabin.</p>
-              <p>I reviewed existing robotaxi interfaces and public ride footage to understand how passengers seek reassurance. Screens, voice prompts and remote support deliver information; the question for LIEU was how that information might also have a visible source and a sense of direction within the vehicle.</p>
+              <p>A driver's role is more than steering and navigation. They welcome passengers, explain an unexpected stop and notice when someone needs help. Automation can take over driving, but those moments of human attention still matter in a driverless ride.</p>
+              <p>In existing robotaxi services, much of that work moves to a digital screen, voice prompt or remote support operator. To get an answer, the passenger usually has to turn toward an interface or ask for help. I studied cabin interfaces and ride footage to understand what happens when the person who once offered that reassurance is no longer there.</p>
               <figure class="lieu-evidence lieu-evidence--research lieu-evidence--mobile"><div class="lieu-evidence__grid"><img src="assets/lieu/research-cabin-screen.png" alt="Passenger adjusting an existing robotaxi cabin screen" loading="lazy" /><img src="assets/lieu/research-autonomous-vehicle.png" alt="Autonomous vehicle with passengers in the reference research" loading="lazy" /></div><figcaption>REFERENCE STUDY / CABIN INTERFACE AND VEHICLE</figcaption></figure>
             </section>
-            <section class="echo-story__section lieu-section" data-lieu-visual="gap">
-              <h2><span>Framing the Question</span></h2>
-              <p>How might a physical robot carry some of the human attention missing from an autonomous ride? I focused on four questions: what the passenger needs to know, who needs the response, when the robot should approach and when it should leave them alone.</p>
-              <p>My working hypothesis was that position and movement could make service feel directed and understandable before a word was spoken. This gave the project a testable design problem rather than a character to decorate the cabin.</p>
-              <figure class="lieu-evidence lieu-evidence--mobile lieu-question-flow lieu-question-flow--inline" aria-label="Four questions framing LIEU's role in a driverless ride">
-                <div class="echo-process__source lieu-question-flow__source"><small>SERVICE GAP</small><strong>Driverless rides still need human attention.</strong></div>
-                <div class="echo-process__branches" aria-hidden="true"></div>
-                <div class="echo-process__issues lieu-question-flow__groups">
-                  <div class="echo-process__issue lieu-question-flow__group"><span class="echo-process__eyebrow">WHAT TO COMMUNICATE</span><ol><li><small>01 / INFORMATION</small><strong>What does the passenger need to know?</strong></li><li><small>02 / RECIPIENT</small><strong>Who is this response for?</strong></li></ol></div>
-                  <div class="echo-process__issue lieu-question-flow__group"><span class="echo-process__eyebrow">WHEN TO MOVE</span><ol><li><small>03 / APPROACH</small><strong>When should LIEU move closer?</strong></li><li><small>04 / WITHDRAW</small><strong>When should LIEU step back?</strong></li></ol></div>
-                </div>
-                <div class="lieu-question-flow__join" aria-hidden="true"></div>
-                <div class="lieu-question-flow__outcome"><small>WORKING HYPOTHESIS</small><strong>Position and movement can make attention clear before words.</strong></div>
+            <section class="echo-story__section lieu-section" data-lieu-visual="interaction">
+              <h2><span>Bringing Information to the Passenger</span></h2>
+              <p>The main design question was whether that direction could be reversed. Could we bring some of the driver's human role back in a physical form, so information approaches the passenger instead of waiting on a fixed screen? Could the passenger interact with that presence, rather than only receive a message from it?</p>
+              <p>LIEU explores that question through position, orientation and response. Suspended above the cabin, it can move toward the person concerned, face them, offer a cue and then give them space again. We hypothesized that this visible, responsive exchange might help a passenger feel more reassured. That is the idea the prototype sets out to explore, not a measured outcome.</p>
+              <figure class="lieu-evidence lieu-evidence--mobile lieu-interaction-map lieu-interaction-map--inline" role="img" aria-label="Current robotaxi service asks passengers to seek information on a screen or through remote support; LIEU brings information toward the passenger and lets them respond.">
+                <div class="lieu-interaction-map__row"><small>CURRENT SERVICE</small><div class="lieu-interaction-map__flow"><strong>Passenger</strong><span aria-hidden="true">→</span><strong>Screen or remote support</strong></div><p>The passenger goes looking for an answer.</p></div>
+                <div class="lieu-interaction-map__turn" aria-hidden="true">↓</div>
+                <div class="lieu-interaction-map__row lieu-interaction-map__row--lieu"><small>WITH LIEU</small><div class="lieu-interaction-map__flow"><strong>LIEU brings information</strong><span aria-hidden="true">→</span><strong>Passenger</strong><span aria-hidden="true">↔</span><strong>LIEU</strong></div><p>Information approaches; the passenger can respond.</p></div>
+                <p class="lieu-interaction-map__question">Could that reversal make the ride feel more reassuring?</p>
               </figure>
             </section>
-            <section class="echo-story__section lieu-section" data-lieu-visual="principles">
-              <h2><span>From Findings to Behavior Rules</span></h2>
-              <p>The research became four criteria for the interaction. Make a change in the vehicle's behavior legible. Address one passenger when the situation concerns one passenger. Use the robot's distance and orientation to show attention. Withdraw once the intervention is complete.</p>
-              <p>These rules guided form, motion and the timing of each scenario. They also gave us a way to judge whether a gesture was doing service work or merely adding movement.</p>
-              <div class="lieu-inline-sequence" aria-label="Four behavior rules"><span>01 EXPLAIN</span><span>02 ADDRESS</span><span>03 ORIENT</span><span>04 WITHDRAW</span></div>
-            </section>
-            <section class="echo-story__section lieu-section" data-lieu-visual="form">
-              <h2><span>Placing the Interface Overhead</span></h2>
-              <p>A ceiling rail allows LIEU to move between passengers in a four-seat cabin while leaving seats and floor space clear. The body can rotate and tilt toward a person, making the recipient of a message visible to everyone in the vehicle.</p>
-              <p>Its eyes and light ring indicate state and attention; speech carries the specific explanation. Downward projection places information in the shared space when a visual cue is useful. Each output has a distinct job in the same encounter.</p>
-              <figure class="echo-story__inline-figure lieu-inline"><img class="echo-story__inline-image" src="assets/lieu-website/site/assets/render-scenes/environment03.jpg" alt="Four-seat robotaxi layout with LIEU positioned on the ceiling" loading="lazy" /><figcaption>CEILING-MOUNTED SPATIAL CONCEPT</figcaption></figure>
-            </section>
-            <section class="echo-story__section lieu-section" data-lieu-visual="behavior">
-              <h2><span>Choreographing a Response</span></h2>
-              <p>I modeled the interaction as a four-part sequence: notice a situation, approach the person concerned, assist with a clear cue, and withdraw. The sequence asks what the robot does with its body before deciding what it says.</p>
-              <p>Withdrawal is a design decision. It closes the encounter, returns personal space and keeps the robot from turning every moment of the journey into an interruption.</p>
-              <div class="lieu-story-diagram lieu-response-map" role="img" aria-label="Response logic: recognize the service need, identify the intended passenger, make the response spatially legible, then withdraw">
-                <div><small>01 NOTICE</small><strong>Identify the service need and its recipient.</strong></div>
-                <div><small>02 APPROACH</small><strong>Move and orient toward that passenger.</strong></div>
-                <div><small>03 ASSIST</small><strong>Pair the physical cue with a clear explanation.</strong></div>
-                <div><small>04 WITHDRAW</small><strong>Return to neutral when the need is resolved.</strong></div>
-                <span class="lieu-story-diagram__footer">SITUATION → POSITION → CUE → PERSONAL SPACE</span>
-              </div>
-            </section>
             <section class="echo-story__section lieu-section" data-lieu-visual="scenarios">
-              <h2><span>Rehearsing Three Service Moments</span></h2>
-              <p>I used three scenarios to exercise the same behavior model under different demands. At boarding, a welcome tests whether orientation and projection establish a host. At an unexpected stop, a pause and explanation test whether motion and voice clarify the vehicle's decision. A seatbelt reminder tests whether LIEU can address one passenger without broadcasting the request to everyone.</p>
-              <p>Each scenario links a specific service need to a recipient, a spatial action and a reason to end the interaction.</p>
-              <div class="lieu-story-diagram lieu-scenario-map" role="img" aria-label="Shared response model branches into boarding, unexpected stop, and seatbelt reminder; each combines a passenger need with LIEU's spatial cue">
-                <div class="lieu-scenario-map__source">ONE RESPONSE MODEL<br /><small>Notice → approach → assist → withdraw</small></div>
-                <div class="lieu-scenario-map__branches">
-                  <div><small>01 BOARDING</small><strong>Where do I begin?</strong><span>Orient + project a welcome</span></div>
-                  <div><small>02 UNEXPECTED STOP</small><strong>Why did we stop?</strong><span>Turn + explain the pause</span></div>
-                  <div><small>03 SEATBELT</small><strong>Is this for me?</strong><span>Approach + address one seat</span></div>
-                </div>
-                <span class="lieu-story-diagram__footer">THE RECIPIENT AND TIMING CHANGE; THE SERVICE LOGIC STAYS CONSISTENT.</span>
-              </div>
-              <figure class="lieu-evidence lieu-evidence--storyboards"><div class="lieu-evidence__grid"><div><img src="assets/lieu/storyboard-boarding.png" alt="Storyboard: LIEU turns to greet a boarding passenger" loading="lazy" /><span>01 BOARDING</span></div><div><img src="assets/lieu/storyboard-stop.png" alt="Storyboard: LIEU projects a route explanation during an unexpected stop" loading="lazy" /><span>02 UNEXPECTED STOP</span></div><div><img src="assets/lieu/storyboard-seatbelt.png" alt="Storyboard: LIEU approaches one passenger for a seatbelt reminder" loading="lazy" /><span>03 SEATBELT</span></div></div><figcaption>THREE SERVICE MOMENTS / SCENARIO STORYBOARDS</figcaption></figure>
+              <h2><span>Service Scenarios and Roles</span></h2>
+              <p>I developed specific situations to define what LIEU should do, whom it should address and when the encounter should end.</p>
+              <p>At boarding, LIEU turns toward a new passenger and offers a welcome. During an unexpected stop, it explains the pause so the vehicle's decision has a clear source. For a seatbelt reminder, it addresses the person concerned without turning a private cue into a cabin-wide announcement.</p>
+              <p>Across these scenarios, its role is to notice a need, approach the right person, communicate and withdraw. Its movement makes the recipient visible; its return to a neutral position gives the passenger space after the exchange.</p>
+              <figure class="lieu-evidence lieu-evidence--storyboards lieu-evidence--mobile"><div class="lieu-evidence__grid"><div><img src="assets/lieu/storyboard-boarding.png" alt="LIEU greeting a boarding passenger" loading="lazy" /><span>BOARDING</span></div><div><img src="assets/lieu/storyboard-stop.png" alt="LIEU explaining an unexpected stop" loading="lazy" /><span>UNEXPECTED STOP</span></div><div><img src="assets/lieu/storyboard-seatbelt.png" alt="LIEU addressing one passenger about a seatbelt" loading="lazy" /><span>SEATBELT REMINDER</span></div></div><figcaption>SERVICE SCENARIO STORYBOARDS</figcaption></figure>
             </section>
             <section class="echo-story__section lieu-section" data-lieu-visual="prototype">
-              <h2><span>Reviewing the Prototype</span></h2>
-              <p>The exhibition prototype combined a ceiling-mounted body, motor-driven movement, eye and light displays, projection, voice and a driving scene. It allowed the team to review the timing and readability of the proposed responses in physical space.</p>
-              <p>This stage demonstrates a service concept and a coordinated behavior system. Passenger testing in a moving vehicle remains the next step for understanding comfort, trust and the appropriate distance of an intervention.</p>
-              <figure class="lieu-evidence lieu-evidence--prototype"><img src="assets/lieu/lieu-prototype-eyes.png" alt="Physical LIEU prototype with illuminated eyes and light ring during development" loading="lazy" /><figcaption>PHYSICAL PROTOTYPE / EYES AND LIGHT</figcaption></figure>
+              <h2><span>Prototyping LIEU</span></h2>
+              <p>Engineer Seonghyeok Shin built the physical LIEU prototype. For the CMF, we chose a fabric exterior to give the object a softer presence in the cabin. Its ceiling-mounted body could move and orient toward a passenger while leaving the seats and floor clear.</p>
+              <p>The prototype brought the physical form together with eyes, light, motion and a robotaxi display. It gave us a way to examine how those cues read in space and how an encounter begins and ends.</p>
+              <figure class="lieu-evidence lieu-evidence--prototype lieu-evidence--mobile"><img src="assets/lieu/lieu-prototype-eyes.png" alt="Fabric-covered LIEU physical prototype with illuminated eyes" loading="lazy" /><figcaption>PHYSICAL PROTOTYPE / FABRIC AND EYES</figcaption></figure>
+            </section>
+            <section class="echo-story__section lieu-section" data-lieu-visual="tools">
+              <h2><span>Making the Interactions Work</span></h2>
+              <p>For the ROBOWORLD exhibition, we designed multiple interactions and made them run on the prototype. The Robot Eye Motion Editor let us compose expressions. The LIEU Sequence Editor coordinated movement, light, screen content, projection and sound over time, so the scenarios could be rehearsed and operated as complete encounters.</p>
               <p class="story-action"><a href="#lieu-tools">Open Tools for LIEU Development ↗</a></p>
+              <figure class="lieu-evidence lieu-evidence--mobile"><img src="assets/lieu/lieu-tools-overview-wide.png" alt="LIEU Sequence Editor and Robot Eye Motion Editor" loading="lazy" /><figcaption>LIEU / DESIGN TOOLS</figcaption></figure>
+            </section>
+            <section class="echo-story__section lieu-section" data-lieu-visual="exhibition">
+              <h2><span>ROBOWORLD Exhibition</span></h2>
+              <p>At ROBOWORLD 2026, the physical LIEU and robotaxi display brought the interaction sequences into an installation visitors could see in action. The exhibition showed how the form, movement and media work together as one service encounter.</p>
+              <p>It was a working exhibition prototype. Testing with passengers in a moving vehicle remains a next step for understanding whether the approach, timing and physical distance actually feel reassuring.</p>
+              <figure class="lieu-evidence lieu-evidence--installation lieu-evidence--mobile"><img src="assets/lieu/lieu-roboworld-exhibition.jpg" alt="LIEU prototype installed at ROBOWORLD 2026" loading="lazy" /><figcaption>LIEU / ROBOWORLD 2026</figcaption></figure>
             </section>
           </div>
           <section class="echo-project-details" aria-label="Project details">
