@@ -22,14 +22,14 @@
     <meta name="twitter:image" content="https://www.chaebinlee.com/assets/social-preview-v2.png" />
     <title>Works — Chaebin Lee</title>
     <link rel="icon" type="image/png" sizes="80x80" href="assets/favicon.png" />
-    <link rel="stylesheet" href="styles.css?v=20261210-lieu-tools-portrait" />
+    <link rel="stylesheet" href="styles.css?v=20261210-lieu-tools-media" />
     <script src="cv-tags.js" defer></script>
     <script src="cv-ko.js" defer></script>
     <script src="cv-pdf.js" defer></script>
     <script src="about-order.js" defer></script>
     <script src="about-captions.js?v=20261210" defer></script>
     <script src="project-echo-captions.js?v=20261210-ko" defer></script>
-    <script src="script.js?v=20261210-lieu-tools-hero" defer></script>
+    <script src="script.js?v=20261210-lieu-tools-media" defer></script>
   </head>
   <body>
     <main class="screen">
@@ -687,7 +687,8 @@
         <div class="echo-media project-case-media lieu-case-media" data-lieu-current="opening">
           <figure class="echo-media__rectangle project-case-media__rectangle">
             <div class="lieu-visual lieu-visual--color-edges is-active" data-lieu-panel="opening"><img src="assets/lieu/lieu-tools-overview-portrait.png" alt="LIEU Sequence Editor above the Robot Eye Motion Editor" /></div>
-            <div class="lieu-visual lieu-visual--color-edges" data-lieu-panel="eyes"><video src="assets/lieu/lieu-eye-editor-output.mp4" poster="assets/lieu/lieu-eye-editor-output-poster.jpg" muted loop playsinline preload="metadata" aria-label="Eye animation exported from the working Robot Eye Motion Editor"></video></div>
+            <div class="lieu-visual lieu-visual--color-edges" data-lieu-panel="mockup"><img src="assets/lieu/lieu-tools-physical-prototype.png" alt="Early physical LIEU prototype and wiring on a worktable" /></div>
+            <div class="lieu-visual lieu-visual--color-edges" data-lieu-panel="eyes"><video src="assets/lieu/lieu-eye-editor-output-v2.mp4" poster="assets/lieu/lieu-eye-editor-output-v2-poster.jpg" muted loop playsinline preload="metadata" aria-label="Eye animation exported from the working Robot Eye Motion Editor"></video></div>
             <div class="lieu-visual lieu-visual--color-edges" data-lieu-panel="controller"><video src="assets/lieu/lieu-sequence-editor-screen.mp4" poster="assets/lieu/lieu-sequence-editor-poster.jpg" muted loop playsinline preload="metadata" aria-label="Screen recording of the working LIEU Sequence Editor, with 3D preview and moving timeline"></video></div>
             <figcaption class="echo-media__caption" data-lieu-caption>LIEU / DESIGN TOOLS</figcaption>
           </figure>
@@ -702,10 +703,11 @@
             <a href="#lieu-website"><span>LIEU Website</span><span>.Art Direction &amp; Web Development</span></a>
           </nav>
           <div class="echo-story lieu-story">
-            <section class="echo-story__section lieu-section" data-lieu-visual="opening">
+            <section class="echo-story__section lieu-section" data-lieu-visual="mockup">
               <h2><span>What a Static Mockup Could Not Show</span></h2>
               <p>LIEU's service depends on timing: how its eyes respond, when the body turns, and whether light, projection and speech arrive together. A still image could define the form, but it could not answer whether a sequence felt attentive or distracting.</p>
               <p>I therefore treated the design tools as part of the UX process. One tool isolates expression; the other lets the full encounter be rehearsed in time and space.</p>
+              <figure class="lieu-evidence lieu-evidence--mobile lieu-evidence--mockup"><img src="assets/lieu/lieu-tools-physical-prototype.png" alt="Early physical LIEU prototype and wiring on a worktable" loading="lazy" /><figcaption>EARLY PHYSICAL PROTOTYPE / FORM STUDY</figcaption></figure>
               <div class="lieu-story-diagram lieu-tools-map" role="img" aria-label="A static render cannot test behavior; the eye motion editor isolates expression, while the sequence editor rehearses a complete service encounter">
                 <div class="lieu-tools-map__source">STATIC RENDER<br /><small>Form is visible; timing and attention are not.</small></div>
                 <div class="lieu-tools-map__branches"><div><small>EXPRESSION STUDY</small><strong>Robot Eye Motion Editor</strong><span>How does LIEU look and respond?</span></div><div><small>ENCOUNTER STUDY</small><strong>LIEU Sequence Editor</strong><span>How do motion, light and media arrive together?</span></div></div>
@@ -716,7 +718,7 @@
               <h2><span>Editing the Language of the Eyes</span></h2>
               <p>The Robot Eye Motion Editor lets me compare eye styles, choose expressions and gaze directions, and arrange them on a timeline. Spacing, glow and the transition between expressions can be adjusted before exporting a sequence.</p>
               <p>This separates a concrete question from the rest of the robot: what can a restrained eye movement communicate at the moment LIEU notices, welcomes or reassures someone? The video shows an expression sequence exported from the working editor.</p>
-              <figure class="echo-story__inline-figure lieu-inline"><video class="lieu-inline-video" src="assets/lieu/lieu-eye-editor-output.mp4" poster="assets/lieu/lieu-eye-editor-output-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="LIEU eye expression sequence"></video><figcaption>EXPRESSION SEQUENCE / EDITOR OUTPUT</figcaption></figure>
+              <figure class="echo-story__inline-figure lieu-inline"><video class="lieu-inline-video" src="assets/lieu/lieu-eye-editor-output-v2.mp4" poster="assets/lieu/lieu-eye-editor-output-v2-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="LIEU eye expression sequence"></video><figcaption>EXPRESSION SEQUENCE / EDITOR OUTPUT</figcaption></figure>
               <div class="lieu-inline-sequence" aria-label="Expression states"><span>01 EXPRESSION</span><span>02 GAZE</span><span>03 TIMING</span><span>04 EXPORT</span></div>
               <p><a class="lieu-story__text-link" href="https://robot-eye-extractor.vercel.app/" target="_blank" rel="noopener noreferrer">OPEN ROBOT EYE MOTION EDITOR ↗</a></p>
             </section>
