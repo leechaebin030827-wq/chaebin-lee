@@ -117,6 +117,9 @@ const projectEchoMediaCaption = projectEchoMedia.querySelector('.echo-media__cap
 const projectEchoDetails = projectEchoPage.querySelector('.project-echo-details');
 const projectEchoGallerySection = projectEchoPage.querySelector('.project-echo-gallery-section');
 const projectEchoGalleryMobileHost = projectEchoPage.querySelector('[data-echo-gallery-mobile]');
+const lieuGalleryPage = document.querySelector('[data-view="physical-ai-lieu"]');
+const lieuGallerySection = lieuGalleryPage.querySelector('.lieu-gallery-section');
+const lieuGalleryMobileHost = lieuGalleryPage.querySelector('[data-lieu-gallery-mobile]');
 function projectEchoDetailsNaturalOffset() {
   let top = 0;
   let element = projectEchoDetails;
@@ -151,6 +154,31 @@ function alignProjectEchoGallery() {
   const contentTop = content.getBoundingClientRect().top - pageRect.top;
   content.style.minHeight = `${Math.max(0, galleryTop + projectEchoGallerySection.offsetHeight - contentTop + 40)}px`;
   projectEchoPage.style.paddingBottom = '';
+}
+function placeLieuGallery() {
+  const host = innerWidth <= 900 ? lieuGalleryMobileHost : lieuGalleryPage;
+  if (lieuGallerySection.parentElement !== host) host.append(lieuGallerySection);
+  if (innerWidth <= 900) {
+    lieuGallerySection.style.top = '';
+    lieuGallerySection.style.left = '';
+    lieuGallerySection.style.width = '';
+    lieuGalleryPage.querySelector('.echo-content').style.minHeight = '';
+  } else if (!lieuGalleryPage.hidden) {
+    alignLieuGallery();
+  }
+}
+function alignLieuGallery() {
+  if (innerWidth <= 900 || lieuGalleryPage.hidden) return;
+  const pageRect = lieuGalleryPage.getBoundingClientRect();
+  const mediaRect = lieuGalleryPage.querySelector('.lieu-case-media').getBoundingClientRect();
+  const details = lieuGalleryPage.querySelector('.echo-project-details');
+  const galleryTop = details.getBoundingClientRect().top - pageRect.top;
+  lieuGallerySection.style.top = `${galleryTop}px`;
+  lieuGallerySection.style.left = `${mediaRect.left - pageRect.left}px`;
+  lieuGallerySection.style.width = `${mediaRect.width}px`;
+  const content = lieuGalleryPage.querySelector('.echo-content');
+  const contentTop = content.getBoundingClientRect().top - pageRect.top;
+  content.style.minHeight = `${Math.max(0, galleryTop + lieuGallerySection.offsetHeight - contentTop + 40)}px`;
 }
 const projectEchoSystemDesktop = projectEchoMedia.querySelector('[data-echo-system]');
 const projectEchoSystemMobile = projectEchoSystemDesktop.cloneNode(true);
@@ -305,6 +333,7 @@ let cvDownloadPopTimer = 0;
 let cvDownloadExpanded = false;
 let galleryPhotoButtons = [];
 let projectEchoPhotoButtons = [];
+let lieuPhotoButtons = [];
 let activeGalleryButtons = [];
 let activePhoto = 0;
 let photoReturnFocus = null;
@@ -1067,7 +1096,7 @@ function showAboutPhoto(index) {
   const filename = image.getAttribute('src').split('/').pop();
   const captions = activeGalleryButtons === projectEchoPhotoButtons
     ? window.PROJECT_ECHO_CAPTIONS
-    : window.ABOUT_PHOTO_CAPTIONS;
+    : activeGalleryButtons === lieuPhotoButtons ? null : window.ABOUT_PHOTO_CAPTIONS;
   const comment = captions?.[filename]?.korean?.trim() || '';
   aboutLightboxComment.textContent = comment || '';
   aboutLightboxComment.hidden = !comment;
@@ -1121,6 +1150,32 @@ function setupProjectEchoGallery() {
     button.append(image);
     button.addEventListener('click', () => {
       activeGalleryButtons = projectEchoPhotoButtons;
+      photoReturnFocus = button;
+      showAboutPhoto(index);
+      aboutLightbox.hidden = false;
+      document.body.classList.add('is-lightbox-open');
+      (innerWidth <= 560 ? aboutLightbox : aboutLightboxClose).focus();
+    });
+    return button;
+  });
+}
+function setupLieuGallery() {
+  const images = [...lieuGallerySection.querySelectorAll('img')];
+  for (const video of lieuGallerySection.querySelectorAll('video')) {
+    video.parentElement.style.setProperty('--photo-ratio', String(Number(video.getAttribute('width')) / Number(video.getAttribute('height'))));
+  }
+  images[0].addEventListener('load', alignLieuGallery, { once: true });
+  lieuPhotoButtons = images.map((image, index) => {
+    image.draggable = false;
+    image.parentElement.style.setProperty('--photo-ratio', String(Number(image.getAttribute('width')) / Number(image.getAttribute('height'))));
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'about-gallery__open';
+    button.setAttribute('aria-label', `Open LIEU image ${index + 1} of ${images.length}`);
+    image.replaceWith(button);
+    button.append(image);
+    button.addEventListener('click', () => {
+      activeGalleryButtons = lieuPhotoButtons;
       photoReturnFocus = button;
       showAboutPhoto(index);
       aboutLightbox.hidden = false;
@@ -1215,6 +1270,7 @@ function showRoute() {
   }
   customCursor.classList.remove('is-visible', 'is-about-note', 'is-about-action', 'is-default', 'is-square', 'is-pressed');
   for (const view of views) view.hidden = view.dataset.view !== selected;
+  placeLieuGallery();
   alignWorkDetailTitle();
   if (routeChanged) prepareEchoStoryReveal();
   aboutCuriosities.hidden = selected !== 'about';
@@ -1456,6 +1512,7 @@ window.addEventListener('resize', () => {
   alignWorkDetailTitle();
   cancelEchoSnap();
   placeProjectEchoGallery();
+  placeLieuGallery();
   if (innerWidth <= 560) cancelEchoReturn();
   if (document.body.dataset.route === 'works') worksEmblem.classList.toggle('is-wiped', innerWidth <= 560 && projectExpanded);
   alignDetails();
@@ -1773,6 +1830,9 @@ applyAboutPhotoOrder();
 setupAboutGallery();
 placeProjectEchoGallery();
 setupProjectEchoGallery();
+placeLieuGallery();
+setupLieuGallery();
+document.fonts?.ready.then(alignLieuGallery);
 revealAboutGallery();
 showRoute();
 showProject(0, false);
