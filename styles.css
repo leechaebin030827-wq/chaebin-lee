@@ -154,6 +154,7 @@ body[data-route="works"] .works-emblem { display: block; }
 .echo-media:not([data-image-slot="1"]) picture, .echo-media:not([data-image-slot="1"]) .echo-media__credit { display: none; }
 .echo-media__caption { position: absolute; top: calc(100% + 8px); left: 0; width: 100%; margin: 0; color: #111; font-size: clamp(10px, .625cqw, 12px); line-height: 1.3; font-weight: 300; letter-spacing: -.003em; text-align: center; text-transform: uppercase; }
 .echo-media__caption:empty { display: none; }
+.lieu-case-media[data-lieu-current="scenarios"] .echo-media__caption { text-align: left; }
 .echo-media__credit { position: absolute; top: calc(100% + 28px); right: 0; color: #111; font-size: 10px; line-height: 1.2; text-decoration: none; }
 .echo-media__credit:hover, .echo-media__credit:focus-visible { text-decoration: underline; }
 .echo-media.is-switching .echo-media__rectangle { opacity: 0; }
@@ -1202,8 +1203,9 @@ html.project-echo-story-snapping:has(body[data-route="project-echo"]) { scroll-s
 .lieu-evidence--storyboards .lieu-evidence__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .lieu-evidence--storyboards .lieu-evidence__grid > div { min-width: 0; }
 .lieu-evidence--storyboards .lieu-evidence__grid img { box-sizing: border-box; border: 1px solid #bdbdbd; }
-.lieu-evidence__scenario-label { display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-end; gap: 3px; min-height: 64px; margin-bottom: 8px; color: #555; font-size: clamp(10px, .625cqw, 12px); line-height: 1.25; font-weight: 300; text-align: right; }
+.lieu-evidence__scenario-label { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 3px; min-height: 64px; margin-bottom: 8px; color: #555; font-size: clamp(10px, .625cqw, 12px); line-height: 1.25; font-weight: 300; text-align: left; }
 .lieu-evidence__scenario-label strong { color: #111; font-weight: 400; }
+.lieu-evidence--storyboards > figcaption { text-align: left; }
 .lieu-evidence--prototype img, .lieu-evidence--installation img { width: auto; max-width: 100%; max-height: min(580px, 70vh); margin-inline: auto; }
 .lieu-prototype-pair { display: grid; grid-template-columns: 39.047fr 60.953fr; gap: 0; align-items: stretch; width: 100%; aspect-ratio: 1.440563; overflow: hidden; }
 .lieu-prototype-pair > img, .lieu-prototype-pair > video { display: block; min-width: 0; min-height: 0; width: 100%; height: 100%; max-height: none; margin: 0; object-fit: cover; }
@@ -1224,7 +1226,7 @@ html.project-echo-story-snapping:has(body[data-route="project-echo"]) { scroll-s
 .lieu-visual--storyboards { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: clamp(8px, .8cqw, 16px); background: #fff; }
 .lieu-visual--storyboards figure { min-width: 0; margin: 0; }
 .lieu-visual--storyboards img { box-sizing: border-box; display: block; width: 100%; height: auto; aspect-ratio: 4118 / 2552; border: 1px solid #bdbdbd; object-fit: contain; }
-.lieu-visual--storyboards figcaption { display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-end; gap: 3px; min-height: 64px; margin: 0 0 8px; color: #555; font-size: clamp(10px, .625cqw, 12px); line-height: 1.25; font-weight: 300; text-align: right; }
+.lieu-visual--storyboards figcaption { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 3px; min-height: 64px; margin: 0 0 8px; color: #555; font-size: clamp(10px, .625cqw, 12px); line-height: 1.25; font-weight: 300; text-align: left; }
 .lieu-visual--storyboards figcaption strong { color: #111; font-weight: 400; }
 .lieu-eye-study__example { display: flex; justify-content: center; gap: 34px; }
 .lieu-eye-study__eye { display: block; width: 48px; height: 30px; border-bottom: 7px solid #111; border-radius: 0 0 50% 50%; transform: rotate(12deg); }
@@ -1295,6 +1297,7 @@ html:has(body[data-route="physical-ai-lieu"]), html:has(body[data-route="lieu-to
   .lieu-case-media .echo-media__rectangle { aspect-ratio: 16 / 10; }
   .lieu-case-view[data-view="physical-ai-lieu"] .echo-media__rectangle { aspect-ratio: 4919 / 3369; }
   .lieu-evidence--storyboards .lieu-evidence__grid { grid-template-columns: 1fr; gap: 26px; }
+  .lieu-evidence__scenario-label { min-height: 0; }
   .lieu-evidence--research .lieu-evidence__grid { gap: 0; }
   .lieu-evidence--installation img { max-height: 70vh; }
   .lieu-case-media .lieu-visual:not([data-lieu-panel="opening"]) { display: none; }
