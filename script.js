@@ -1643,7 +1643,8 @@ document.addEventListener('keydown', event => {
     const aboutBrand = document.body.dataset.route === 'about' && target.closest('.about-brand');
     const aboutAction = document.body.dataset.route === 'about' && target.closest('.about-curiosities__trigger');
     const relatedWork = document.body.dataset.route === 'embodied-echo' && target.closest('.echo-related a');
-    const isSquare = !aboutBrand && !relatedWork && !!target.closest('a, [data-step="-1"], [data-step="1"], .about-gallery__open, .about-lightbox button');
+    const lieuWebsiteLink = target.closest('.lieu-website-preview__open');
+    const isSquare = !aboutBrand && !relatedWork && !lieuWebsiteLink && !!target.closest('a, [data-step="-1"], [data-step="1"], .about-gallery__open, .about-lightbox button');
     const inWorks = document.body.dataset.route === 'works';
     if (innerWidth > 560) worksEmblem.classList.toggle('is-wiped', inWorks && !!target.closest('.projects-shell'));
     if (innerWidth > 560 && !document.querySelector('[data-view="works"]').hidden) {
@@ -1668,6 +1669,7 @@ document.addEventListener('keydown', event => {
     if (aboutBrand) cursorLabel = 'CHAEP.ZIP is both an archive and a home.\nFEEL FREE TO UNPACK';
     else if (aboutAction) cursorLabel = 'UNPACK';
     else if (relatedWork) cursorLabel = relatedWork.dataset.cursorLabel;
+    else if (lieuWebsiteLink) cursorLabel = 'Open Full LIEU Website';
     else if (trigger) cursorLabel = projectCursorLabel(trigger);
     customCursor.classList.toggle('is-default', cursorLabel === null && !isSquare);
     customCursor.classList.toggle('is-square', isSquare);

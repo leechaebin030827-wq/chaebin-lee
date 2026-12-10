@@ -1165,9 +1165,6 @@ html.project-echo-story-snapping:has(body[data-route="project-echo"]) { scroll-s
 .lieu-evidence--storyboards .lieu-evidence__grid > div { min-width: 0; }
 .lieu-evidence--storyboards .lieu-evidence__grid span { display: block; margin-top: 9px; color: #555; font-size: clamp(10px, .625cqw, 12px); line-height: 1.3; font-weight: 300; }
 .lieu-evidence--prototype img, .lieu-evidence--installation img { width: auto; max-width: 100%; max-height: min(580px, 70vh); margin-inline: auto; }
-.lieu-website-story { margin-top: clamp(52px, 5.20833cqw, 100px); }
-.lieu-website-story p { color: #555; font-size: clamp(18px, 1.25cqw, 24px); line-height: 1.35; font-weight: 300; }
-.lieu-evidence--website { margin-bottom: clamp(52px, 5.20833cqw, 100px); }
 .lieu-diagram { flex-direction: column; justify-content: space-between; gap: 14px; padding: clamp(20px, 2.2cqw, 42px); color: #111; background: #fff; font-size: clamp(11px, .78cqw, 15px); line-height: 1.3; }
 .lieu-diagram__label, .lieu-diagram__note { display: block; color: #555; font-size: clamp(10px, .625cqw, 12px); font-weight: 300; }
 .lieu-gap__columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid #111; border-bottom: 1px solid #111; }
@@ -1411,5 +1408,4 @@ html:has(body[data-route="physical-ai-lieu"]), html:has(body[data-route="lieu-to
   .echo-view .echo-project-details { font-size: 11px; }
   .echo-view .echo-project-details h2 { font-size: inherit; }
   .echo-view[data-view="embodied-echo"] .echo-related { width: min(100%, 268px); }
-  .detail-v2 .lieu-website-story p { font-size: 16px; }
 }
