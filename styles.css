@@ -1166,6 +1166,7 @@ html.project-echo-story-snapping:has(body[data-route="project-echo"]) { scroll-s
 .lieu-visual > video, .lieu-inline-video { display: block; width: 100%; height: 100%; object-fit: contain; background: #0b0b0b; }
 .lieu-inline-video { height: auto; aspect-ratio: 16 / 9; }
 .lieu-inline-video--sequence { aspect-ratio: 1222 / 776; }
+.lieu-inline--sequence { display: block; margin-top: clamp(28px, 2.4cqw, 46px); }
 .lieu-evidence { display: block; width: 100%; margin: clamp(28px, 2.4cqw, 46px) 0 0; }
 .lieu-evidence img { display: block; width: 100%; height: auto; }
 .lieu-evidence figcaption { margin-top: 8px; color: #555; font-size: clamp(10px, .625cqw, 12px); line-height: 1.4; font-weight: 300; text-align: center; }
