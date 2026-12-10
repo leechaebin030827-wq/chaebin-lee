@@ -206,7 +206,9 @@ function alignProjectEchoGallery() {
   const stickyRoom = projectEchoDetails.offsetHeight + pinTop;
   const contentPaddingBottom = parseFloat(getComputedStyle(content).paddingBottom) || 0;
   content.style.minHeight = `${Math.max(0, galleryTop + projectEchoGallerySection.offsetHeight - contentTop + stickyRoom + contentPaddingBottom)}px`;
-  projectEchoPage.style.paddingBottom = '';
+  const references = projectEchoDetails.querySelector('.project-echo-references');
+  const referencesOffset = references.getBoundingClientRect().top - projectEchoDetails.getBoundingClientRect().top;
+  projectEchoPage.style.paddingBottom = `${Math.max(0, innerHeight + referencesOffset - contentPaddingBottom - stickyRoom)}px`;
 }
 function placeLieuGallery() {
   layoutLieuGalleryColumns();
