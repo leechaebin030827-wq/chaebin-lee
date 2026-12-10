@@ -844,7 +844,7 @@ function updateLieuCaseMedia() {
       research: 'REFERENCE STUDY / CABIN INTERFACE AND VEHICLE',
       interaction: 'LIEU / INFORMATION COMES TO THE PASSENGER',
       scenarios: 'LIEU / SERVICE SCENARIOS',
-      prototype: 'LIEU / PHYSICAL PROTOTYPE',
+      prototype: 'LIEU PROTOTYPE / ENGINEERING BY SEONGHYEOK SHIN',
       tools: 'LIEU / DESIGN TOOLS',
       exhibition: 'LIEU / ROBOWORLD 2026',
       eyes: 'ROBOT EYE MOTION EDITOR / EXPORTED ANIMATION',
