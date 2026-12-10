@@ -842,7 +842,7 @@ function updateLieuCaseMedia() {
       opening: document.body.dataset.route === 'lieu-tools' ? 'LIEU / DESIGN TOOLS' : 'LIEU / ROBOTAXI PHYSICAL AI COMPANION',
       mockup: 'EARLY PHYSICAL PROTOTYPE / FORM STUDY',
       research: 'REFERENCE STUDY / CABIN INTERFACE AND VEHICLE',
-      interaction: 'LIEU / INFORMATION COMES TO THE PASSENGER',
+      interaction: '',
       scenarios: 'LIEU / SERVICE SCENARIOS',
       prototype: 'LIEU PROTOTYPE / ENGINEERING BY SEONGHYEOK SHIN',
       tools: 'LIEU / DESIGN TOOLS',
