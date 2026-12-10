@@ -23,17 +23,15 @@
     <title>Works — Chaebin Lee</title>
     <link rel="icon" type="image/png" sizes="80x80" href="assets/favicon.png" />
     <link rel="stylesheet" href="design-system.css?v=20261210-1" />
-    <link rel="stylesheet" href="styles.css?v=20261210-experience-links" />
+    <link rel="stylesheet" href="styles.css?v=20261210-cv-download" />
     <link rel="stylesheet" href="case-studies.css?v=20261210-arrows" />
     <link rel="stylesheet" href="lieu.css?v=20261210-2" />
     <script src="cv-tags.js" defer></script>
-    <script src="cv-ko.js" defer></script>
-    <script src="cv-pdf.js?v=20261210-korea" defer></script>
     <script src="about-order.js" defer></script>
     <script src="about-captions.js?v=20261210" defer></script>
     <script src="project-echo-captions.js?v=20261210-ko" defer></script>
     <script src="lieu-gallery-data.js?v=20261210-opt-1" defer></script>
-    <script src="script.js?v=20261210-experience-links" defer></script>
+    <script src="script.js?v=20261210-cv-download" defer></script>
   </head>
   <body>
     <main class="screen">
@@ -738,7 +736,7 @@
               <h2><span>ROBOWORLD Exhibition</span></h2>
               <p>At ROBOWORLD 2026, the physical LIEU and robotaxi display brought the interaction sequences into an installation visitors could see in action. The exhibition showed how the form, movement and media work together as one service encounter.</p>
               <p>It was a working exhibition prototype. Testing with passengers in a moving vehicle remains a next step for understanding whether the approach, timing and physical distance actually feel reassuring.</p>
-              <p class="story-action"><a href="https://www.robotworld.or.kr/" target="_blank" rel="noopener noreferrer">ROBOWORLD 2026 ↗︎</a></p>
+              <p class="story-action"><a href="https://www.robotworld.or.kr/" target="_blank" rel="noopener noreferrer">ROBOWORLD 2026 ↗︎</a><br /><a href="#lieu-website">Open LIEU Website Project ↗︎</a></p>
               <figure class="lieu-evidence lieu-evidence--installation lieu-evidence--mobile"><video class="lieu-inline-video" src="assets/lieu/lieu-roboworld-exhibition-video.mp4" poster="assets/lieu/lieu-roboworld-video-poster.jpg" width="1280" height="720" playsinline controls preload="none" aria-label="Visitors interacting with the LIEU installation at ROBOWORLD 2026"></video><figcaption>LIEU / ROBOWORLD 2026</figcaption></figure>
             </section>
           </div>
@@ -977,8 +975,8 @@
             <li><button type="button" data-cv-filter="research" aria-pressed="true">[-] Research</button></li>
           </ul>
           <div class="cv-mobile-download" aria-label="Download CV as PDF">
-            <button type="button" data-cv-pdf="en">EN .PDF</button>
-            <button type="button" data-cv-pdf="ko">KR .PDF</button>
+            <a href="assets/cv/Chaebin_Lee_CV.pdf" download="Chaebin_Lee_CV.pdf" data-cv-pdf="en" aria-label="Download English CV as PDF">EN .PDF</a>
+            <button type="button" data-cv-pdf="ko" aria-label="Korean CV is coming soon">KR .PDF</button>
           </div>
         </div>
         <div class="cv-columns">
@@ -998,14 +996,18 @@
               <h2 id="cv-experience-title"><span>EXPERIENCE</span></h2>
               <div class="cv-group__body">
                 <div class="cv-entry">
-                  <span class="cv-date">2026.07 - Present</span>
-                  <h3>Undergraduate Researcher at <a href="https://www.hidelab.co.kr/" target="_blank" rel="noopener noreferrer" data-cursor-label="VISIT WEBSITE" aria-label="HIDE Lab official website (opens in a new tab)">HIDE Lab</a>, Hongik University</h3>
-                  <p>Seoul, Korea</p>
+                  <a class="cv-experience__link" href="https://www.hongik.ac.kr/kr/newscenter/news.do?articleNo=157532&amp;mode=view" target="_blank" rel="noopener noreferrer" data-cursor-label="VISIT WEBSITE" aria-label="Visit Hongik University's HIDE Lab page (opens in a new tab)">
+                    <span class="cv-date">2026.07 - Present</span>
+                    <h3>Undergraduate Researcher at HIDE Lab, Hongik University</h3>
+                    <p>Seoul, Korea</p>
+                  </a>
                 </div>
                 <div class="cv-entry">
-                  <span class="cv-date">2025.10 - 2026.01</span>
-                  <h3>Graphic &amp; Web Design Intern at <a href="https://techdesigno.com/" target="_blank" rel="noopener noreferrer" data-cursor-label="VISIT WEBSITE" aria-label="Techdesigno official website (opens in a new tab)">Techdesigno</a></h3>
-                  <p>West Orange, NJ, USA</p>
+                  <a class="cv-experience__link" href="https://techdesigno.com/" target="_blank" rel="noopener noreferrer" data-cursor-label="VISIT WEBSITE" aria-label="Visit Techdesigno official website (opens in a new tab)">
+                    <span class="cv-date">2025.10 - 2026.01</span>
+                    <h3>Graphic &amp; Web Design Intern at Techdesigno</h3>
+                    <p>West Orange, NJ, USA</p>
+                  </a>
                 </div>
                 <div class="cv-entry">
                   <span class="cv-date">2024.02 – 2025.03</span>
@@ -1204,10 +1206,11 @@
     <div class="cv-download-float" aria-label="Download CV as PDF" hidden>
       <button class="cv-download-float__trigger" type="button" aria-expanded="false" aria-controls="cv-download-options"><span>DOWNLOAD .PDF</span></button>
       <div class="cv-download-float__options" id="cv-download-options" hidden>
-        <button type="button" data-cv-pdf="en" aria-label="Download filtered CV as English PDF">EN .PDF</button>
-        <button type="button" data-cv-pdf="ko" aria-label="Download filtered CV as Korean PDF">KR .PDF</button>
+        <a href="assets/cv/Chaebin_Lee_CV.pdf" download="Chaebin_Lee_CV.pdf" data-cv-pdf="en" aria-label="Download English CV as PDF">EN .PDF</a>
+        <button type="button" data-cv-pdf="ko" aria-label="Korean CV is coming soon">KR .PDF</button>
       </div>
     </div>
+    <p class="cv-download-notice" role="status" aria-live="polite" hidden>Korean CV is coming soon.</p>
     <div class="grid-guides" id="grid-guides" aria-hidden="true" hidden>
       <div class="grid-guides__columns"><span></span><span></span><span></span><span></span><span></span></div>
       <div class="grid-guides__rows"></div>

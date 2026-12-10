@@ -1537,22 +1537,13 @@ for (const button of cvFilterButtons) {
   });
 }
 
-for (const link of document.querySelectorAll('[data-cv-pdf]')) {
-  link.addEventListener('click', async event => {
-    event.preventDefault();
-    const label = link.textContent;
-    link.disabled = true;
-    link.textContent = 'PREPARING…';
-    try {
-      await window.downloadCvPdf(link.dataset.cvPdf, selectedCvTags);
-    } finally {
-      link.textContent = label;
-      link.disabled = false;
-      if (cvDownloadFloat.contains(link) && document.body.dataset.route === 'cv') {
-        enterCvDownload();
-        cvDownloadTrigger.focus();
-      }
-    }
+const cvDownloadNotice = document.querySelector('.cv-download-notice');
+let cvDownloadNoticeTimer;
+for (const button of document.querySelectorAll('button[data-cv-pdf="ko"]')) {
+  button.addEventListener('click', () => {
+    clearTimeout(cvDownloadNoticeTimer);
+    cvDownloadNotice.hidden = false;
+    cvDownloadNoticeTimer = setTimeout(() => { cvDownloadNotice.hidden = true; }, 4000);
   });
 }
 
@@ -1828,7 +1819,7 @@ document.addEventListener('keydown', event => {
     const aboutBrand = document.body.dataset.route === 'about' && target.closest('.about-brand');
     const aboutAction = document.body.dataset.route === 'about' && target.closest('.about-curiosities__trigger');
     const cvDownloadAction = document.body.dataset.route === 'cv' && target.closest('.cv-download-float__trigger');
-    const cvExperienceLink = document.body.dataset.route === 'cv' && target.closest('.cv-experience .cv-entry h3 a[data-cursor-label]');
+    const cvExperienceLink = document.body.dataset.route === 'cv' && target.closest('.cv-experience__link[data-cursor-label]');
     const relatedWork = document.body.dataset.route === 'embodied-echo' && target.closest('.echo-related a');
     const lieuWebsiteLink = target.closest('.lieu-website-preview__open');
     const isSquare = !aboutBrand && !relatedWork && !lieuWebsiteLink && !cvExperienceLink && !!target.closest('a, [data-step="-1"], [data-step="1"], .about-gallery__open, .about-lightbox button');

@@ -357,12 +357,14 @@ body.is-lightbox-open { overflow: hidden; }
 .about-curiosities__words li { position: absolute; top: 0; left: 0; max-width: calc(100vw - 40px); color: var(--color-ink); font-size: 10px; line-height: 1.3; font-weight: 400; letter-spacing: -.003em; text-transform: uppercase; white-space: normal; opacity: 0; will-change: transform, opacity; }
 @keyframes curiosity-pop { from { opacity: 1; } to { opacity: 0; } }
 .cv-download-float { position: fixed; inset: 0; z-index: 2; mix-blend-mode: difference; pointer-events: none; }
-.cv-download-float__trigger, .cv-download-float__options button { position: absolute; top: 0; left: 0; padding: 0; border: 0; background: none; color: var(--tone-strong); font-size: 10px; line-height: 1.3; font-weight: 400; letter-spacing: -.003em; white-space: nowrap; cursor: pointer; }
+.cv-download-float__trigger, .cv-download-float__options :is(a, button) { position: absolute; top: 0; left: 0; padding: 0; border: 0; background: none; color: var(--tone-strong); font-size: 10px; line-height: 1.3; font-weight: 400; letter-spacing: -.003em; text-decoration: none; white-space: nowrap; cursor: pointer; }
 .cv-download-float__trigger { pointer-events: auto; will-change: transform; }
 .cv-download-float__trigger.is-bursting span { display: block; animation: curiosity-pop .34s ease-out both; }
 .cv-download-float__options { position: absolute; inset: 0; }
-.cv-download-float__options button { opacity: 0; transform: translate3d(var(--origin-x, 0px), var(--origin-y, 0px), 0); transition: opacity .34s ease, transform .7s var(--motion-ease-out); }
-.cv-download-float__options.is-open button { opacity: 1; transform: translate3d(var(--target-x, 0px), var(--target-y, 0px), 0); pointer-events: auto; }
+.cv-download-float__options :is(a, button) { opacity: 0; transform: translate3d(var(--origin-x, 0px), var(--origin-y, 0px), 0); transition: opacity .34s ease, transform .7s var(--motion-ease-out); }
+.cv-download-float__options.is-open :is(a, button) { opacity: 1; transform: translate3d(var(--target-x, 0px), var(--target-y, 0px), 0); pointer-events: auto; }
+.cv-download-notice { position: fixed; right: 24px; bottom: 24px; z-index: 40; margin: 0; padding: 12px 16px; border: 1px solid var(--color-ink); background: var(--color-paper); color: var(--color-ink); font-size: 14px; line-height: 1.3; pointer-events: none; }
+.cv-download-notice[hidden] { display: none; }
 
 .cv-view { --cv-column: calc(20cqw - 9.6px); --cv-label-width: clamp(100px, 6.3542cqw, 122px); --cv-project-label-width: clamp(80px, 5.4167cqw, 104px); position: relative; height: 100svh; min-height: 0; overflow: hidden; margin-left: calc(24px + var(--cv-column) - var(--cv-label-width)); margin-right: 24px; padding-top: 79px; }
 .cv-view h1, .cv-view h2, .cv-view h3, .cv-view p, .cv-view ul { margin: 0; }
@@ -399,8 +401,8 @@ body.is-lightbox-open { overflow: hidden; }
 .cv-entry, .cv-project { opacity: var(--block-opacity, 1); mix-blend-mode: difference; transition: opacity .12s linear; }
 .cv-date, .cv-entry p, .cv-project__meta, .cv-project p { font-size: clamp(13px, .8333vw, 16px); line-height: 1.3; font-weight: 300; letter-spacing: -.003em; }
 .cv-entry h3, .cv-project h3 { margin-top: 12px; font-size: clamp(15px, .9375vw, 18px); line-height: 1.3; letter-spacing: -.003em; }
-.cv-experience .cv-entry h3 a { color: inherit; text-decoration: none; }
-.cv-experience .cv-entry h3 a:hover, .cv-experience .cv-entry h3 a:focus-visible { text-decoration: underline; text-underline-offset: .14em; }
+.cv-experience__link { display: block; color: inherit; text-decoration: none; }
+.cv-experience__link:hover h3, .cv-experience__link:focus-visible h3 { text-decoration: underline; text-underline-offset: .14em; }
 .cv-entry p, .cv-project p { margin-top: 0; }
 .cv-entry p + p { margin-top: 8px; }
 .cv-right-column .cv-group { grid-template-columns: var(--cv-column) minmax(0, 1fr); }
@@ -480,7 +482,7 @@ body.is-lightbox-open { overflow: hidden; }
   .cv-project__meta { flex-wrap: wrap; gap: 2px 12px; }
   .cv-project__meta span:last-child { text-align: left; }
   .cv-download-float { mix-blend-mode: normal; }
-  .cv-download-float__trigger, .cv-download-float__options button { color: var(--color-ink); }
+  .cv-download-float__trigger, .cv-download-float__options :is(a, button) { color: var(--color-ink); }
 }
 html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
 html.has-custom-cursor .custom-cursor.is-visible { display: block; }
@@ -504,7 +506,7 @@ html.has-custom-cursor .custom-cursor.is-visible { display: block; }
   .cv-entry, .cv-project { opacity: 1; }
   .about-curiosities__trigger.is-popping span { animation: none; opacity: 0; }
   .cv-download-float__trigger.is-bursting span { animation: none; opacity: 0; }
-  .cv-download-float__options button { transition: none; }
+  .cv-download-float__options :is(a, button) { transition: none; }
   .about-bio__intro, .about-bio__photo, .about-links, .about-gallery.is-ready li { transition: none; }
   .echo-media, .echo-summary, .echo-related, .echo-story__section { opacity: 1; transition: none; }
   .echo-story.is-reveal-ready .echo-story__section > * { transform: none; transition: none; }
@@ -557,7 +559,7 @@ html.has-custom-cursor .custom-cursor.is-visible { display: block; }
   .identity__mark, .project-navigation img { filter: none; }
   .echo-content h1, .echo-summary, .echo-related, .echo-story,
   .about-lightbox__count { color: var(--color-ink); }
-  .cv-download-float__trigger, .cv-download-float__options button { color: var(--color-ink); }
+  .cv-download-float__trigger, .cv-download-float__options :is(a, button) { color: var(--color-ink); }
   body[data-route="about"]:has(.about-bio.is-photo-mode) .site-header {
     color: var(--color-paper);
     mix-blend-mode: difference;
@@ -658,7 +660,7 @@ html.has-custom-cursor .custom-cursor.is-visible { display: block; }
   .cv-disciplines { margin-top: 10px !important; gap: 8px 14px; }
   .cv-disciplines li { font-size: 12px; }
   .cv-mobile-download { display: flex; gap: 20px; margin-top: 22px; }
-  .cv-mobile-download button { padding: 0; border: 0; background: none; color: var(--color-ink); font-size: 12px; line-height: 1.4; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .cv-mobile-download :is(a, button) { padding: 0; border: 0; background: none; color: var(--color-ink); font-size: 12px; line-height: 1.4; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .cv-download-float { display: none; }
   .cv-columns { gap: 44px; margin-top: 42px; transition: none; }
   .cv-group, .cv-right-column .cv-group { display: block; scroll-snap-align: none; }
