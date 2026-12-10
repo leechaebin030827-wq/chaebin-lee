@@ -1386,26 +1386,27 @@ html:has(body[data-route="physical-ai-lieu"]), html:has(body[data-route="lieu-to
 /* Desktop typography also applies to narrow laptop windows, never touch-only layouts. */
 @media (min-width: 901px) and (hover: hover) and (pointer: fine) {
   .echo-view:not(.detail-v2) { column-gap: 1.25cqw; padding-inline: 1.25cqw; }
-  .echo-view:not(.detail-v2) .echo-story h2 { font-size: 18px; }
-  .echo-view:not(.detail-v2) .echo-story p { font-size: 16px; }
+  .project-echo-page .project-echo-media { padding-left: 4.15cqw; }
+  .echo-view:not(.detail-v2) .echo-story h2 { font-size: 17px; }
+  .echo-view:not(.detail-v2) .echo-story p { font-size: 14px; }
   .echo-view:not(.detail-v2) .echo-related,
-  .echo-view:not(.detail-v2) .echo-project-details { font-size: 12px; }
+  .echo-view:not(.detail-v2) .echo-project-details { font-size: 11px; }
 
   /* Keep the reading hierarchy legible at laptop widths across every page. */
-  .identity { font-size: max(15px, .9375vw); }
-  .site-nav { font-size: max(12px, .78125vw); }
-  .detail-row { font-size: max(16px, 1.041667vw); }
-  .about-bio { font-size: clamp(16px, .9375vw, 18px); }
-  .about-links { font-size: 12px; }
-  .cv-disciplines li { font-size: 16px; }
-  .cv-date, .cv-entry p, .cv-project__meta, .cv-project p { font-size: 16px; }
-  .cv-entry h3, .cv-project h3 { font-size: 18px; }
+  .identity { font-size: max(14px, .9375vw); }
+  .site-nav { font-size: max(11px, .78125vw); }
+  .detail-row { font-size: max(15px, 1.041667vw); }
+  .about-bio { font-size: clamp(15px, .9375vw, 18px); }
+  .about-links { font-size: 11px; }
+  .cv-disciplines li { font-size: 14px; }
+  .cv-date, .cv-entry p, .cv-project__meta, .cv-project p { font-size: 14px; }
+  .cv-entry h3, .cv-project h3 { font-size: 16px; }
 
-  .echo-view .echo-summary { font-size: 16px; }
-  .echo-view .echo-story h2 { font-size: 18px; }
-  .echo-view .echo-story p { font-size: 16px; }
+  .echo-view .echo-summary { font-size: 14px; }
+  .echo-view .echo-story h2 { font-size: 17px; }
+  .echo-view .echo-story p { font-size: 14px; }
   .echo-view .echo-related,
-  .echo-view .echo-project-details { font-size: 12px; }
+  .echo-view .echo-project-details { font-size: 11px; }
   .echo-view .echo-project-details h2 { font-size: inherit; }
   .echo-view[data-view="embodied-echo"] .echo-related { width: min(100%, 268px); }
   .detail-v2 .lieu-website-story p { font-size: 16px; }
