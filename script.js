@@ -848,7 +848,7 @@ function updateLieuCaseMedia() {
       scenarios: 'LIEU / THREE SERVICE SCENARIOS',
       prototype: 'LIEU / EXPRESSION AND PHYSICAL PRESENCE',
       eyes: 'ROBOT EYE MOTION EDITOR / EXPORTED ANIMATION',
-      controller: 'PROTOTYPE INSTALLATION / ROBOTAXI DISPLAY'
+      controller: 'PROTOTYPE INSTALLATION / LIEU SEQUENCE EDITOR'
     };
     media.querySelector('[data-lieu-caption]').textContent = captions[visual] || '';
   }
