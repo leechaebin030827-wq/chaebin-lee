@@ -77,8 +77,6 @@ const cvRevealObserver = 'IntersectionObserver' in window ? new IntersectionObse
 }, { rootMargin: '0px 0px -8% 0px', threshold: 0 }) : null;
 const echoMedia = document.querySelector('.echo-media');
 const echoMediaCaption = echoMedia.querySelector('.echo-media__caption');
-const echoProgress = document.querySelector('.echo-progress');
-const echoProgressFill = echoProgress.querySelector('.echo-progress__fill');
 const echoMediaCaptions = [
   '',
   'PHYSICAL INFRASTRUCTURE / IMAGE SEQUENCE',
@@ -121,30 +119,29 @@ const lieuGalleryPage = document.querySelector('[data-view="physical-ai-lieu"]')
 const lieuGallerySection = lieuGalleryPage.querySelector('.lieu-gallery-section');
 const lieuGalleryMobileHost = lieuGalleryPage.querySelector('[data-lieu-gallery-mobile]');
 const lieuProjectDetails = lieuGalleryPage.querySelector('.echo-project-details');
-const lieuGalleryRows = [...lieuGallerySection.querySelectorAll('.project-echo-photo-row')];
+const lieuGalleryVideos = [...lieuGallerySection.querySelectorAll('video')];
+const lieuGalleryVideosInView = new Set();
 function lieuProjectDetailsNaturalOffset() {
-  let top = 0;
-  let element = lieuProjectDetails;
-  while (element && element !== lieuGalleryPage) {
-    top += element.offsetTop;
-    element = element.offsetParent;
-  }
-  return top;
+  const pageTop = lieuGalleryPage.getBoundingClientRect().top;
+  const storyBottom = lieuGalleryPage.querySelector('.echo-story').getBoundingClientRect().bottom;
+  const detailsGap = parseFloat(getComputedStyle(lieuProjectDetails).marginTop) || 0;
+  return storyBottom - pageTop + detailsGap;
 }
-function sizeLieuGalleryRows() {
-  for (const row of lieuGalleryRows) {
-    if (innerWidth <= 900) {
-      row.style.height = '';
-      continue;
-    }
-    const items = [...row.children];
-    const ratios = items.map(item => {
-      const media = item.querySelector('img, video');
-      return Number(media.getAttribute('width')) / Number(media.getAttribute('height'));
-    });
-    const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
-    const availableWidth = row.clientWidth - gap * (items.length - 1);
-    row.style.height = `${availableWidth / ratios.reduce((sum, ratio) => sum + ratio, 0)}px`;
+function syncLieuGalleryVideos() {
+  const galleryActive = innerWidth <= 900 || lieuGalleryPage.querySelector('.lieu-case-media').dataset.lieuCurrent === 'gallery';
+  for (const video of lieuGalleryVideos) {
+    const shouldPlay = document.body.dataset.route === 'physical-ai-lieu' && galleryActive && !document.hidden && lieuGalleryVideosInView.has(video);
+    if (shouldPlay && video.paused) video.play().catch(() => {});
+    else if (!shouldPlay && !video.paused) video.pause();
+  }
+}
+function preloadLieuGalleryFirstItems() {
+  if (lieuGalleryPage.hidden) return;
+  const galleryTop = lieuGallerySection.getBoundingClientRect().top;
+  for (const item of lieuGallerySection.querySelectorAll('.project-echo-photo-item')) {
+    if (Math.abs(item.getBoundingClientRect().top - galleryTop) > 2) continue;
+    const image = item.querySelector('img');
+    if (image) image.loading = 'eager';
   }
 }
 function projectEchoDetailsNaturalOffset() {
@@ -190,7 +187,8 @@ function placeLieuGallery() {
     lieuGallerySection.style.left = '';
     lieuGallerySection.style.width = '';
     lieuGalleryPage.querySelector('.echo-content').style.minHeight = '';
-    sizeLieuGalleryRows();
+    lieuGalleryPage.style.paddingBottom = '';
+    preloadLieuGalleryFirstItems();
   } else if (!lieuGalleryPage.hidden) {
     alignLieuGallery();
   }
@@ -203,13 +201,16 @@ function alignLieuGallery() {
   lieuGallerySection.style.top = `${galleryTop}px`;
   lieuGallerySection.style.left = `${mediaRect.left - pageRect.left}px`;
   lieuGallerySection.style.width = `${mediaRect.width}px`;
-  sizeLieuGalleryRows();
+  preloadLieuGalleryFirstItems();
   const content = lieuGalleryPage.querySelector('.echo-content');
   const contentTop = content.getBoundingClientRect().top - pageRect.top;
   const pinTop = parseFloat(getComputedStyle(lieuProjectDetails).top) || 0;
-  const stickyRoom = Math.max(40, lieuProjectDetails.offsetHeight + pinTop - innerHeight + 40);
+  const stickyRoom = lieuProjectDetails.offsetHeight + pinTop;
   const contentPaddingBottom = parseFloat(getComputedStyle(content).paddingBottom) || 0;
   content.style.minHeight = `${Math.max(0, galleryTop + lieuGallerySection.offsetHeight - contentTop + stickyRoom + contentPaddingBottom)}px`;
+  const references = lieuProjectDetails.querySelector('.lieu-references');
+  const referencesOffset = references.getBoundingClientRect().top - lieuProjectDetails.getBoundingClientRect().top;
+  lieuGalleryPage.style.paddingBottom = `${Math.max(0, innerHeight + referencesOffset - contentPaddingBottom - stickyRoom)}px`;
 }
 const projectEchoSystemDesktop = projectEchoMedia.querySelector('[data-echo-system]');
 const projectEchoSystemMobile = projectEchoSystemDesktop.cloneNode(true);
@@ -321,9 +322,43 @@ projectEchoWorldCarousel.addEventListener('scroll', () => {
 }, { passive: true });
 const projectEchoStory = projectEchoPage.querySelector('.echo-story');
 const projectEchoStickyTitle = projectEchoPage.querySelector('.echo-title');
-const projectEchoProgress = projectEchoPage.querySelector('.echo-progress');
-const projectEchoProgressFill = projectEchoProgress.querySelector('.echo-progress__fill');
 const lieuCaseViews = new Map(['physical-ai-lieu', 'lieu-tools'].map(route => [route, document.querySelector(`[data-view="${route}"]`)]));
+const readingProgressViews = new Map(['embodied-echo', 'project-echo', 'physical-ai-lieu', 'lieu-tools'].map(route => {
+  const view = document.querySelector(`[data-view="${route}"]`);
+  const details = view.querySelector('.echo-project-details');
+  const markers = [
+    ...view.querySelectorAll('.echo-story__section'),
+    details?.querySelector('h2'),
+    details?.querySelector('dl'),
+    details?.querySelector('.project-echo-references')
+  ].filter(Boolean);
+  return [route, { view, markers, bar: view.querySelector('.echo-progress') }];
+}));
+let readingProgressFrame = 0;
+function updateReadingProgress() {
+  const data = readingProgressViews.get(document.body.dataset.route);
+  if (!data) return;
+  const pinTop = parseFloat(getComputedStyle(data.view.querySelector('.echo-project-details')).top) || 90;
+  const entryLine = Math.max(pinTop + 80, innerHeight * .82);
+  const total = data.markers.reduce((sum, marker) => {
+    const top = marker.getBoundingClientRect().top;
+    return sum + Math.max(0, Math.min(1, (entryLine - top) / (entryLine - pinTop)));
+  }, 0);
+  const lastMarker = data.markers.at(-1)?.getBoundingClientRect();
+  const isPhysicalLieu = document.body.dataset.route === 'physical-ai-lieu';
+  const galleryDone = !isPhysicalLieu || data.view.querySelector('.lieu-case-media').dataset.lieuCurrent === 'references';
+  const bodyComplete = galleryDone && (lastMarker?.top <= pinTop + 3 || (!isPhysicalLieu && lastMarker?.bottom <= innerHeight - 24));
+  const progress = scrollY <= 0 ? 0 : bodyComplete ? 1 : total / Math.max(1, data.markers.length);
+  data.bar.querySelector('.echo-progress__fill').style.transform = `scaleX(${progress})`;
+  data.bar.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
+}
+function queueReadingProgress() {
+  if (readingProgressFrame || !readingProgressViews.has(document.body.dataset.route)) return;
+  readingProgressFrame = requestAnimationFrame(() => {
+    readingProgressFrame = 0;
+    updateReadingProgress();
+  });
+}
 const cvFilterButtons = [...document.querySelectorAll('[data-cv-filter]')];
 const cvFilterGroups = [...document.querySelectorAll('.cv-projects, .cv-research')];
 const allCvTags = cvFilterButtons.map(button => button.dataset.cvFilter);
@@ -870,10 +905,6 @@ function updateProjectEchoMedia() {
     else pauseProjectEchoSequence(projectEchoInlineSequenceVideos);
   }
   syncProjectEchoMobileWorldVideo();
-  const maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const progress = Math.max(0, Math.min(1, scrollY / maxScroll));
-  projectEchoProgressFill.style.transform = `scaleX(${progress})`;
-  projectEchoProgress.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
 }
 
 function updateLieuCaseMedia() {
@@ -888,8 +919,9 @@ function updateLieuCaseMedia() {
   }
   if (view === lieuGalleryPage && innerWidth > 900) {
     const detailsPinTop = parseFloat(getComputedStyle(lieuProjectDetails).top) || 0;
-    const detailsNaturalTop = view.getBoundingClientRect().top + lieuProjectDetailsNaturalOffset();
-    if (detailsNaturalTop <= detailsPinTop + 12) visual = 'gallery';
+    if (lieuProjectDetails.getBoundingClientRect().top <= detailsPinTop + 1) {
+      visual = lieuGallerySection.getBoundingClientRect().bottom <= 0 ? 'references' : 'gallery';
+    }
   }
   if (innerWidth <= 560) visual = 'opening';
   if (media.dataset.lieuCurrent !== visual) {
@@ -913,26 +945,27 @@ function updateLieuCaseMedia() {
       tools: 'LIEU / DESIGN TOOLS',
       exhibition: 'LIEU / ROBOWORLD 2026',
       gallery: '',
+      references: '',
       eyes: 'ROBOT EYE MOTION EDITOR / EXPORTED ANIMATION',
       controller: 'PROTOTYPE INSTALLATION / LIEU SEQUENCE EDITOR',
       refining: 'LIEU SEQUENCE EDITOR / MOTION, LIGHT AND EYES'
     };
     media.querySelector('[data-lieu-caption]').textContent = captions[visual] || '';
   }
-  const maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const progress = Math.max(0, Math.min(1, scrollY / maxScroll));
-  const bar = view.querySelector('.echo-progress');
-  bar.querySelector('.echo-progress__fill').style.transform = `scaleX(${progress})`;
-  bar.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
+  if (view === lieuGalleryPage) syncLieuGalleryVideos();
+}
+let lieuCaseMediaFrame = 0;
+function queueLieuCaseMedia() {
+  if (lieuCaseMediaFrame || !lieuCaseViews.has(document.body.dataset.route)) return;
+  lieuCaseMediaFrame = requestAnimationFrame(() => {
+    lieuCaseMediaFrame = 0;
+    updateLieuCaseMedia();
+  });
 }
 
 function updateEchoBlockOpacity() {
   if (document.body.dataset.route === 'embodied-echo') {
     updateEchoImage();
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    const progress = Math.max(0, Math.min(1, scrollY / maxScroll));
-    echoProgressFill.style.transform = `scaleX(${progress})`;
-    echoProgress.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
   }
   if (document.body.dataset.route !== 'embodied-echo' || curiosityMotionPreference.matches || innerWidth <= 1200) {
     echoFadeBlocks.forEach(block => block.style.removeProperty('--echo-block-opacity'));
@@ -1333,6 +1366,7 @@ function showRoute() {
   updateEchoBlockOpacity();
   updateProjectEchoMedia();
   updateLieuCaseMedia();
+  queueReadingProgress();
   queueGridGuides(1850);
 }
 
@@ -1589,9 +1623,11 @@ window.addEventListener('resize', () => {
   queueEchoBlockOpacity();
   updateProjectEchoMedia();
   updateLieuCaseMedia();
+  queueReadingProgress();
 });
 document.fonts?.ready.then(() => {
   alignDetails();
+  queueReadingProgress();
   queueGridGuides();
 });
 document.addEventListener('scroll', () => {
@@ -1601,12 +1637,14 @@ document.addEventListener('scroll', () => {
   echoLastScrollY = scrollY;
   updateAboutBio();
   queueEchoBlockOpacity();
-  updateProjectEchoMedia();
-  updateLieuCaseMedia();
+  if (document.body.dataset.route === 'project-echo') updateProjectEchoMedia();
+  queueLieuCaseMedia();
+  queueReadingProgress();
   scheduleEchoReturn();
   scheduleEchoSnap();
   queueGridGuides();
 }, { capture: true, passive: true });
+document.addEventListener('visibilitychange', syncLieuGalleryVideos);
 function interruptEchoMotion() {
   cancelEchoSnap();
   if (echoReturning) cancelEchoReturn();
@@ -1869,6 +1907,19 @@ placeProjectEchoGallery();
 setupProjectEchoGallery();
 placeLieuGallery();
 setupLieuGallery();
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) lieuGalleryVideosInView.add(entry.target);
+      else lieuGalleryVideosInView.delete(entry.target);
+    }
+    syncLieuGalleryVideos();
+  }, { rootMargin: '80px 0px', threshold: .01 });
+  lieuGalleryVideos.forEach(video => observer.observe(video));
+} else {
+  lieuGalleryVideos.forEach(video => lieuGalleryVideosInView.add(video));
+}
+if ('ResizeObserver' in window) new ResizeObserver(alignLieuGallery).observe(lieuGallerySection);
 document.fonts?.ready.then(alignLieuGallery);
 revealAboutGallery();
 showRoute();
