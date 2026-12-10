@@ -1383,6 +1383,7 @@ html:has(body[data-route="physical-ai-lieu"]), html:has(body[data-route="lieu-to
 /* Desktop typography also applies to narrow laptop windows, never touch-only layouts. */
 @media (min-width: 901px) and (hover: hover) and (pointer: fine) {
   .detail-v2:is([data-view="on-echo"], [data-view="lieu-website"]) { width: 66.4cqw; max-width: none; padding-inline: 0; }
+  .detail-v2 .echo-related { grid-row: 2; margin-top: 0; }
   .echo-view:not(.detail-v2) { column-gap: 1.25cqw; padding-inline: 1.25cqw; }
   .echo-view:not(.detail-v2) .echo-story { width: min(100%, 26.3cqw); max-width: none; }
   .project-echo-page .project-echo-media { padding-left: 4.15cqw; }
