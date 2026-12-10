@@ -1736,6 +1736,20 @@ if ('IntersectionObserver' in window) {
   echoFusionInlineVideos.forEach(video => { video.controls = true; });
 }
 
+const lieuPrototypeInlineVideo = document.querySelector('[data-lieu-prototype-inline-video]');
+if (lieuPrototypeInlineVideo && 'IntersectionObserver' in window) {
+  const lieuPrototypeInlineObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting && document.body.dataset.route === 'physical-ai-lieu') {
+        lieuPrototypeInlineVideo.play().catch(() => {});
+      } else {
+        lieuPrototypeInlineVideo.pause();
+      }
+    }
+  }, { threshold: .25 });
+  lieuPrototypeInlineObserver.observe(lieuPrototypeInlineVideo);
+}
+
 applyAboutPhotoOrder();
 setupAboutGallery();
 placeProjectEchoGallery();
