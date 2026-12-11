@@ -212,7 +212,7 @@ function alignProjectEchoGallery() {
   content.style.minHeight = `${Math.max(0, galleryTop + projectEchoGallerySection.offsetHeight - contentTop + stickyRoom + contentPaddingBottom)}px`;
   const references = projectEchoDetails.querySelector('.project-echo-references');
   const referencesOffset = references.getBoundingClientRect().top - projectEchoDetails.getBoundingClientRect().top;
-  projectEchoPage.style.paddingBottom = `${Math.max(0, innerHeight + referencesOffset - contentPaddingBottom - stickyRoom)}px`;
+  projectEchoPage.style.paddingBottom = `${Math.max(0, innerHeight + referencesOffset + references.offsetHeight - contentPaddingBottom - stickyRoom)}px`;
 }
 function placeLieuGallery() {
   layoutLieuGalleryColumns();
@@ -250,7 +250,7 @@ function alignLieuGallery() {
   content.style.minHeight = `${Math.max(0, galleryTop + lieuGallerySection.offsetHeight - contentTop + stickyRoom + contentPaddingBottom)}px`;
   const references = lieuProjectDetails.querySelector('.lieu-references');
   const referencesOffset = references.getBoundingClientRect().top - lieuProjectDetails.getBoundingClientRect().top;
-  lieuGalleryPage.style.paddingBottom = `${Math.max(0, innerHeight + referencesOffset - contentPaddingBottom - stickyRoom)}px`;
+  lieuGalleryPage.style.paddingBottom = `${Math.max(0, innerHeight + referencesOffset + references.offsetHeight - contentPaddingBottom - stickyRoom)}px`;
 }
 const projectEchoSystemDesktop = projectEchoMedia.querySelector('[data-echo-system]');
 const projectEchoSystemMobile = projectEchoSystemDesktop.cloneNode(true);
@@ -369,13 +369,16 @@ const lieuDesktopVideoQuery = matchMedia('(min-width: 561px)');
 const readingProgressViews = new Map(['embodied-echo', 'project-echo', 'physical-ai-lieu', 'lieu-tools'].map(route => {
   const view = document.querySelector(`[data-view="${route}"]`);
   const details = view.querySelector('.echo-project-details');
+  const references = details?.querySelector('.project-echo-references');
+  const referenceItems = [...(references?.querySelectorAll(':scope > p, :scope > ol > li') || [])];
   const markers = [
     ...view.querySelectorAll('.echo-story__section'),
     details?.querySelector('h2'),
     details?.querySelector('dl'),
-    details?.querySelector('.project-echo-references')
+    references?.querySelector('h3'),
+    ...referenceItems
   ].filter(Boolean);
-  return [route, { view, markers, bar: view.querySelector('.echo-progress') }];
+  return [route, { view, markers, references, referenceItems, bar: view.querySelector('.echo-progress') }];
 }));
 let readingProgressFrame = 0;
 function updateReadingProgress() {
@@ -389,9 +392,13 @@ function updateReadingProgress() {
   }, 0);
   const lastMarker = data.markers.at(-1)?.getBoundingClientRect();
   const isPhysicalLieu = document.body.dataset.route === 'physical-ai-lieu';
-  const galleryDone = !isPhysicalLieu || data.view.querySelector('.lieu-case-media').dataset.lieuCurrent === 'references';
-  const bodyComplete = galleryDone && (lastMarker?.top <= pinTop + 3 || (!isPhysicalLieu && lastMarker?.bottom <= innerHeight - 24));
-  const progress = scrollY <= 0 ? 0 : bodyComplete ? 1 : total / Math.max(1, data.markers.length);
+  const galleryDone = !isPhysicalLieu || innerWidth <= 900 || data.view.querySelector('.lieu-case-media').dataset.lieuCurrent === 'references';
+  const referenceEnd = data.referenceItems.at(-1)?.getBoundingClientRect().bottom;
+  const bodyEndReached = innerWidth <= 900
+    ? lastMarker?.bottom <= innerHeight - 24
+    : data.references ? referenceEnd <= pinTop + 3 : lastMarker?.top <= pinTop + 3;
+  const bodyComplete = galleryDone && bodyEndReached;
+  const progress = scrollY <= 0 ? 0 : bodyComplete ? 1 : Math.min(.99, total / Math.max(1, data.markers.length));
   data.bar.querySelector('.echo-progress__fill').style.transform = `scaleX(${progress})`;
   data.bar.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
 }
