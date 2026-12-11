@@ -43,9 +43,6 @@ window.CV_TAGS = {
     "physical-ai",
     "research"
   ],
-  "projects:On.K: Tourism Service for a Purpose-Built Vehicle": [
-    "ux-design"
-  ],
   "projects:H!UP: Mobile Exhibition Service for Small Schools": [
     "ux-design"
   ],

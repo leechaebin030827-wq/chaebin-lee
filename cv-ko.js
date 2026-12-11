@@ -50,10 +50,6 @@ window.CV_KO = {
     title: '휴머노이드 × UAM 화재 대응 콘셉트',
     description: 'AI를 활용한 시나리오 개발과 시각적 스토리텔링을 통해 휴머노이드 로봇과 도심 항공 모빌리티의 협력적 긴급 대응을 탐색했습니다.'
   },
-  'On.K: Tourism Service for a Purpose-Built Vehicle': {
-    title: 'On.K: 목적 기반 차량 관광 서비스',
-    description: '가변형 차량 인테리어, 모바일 인터페이스, 문화 체험을 통합한 외국인 여행객 대상 모빌리티 서비스 콘셉트입니다.'
-  },
   'H!UP: Mobile Exhibition Service for Small Schools': {
     title: 'H!UP: 소규모 학교를 위한 이동형 전시 서비스',
     description: '이동형 전시 공간과 디지털 서비스 인터페이스를 통해 소규모 학교 학생들의 공동 창작 경험을 넓히는 교육 서비스입니다.'
