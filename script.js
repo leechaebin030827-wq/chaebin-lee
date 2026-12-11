@@ -196,6 +196,10 @@ function alignProjectEchoGallery() {
   if (innerWidth <= 900 || projectEchoPage.hidden) return;
   const pageRect = projectEchoPage.getBoundingClientRect();
   const mediaRect = projectEchoMedia.getBoundingClientRect();
+  const screen = projectEchoPage.closest('.screen');
+  screen.style.setProperty('--gallery-mask-left', `${mediaRect.left}px`);
+  screen.style.setProperty('--gallery-mask-width', `${mediaRect.width}px`);
+  screen.style.setProperty('--gallery-mask-height', getComputedStyle(projectEchoMedia).top);
   const galleryTop = projectEchoDetailsNaturalOffset();
   projectEchoGallerySection.style.top = `${galleryTop}px`;
   projectEchoGallerySection.style.left = `${mediaRect.left - pageRect.left}px`;
@@ -229,6 +233,10 @@ function alignLieuGallery() {
   if (innerWidth <= 900 || lieuGalleryPage.hidden) return;
   const pageRect = lieuGalleryPage.getBoundingClientRect();
   const mediaRect = lieuGalleryPage.querySelector('.lieu-case-media').getBoundingClientRect();
+  const screen = lieuGalleryPage.closest('.screen');
+  screen.style.setProperty('--gallery-mask-left', `${mediaRect.left}px`);
+  screen.style.setProperty('--gallery-mask-width', `${mediaRect.width}px`);
+  screen.style.setProperty('--gallery-mask-height', getComputedStyle(lieuGalleryPage.querySelector('.lieu-case-media')).top);
   const galleryTop = lieuProjectDetailsNaturalOffset();
   lieuGallerySection.style.top = `${galleryTop}px`;
   lieuGallerySection.style.left = `${mediaRect.left - pageRect.left}px`;
