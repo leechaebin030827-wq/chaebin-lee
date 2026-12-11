@@ -310,10 +310,13 @@ body[data-route="works"] .works-emblem { display: block; }
 /* SAVY keeps the ON ECHO opening grid and presents one media chapter per screen. */
 body[data-route="savy"] .site-header { height: 64px; background: var(--color-paper); color: var(--color-ink); mix-blend-mode: normal; --tone-strong: var(--color-ink); --tone-mid: var(--color-quiet); }
 body[data-route="savy"] .identity__mark { filter: none; }
+.detail-v2.savy-view { padding-top: 90px; }
+.savy-view .echo-content h1 { color: var(--color-ink); mix-blend-mode: normal; }
+.savy-view .echo-content h1.route-enter { animation: none; }
 .savy-view .savy-media__rectangle { --echo-image-ratio: 16 / 9; background: var(--color-paper); }
 .savy-media__rectangle img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .savy-view .savy-intro { grid-column: 1 / -1; grid-row: 4; width: 100%; max-width: none; margin-top: 114px; color: var(--color-ink); }
-.savy-view .savy-intro h2, .savy-story h2 { margin: 0 0 14px; font-size: clamp(14px, .9375cqw, 18px); line-height: 1.3; font-weight: 400; letter-spacing: -.003em; text-transform: uppercase; }
+.savy-view .savy-intro h2, .savy-story h2 { margin: 0 0 14px; font-size: clamp(14px, .9375cqw, 18px); line-height: 1.3; font-weight: 400; letter-spacing: -.003em; }
 .savy-view .savy-intro p, .savy-story p { margin: 0; color: var(--color-quiet); font-size: clamp(14px, .9cqw, 17px); line-height: 1.5; font-weight: 300; }
 .savy-view .savy-intro p + p { margin-top: 14px; }
 .detail-v2.savy-view .echo-project-details { grid-column: 2; grid-row: 6; min-height: calc(100svh - 164px); margin-top: 88px; }
