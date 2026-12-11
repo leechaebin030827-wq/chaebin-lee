@@ -1500,6 +1500,7 @@ function alignDetails() {
 }
 
 function projectCursorLabel(trigger) {
+  if (!trigger.closest('.project-item').querySelector('.project-details')) return 'COMING SOON';
   return trigger.getAttribute('aria-expanded') === 'true' || trigger.getAttribute('aria-pressed') === 'true' ? '[-]' : '[+]';
 }
 
