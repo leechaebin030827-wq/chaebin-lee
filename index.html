@@ -73,15 +73,15 @@
       </svg>
       <section class="works-view" data-view="works" aria-label="Selected works">
         <div class="projects-shell">
-          <div class="project-navigation" aria-label="Choose project">
-            <button type="button" data-step="-1" aria-label="Previous project" disabled>
+          <div class="project-navigation" aria-label="Project pages">
+            <button type="button" data-step="-1" aria-label="Previous page" aria-controls="projects-list" disabled>
               <img src="assets/figma-arrow-a.svg" width="20" height="20" alt="" />
             </button>
-            <button type="button" data-step="1" aria-label="Next project">
+            <button type="button" data-step="1" aria-label="Next page" aria-controls="projects-list">
               <img src="assets/figma-arrow-a.svg" width="20" height="20" alt="" />
             </button>
           </div>
-          <ol class="projects">
+          <ol class="projects" id="projects-list">
             <li class="project-item is-active" data-project="0">
               <button class="project-trigger" type="button" aria-expanded="false" aria-controls="echo-details">
                 <span>PROJECT ECHO: MANIFESTATIONS OF OUR DISPERSED SELVES (2026)</span>
@@ -125,7 +125,7 @@
                 </div>
               </div>
             </li>
-            <li class="project-item" data-project="4">
+            <li class="project-item" data-project="4" hidden>
               <button class="project-trigger" type="button" aria-pressed="false">
                 <span>INTERACTIVE HERITAGE EXPERIENCE FOR THE IM NANSU GINKGO TREE (2026)</span>
                 <span class="project-ext">.ZIP</span>

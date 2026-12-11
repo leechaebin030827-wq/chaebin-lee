@@ -412,7 +412,9 @@ const cvFilterGroups = [...document.querySelectorAll('.cv-projects, .cv-research
 const allCvTags = cvFilterButtons.map(button => button.dataset.cvFilter);
 const selectedCvTags = new Set(allCvTags);
 
+const projectsPerPage = 4;
 let activeProject = 0;
+let activeProjectPage = 0;
 let projectExpanded = false;
 let projectHoverAnchor = null;
 let filterTimer;
@@ -1433,8 +1435,12 @@ function showRoute() {
 
 function showProject(index, expanded = false) {
   activeProject = Math.max(0, Math.min(projectItems.length - 1, index));
+  const nextPage = Math.floor(activeProject / projectsPerPage);
+  const pageChanged = nextPage !== activeProjectPage;
+  activeProjectPage = nextPage;
   projectExpanded = expanded;
   for (const [itemIndex, item] of projectItems.entries()) {
+    item.hidden = Math.floor(itemIndex / projectsPerPage) !== activeProjectPage;
     const selected = itemIndex === activeProject;
     const open = selected && projectExpanded;
     item.classList.toggle('is-active', selected);
@@ -1449,10 +1455,11 @@ function showProject(index, expanded = false) {
       trigger.setAttribute('aria-pressed', String(open));
     }
   }
-  previousButton.disabled = activeProject === 0;
-  nextButton.disabled = activeProject === projectItems.length - 1;
+  previousButton.disabled = activeProjectPage === 0;
+  nextButton.disabled = activeProjectPage === Math.ceil(projectItems.length / projectsPerPage) - 1;
   if (document.body.dataset.route === 'works') {
     const list = projectItems[activeProject].parentElement;
+    if (pageChanged) list.scrollTop = 0;
     const itemBounds = projectItems[activeProject].getBoundingClientRect();
     const listBounds = list.getBoundingClientRect();
     if (itemBounds.bottom > listBounds.bottom) list.scrollTop += itemBounds.bottom - listBounds.bottom;
@@ -1570,7 +1577,7 @@ for (const [index, item] of projectItems.entries()) {
   });
 }
 for (const button of [previousButton, nextButton]) {
-  button.addEventListener('click', () => showProject(activeProject + Number(button.dataset.step), true));
+  button.addEventListener('click', () => showProject((activeProjectPage + Number(button.dataset.step)) * projectsPerPage));
 }
 curiosityTrigger.addEventListener('click', burstCuriosities);
 cvDownloadTrigger.addEventListener('click', openCvDownload);
