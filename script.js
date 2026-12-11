@@ -1368,7 +1368,7 @@ function alignWorkDetailTitle() {
 
 function showRoute() {
   const route = location.hash.slice(1).toLowerCase();
-  const selected = routes.has(route) ? route : 'works';
+  const selected = routes.has(route) ? route : (innerWidth <= 560 ? 'about' : 'works');
   const initialRoute = !document.body.dataset.route;
   const routeChanged = document.body.dataset.route !== selected;
   if (routeChanged) {
