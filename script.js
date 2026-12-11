@@ -428,9 +428,6 @@ let echoStoryRevealObserver = null;
 let echoSnapTimer = 0;
 let echoSnapFrame = 0;
 let echoSnapActive = false;
-let echoReturnTimer = 0;
-let echoReturnFrame = 0;
-let echoReturning = false;
 let echoLastScrollY = window.scrollY;
 let echoScrollDirection = 0;
 let echoLastSnapIndex = -1;
@@ -1084,57 +1081,8 @@ function cancelEchoSnap() {
   echoSnapFrame = 0;
 }
 
-function cancelEchoReturn() {
-  clearTimeout(echoReturnTimer);
-  cancelAnimationFrame(echoReturnFrame);
-  echoReturnTimer = 0;
-  echoReturnFrame = 0;
-  echoReturning = false;
-}
-
-function scheduleEchoReturn() {
-  if (innerWidth <= 560 || document.body.dataset.route !== 'embodied-echo' || echoReturning) return;
-  const maxScroll = Math.max(0, document.documentElement.scrollHeight - innerHeight);
-  if (maxScroll < 100 || scrollY < maxScroll - 2) {
-    clearTimeout(echoReturnTimer);
-    echoReturnTimer = 0;
-    return;
-  }
-  if (echoReturnTimer) return;
-  cancelEchoSnap();
-  echoReturnTimer = setTimeout(() => {
-    echoReturnTimer = 0;
-    const end = Math.max(0, document.documentElement.scrollHeight - innerHeight);
-    if (document.body.dataset.route !== 'embodied-echo' || scrollY < end - 2) return;
-    const start = scrollY;
-    echoLastSnapIndex = -1;
-    echoLastSnapY = 0;
-    echoScrollDirection = 0;
-    if (curiosityMotionPreference.matches) {
-      window.scrollTo(0, 0);
-      return;
-    }
-    echoReturning = true;
-    const began = performance.now();
-    const duration = 1100;
-    const step = now => {
-      if (!echoReturning) return;
-      const progress = Math.min(1, (now - began) / duration);
-      const eased = 1 - (1 - progress) ** 3;
-      window.scrollTo(0, start * (1 - eased));
-      if (progress < 1) echoReturnFrame = requestAnimationFrame(step);
-      else {
-        echoReturnFrame = 0;
-        echoReturning = false;
-        window.scrollTo(0, 0);
-      }
-    };
-    echoReturnFrame = requestAnimationFrame(step);
-  }, 850);
-}
-
 function scheduleEchoSnap() {
-  if (innerWidth <= 560 || document.body.dataset.route !== 'embodied-echo' || curiosityMotionPreference.matches || echoSnapActive || echoReturnTimer || echoReturning) return;
+  if (innerWidth <= 560 || document.body.dataset.route !== 'embodied-echo' || curiosityMotionPreference.matches || echoSnapActive) return;
   clearTimeout(echoSnapTimer);
   echoSnapTimer = setTimeout(() => {
     if (scrollY < 40) return;
@@ -1144,6 +1092,7 @@ function scheduleEchoSnap() {
         + Math.min(48, Math.max(24, innerWidth * .025));
     const maxScroll = Math.max(0, document.documentElement.scrollHeight - innerHeight);
     const start = scrollY;
+    if (start >= maxScroll - Math.min(240, innerHeight * .2)) return;
     const captureDistance = Math.min(360, Math.max(180, innerHeight * .34));
     if (echoLastSnapIndex >= 0 && Math.abs(start - echoLastSnapY) < 12) return;
     if (Math.abs(start - echoLastSnapY) > captureDistance) echoLastSnapIndex = -1;
@@ -1211,6 +1160,43 @@ function applyAboutPhotoOrder() {
     }
   }
   aboutGallery.replaceChildren(...order.map(id => byId.get(id)));
+}
+
+let aboutGalleryLayoutWidth = 0;
+function layoutAboutMobileGallery() {
+  if (innerWidth > 560) {
+    if (!aboutGallery.classList.contains('is-mobile-masonry')) return;
+    const items = [...aboutGallery.children];
+    aboutGallery.classList.remove('is-mobile-masonry');
+    aboutGallery.style.height = '';
+    items.forEach(item => {
+      item.style.width = '';
+      item.style.left = '';
+      item.style.top = '';
+    });
+    aboutGalleryLayoutWidth = 0;
+    return;
+  }
+  if (aboutGallery.closest('[hidden]')) return;
+  const galleryWidth = aboutGallery.clientWidth;
+  if (!galleryWidth || (aboutGallery.classList.contains('is-mobile-masonry') && galleryWidth === aboutGalleryLayoutWidth)) return;
+  const items = [...aboutGallery.children];
+  aboutGalleryLayoutWidth = galleryWidth;
+  aboutGallery.classList.add('is-mobile-masonry');
+  const gap = parseFloat(getComputedStyle(aboutGallery).getPropertyValue('--gallery-gap')) || 6;
+  const columnWidth = (galleryWidth - gap) / 2;
+  const columnHeights = [0, 0];
+  for (const item of items) {
+    const image = item.querySelector('img');
+    const imageWidth = Number(image?.getAttribute('width')) || image?.naturalWidth || 1;
+    const imageHeight = Number(image?.getAttribute('height')) || image?.naturalHeight || 1;
+    const column = columnHeights[0] <= columnHeights[1] ? 0 : 1;
+    item.style.width = `${columnWidth}px`;
+    item.style.left = `${column * (columnWidth + gap)}px`;
+    item.style.top = `${columnHeights[column]}px`;
+    columnHeights[column] += columnWidth * imageHeight / imageWidth + gap;
+  }
+  aboutGallery.style.height = `${Math.max(...columnHeights) - gap}px`;
 }
 
 function alignLightboxComment() {
@@ -1373,7 +1359,6 @@ function showRoute() {
   const routeChanged = document.body.dataset.route !== selected;
   if (routeChanged) {
     cancelEchoSnap();
-    cancelEchoReturn();
     projectHoverAnchor = null;
   }
   if (routeChanged) closeAboutPhoto(false);
@@ -1404,6 +1389,7 @@ function showRoute() {
   }
   customCursor.classList.remove('is-visible', 'is-about-note', 'is-about-action', 'is-coming-soon', 'is-default', 'is-square', 'is-pressed');
   for (const view of views) view.hidden = view.dataset.view !== selected;
+  if (selected === 'about') layoutAboutMobileGallery();
   placeProjectEchoGallery();
   placeLieuGallery();
   alignWorkDetailTitle();
@@ -1654,11 +1640,15 @@ curiosityMotionPreference.addEventListener('change', () => {
 window.addEventListener('hashchange', showRoute);
 window.addEventListener('hashchange', () => cvScrollPanels.forEach(updateCvBlockOpacity));
 window.addEventListener('resize', () => {
+  if (document.body.dataset.route === 'about' && innerWidth <= 560) {
+    layoutAboutMobileGallery();
+    return;
+  }
+  layoutAboutMobileGallery();
   alignWorkDetailTitle();
   cancelEchoSnap();
   placeProjectEchoGallery();
   placeLieuGallery();
-  if (innerWidth <= 560) cancelEchoReturn();
   if (document.body.dataset.route === 'works') worksEmblem.classList.toggle('is-wiped', innerWidth <= 560 && projectExpanded);
   alignProjectPages();
   alignDetails();
@@ -1708,14 +1698,13 @@ document.fonts?.ready.then(() => {
 });
 document.addEventListener('scroll', () => {
   const route = document.body.dataset.route;
-  if (!echoSnapActive && !echoReturning && scrollY !== echoLastScrollY) {
+  if (!echoSnapActive && scrollY !== echoLastScrollY) {
     echoScrollDirection = Math.sign(scrollY - echoLastScrollY);
   }
   echoLastScrollY = scrollY;
   if (route === 'about') updateAboutBio();
   if (route === 'embodied-echo') {
     queueEchoBlockOpacity();
-    scheduleEchoReturn();
     scheduleEchoSnap();
   }
   if (route === 'project-echo') queueProjectEchoMedia();
@@ -1726,7 +1715,6 @@ document.addEventListener('scroll', () => {
 document.addEventListener('visibilitychange', syncLieuGalleryVideos);
 function interruptEchoMotion() {
   cancelEchoSnap();
-  if (echoReturning) cancelEchoReturn();
 }
 window.addEventListener('wheel', interruptEchoMotion, { passive: true });
 window.addEventListener('touchstart', interruptEchoMotion, { passive: true });

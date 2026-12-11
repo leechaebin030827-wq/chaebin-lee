@@ -677,7 +677,7 @@ html.has-custom-cursor .custom-cursor.is-visible { display: block; }
   .about-view { --gallery-peek: 64px; padding: calc(100svh - var(--gallery-peek)) 20px 64px; }
   .about-center {
     position: fixed;
-    top: 50%;
+    top: 50svh;
     left: 50%;
     display: flex;
     flex-direction: column;
@@ -699,6 +699,11 @@ html.has-custom-cursor .custom-cursor.is-visible { display: block; }
   .about-curiosities { display: none; }
   .about-gallery { --gallery-gap: 6px; margin-top: 0; }
   .about-gallery.is-ready li { opacity: 1; transform: none; transition: none; }
+  .about-gallery.is-mobile-masonry { position: relative; columns: auto; }
+  .about-gallery.is-mobile-masonry li { position: absolute; margin: 0; }
+  .about-bio__intro, .about-bio__photo, .about-links { transition: opacity .25s linear; }
+  .about-bio__photo, .about-bio.is-photo-mode .about-bio__intro,
+  .about-bio.is-photo-mode .about-bio__photo, .about-bio.is-photo-mode .about-links { transform: none; }
   body[data-route="about"]:has(.about-bio.is-photo-mode) .site-header { color: var(--color-ink); mix-blend-mode: normal; }
   body[data-route="about"]:has(.about-bio.is-photo-mode) .site-nav a:not([aria-current="page"]) { color: #666; }
   body[data-route="about"]:has(.about-bio.is-photo-mode) .identity__mark { filter: none; }
