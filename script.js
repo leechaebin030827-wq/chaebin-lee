@@ -1555,16 +1555,6 @@ for (const button of cvFilterButtons) {
   });
 }
 
-const cvDownloadNotice = document.querySelector('.cv-download-notice');
-let cvDownloadNoticeTimer;
-for (const button of document.querySelectorAll('button[data-cv-pdf="ko"]')) {
-  button.addEventListener('click', () => {
-    clearTimeout(cvDownloadNoticeTimer);
-    cvDownloadNotice.hidden = false;
-    cvDownloadNoticeTimer = setTimeout(() => { cvDownloadNotice.hidden = true; }, 4000);
-  });
-}
-
 for (const [index, item] of projectItems.entries()) {
   const trigger = item.querySelector('.project-trigger');
   trigger.addEventListener('click', (event) => {
