@@ -208,11 +208,12 @@ function alignProjectEchoGallery() {
   const contentTop = content.getBoundingClientRect().top - pageRect.top;
   const pinTop = parseFloat(getComputedStyle(projectEchoDetails).top) || 0;
   const stickyRoom = projectEchoDetails.offsetHeight + pinTop;
-  const contentPaddingBottom = parseFloat(getComputedStyle(content).paddingBottom) || 0;
-  content.style.minHeight = `${Math.max(0, galleryTop + projectEchoGallerySection.offsetHeight - contentTop + stickyRoom + contentPaddingBottom)}px`;
-  const references = projectEchoDetails.querySelector('.project-echo-references');
-  const referencesOffset = references.getBoundingClientRect().top - projectEchoDetails.getBoundingClientRect().top;
-  projectEchoPage.style.paddingBottom = `${Math.max(0, innerHeight + referencesOffset + references.offsetHeight - contentPaddingBottom - stickyRoom)}px`;
+  // Release the sticky details only once the final gallery row has passed.
+  content.style.minHeight = `${Math.max(0, galleryTop + projectEchoGallerySection.offsetHeight - contentTop + stickyRoom)}px`;
+  // At the document end, the content bottom (and thus the final reference)
+  // must be able to travel above the pin line. Content padding is already
+  // inside its border box, so subtracting it here cuts the scroll short.
+  projectEchoPage.style.paddingBottom = `${Math.max(0, innerHeight - pinTop + 24)}px`;
 }
 function placeLieuGallery() {
   layoutLieuGalleryColumns();
@@ -246,11 +247,8 @@ function alignLieuGallery() {
   const contentTop = content.getBoundingClientRect().top - pageRect.top;
   const pinTop = parseFloat(getComputedStyle(lieuProjectDetails).top) || 0;
   const stickyRoom = lieuProjectDetails.offsetHeight + pinTop;
-  const contentPaddingBottom = parseFloat(getComputedStyle(content).paddingBottom) || 0;
-  content.style.minHeight = `${Math.max(0, galleryTop + lieuGallerySection.offsetHeight - contentTop + stickyRoom + contentPaddingBottom)}px`;
-  const references = lieuProjectDetails.querySelector('.lieu-references');
-  const referencesOffset = references.getBoundingClientRect().top - lieuProjectDetails.getBoundingClientRect().top;
-  lieuGalleryPage.style.paddingBottom = `${Math.max(0, innerHeight + referencesOffset + references.offsetHeight - contentPaddingBottom - stickyRoom)}px`;
+  content.style.minHeight = `${Math.max(0, galleryTop + lieuGallerySection.offsetHeight - contentTop + stickyRoom)}px`;
+  lieuGalleryPage.style.paddingBottom = `${Math.max(0, innerHeight - pinTop + 24)}px`;
 }
 const projectEchoSystemDesktop = projectEchoMedia.querySelector('[data-echo-system]');
 const projectEchoSystemMobile = projectEchoSystemDesktop.cloneNode(true);
@@ -1453,6 +1451,13 @@ function showProject(index, expanded = false) {
   }
   previousButton.disabled = activeProject === 0;
   nextButton.disabled = activeProject === projectItems.length - 1;
+  if (document.body.dataset.route === 'works') {
+    const list = projectItems[activeProject].parentElement;
+    const itemBounds = projectItems[activeProject].getBoundingClientRect();
+    const listBounds = list.getBoundingClientRect();
+    if (itemBounds.bottom > listBounds.bottom) list.scrollTop += itemBounds.bottom - listBounds.bottom;
+    else if (itemBounds.top < listBounds.top) list.scrollTop += itemBounds.top - listBounds.top;
+  }
   if (innerWidth <= 560) worksEmblem.classList.toggle('is-wiped', projectExpanded);
   queueGridGuides(450);
 }
