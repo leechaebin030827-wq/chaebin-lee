@@ -3,7 +3,7 @@ if (location.hash.toLowerCase() === '#embodied-echo') {
   window.scrollTo(0, 0);
 }
 
-const workDetailRoutes = new Set(['embodied-echo', 'on-echo', 'project-echo', 'physical-ai-lieu', 'lieu-tools', 'lieu-website']);
+const workDetailRoutes = new Set(['embodied-echo', 'on-echo', 'savy', 'project-echo', 'physical-ai-lieu', 'lieu-tools', 'lieu-website']);
 const routes = new Set(['about', 'works', 'cv', ...workDetailRoutes]);
 const navLinks = [...document.querySelectorAll('[data-nav]')];
 const views = [...document.querySelectorAll('[data-view]')];
@@ -787,7 +787,7 @@ function animateRoute(view) {
     addLane(view.querySelectorAll('.project-navigation'), 0, 85);
   } else if (view.dataset.view === 'embodied-echo') {
     addLane(view.querySelectorAll('.echo-content h1, .echo-summary, .echo-media, .echo-related'), 0, 80);
-  } else if (view.dataset.view === 'on-echo' || view.classList.contains('project-case-view')) {
+  } else if (view.classList.contains('detail-v2') || view.classList.contains('project-case-view')) {
     addLane(view.querySelectorAll('.echo-content h1, .echo-summary, .echo-media, .echo-related'), 0, 80);
   } else {
     addLane(view.querySelectorAll('.about-mark, .about-title, .about-bio__intro p'), 0, 75);

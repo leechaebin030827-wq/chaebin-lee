@@ -23,15 +23,15 @@
     <title>Works — Chaebin Lee</title>
     <link rel="icon" type="image/png" sizes="80x80" href="assets/favicon.png" />
     <link rel="stylesheet" href="design-system.css?v=20261210-1" />
-    <link rel="stylesheet" href="styles.css?v=20261211-curiosities-difference" />
+    <link rel="stylesheet" href="styles.css?v=20261211-savy" />
     <link rel="stylesheet" href="case-studies.css?v=20261211-gallery-margin" />
-    <link rel="stylesheet" href="lieu.css?v=20261210-2" />
+    <link rel="stylesheet" href="lieu.css?v=20261211-savy" />
     <script src="cv-tags.js" defer></script>
     <script src="about-order.js" defer></script>
     <script src="about-captions.js?v=20261210" defer></script>
     <script src="project-echo-captions.js?v=20261210-ko" defer></script>
     <script src="lieu-gallery-data.js?v=20261210-opt-1" defer></script>
-    <script src="script.js?v=20261211-gallery-margin" defer></script>
+    <script src="script.js?v=20261211-savy" defer></script>
   </head>
   <body>
     <main class="screen">
@@ -115,10 +115,15 @@
               </button>
             </li>
             <li class="project-item" data-project="3">
-              <button class="project-trigger" type="button" aria-pressed="false">
+              <button class="project-trigger" type="button" aria-expanded="false" aria-controls="savy-details">
                 <span>SAVY: MAKING SAVING FEEL REAL (2026)</span>
                 <span class="project-ext">.ZIP</span>
               </button>
+              <div class="project-details" id="savy-details" aria-hidden="true">
+                <div class="project-details__inner">
+                  <a class="detail-row" href="#savy"><span>SAVY</span><span>.Savings Companion Robot</span></a>
+                </div>
+              </div>
             </li>
           </ol>
         </div>
@@ -379,6 +384,58 @@
               <div><dt>Role</dt><dd>Design</dd></div>
             </dl>
           </section>
+        </div>
+      </section>
+
+      <section class="echo-view on-echo-view detail-v2 savy-view" data-view="savy" hidden aria-labelledby="savy-title">
+        <div class="echo-media savy-media">
+          <figure class="echo-media__rectangle savy-media__rectangle">
+            <img src="assets/savy/savy-hero.jpg" width="1920" height="1080" alt="SAVY, a red ceramic savings companion with soft blue fur, sitting on a stack of books" loading="lazy" decoding="async" />
+            <figcaption class="echo-media__caption">SAVY / AN EMOTIONAL COMPANION FOR SAVING</figcaption>
+          </figure>
+        </div>
+        <div class="echo-content">
+          <div class="echo-title"><h1 id="savy-title">SAVY</h1></div>
+          <p class="echo-summary">A savings companion that makes long-term goals tangible through cash, expressive movement and everyday interaction.</p>
+          <nav class="echo-related" aria-label="Related works">
+            <h2>MORE WORKS</h2>
+            <a href="#physical-ai-lieu"><span>Physical AI LIEU</span><span>.Human–Robot Interaction</span></a>
+            <a href="#works"><span>All projects</span><span>.Selected Works</span></a>
+          </nav>
+          <div class="savy-intro">
+            <h2>Making saving feel real</h2>
+            <p>Digital tools make it easy to track money, but a future goal can still feel like a number on a screen. SAVY brings saving back into physical space: a companion that receives cash and responds to the commitment behind each deposit.</p>
+            <p>Its character is caring and a little stubborn. It celebrates progress, notices when attention fades and challenges an impulsive attempt to take money back.</p>
+          </div>
+          <section class="echo-project-details" aria-label="Project details">
+            <h2>PROJECT DETAILS</h2>
+            <dl>
+              <div><dt>Type</dt><dd>Team Project / Robotic Savings Companion</dd></div>
+              <div><dt>Year</dt><dd>2026</dd></div>
+              <div><dt>Fields</dt><dd>Human–Robot Interaction, Product Design, Physical Computing</dd></div>
+              <div><dt>Team</dt><dd>Chaimae El Jyidi, Felicitas Ferch, Chaebin Lee</dd></div>
+              <div><dt>Institution</dt><dd>Hongik University</dd></div>
+              <div><dt>More</dt><dd><a href="https://www.jamesdysonaward.org/2026/project/savy" target="_blank" rel="noopener noreferrer">James Dyson Award project page</a></dd></div>
+            </dl>
+          </section>
+          <div class="savy-story">
+            <section class="savy-story__chapter">
+              <div class="savy-story__copy"><span class="savy-story__number">01 / EXPERIENCE</span><h2>From a goal to a daily ritual</h2><p>People wake SAVY and set a goal through voice interaction. Feeding it a banknote becomes a small, deliberate action; SAVY acknowledges the deposit and makes progress feel visible. The same character can encourage consistency and question an early withdrawal.</p></div>
+              <figure><img src="assets/savy/savy-concept.jpg" width="1920" height="1080" alt="SAVY concept board showing goal setting, feeding cash, celebrating progress, emotional connection and resisting impulsive withdrawals" loading="lazy" decoding="async" /><figcaption>CONCEPT / SAVING AS A PHYSICAL AND EMOTIONAL INTERACTION</figcaption></figure>
+            </section>
+            <section class="savy-story__chapter">
+              <div class="savy-story__copy"><span class="savy-story__number">02 / SYSTEM</span><h2>Giving the companion a body</h2><p>A camera identifies each banknote before motor-driven rollers draw it into the ceramic body. An IMU senses movement, while three micro servo motors bend flexible spines beneath the fur to create leaning, swaying and drooping gestures. Sound and motion turn a financial action into a response from the character.</p></div>
+              <figure><img src="assets/savy/savy-mechanism.jpg" width="1920" height="1080" alt="Exploded SAVY diagram showing the ceramic shell, cash intake, sensing electronics and three flexible motion spines" loading="lazy" decoding="async" /><figcaption>MECHANISM / CASH INTAKE, SENSING AND EXPRESSIVE MOTION</figcaption></figure>
+            </section>
+            <section class="savy-story__chapter">
+              <div class="savy-story__copy"><span class="savy-story__number">03 / PROCESS</span><h2>Making softness work with precision</h2><p>The form combines handcrafted ceramics with a carefully fitted robotic core. Firing changed the dimensions of the shell slightly, so the internal layout, cash path and moving structure went through repeated mockups and physical tests. Those iterations brought the character's appearance and behavior into one working prototype.</p></div>
+              <figure><img src="assets/savy/savy-process.jpg" width="1920" height="1080" alt="SAVY development collage with ceramic finishing, flexible spine testing, electronics and the working prototype" loading="lazy" decoding="async" /><figcaption>PROCESS / CERAMICS, MOTION TESTS AND ASSEMBLY</figcaption></figure>
+            </section>
+            <section class="savy-story__chapter savy-story__chapter--film">
+              <div class="savy-story__copy"><span class="savy-story__number">04 / FILM</span><h2>SAVY in motion</h2><p>See how the finished companion receives a deposit and communicates through movement.</p></div>
+              <iframe src="https://player.vimeo.com/video/1210208810?title=0&amp;byline=0&amp;portrait=0" title="SAVY project film" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+            </section>
+          </div>
         </div>
       </section>
 
