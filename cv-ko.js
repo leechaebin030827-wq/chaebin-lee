@@ -32,9 +32,9 @@ window.CV_KO = {
     title: '피지컬 AI 상호작용 디자인 및 개념 검증',
     description: 'HIDE Lab과 삼성전자 UX 이노베이션 그룹의 협업 연구로, 피지컬 AI 제품의 상호작용 시나리오와 디자인 개념 검증안을 개발했습니다.'
   },
-  'P.eye: Lever-Driven Interactive Installation': {
-    title: 'P.eye: 레버 기반 인터랙티브 설치작품',
-    description: '물리적 인터페이스와 크리에이티브 코딩, 실시간 시각 상호작용을 통해 AI가 인간의 표현을 평가하고 배제하는 방식을 탐구한 작품입니다.'
+  'P.eye: Button-Operated Interactive Installation': {
+    title: 'P.eye: 버튼 기반 인터랙티브 설치작품',
+    description: 'USB 버튼과 웹캠 손 추적, 크리에이티브 코딩, 실시간 시각 효과를 통해 AI가 인간의 표현을 분류하고 배제하는 방식을 탐구한 작품입니다.'
   },
   'SAVY: Savings Companion Robot': {
     description: '사용자의 저축 습관을 돕기 위해 몸짓, 표현적인 움직임, 재정 진행 상황을 반영하는 물리적 피드백을 제공하는 식물 모티브의 동반 로봇입니다.'

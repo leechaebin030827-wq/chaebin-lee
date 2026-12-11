@@ -22,7 +22,7 @@ window.CV_TAGS = {
     "physical-ai",
     "research"
   ],
-  "projects:P.eye: Lever-Driven Interactive Installation": [
+  "projects:P.eye: Button-Operated Interactive Installation": [
     "creative-technology",
     "physical-ai"
   ],

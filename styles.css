@@ -606,7 +606,8 @@ html.has-custom-cursor .custom-cursor.is-visible { display: block; }
   .echo-content h1, .echo-summary, .echo-related,
   .echo-story h2, .echo-story p, .about-lightbox__count,
   .cv-download-float { mix-blend-mode: normal; }
-  .identity__mark, .project-navigation img { filter: none; }
+  .identity__mark { filter: none; }
+  .project-navigation img { filter: invert(1); }
   .echo-content h1, .echo-summary, .echo-related, .echo-story,
   .about-lightbox__count { color: var(--color-ink); }
   .cv-download-float__trigger, .cv-download-float__options :is(a, button) { color: var(--color-ink); }
