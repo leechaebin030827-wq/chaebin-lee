@@ -1402,7 +1402,7 @@ function showRoute() {
     stopCuriosityMotion();
     resetCuriosities();
   }
-  customCursor.classList.remove('is-visible', 'is-about-note', 'is-about-action', 'is-default', 'is-square', 'is-pressed');
+  customCursor.classList.remove('is-visible', 'is-about-note', 'is-about-action', 'is-coming-soon', 'is-default', 'is-square', 'is-pressed');
   for (const view of views) view.hidden = view.dataset.view !== selected;
   placeProjectEchoGallery();
   placeLieuGallery();
@@ -1883,6 +1883,7 @@ document.addEventListener('keydown', event => {
     customCursor.classList.toggle('is-about-note', !!aboutBrand);
     customCursor.classList.toggle('is-lieu-website-note', !!lieuWebsiteLink);
     customCursor.classList.toggle('is-about-action', !!aboutAction || !!cvDownloadAction || !!cvExperienceLink);
+    customCursor.classList.toggle('is-coming-soon', !!trigger && !trigger.closest('.project-item').querySelector('.project-details'));
     customCursor.classList.toggle('is-related-note', !!relatedWork);
     let cursorLabel = null;
     if (aboutBrand) cursorLabel = 'CHAEP.ZIP is both an archive and a home.\nFEEL FREE TO UNPACK';
@@ -1924,7 +1925,7 @@ document.addEventListener('keydown', event => {
   function hideCustomCursor() {
     finishDragTrail();
     customCursor.classList.remove('is-visible');
-    customCursor.classList.remove('is-about-note', 'is-about-action', 'is-lieu-website-note', 'is-default', 'is-square', 'is-pressed');
+    customCursor.classList.remove('is-about-note', 'is-about-action', 'is-coming-soon', 'is-lieu-website-note', 'is-default', 'is-square', 'is-pressed');
     if (innerWidth > 560) worksEmblem.classList.remove('is-wiped');
     if (innerWidth > 560 && !document.querySelector('[data-view="works"]').hidden && projectExpanded) showProject(activeProject, false);
     projectHoverAnchor = null;

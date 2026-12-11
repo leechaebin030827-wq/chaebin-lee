@@ -84,7 +84,7 @@ body[data-route="works"] .works-emblem { display: block; }
 .custom-cursor.is-pressed .custom-cursor__arrow, .custom-cursor.is-pressed .custom-cursor__square, .custom-cursor.is-pressed .custom-cursor__label { transform: scale(.82); }
 .custom-cursor.is-about-note, .custom-cursor.is-lieu-website-note { font-size: 12px; line-height: 1.3; text-align: left; }
 .custom-cursor.is-about-note .custom-cursor__label { white-space: pre; }
-.custom-cursor.is-about-action { font-size: 12px; line-height: 1.3; }
+.custom-cursor.is-about-action, .custom-cursor.is-coming-soon { font-size: 12px; line-height: 1.3; }
 .custom-cursor.is-related-note { font-size: 12px; line-height: 1.3; font-weight: 400; }
 
 .echo-view { display: grid; grid-template-columns: minmax(0, 1045fr) minmax(0, 803fr); gap: 24px; min-height: 100svh; padding: clamp(26px, 2.03125cqw, 39px) 24px 0; }

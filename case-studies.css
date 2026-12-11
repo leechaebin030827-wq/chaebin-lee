@@ -91,7 +91,7 @@
   .identity { top: calc(16 * var(--wide-px)); left: calc(24 * var(--wide-px)); font-size: calc(18 * var(--wide-px)); }
   .site-nav { top: calc(20 * var(--wide-px)); right: calc(24 * var(--wide-px)); gap: calc(32 * var(--wide-px)); font-size: calc(15 * var(--wide-px)); }
   .custom-cursor { font-size: calc(18 * var(--wide-px)); }
-  .custom-cursor.is-about-note, .custom-cursor.is-about-action, .custom-cursor.is-related-note, .custom-cursor.is-lieu-website-note { font-size: calc(12 * var(--wide-px)); }
+  .custom-cursor.is-about-note, .custom-cursor.is-about-action, .custom-cursor.is-coming-soon, .custom-cursor.is-related-note, .custom-cursor.is-lieu-website-note { font-size: calc(12 * var(--wide-px)); }
   .custom-cursor__arrow, .project-navigation button, .project-navigation img { width: calc(20 * var(--wide-px)); height: calc(20 * var(--wide-px)); }
   .custom-cursor__square { width: calc(15 * var(--wide-px)); height: calc(15 * var(--wide-px)); }
 
