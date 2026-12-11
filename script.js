@@ -29,6 +29,15 @@ projectEchoPoster?.addEventListener('click', () => {
   if (player === projectEchoLocalVideo) player.play().catch(() => {});
 });
 const lieuWebsiteViewport = document.querySelector('.lieu-website-preview__viewport');
+const lieuWebsiteFrame = document.querySelector('.lieu-website-preview__frame');
+function syncLieuWebsitePreview(route = document.body.dataset.route) {
+  if (!lieuWebsiteFrame) return;
+  if (route === 'lieu-website' && innerWidth > 900) {
+    if (!lieuWebsiteFrame.hasAttribute('src')) lieuWebsiteFrame.src = lieuWebsiteFrame.dataset.src;
+  } else if (lieuWebsiteFrame.hasAttribute('src')) {
+    lieuWebsiteFrame.removeAttribute('src');
+  }
+}
 if (lieuWebsiteViewport) {
   const resizeLieuWebsitePreview = () => {
     const width = lieuWebsiteViewport.clientWidth;
@@ -1389,6 +1398,7 @@ function showRoute() {
   }
   customCursor.classList.remove('is-visible', 'is-about-note', 'is-about-action', 'is-coming-soon', 'is-default', 'is-square', 'is-pressed');
   for (const view of views) view.hidden = view.dataset.view !== selected;
+  syncLieuWebsitePreview(selected);
   if (selected === 'about') layoutAboutMobileGallery();
   placeProjectEchoGallery();
   placeLieuGallery();
@@ -1640,6 +1650,7 @@ curiosityMotionPreference.addEventListener('change', () => {
 window.addEventListener('hashchange', showRoute);
 window.addEventListener('hashchange', () => cvScrollPanels.forEach(updateCvBlockOpacity));
 window.addEventListener('resize', () => {
+  syncLieuWebsitePreview();
   if (document.body.dataset.route === 'about' && innerWidth <= 560) {
     layoutAboutMobileGallery();
     return;
