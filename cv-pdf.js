@@ -12,7 +12,7 @@
     ['education', 'EDUCATION', '학력'],
     ['experience', 'WORK EXPERIENCE', '경력'],
     ['projects', 'RELATED PROJECTS', '프로젝트'],
-    ['research', 'RESEARCH', '연구'],
+    ['research', 'RESEARCH & CONFERENCES', '연구 및 학술대회'],
     ['languages', 'SKILLS & LANGUAGES', '기술 및 언어'],
     ['activities', 'EXTRACURRICULAR ACTIVITIES', '대외 활동'],
     ['exhibitions', 'EXHIBITIONS', '전시']

@@ -54,7 +54,7 @@ window.CV_TAGS = {
     "ux-design",
     "web-development"
   ],
-  "research:Human-Robot Interaction & Physical AI Research": [
+  "research:2026 KSDS Fall International Conference": [
     "physical-ai",
     "research"
   ]

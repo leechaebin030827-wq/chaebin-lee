@@ -62,9 +62,9 @@ window.CV_KO = {
     title: 'TripPiece: 여행 기록 앱',
     description: '질문을 중심으로 의미 있는 여행 기록을 돕는 앱으로, 브랜딩과 UX/UI 디자인, 디지털 제품 개발을 진행했습니다.'
   },
-  'Human-Robot Interaction & Physical AI Research': {
-    title: '인간·로봇 상호작용 및 피지컬 AI 연구',
-    description: '로봇의 행동과 상호작용 디자인을 중심으로 협업 연구와 논문 개발을 진행했습니다.'
+  '2026 KSDS Fall International Conference': {
+    title: '2026 한국디자인학회 가을 국제학술대회',
+    description: '연구 논문 공동저자. 「탁상형 스탠드 조명 AI 컴패니언의 행동 문법 체계 설계 및 시나리오 기반 행동 시퀀스 생성 프로토타입 구현」에서 컴패니언의 행동을 체계화하고 상호작용 시나리오로 행동 시퀀스를 생성하는 방식을 탐구했습니다.'
   },
   'DDP NEXT DESIGN Exhibition Committee': {
     title: 'DDP NEXT DESIGN 전시 운영위원',
