@@ -38,6 +38,8 @@ if (lieuWebsiteViewport) {
   resizeLieuWebsitePreview();
 }
 const projectItems = [...document.querySelectorAll('[data-project]')];
+const projectsList = document.querySelector('.projects');
+const projectsShell = document.querySelector('.projects-shell');
 const previousButton = document.querySelector('[data-step="-1"]');
 const nextButton = document.querySelector('[data-step="1"]');
 const customCursor = document.querySelector('.custom-cursor');
@@ -1418,7 +1420,10 @@ function showRoute() {
     if (link.dataset.nav === selected || (workDetailRoutes.has(selected) && link.dataset.nav === 'works')) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
-  if (selected === 'works') alignDetails();
+  if (selected === 'works') {
+    alignProjectPages();
+    alignDetails();
+  }
   const pageTitle = workDetailRoutes.has(selected) ? views.find(view => view.dataset.view === selected)?.querySelector('h1')?.textContent : selected.toUpperCase();
   document.title = `${pageTitle || selected.toUpperCase()} — Chaebin Lee`;
   updateAboutBio();
@@ -1467,6 +1472,18 @@ function showProject(index, expanded = false) {
   }
   if (innerWidth <= 560) worksEmblem.classList.toggle('is-wiped', projectExpanded);
   queueGridGuides(450);
+}
+
+function alignProjectPages() {
+  if (document.body.dataset.route !== 'works') return;
+  // Keep every page as tall as four collapsed rows so its first item and
+  // navigation arrows stay at the same position on the screen.
+  const hiddenItems = projectItems.map(item => item.hidden);
+  projectItems.forEach((item, index) => { item.hidden = index >= projectsPerPage; });
+  const firstPageHeight = projectItems.slice(0, projectsPerPage)
+    .reduce((height, item) => height + item.querySelector('.project-trigger').offsetHeight, 0);
+  projectItems.forEach((item, index) => { item.hidden = hiddenItems[index]; });
+  projectsShell.style.minHeight = `${Math.min(firstPageHeight, projectsList.closest('.works-view').clientHeight)}px`;
 }
 
 function alignDetails() {
@@ -1642,6 +1659,7 @@ window.addEventListener('resize', () => {
   placeLieuGallery();
   if (innerWidth <= 560) cancelEchoReturn();
   if (document.body.dataset.route === 'works') worksEmblem.classList.toggle('is-wiped', innerWidth <= 560 && projectExpanded);
+  alignProjectPages();
   alignDetails();
   updateAboutBio();
   cvScrollPanels.forEach(updateCvBlockOpacity);
@@ -1682,6 +1700,7 @@ window.addEventListener('resize', () => {
   queueReadingProgress();
 });
 document.fonts?.ready.then(() => {
+  alignProjectPages();
   alignDetails();
   queueReadingProgress();
   queueGridGuides();
