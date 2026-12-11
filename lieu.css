@@ -152,6 +152,8 @@ html:has(body[data-route="physical-ai-lieu"]), html:has(body[data-route="lieu-to
   .lieu-case-media .echo-media__rectangle { aspect-ratio: 16 / 10; }
   .lieu-case-view[data-view="physical-ai-lieu"] .echo-media__rectangle { aspect-ratio: 4919 / 3369; }
   .lieu-evidence--storyboards .lieu-evidence__grid { grid-template-columns: 1fr; gap: 26px; }
+  .lieu-evidence--storyboards .lieu-evidence__scenario-label,
+  .lieu-evidence--storyboards > figcaption { font-size: 11px; }
   .lieu-evidence__scenario-label { min-height: 0; }
   .lieu-evidence--research .lieu-evidence__grid { gap: 0; }
   .lieu-evidence--installation img { max-height: 70vh; }
