@@ -308,38 +308,36 @@ body[data-route="works"] .works-emblem { display: block; }
 @media (max-width: 560px) { .detail-v2 { padding-inline: 20px; } }
 
 /* SAVY keeps the ON ECHO opening grid and presents one media chapter per screen. */
-html:has(body[data-route="savy"]) { scroll-snap-type: y proximity; scroll-padding-top: 64px; }
 body[data-route="savy"] .site-header { height: 64px; background: var(--color-paper); color: var(--color-ink); mix-blend-mode: normal; --tone-strong: var(--color-ink); --tone-mid: var(--color-quiet); }
 body[data-route="savy"] .identity__mark { filter: none; }
 .savy-view .savy-media__rectangle { --echo-image-ratio: 16 / 9; background: var(--color-paper); }
-.savy-view .savy-media { scroll-snap-align: start; }
 .savy-media__rectangle img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.savy-view .savy-intro { grid-column: 1; grid-row: 4; max-width: 510px; margin-top: 114px; color: var(--color-ink); }
-.savy-view .savy-intro h2, .savy-story h2 { margin: 0 0 16px; font-size: clamp(20px, 1.35cqw, 26px); line-height: 1.25; font-weight: 400; letter-spacing: -.02em; }
+.savy-view .savy-intro { grid-column: 1 / -1; grid-row: 4; width: 100%; max-width: none; margin-top: 114px; color: var(--color-ink); }
+.savy-view .savy-intro h2, .savy-story h2 { margin: 0 0 14px; font-size: clamp(14px, .9375cqw, 18px); line-height: 1.3; font-weight: 400; letter-spacing: -.003em; text-transform: uppercase; }
 .savy-view .savy-intro p, .savy-story p { margin: 0; color: var(--color-quiet); font-size: clamp(14px, .9cqw, 17px); line-height: 1.5; font-weight: 300; }
 .savy-view .savy-intro p + p { margin-top: 14px; }
-.detail-v2.savy-view .echo-project-details { grid-column: 2; grid-row: 6; margin-top: 88px; }
+.detail-v2.savy-view .echo-project-details { grid-column: 2; grid-row: 6; min-height: calc(100svh - 164px); margin-top: 88px; }
 .savy-view .echo-project-details a { text-decoration: underline; text-underline-offset: .15em; }
 .savy-story { grid-column: 1 / -1; grid-row: 5; margin-top: 44px; color: var(--color-ink); }
-.savy-story__chapter { display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - 64px); padding-block: clamp(42px, 7svh, 80px); scroll-snap-align: start; }
-.savy-story__copy { max-width: 510px; margin-bottom: 24px; }
+.savy-story__chapter { display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - 64px); padding-block: clamp(42px, 7svh, 80px); }
+.savy-story__copy { width: min(100%, 110svh); max-width: none; margin: 0 auto 24px; }
 .savy-story figure { display: flex; flex-direction: column; align-items: center; margin: 0; }
 .savy-story figure img { display: block; width: min(100%, 110svh); height: auto; }
 .savy-story figcaption { margin-top: 8px; color: var(--color-quiet); font-size: 11px; line-height: 1.3; font-weight: 300; text-align: center; }
 .savy-story iframe { display: block; width: min(100%, 110svh); aspect-ratio: 16 / 9; margin-inline: auto; border: 0; background: var(--color-black); }
 @media (max-width: 900px) {
-  .savy-view .savy-intro { order: 5; max-width: 535px; margin-top: 76px; }
+  .savy-view .savy-intro { order: 5; max-width: none; margin-top: 76px; }
   .savy-story { order: 6; margin-top: 44px; }
-  .detail-v2.savy-view .echo-project-details { order: 7; width: min(100%, 535px); margin-top: 70px; }
+  .detail-v2.savy-view .echo-project-details { order: 7; width: min(100%, 535px); min-height: calc(100svh - 144px); margin-top: 70px; }
 }
 @media (max-width: 560px) {
-  html:has(body[data-route="savy"]) { scroll-padding-top: 52px; }
   .savy-view .savy-intro { margin-top: 62px; }
-  .savy-view .savy-intro h2, .savy-story h2 { font-size: 21px; }
+  .savy-view .savy-intro h2, .savy-story h2 { font-size: 15px; }
   .savy-view .savy-intro p, .savy-story p { font-size: 14px; }
   .savy-story { margin-top: 38px; }
   .savy-story__chapter { min-height: calc(100svh - 52px); padding-block: 42px; }
   .savy-story__copy { margin-bottom: 20px; }
+  .detail-v2.savy-view .echo-project-details { min-height: calc(100svh - 124px); }
 }
 
 .about-view { --gallery-peek: clamp(24px, calc(7svh - 20px), 52px); position: relative; min-height: 100svh; padding-top: calc(100svh - var(--gallery-peek)); }
