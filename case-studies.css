@@ -113,8 +113,7 @@
   .echo-tool-window__control-heading { font-size: calc(13 * var(--wide-px)); }
   .echo-tool-window__angle-track, .echo-tool-window__readout { font-size: calc(10 * var(--wide-px)); }
   .echo-tool-window__measurements { font-size: calc(11 * var(--wide-px)); }
-  .echo-title { top: calc(39 * var(--wide-px)); margin-left: calc(-24 * var(--wide-px)); }
-  .echo-title::before { height: calc(39 * var(--wide-px)); }
+  .echo-title { margin-left: calc(-24 * var(--wide-px)); }
   .echo-content h1 { font-size: calc(40 * var(--wide-px)); }
   .echo-view[data-view="embodied-echo"] .echo-project-details { min-height: calc(100svh - 111 * var(--wide-px)); }
   .echo-summary { max-width: calc(802 * var(--wide-px)); font-size: calc(16 * var(--wide-px)); }

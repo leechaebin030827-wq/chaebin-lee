@@ -20,61 +20,9 @@ window.addEventListener('pageshow', event => {
 
 const workDetailRoutes = new Set(['embodied-echo', 'on-echo', 'savy', 'project-echo', 'physical-ai-lieu', 'lieu-tools', 'lieu-website']);
 const routes = new Set(['about', 'works', 'cv', ...workDetailRoutes]);
-const projectTitleCarry = document.createElement('div');
-projectTitleCarry.className = 'project-title-carry';
-projectTitleCarry.setAttribute('aria-hidden', 'true');
-const projectTitleCarryText = document.createElement('span');
-projectTitleCarryText.style.display = 'block';
-projectTitleCarry.append(projectTitleCarryText);
-document.body.append(projectTitleCarry);
-let projectTitleCarryFrame = 0;
-let projectTitleCarryNeedsMeasure = false;
-let projectTitleCarrySource = null;
-function updateProjectTitleCarry(forceMeasure = false) {
-  const route = document.body.dataset.route;
-  const view = workDetailRoutes.has(route) ? document.querySelector(`[data-view="${route}"]`) : null;
-  const source = view && !view.classList.contains('detail-v2') ? view.querySelector('.echo-title') : null;
-  if (source !== projectTitleCarrySource) {
-    projectTitleCarrySource?.classList.remove('is-carried');
-    projectTitleCarrySource = source;
-    forceMeasure = true;
-  }
-  if (!source || view.hidden) {
-    projectTitleCarry.classList.remove('is-visible');
-    return;
-  }
-  if (forceMeasure || projectTitleCarry.dataset.route !== route) {
-    const sourceStyle = getComputedStyle(source);
-    const rect = source.getBoundingClientRect();
-    const calculatedTop = view.classList.contains('detail-v2')
-      ? parseFloat(getComputedStyle(view).paddingTop) || 0
-      : parseFloat(sourceStyle.top) || 0;
-    const initialTop = scrollY <= 1 || sourceStyle.position === 'sticky' ? rect.top : calculatedTop;
-    const pinTop = Math.max(initialTop, calculatedTop, innerWidth <= 900 ? 72 : 0);
-    const heading = source.querySelector('h1');
-    const headingStyle = getComputedStyle(heading);
-    projectTitleCarry.dataset.route = route;
-    projectTitleCarryText.textContent = heading.textContent;
-    projectTitleCarry.style.top = `${pinTop}px`;
-    projectTitleCarry.style.left = `${rect.left}px`;
-    projectTitleCarry.style.maxWidth = `${rect.width}px`;
-    projectTitleCarry.style.backgroundColor = sourceStyle.backgroundColor;
-    for (const property of ['fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'letterSpacing', 'textTransform', 'color', 'mixBlendMode']) {
-      projectTitleCarryText.style[property] = headingStyle[property];
-    }
-  }
-  const shouldCarry = scrollY > 1;
-  source.classList.toggle('is-carried', shouldCarry);
-  projectTitleCarry.classList.toggle('is-visible', shouldCarry);
-}
-function queueProjectTitleCarry(forceMeasure = false) {
-  projectTitleCarryNeedsMeasure ||= forceMeasure;
-  if (projectTitleCarryFrame) return;
-  projectTitleCarryFrame = requestAnimationFrame(() => {
-    projectTitleCarryFrame = 0;
-    updateProjectTitleCarry(projectTitleCarryNeedsMeasure);
-    projectTitleCarryNeedsMeasure = false;
-  });
+function projectTitleReadingLine(view) {
+  const top = parseFloat(getComputedStyle(view).paddingTop) || 0;
+  return top + view.querySelector('.echo-title').offsetHeight;
 }
 const mobileLieuWebsiteQuery = window.matchMedia('(max-width: 900px)');
 const lieuWebsiteLinks = [...document.querySelectorAll('[data-lieu-website-link]')];
@@ -210,7 +158,6 @@ const echoStorySections = [...document.querySelectorAll('[data-view="embodied-ec
 const embodiedEchoStory = document.querySelector('[data-view="embodied-echo"] .echo-story');
 const echoProjectDetails = document.querySelector('[data-view="embodied-echo"] .echo-project-details');
 const echoFadeBlocks = [...document.querySelectorAll('[data-view="embodied-echo"] .echo-media, [data-view="embodied-echo"] .echo-summary, [data-view="embodied-echo"] .echo-related, [data-view="embodied-echo"] .echo-story__section')];
-const echoStickyTitle = document.querySelector('.echo-title');
 const projectEchoPage = document.querySelector('[data-view="project-echo"]');
 const projectEchoMedia = projectEchoPage.querySelector('.project-echo-media');
 const projectEchoMediaCaption = projectEchoMedia.querySelector('.echo-media__caption');
@@ -461,7 +408,6 @@ projectEchoWorldCarousel.addEventListener('scroll', () => {
   }, 100);
 }, { passive: true });
 const projectEchoStory = projectEchoPage.querySelector('.echo-story');
-const projectEchoStickyTitle = projectEchoPage.querySelector('.echo-title');
 const lieuCaseViews = new Map(['physical-ai-lieu', 'lieu-tools'].map(route => [route, document.querySelector(`[data-view="${route}"]`)]));
 const lieuCaseSections = new Map([...lieuCaseViews].map(([route, view]) => [route, [...view.querySelectorAll('[data-lieu-visual]')]]));
 const lieuCasePanels = new Map([...lieuCaseViews].map(([route, view]) => [route, [...view.querySelectorAll('[data-lieu-panel]')]]));
@@ -564,7 +510,7 @@ function drawGridGuides() {
     'on-echo': '.identity, .site-nav, .on-echo-view h1, .on-echo-view .echo-summary, .on-echo-media, .on-echo-view .echo-related'
   };
   const positions = new Set();
-  const detailSelector = '.identity, .site-nav, .project-case-view h1, .project-case-view .echo-summary, .project-case-view .echo-media, .project-case-view .echo-related';
+  const detailSelector = '.identity, .site-nav, .echo-view h1, .echo-view .echo-summary, .echo-view .echo-media, .echo-view .echo-related';
   for (const element of document.querySelectorAll(selectors[document.body.dataset.route] || (workDetailRoutes.has(document.body.dataset.route) ? detailSelector : selectors.works))) {
     if (element.closest('[hidden], .project-details:not(.is-open)')) continue;
     const bounds = element.getBoundingClientRect();
@@ -960,7 +906,7 @@ function setEchoMediaSlot(slot) {
 }
 
 function updateEchoImage() {
-  const focusLine = echoStickyTitle.getBoundingClientRect().bottom + 120;
+  const focusLine = projectTitleReadingLine(document.querySelector('[data-view="embodied-echo"]')) + 120;
   let nextImage = 0;
   echoStorySections.forEach((section, index) => {
     if (section.getBoundingClientRect().top <= focusLine) nextImage = index + 1;
@@ -998,8 +944,8 @@ function updateProjectEchoMedia() {
     projectEchoInlineSequenceInView = false;
     return;
   }
-  const storySnapTop = parseFloat(getComputedStyle(projectEchoStorySections[0]).scrollMarginTop) || projectEchoStickyTitle.getBoundingClientRect().bottom;
-  const focusLine = innerWidth > 900 ? storySnapTop + 12 : projectEchoStickyTitle.getBoundingClientRect().bottom + 24;
+  const storySnapTop = parseFloat(getComputedStyle(projectEchoStorySections[0]).scrollMarginTop) || projectTitleReadingLine(projectEchoPage);
+  const focusLine = innerWidth > 900 ? storySnapTop + 12 : projectTitleReadingLine(projectEchoPage) + 24;
   const detailsSnapTop = parseFloat(getComputedStyle(projectEchoDetails).scrollMarginTop) || 0;
   const detailsNaturalTop = projectEchoPage.getBoundingClientRect().top + projectEchoDetailsNaturalOffset();
   const detailsSnapped = detailsNaturalTop <= detailsSnapTop + 12;
@@ -1068,9 +1014,8 @@ function updateLieuCaseMedia() {
   const route = document.body.dataset.route;
   const view = lieuCaseViews.get(route);
   if (!view) return;
-  const title = view.querySelector('.echo-title');
   const media = view.querySelector('.lieu-case-media');
-  const focusLine = title.getBoundingClientRect().bottom + 120;
+  const focusLine = projectTitleReadingLine(view) + 120;
   let visual = 'opening';
   for (const section of lieuCaseSections.get(route)) {
     if (section.getBoundingClientRect().top <= focusLine) visual = section.dataset.lieuVisual;
@@ -1129,7 +1074,7 @@ function updateEchoBlockOpacity() {
     echoFadeBlocks.forEach(block => block.style.removeProperty('--echo-block-opacity'));
     return;
   }
-  const titleBottom = echoStickyTitle.getBoundingClientRect().bottom;
+  const titleBottom = projectTitleReadingLine(document.querySelector('[data-view="embodied-echo"]'));
   const fadeScale = Math.max(.65, Math.min(1, innerWidth / 1920));
   const values = echoFadeBlocks.map(block => {
     const bounds = block.getBoundingClientRect();
@@ -1188,7 +1133,7 @@ function scheduleEchoSnap() {
     if (scrollY < 40) return;
     const offset = innerWidth > 900
       ? echoMedia.querySelector('.echo-media__rectangle').getBoundingClientRect().top
-      : echoStickyTitle.getBoundingClientRect().bottom
+      : projectTitleReadingLine(document.querySelector('[data-view="embodied-echo"]'))
         + Math.min(48, Math.max(24, innerWidth * .025));
     const maxScroll = Math.max(0, document.documentElement.scrollHeight - innerHeight);
     const start = scrollY;
@@ -1200,7 +1145,7 @@ function scheduleEchoSnap() {
       ...echoStorySections.map(section =>
         Math.min(maxScroll, Math.max(0, start + section.getBoundingClientRect().top - offset))
       ),
-      Math.min(maxScroll, Math.max(0, start + echoProjectDetails.getBoundingClientRect().top - echoStickyTitle.getBoundingClientRect().bottom))
+      Math.min(maxScroll, Math.max(0, start + echoProjectDetails.getBoundingClientRect().top - projectTitleReadingLine(document.querySelector('[data-view="embodied-echo"]'))))
     ];
     const candidates = targets.map((target, index) => ({ target, index, distance: target - start }))
       .filter(({ index, distance }) => (!nearEnd || index === echoStorySections.length)
@@ -1439,6 +1384,7 @@ function alignWorkDetailTitle() {
   if (!title || !screen) return;
 
   title.style.translate = 'none';
+  title.style.maxWidth = '';
   const referenceStyle = getComputedStyle(referenceView);
   const leftPadding = parseFloat(referenceStyle.paddingLeft);
   let referenceX;
@@ -1453,6 +1399,11 @@ function alignWorkDetailTitle() {
     referenceX = screen.getBoundingClientRect().left + leftPadding
       + (screen.clientWidth - leftPadding - rightPadding - gap) * 1045 / 1848;
   }
+  if (innerWidth > 560 && innerWidth <= 900) {
+    const screenRight = screen.getBoundingClientRect().right;
+    const rightPadding = parseFloat(getComputedStyle(view).paddingRight) || 0;
+    title.style.maxWidth = `${Math.max(0, screenRight - referenceX - rightPadding)}px`;
+  }
   title.style.translate = `${referenceX - title.getBoundingClientRect().left}px 0`;
 }
 
@@ -1464,8 +1415,6 @@ function showRoute() {
   if (routeChanged) {
     cancelEchoSnap();
     projectHoverAnchor = null;
-    projectTitleCarry.classList.remove('is-visible');
-    projectTitleCarrySource?.classList.remove('is-carried');
   }
   if (routeChanged) closeAboutPhoto(false);
   const previousRoute = document.body.dataset.route;
@@ -1502,7 +1451,6 @@ function showRoute() {
   placeProjectEchoGallery();
   placeLieuGallery();
   alignWorkDetailTitle();
-  queueProjectTitleCarry(true);
   if (routeChanged) prepareEchoStoryReveal();
   aboutCuriosities.hidden = selected !== 'about';
   if (selected === 'about') enterCuriosities();
@@ -1757,7 +1705,6 @@ window.addEventListener('resize', () => {
   }
   layoutAboutMobileGallery();
   alignWorkDetailTitle();
-  queueProjectTitleCarry(true);
   cancelEchoSnap();
   placeProjectEchoGallery();
   placeLieuGallery();
@@ -1805,13 +1752,11 @@ window.addEventListener('resize', () => {
 document.fonts?.ready.then(() => {
   alignProjectPages();
   alignDetails();
-  queueProjectTitleCarry(true);
   queueReadingProgress();
   queueGridGuides();
 });
 document.addEventListener('scroll', () => {
   const route = document.body.dataset.route;
-  if (workDetailRoutes.has(route)) queueProjectTitleCarry();
   if (!echoSnapActive && scrollY !== echoLastScrollY) {
     echoScrollDirection = Math.sign(scrollY - echoLastScrollY);
   }

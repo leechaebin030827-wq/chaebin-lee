@@ -25,15 +25,15 @@
     <link rel="stylesheet" href="design-system.css?v=20261212-related-savy" />
     <link rel="stylesheet" href="layout-system.css?v=20261212-system" />
     <link rel="stylesheet" href="components/ui.css?v=20261212-related-savy" />
-    <link rel="stylesheet" href="styles.css?v=20261212-detail-title-flow" />
-    <link rel="stylesheet" href="case-studies.css?v=20261212-related-savy" />
+    <link rel="stylesheet" href="styles.css?v=20261212-shared-title-mobile-lieu" />
+    <link rel="stylesheet" href="case-studies.css?v=20261212-shared-project-flow-2" />
     <link rel="stylesheet" href="lieu.css?v=20261212-title-video-cv" />
     <script src="cv-tags.js" defer></script>
     <script src="about-order.js" defer></script>
     <script src="about-captions.js?v=20261211-cms" defer></script>
     <script src="project-echo-captions.js?v=20261210-ko" defer></script>
     <script src="lieu-gallery-data.js?v=20261211-cms" defer></script>
-    <script src="script.js?v=20261212-refresh-top" defer></script>
+    <script src="script.js?v=20261212-tablet-title-width" defer></script>
   </head>
   <body>
     <main class="screen">
@@ -137,7 +137,7 @@
         </div>
       </section>
 
-      <section class="echo-view l-grid" data-view="embodied-echo" hidden aria-labelledby="echo-page-title">
+      <section class="echo-view l-grid" data-view="embodied-echo" data-template="reading" hidden aria-labelledby="echo-page-title">
         <div class="echo-media" data-image-slot="0">
           <figure class="echo-media__rectangle">
             <video class="echo-media__opening-video" muted loop playsinline preload="none" poster="assets/echo/echo-exhibition-opening-poster.jpg" aria-label="The completed ECHO object moving while suspended at the exhibition">
@@ -368,7 +368,7 @@
         </div>
       </section>
 
-      <section class="echo-view l-grid on-echo-view detail-v2" data-view="on-echo" hidden aria-labelledby="on-echo-title">
+      <section class="echo-view l-grid on-echo-view detail-v2" data-view="on-echo" data-template="feature" hidden aria-labelledby="on-echo-title">
         <div class="echo-media on-echo-media">
           <figure class="echo-media__rectangle on-echo-media__rectangle">
             <img src="assets/echo/on-echo-pamphlet.png" width="1886" height="1198" alt="On ECHO exhibition pamphlet with a four-column Korean editorial layout about Project ECHO" loading="lazy" decoding="async" />
@@ -395,7 +395,7 @@
         </div>
       </section>
 
-      <section class="echo-view l-grid on-echo-view detail-v2 savy-view" data-view="savy" hidden aria-labelledby="savy-title">
+      <section class="echo-view l-grid on-echo-view detail-v2 savy-view" data-view="savy" data-template="feature" hidden aria-labelledby="savy-title">
         <div class="echo-media savy-media">
           <figure class="echo-media__rectangle savy-media__rectangle">
             <img src="assets/savy/savy-hero.jpg" width="1920" height="1080" alt="SAVY, a red ceramic savings companion with soft blue fur, sitting on a stack of books" loading="lazy" decoding="async" />
@@ -448,7 +448,7 @@
         </div>
       </section>
 
-      <section class="echo-view l-grid project-case-view project-echo-page" data-view="project-echo" hidden aria-labelledby="project-echo-title">
+      <section class="echo-view l-grid project-case-view project-echo-page" data-view="project-echo" data-template="reading" hidden aria-labelledby="project-echo-title">
         <div class="echo-media project-case-media project-echo-media" data-visual="opening">
           <figure class="echo-media__rectangle project-case-media__rectangle project-echo-opening">
             <img class="project-echo-media__hero" src="assets/echo/project-echo-exhibition-hero.png" width="1418" height="1890" alt="Project ECHO installation with the suspended ECHO object, vertical display, and visitor interaction stand" loading="lazy" decoding="async" />
@@ -644,7 +644,7 @@
         </div>
       </section>
 
-      <section class="echo-view l-grid project-case-view lieu-case-view" data-view="physical-ai-lieu" hidden aria-labelledby="physical-ai-lieu-title">
+      <section class="echo-view l-grid project-case-view lieu-case-view" data-view="physical-ai-lieu" data-template="reading" hidden aria-labelledby="physical-ai-lieu-title">
         <div class="echo-media project-case-media lieu-case-media" data-lieu-current="opening">
           <figure class="echo-media__rectangle project-case-media__rectangle">
             <div class="lieu-visual lieu-visual--color-edges is-active" data-lieu-panel="opening"><img src="assets/lieu/lieu-cover-closeup-web.jpg" width="2306" height="2400" alt="Close-up of the blue LIEU physical AI companion with its illuminated eyes and wordmark" loading="lazy" decoding="async" /></div>
@@ -832,7 +832,7 @@
         </div>
       </section>
 
-      <section class="echo-view l-grid project-case-view lieu-case-view" data-view="lieu-tools" hidden aria-labelledby="lieu-tools-title">
+      <section class="echo-view l-grid project-case-view lieu-case-view" data-view="lieu-tools" data-template="reading" hidden aria-labelledby="lieu-tools-title">
         <div class="echo-media project-case-media lieu-case-media" data-lieu-current="opening">
           <figure class="echo-media__rectangle project-case-media__rectangle">
             <div class="lieu-visual lieu-visual--color-edges is-active" data-lieu-panel="opening"><img src="assets/lieu/lieu-tools-overview-wide.png" alt="LIEU Sequence Editor beside the Robot Eye Motion Editor" loading="lazy" decoding="async" /></div>
@@ -896,11 +896,14 @@
         </div>
       </section>
 
-      <section class="echo-view l-grid project-case-view detail-v2" data-view="lieu-website" hidden aria-labelledby="lieu-website-title">
+      <section class="echo-view l-grid detail-v2" data-view="lieu-website" data-template="feature" hidden aria-labelledby="lieu-website-title">
         <div class="echo-media project-case-media lieu-website-media">
           <figure class="echo-media__rectangle project-case-media__rectangle lieu-website-preview">
             <div class="lieu-website-preview__viewport">
-              <img class="lieu-website-preview__poster" src="assets/lieu-website/site/assets/video/lieu-promotion-1102.jpg" width="1920" height="1080" alt="" loading="lazy" decoding="async" />
+              <picture class="lieu-website-preview__poster">
+                <source media="(max-width: 900px)" srcset="assets/lieu/lieu-website-mobile-preview.jpg" />
+                <img src="assets/lieu-website/site/assets/video/lieu-promotion-1102.jpg" width="1920" height="1080" alt="LIEU companion on the website landing screen" loading="eager" decoding="async" />
+              </picture>
               <iframe class="lieu-website-preview__frame" data-src="assets/lieu-website/site/index.html" title="LIEU website preview" aria-hidden="true" tabindex="-1" loading="lazy"></iframe>
             </div>
             <a class="lieu-website-preview__open" href="https://lieu-phi.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open the full LIEU website in a new tab"></a>
