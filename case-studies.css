@@ -338,6 +338,23 @@
 .lieu-gallery-section .project-echo-photo-item video { background: var(--color-ink); }
 .lieu-case-view[data-view="physical-ai-lieu"] { position: relative; }
 body:is([data-route="project-echo"], [data-route="physical-ai-lieu"]) .site-header { z-index: var(--z-gallery-controls); }
+@media (min-width: 901px) {
+  /* The gallery replaces the shared top cover. Give its header a real surface so
+     the final story copy cannot show through when Project Details pins. */
+  body[data-route="project-echo"]:has(.project-echo-media[data-visual="gallery"]) .screen::before { content: none; }
+  body[data-route="project-echo"]:has(.project-echo-media[data-visual="gallery"]) .site-header {
+    height: clamp(74px, 5.78125cqw, 111px);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    mix-blend-mode: normal;
+  }
+  body[data-route="project-echo"]:has(.project-echo-media[data-visual="gallery"]) .identity__mark { filter: none; }
+  body[data-route="project-echo"]:has(.project-echo-media[data-visual="gallery"]) .site-nav a:not([aria-current="page"]) { color: var(--color-quiet); }
+  body[data-route="project-echo"]:has(.project-echo-media[data-visual="gallery"]) .project-echo-page .echo-title { z-index: calc(var(--z-gallery-controls) + 1); }
+}
+@media (min-width: 1921px) {
+  body[data-route="project-echo"]:has(.project-echo-media[data-visual="gallery"]) .site-header { height: calc(111 * var(--wide-px)); }
+}
 .lieu-case-view[data-view="physical-ai-lieu"] .echo-project-details { position: sticky; top: var(--echo-details-pin-top); align-self: start; scroll-snap-align: start; scroll-margin-top: var(--echo-details-pin-top); }
 .lieu-case-view[data-view="physical-ai-lieu"] .lieu-case-media:is([data-lieu-current="gallery"], [data-lieu-current="references"]) { visibility: hidden; }
 .lieu-case-view[data-view="physical-ai-lieu"] .lieu-references { scroll-snap-align: start; scroll-margin-top: var(--echo-details-pin-top); }
@@ -355,7 +372,7 @@ body:is([data-route="project-echo"], [data-route="physical-ai-lieu"]) .site-head
 .project-echo-media[data-visual="opening"] .project-echo-media__still,
 .project-echo-media[data-visual]:not([data-visual="exhibition"]) :is(.project-echo-opening__poster, .project-echo-opening__video, .project-echo-opening__youtube) { display: none; }
 .project-echo-page .project-echo-progress { width: min(100%, 27.8646cqw); }
-.project-echo-page .project-echo-details { position: sticky; top: var(--echo-details-pin-top); align-self: start; }
+.project-echo-page .project-echo-details { position: sticky; top: var(--echo-details-pin-top); z-index: var(--z-sticky); align-self: start; background: var(--color-paper); }
 .project-echo-page .project-echo-story { color: var(--color-paper); }
 .project-echo-page .project-echo-story h2, .project-echo-page .project-echo-story p { color: var(--color-paper); mix-blend-mode: difference; }
 .project-echo-page .project-echo-diagram, .project-echo-page .project-echo-diagram * { mix-blend-mode: normal; }
