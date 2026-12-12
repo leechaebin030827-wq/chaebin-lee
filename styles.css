@@ -278,6 +278,7 @@ body[data-route="works"] .works-emblem { display: block; }
 .detail-v2 { --grid-columns: minmax(0, 510fr) minmax(0, 268fr); grid-template-rows: auto auto auto auto; gap: 0 var(--layout-project-gap); width: 100%; max-width: var(--layout-detail-width); min-height: 100svh; margin-inline: auto; padding: clamp(26px, 2.03125cqw, 39px) var(--layout-gutter) var(--space-25); }
 .detail-v2 .echo-content { display: contents; }
 .detail-v2 .echo-title { position: sticky; top: clamp(26px, 2.03125cqw, 39px); grid-column: 1; grid-row: 1; align-self: start; width: max-content; max-width: 100%; margin-left: 0; }
+.detail-v2:is([data-view="on-echo"], [data-view="lieu-website"]) .echo-title { position: static; }
 .detail-v2 .echo-title::before { display: none; }
 .detail-v2 .echo-summary { grid-column: 1; grid-row: 2; max-width: 510px; min-height: 46.8px; font-size: clamp(13px, .9375cqw, 18px); }
 .detail-v2 .echo-related { grid-column: 2; grid-row: 1 / 3; align-self: start; width: 100%; margin-top: clamp(30px, 2.65625cqw, 51px); font-size: var(--type-case-caption); }
