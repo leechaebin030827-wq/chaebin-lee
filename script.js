@@ -1,7 +1,22 @@
-if (location.hash.toLowerCase() === '#embodied-echo') {
-  history.scrollRestoration = 'manual';
+function resetInitialScroll() {
   window.scrollTo(0, 0);
+  document.querySelectorAll('.projects, .cv-left-column, .cv-right-column').forEach(container => {
+    container.scrollTop = 0;
+    container.scrollLeft = 0;
+  });
 }
+
+const legacyNavigationTypes = ['navigate', 'reload', 'back_forward'];
+const navigationType = performance.getEntriesByType?.('navigation')?.[0]?.type
+  ?? legacyNavigationTypes[performance.navigation?.type]
+  ?? 'navigate';
+if (navigationType === 'reload' && 'scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (navigationType !== 'back_forward') resetInitialScroll();
+window.addEventListener('pageshow', event => {
+  if (event.persisted || navigationType === 'back_forward') return;
+  resetInitialScroll();
+  requestAnimationFrame(resetInitialScroll);
+});
 
 const workDetailRoutes = new Set(['embodied-echo', 'on-echo', 'savy', 'project-echo', 'physical-ai-lieu', 'lieu-tools', 'lieu-website']);
 const routes = new Set(['about', 'works', 'cv', ...workDetailRoutes]);
