@@ -1,6 +1,6 @@
 # Chaebin Lee — Portfolio
 
-공통 색상·타이포·갤러리 간격과 페이지별 CSS 소유 범위는 [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)에 정리했습니다.
+공통 토큰, 그리드·레이아웃 프리미티브, UI 컴포넌트와 페이지별 CSS 소유 범위는 [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)에 정리했습니다.
 
 [Figma의 이 프레임](https://www.figma.com/design/QZPSrHLiwno6DysYVifS9R/2026-Portfilio---CV?node-id=100-105&m=dev) 한 장에서 확인한 요소와 값으로 웹 화면을 구현했습니다.
 

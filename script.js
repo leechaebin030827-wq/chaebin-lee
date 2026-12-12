@@ -5,6 +5,26 @@ if (location.hash.toLowerCase() === '#embodied-echo') {
 
 const workDetailRoutes = new Set(['embodied-echo', 'on-echo', 'savy', 'project-echo', 'physical-ai-lieu', 'lieu-tools', 'lieu-website']);
 const routes = new Set(['about', 'works', 'cv', ...workDetailRoutes]);
+const mobileLieuWebsiteQuery = window.matchMedia('(max-width: 900px)');
+const lieuWebsiteLinks = [...document.querySelectorAll('[data-lieu-website-link]')];
+const lieuWebsiteUrl = document.querySelector('.lieu-website-preview__open').href;
+function syncLieuWebsiteLinks() {
+  for (const link of lieuWebsiteLinks) {
+    if (mobileLieuWebsiteQuery.matches) {
+      link.href = lieuWebsiteUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      if (link.dataset.mobileLabel) link.textContent = link.dataset.mobileLabel;
+    } else {
+      link.href = '#lieu-website';
+      link.removeAttribute('target');
+      link.removeAttribute('rel');
+      if (link.dataset.mobileLabel) link.textContent = 'Open LIEU Website Project ↗︎';
+    }
+  }
+}
+mobileLieuWebsiteQuery.addEventListener('change', syncLieuWebsiteLinks);
+syncLieuWebsiteLinks();
 const navLinks = [...document.querySelectorAll('[data-nav]')];
 const views = [...document.querySelectorAll('[data-view]')];
 const projectEchoPoster = document.querySelector('.project-echo-opening__poster');
@@ -403,7 +423,7 @@ function updateReadingProgress() {
   const isPhysicalLieu = document.body.dataset.route === 'physical-ai-lieu';
   const galleryDone = !isPhysicalLieu || innerWidth <= 900 || data.view.querySelector('.lieu-case-media').dataset.lieuCurrent === 'references';
   const referenceEnd = data.referenceItems.at(-1)?.getBoundingClientRect().bottom;
-  const bodyEndReached = innerWidth <= 900
+  const bodyEndReached = innerWidth <= 900 || document.body.dataset.route === 'embodied-echo'
     ? lastMarker?.bottom <= innerHeight - 24
     : data.references ? referenceEnd <= pinTop + 3 : lastMarker?.top <= pinTop + 3;
   const bodyComplete = galleryDone && bodyEndReached;
@@ -1101,15 +1121,19 @@ function scheduleEchoSnap() {
         + Math.min(48, Math.max(24, innerWidth * .025));
     const maxScroll = Math.max(0, document.documentElement.scrollHeight - innerHeight);
     const start = scrollY;
-    if (start >= maxScroll - Math.min(240, innerHeight * .2)) return;
+    const nearEnd = start >= maxScroll - Math.min(240, innerHeight * .2);
     const captureDistance = Math.min(360, Math.max(180, innerHeight * .34));
     if (echoLastSnapIndex >= 0 && Math.abs(start - echoLastSnapY) < 12) return;
     if (Math.abs(start - echoLastSnapY) > captureDistance) echoLastSnapIndex = -1;
-    const targets = echoStorySections.map(section =>
-      Math.min(maxScroll, Math.max(0, start + section.getBoundingClientRect().top - offset))
-    );
+    const targets = [
+      ...echoStorySections.map(section =>
+        Math.min(maxScroll, Math.max(0, start + section.getBoundingClientRect().top - offset))
+      ),
+      Math.min(maxScroll, Math.max(0, start + echoProjectDetails.getBoundingClientRect().top - echoStickyTitle.getBoundingClientRect().bottom))
+    ];
     const candidates = targets.map((target, index) => ({ target, index, distance: target - start }))
-      .filter(({ index, distance }) => index !== echoLastSnapIndex
+      .filter(({ index, distance }) => (!nearEnd || index === echoStorySections.length)
+        && index !== echoLastSnapIndex
         && Math.abs(distance) >= 2
         && Math.abs(distance) <= captureDistance
         && (echoScrollDirection > 0 ? distance >= -80

@@ -4,14 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>콘텐츠 관리 — Chaebin Lee</title>
-    <link rel="stylesheet" href="design-system.css?v=20261210-1" />
-    <link rel="stylesheet" href="cms.css?v=20261210-1" />
+    <link rel="stylesheet" href="design-system.css?v=20261212-system" />
+    <link rel="stylesheet" href="layout-system.css?v=20261212-system" />
+    <link rel="stylesheet" href="components/ui.css?v=20261212-system" />
+    <link rel="stylesheet" href="cms.css?v=20261212-admin" />
     <script src="cv-tags.js" defer></script>
     <script src="about-order.js" defer></script>
     <script src="about-captions.js" defer></script>
     <script src="project-echo-captions.js?v=20261210-ko" defer></script>
     <script src="lieu-gallery-data.js?v=20261210-opt-1" defer></script>
-    <script src="cms.js?v=20261210-arrows" defer></script>
+    <script src="cms.js?v=20261212-system" defer></script>
   </head>
   <body>
     <header class="cms-header">
@@ -20,26 +22,29 @@
         <h1>콘텐츠 관리</h1>
         <p>CV 태그와 프로젝트 갤러리의 사진·영상, 사진별 코멘트를 관리합니다.</p>
       </div>
-      <a id="cms-preview" href="index.html#cv" target="_blank" rel="noopener">CV 미리보기 ↗︎</a>
+      <nav class="cms-header__links" aria-label="관리 페이지">
+        <a href="admin.html">디자인 시스템 / ADMIN MODE ↗︎</a>
+        <a id="cms-preview" href="index.html#cv" target="_blank" rel="noopener">CV 미리보기 ↗︎</a>
+      </nav>
     </header>
     <div class="cms-file-notice" id="cms-file-notice" hidden>
       이 파일을 직접 열면 사진을 불러오거나 저장할 수 없습니다.
       <a href="http://127.0.0.1:8765/cms.html#about-captions">작동하는 CMS 열기 ↗︎</a>
       <span>연결되지 않으면 터미널에서 <code>python3 cms_server.py</code>를 실행하세요.</span>
     </div>
-    <main class="cms-main">
+    <main class="cms-main l-container">
       <div class="cms-tabs" role="tablist" aria-label="콘텐츠 종류">
-        <button type="button" id="cms-tags-tab" role="tab" aria-controls="cms-tags-panel" aria-selected="true" data-cms-tab="tags">CV 태그</button>
-        <button type="button" id="cms-gallery-tab" role="tab" aria-controls="cms-gallery-panel" aria-selected="false" data-cms-tab="gallery">About 사진 순서</button>
-        <button type="button" id="cms-about-captions-tab" role="tab" aria-controls="cms-about-captions-panel" aria-selected="false" data-cms-tab="about-captions">About 코멘트</button>
-        <button type="button" id="cms-captions-tab" role="tab" aria-controls="cms-captions-panel" aria-selected="false" data-cms-tab="captions">Project ECHO 코멘트</button>
-        <button type="button" id="cms-lieu-gallery-tab" role="tab" aria-controls="cms-lieu-gallery-panel" aria-selected="false" data-cms-tab="lieu-gallery">LIEU 갤러리</button>
-        <button type="button" id="cms-cursors-tab" role="tab" aria-controls="cms-cursors-panel" aria-selected="false" data-cms-tab="cursors">커서 프리뷰</button>
+        <button class="ui-button" type="button" id="cms-tags-tab" role="tab" aria-controls="cms-tags-panel" aria-selected="true" data-cms-tab="tags">CV 태그</button>
+        <button class="ui-button" type="button" id="cms-gallery-tab" role="tab" aria-controls="cms-gallery-panel" aria-selected="false" data-cms-tab="gallery">About 사진 순서</button>
+        <button class="ui-button" type="button" id="cms-about-captions-tab" role="tab" aria-controls="cms-about-captions-panel" aria-selected="false" data-cms-tab="about-captions">About 코멘트</button>
+        <button class="ui-button" type="button" id="cms-captions-tab" role="tab" aria-controls="cms-captions-panel" aria-selected="false" data-cms-tab="captions">Project ECHO 코멘트</button>
+        <button class="ui-button" type="button" id="cms-lieu-gallery-tab" role="tab" aria-controls="cms-lieu-gallery-panel" aria-selected="false" data-cms-tab="lieu-gallery">LIEU 갤러리</button>
+        <button class="ui-button" type="button" id="cms-cursors-tab" role="tab" aria-controls="cms-cursors-panel" aria-selected="false" data-cms-tab="cursors">커서 프리뷰</button>
       </div>
       <section id="cms-tags-panel" role="tabpanel" aria-labelledby="cms-tags-tab">
         <div class="cms-toolbar">
           <label for="cms-search">항목 검색</label>
-          <input id="cms-search" type="search" placeholder="프로젝트 또는 리서치 이름" autocomplete="off" />
+          <input id="cms-search" class="ui-input" type="search" placeholder="프로젝트 또는 리서치 이름" autocomplete="off" />
           <span id="cms-count" aria-live="polite"></span>
         </div>
         <div id="cms-groups" aria-live="polite"></div>
@@ -49,42 +54,42 @@
           <p>사진을 끌어 원하는 위치에 놓으세요. 숫자는 About 페이지에 표시될 순서입니다. 방향 버튼으로도 한 칸씩 이동할 수 있습니다.</p>
           <span id="cms-gallery-count" aria-live="polite"></span>
         </div>
-        <ol class="cms-photo-grid" id="cms-photo-grid" aria-label="About 사진 순서"></ol>
+        <ol class="cms-photo-grid l-grid" id="cms-photo-grid" aria-label="About 사진 순서"></ol>
       </section>
       <section id="cms-about-captions-panel" role="tabpanel" aria-labelledby="cms-about-captions-tab" hidden>
         <div class="cms-gallery-intro"><p>About 사진을 크게 열었을 때 표시할 코멘트를 입력하세요. 한국어와 영어 모두 저장할 수 있습니다. 빈칸으로 두면 코멘트가 표시되지 않습니다.</p></div>
-        <div class="cms-caption-grid" id="cms-about-caption-grid"></div>
+        <div class="cms-caption-grid l-grid" id="cms-about-caption-grid"></div>
       </section>
       <section id="cms-captions-panel" role="tabpanel" aria-labelledby="cms-captions-tab" hidden>
         <div class="cms-gallery-intro"><p>각 사진을 크게 열었을 때 왼쪽 아래에 표시할 코멘트를 입력하세요. 한국어와 영어 모두 입력한 그대로 표시됩니다. 빈칸으로 두면 코멘트가 표시되지 않습니다.</p></div>
-        <div class="cms-caption-grid" id="cms-caption-grid"></div>
+        <div class="cms-caption-grid l-grid" id="cms-caption-grid"></div>
       </section>
       <section id="cms-lieu-gallery-panel" role="tabpanel" aria-labelledby="cms-lieu-gallery-tab" hidden>
         <div class="cms-gallery-intro"><p>제외를 선택하면 해당 항목이 갤러리에서 숨겨집니다. 원본 파일은 남아 있어 언제든 다시 표시할 수 있습니다. 사진 코멘트는 확대 화면에 표시됩니다.</p><span id="cms-lieu-count" aria-live="polite"></span></div>
-        <div class="cms-lieu-grid" id="cms-lieu-grid"></div>
+        <div class="cms-lieu-grid l-grid" id="cms-lieu-grid"></div>
       </section>
       <section id="cms-cursors-panel" role="tabpanel" aria-labelledby="cms-cursors-tab" hidden>
         <div class="cms-cursor-intro">
           <h2>CURSOR INDEX</h2>
           <p>현재 웹사이트에 적용된 커서를 실제 크기와 두께로 보여줍니다. 반으로 나뉜 배경은 흰색 텍스트의 difference 효과를 확인하기 위한 것입니다.</p>
         </div>
-        <div class="cms-cursor-grid">
-          <article class="cms-cursor-card"><div class="cms-cursor-stage"><svg class="cms-cursor-arrow" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="기본 화살표 커서"><path d="M-1.83102e-05 -0.000469971L19.4738 7.33959L11.1121 11.1116L7.34007 19.4734L-1.83102e-05 -0.000469971Z" fill="currentColor" /></svg></div><div class="cms-cursor-caption"><h3>01 / 기본</h3><p>빈 공간 · 20 × 20 SVG</p></div></article>
-          <article class="cms-cursor-card"><div class="cms-cursor-stage"><span>[+]</span></div><div class="cms-cursor-caption"><h3>02 / 프로젝트 열기</h3><p>접힌 WORKS 항목 · 18px Medium</p></div></article>
-          <article class="cms-cursor-card"><div class="cms-cursor-stage"><span>[-]</span></div><div class="cms-cursor-caption"><h3>03 / 프로젝트 닫기</h3><p>펼친 WORKS 항목 · 18px Medium</p></div></article>
-          <article class="cms-cursor-card"><div class="cms-cursor-stage"><svg class="cms-cursor-square" width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="정사각형 커서"><rect width="15" height="15" fill="currentColor" /></svg></div><div class="cms-cursor-caption"><h3>04 / 메뉴 · 이전 · 다음</h3><p>ABOUT · WORKS · CV · 로고 · 프로젝트 이동 · 15 × 15 SVG</p></div></article>
-          <article class="cms-cursor-card"><div class="cms-cursor-stage"><svg class="cms-cursor-square" width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="정사각형 커서"><rect width="15" height="15" fill="currentColor" /></svg></div><div class="cms-cursor-caption"><h3>05 / About 사진</h3><p>갤러리 사진 호버 · 15 × 15 SVG</p></div></article>
-          <article class="cms-cursor-card"><div class="cms-cursor-stage"><svg class="cms-cursor-square" width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="정사각형 커서"><rect width="15" height="15" fill="currentColor" /></svg></div><div class="cms-cursor-caption"><h3>06 / 링크 이동</h3><p>외부 · 이메일 · 전화 링크 · 15 × 15 SVG</p></div></article>
-          <article class="cms-cursor-card"><div class="cms-cursor-stage"><span class="cms-cursor-small">UNPACK</span></div><div class="cms-cursor-caption"><h3>07 / 관심사 열기</h3><p>CURRENT CURIOSITIES.ZIP · 12px Medium</p></div></article>
-          <article class="cms-cursor-card cms-cursor-card--wide"><div class="cms-cursor-stage"><span class="cms-cursor-small cms-cursor-note">CHAEP.ZIP is both an archive and a home.<br />FEEL FREE TO UNPACK</span></div><div class="cms-cursor-caption"><h3>08 / About 로고</h3><p>로고 호버 안내 · 12px Medium, 두 줄</p></div></article>
+        <div class="cms-cursor-grid l-grid">
+          <article class="cms-cursor-card ui-card"><div class="cms-cursor-stage"><svg class="cms-cursor-arrow" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="기본 화살표 커서"><path d="M-1.83102e-05 -0.000469971L19.4738 7.33959L11.1121 11.1116L7.34007 19.4734L-1.83102e-05 -0.000469971Z" fill="currentColor" /></svg></div><div class="cms-cursor-caption"><h3>01 / 기본</h3><p>빈 공간 · 20 × 20 SVG</p></div></article>
+          <article class="cms-cursor-card ui-card"><div class="cms-cursor-stage"><span>[+]</span></div><div class="cms-cursor-caption"><h3>02 / 프로젝트 열기</h3><p>접힌 WORKS 항목 · 18px Medium</p></div></article>
+          <article class="cms-cursor-card ui-card"><div class="cms-cursor-stage"><span>[-]</span></div><div class="cms-cursor-caption"><h3>03 / 프로젝트 닫기</h3><p>펼친 WORKS 항목 · 18px Medium</p></div></article>
+          <article class="cms-cursor-card ui-card"><div class="cms-cursor-stage"><svg class="cms-cursor-square" width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="정사각형 커서"><rect width="15" height="15" fill="currentColor" /></svg></div><div class="cms-cursor-caption"><h3>04 / 메뉴 · 이전 · 다음</h3><p>ABOUT · WORKS · CV · 로고 · 프로젝트 이동 · 15 × 15 SVG</p></div></article>
+          <article class="cms-cursor-card ui-card"><div class="cms-cursor-stage"><svg class="cms-cursor-square" width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="정사각형 커서"><rect width="15" height="15" fill="currentColor" /></svg></div><div class="cms-cursor-caption"><h3>05 / About 사진</h3><p>갤러리 사진 호버 · 15 × 15 SVG</p></div></article>
+          <article class="cms-cursor-card ui-card"><div class="cms-cursor-stage"><svg class="cms-cursor-square" width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="정사각형 커서"><rect width="15" height="15" fill="currentColor" /></svg></div><div class="cms-cursor-caption"><h3>06 / 링크 이동</h3><p>외부 · 이메일 · 전화 링크 · 15 × 15 SVG</p></div></article>
+          <article class="cms-cursor-card ui-card"><div class="cms-cursor-stage"><span class="cms-cursor-small">UNPACK</span></div><div class="cms-cursor-caption"><h3>07 / 관심사 열기</h3><p>CURRENT CURIOSITIES.ZIP · 12px Medium</p></div></article>
+          <article class="cms-cursor-card cms-cursor-card--wide ui-card"><div class="cms-cursor-stage"><span class="cms-cursor-small cms-cursor-note">CHAEP.ZIP is both an archive and a home.<br />FEEL FREE TO UNPACK</span></div><div class="cms-cursor-caption"><h3>08 / About 로고</h3><p>로고 호버 안내 · 12px Medium, 두 줄</p></div></article>
         </div>
       </section>
     </main>
     <footer class="cms-footer">
       <p id="cms-status" role="status">콘텐츠를 불러오는 중입니다.</p>
       <div class="cms-actions">
-        <button type="button" id="cms-reset">변경 취소</button>
-        <button type="button" id="cms-save">태그 저장</button>
+        <button class="ui-button" data-variant="outline" type="button" id="cms-reset">변경 취소</button>
+        <button class="ui-button" data-variant="solid" type="button" id="cms-save">태그 저장</button>
       </div>
     </footer>
   </body>

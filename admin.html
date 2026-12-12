@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ADMIN MODE — Design System · Chaebin Lee</title>
+    <link rel="icon" type="image/png" sizes="80x80" href="assets/favicon.png" />
+    <link rel="stylesheet" href="design-system.css?v=20261212-system" />
+    <link rel="stylesheet" href="layout-system.css?v=20261212-system" />
+    <link rel="stylesheet" href="admin.css?v=20261212-admin-2" />
+    <script src="admin.js?v=20261212-admin-2" defer></script>
+  </head>
+  <body>
+    <a class="admin-skip" href="#admin-content">본문으로 건너뛰기</a>
+    <header class="admin-header l-container">
+      <a class="admin-brand" href="index.html#works" aria-label="Chaebin Lee portfolio">
+        <img src="assets/figma-logo.svg" width="45" height="19" alt="" />
+        <span>CHAEBIN LEE</span>
+      </a>
+      <span class="admin-header__mode">ADMIN MODE <span aria-hidden="true">/</span> DESIGN SYSTEM</span>
+      <nav class="admin-header__links" aria-label="관리 도구">
+        <a href="cms.html"><span class="admin-link-desktop">CONTENT MANAGER</span><span class="admin-link-mobile">CMS</span> ↗︎</a>
+        <a href="index.html#works">VIEW SITE ↗︎</a>
+      </nav>
+    </header>
+
+    <main class="admin-shell l-container l-grid" id="admin-content">
+      <aside class="admin-sidebar" aria-label="디자인 시스템 목차">
+        <div class="admin-sidebar__top">
+          <span class="admin-kicker">ADMIN MODE / SYSTEM INDEX</span>
+          <span class="admin-sidebar__count">01 — 06</span>
+        </div>
+        <nav class="admin-index" aria-label="페이지 섹션">
+          <a href="#overview"><span>01</span> OVERVIEW</a>
+          <a href="#colors"><span>02</span> COLORS</a>
+          <a href="#typography"><span>03</span> TYPOGRAPHY</a>
+          <a href="#layout"><span>04</span> GRID &amp; SPACING</a>
+          <a href="#components"><span>05</span> COMPONENTS</a>
+          <a href="#motion"><span>06</span> MOTION &amp; RULES</a>
+        </nav>
+        <p class="admin-sidebar__note">값은 현재 <code>design-system.css</code>에서 읽어옵니다. 이 페이지는 실제 사이트에 쓰이는 규칙을 보여줍니다.</p>
+      </aside>
+
+      <div class="admin-content">
+        <section class="admin-section admin-intro" id="overview" aria-labelledby="overview-title">
+          <p class="admin-section__eyebrow">01 / OVERVIEW</p>
+          <h1 id="overview-title">DESIGN<br />SYSTEM<span class="admin-period">.</span></h1>
+          <p class="admin-intro__text">CHAEP.ZIP의 화면을 구성하는 색, 타이포그래피, 간격, 그리드와 공통 UI입니다. 실제 포트폴리오와 콘텐츠 관리 화면이 같은 토큰을 사용합니다.</p>
+          <div class="admin-facts l-grid" aria-label="핵심 규칙">
+            <div><span>TYPEFACE</span><strong>Helvetica Neue</strong></div>
+            <div><span>BASE GRID</span><strong>5 COLUMNS</strong></div>
+            <div><span>EDGE GUTTER</span><strong>24 / 20 PX</strong></div>
+            <div><span>GALLERY GAP</span><strong>8 / 6 PX</strong></div>
+          </div>
+        </section>
+
+        <section class="admin-section" id="colors" aria-labelledby="colors-title">
+          <div class="admin-section__heading"><p class="admin-section__eyebrow">02 / FOUNDATIONS</p><h2 id="colors-title">COLORS</h2><p>기본 색과 상태색은 모두 같은 토큰 파일에 있습니다. 아래 값은 현재 CSS에서 자동으로 읽습니다.</p></div>
+          <h3 class="admin-subheading">CORE / INTERFACE</h3>
+          <div class="admin-swatch-grid l-grid">
+            <div class="admin-swatch" data-token="--color-bg-primary"><span class="admin-swatch__sample"></span><code>--color-bg-primary</code><span class="admin-token-value"></span></div>
+            <div class="admin-swatch" data-token="--color-bg-inverse"><span class="admin-swatch__sample"></span><code>--color-bg-inverse</code><span class="admin-token-value"></span></div>
+            <div class="admin-swatch" data-token="--color-text-primary"><span class="admin-swatch__sample"></span><code>--color-text-primary</code><span class="admin-token-value"></span></div>
+            <div class="admin-swatch" data-token="--color-text-secondary"><span class="admin-swatch__sample"></span><code>--color-text-secondary</code><span class="admin-token-value"></span></div>
+            <div class="admin-swatch" data-token="--color-text-muted"><span class="admin-swatch__sample"></span><code>--color-text-muted</code><span class="admin-token-value"></span></div>
+            <div class="admin-swatch" data-token="--color-border-default"><span class="admin-swatch__sample"></span><code>--color-border-default</code><span class="admin-token-value"></span></div>
+            <div class="admin-swatch" data-token="--color-border-soft"><span class="admin-swatch__sample"></span><code>--color-border-soft</code><span class="admin-token-value"></span></div>
+            <div class="admin-swatch" data-token="--color-accent"><span class="admin-swatch__sample"></span><code>--color-accent</code><span class="admin-token-value"></span></div>
+          </div>
+          <h3 class="admin-subheading">PROJECT PALETTES</h3>
+          <div class="admin-swatch-grid l-grid">
+            <div class="admin-swatch" data-token="--color-tool-surface"><span class="admin-swatch__sample"></span><code>--color-tool-surface</code><span class="admin-token-value"></span></div>
+            <div class="admin-swatch" data-token="--color-tool-active"><span class="admin-swatch__sample"></span><code>--color-tool-active</code><span class="admin-token-value"></span></div>
+            <div class="admin-swatch" data-token="--color-tool-accent"><span class="admin-swatch__sample"></span><code>--color-tool-accent</code><span class="admin-token-value"></span></div>
+            <div class="admin-swatch" data-token="--color-lieu-lilac"><span class="admin-swatch__sample"></span><code>--color-lieu-lilac</code><span class="admin-token-value"></span></div>
+            <div class="admin-swatch" data-token="--color-lieu-dark"><span class="admin-swatch__sample"></span><code>--color-lieu-dark</code><span class="admin-token-value"></span></div>
+            <div class="admin-swatch" data-token="--color-lieu-diagram"><span class="admin-swatch__sample"></span><code>--color-lieu-diagram</code><span class="admin-token-value"></span></div>
+          </div>
+        </section>
+
+        <section class="admin-section" id="typography" aria-labelledby="typography-title">
+          <div class="admin-section__heading"><p class="admin-section__eyebrow">03 / FOUNDATIONS</p><h2 id="typography-title">TYPOGRAPHY</h2><p>Helvetica Neue를 기준으로, 같은 텍스트 계층을 화면 크기에 맞게 조정합니다.</p></div>
+          <div class="admin-type-list">
+            <div class="admin-type-row" data-type-token="--type-project-row"><div><code>--type-project-row</code><span class="admin-token-value"></span></div><p class="admin-type-sample">PROJECT ECHO</p></div>
+            <div class="admin-type-row" data-type-token="--type-reading-heading"><div><code>--type-reading-heading</code><span class="admin-token-value"></span></div><p class="admin-type-sample">Making Saving Feel Real</p></div>
+            <div class="admin-type-row" data-type-token="--type-reading-copy"><div><code>--type-reading-copy</code><span class="admin-token-value"></span></div><p class="admin-type-sample">I like paying attention to the things happening around me.</p></div>
+            <div class="admin-type-row" data-type-token="--type-site-nav"><div><code>--type-site-nav</code><span class="admin-token-value"></span></div><p class="admin-type-sample">ABOUT &nbsp; WORKS &nbsp; CV</p></div>
+            <div class="admin-type-row" data-type-token="--type-label"><div><code>--type-label</code><span class="admin-token-value"></span></div><p class="admin-type-sample">PROJECT DETAILS / 2026</p></div>
+          </div>
+          <div class="admin-type-meta l-grid">
+            <p><span>WEIGHTS</span><strong>300 / 400 / 500 / 600</strong></p>
+            <p><span>TEXT LEADING</span><strong>1.3 / 1.5 / 1.8</strong></p>
+            <p><span>DISPLAY TRACKING</span><strong>−.04em</strong></p>
+          </div>
+        </section>
+
+        <section class="admin-section" id="layout" aria-labelledby="layout-title">
+          <div class="admin-section__heading"><p class="admin-section__eyebrow">04 / FOUNDATIONS</p><h2 id="layout-title">GRID &amp; SPACING</h2><p>페이지의 기준선과 읽기 폭을 공통 레이아웃 규칙으로 유지합니다.</p></div>
+          <div class="admin-grid-example" aria-label="5열 기준 그리드"><div>01</div><div>02</div><div>03</div><div>04</div><div>05</div></div>
+          <p class="admin-example-caption">FIVE COLUMNS / 24PX DESKTOP EDGE / 20PX PHONE EDGE</p>
+          <div class="admin-grid-spec l-grid"><div><span>PROJECT READING</span><strong>1045 : 803</strong><small>MEDIA / TEXT · 24PX GAP</small></div><div><span>DETAIL OPENING</span><strong>510 : 268</strong><small>MAX 850PX</small></div><div><span>READING COLUMN</span><strong data-token-value="--layout-reading-width"></strong><small>MAX WIDTH</small></div></div>
+          <h3 class="admin-subheading">SPACING SCALE</h3>
+          <div class="admin-space-list" aria-label="간격 토큰">
+            <div class="admin-space-row" data-space-token="--space-1"><code>--space-1</code><span class="admin-space-row__bar"></span><span class="admin-token-value"></span></div>
+            <div class="admin-space-row" data-space-token="--space-2"><code>--space-2</code><span class="admin-space-row__bar"></span><span class="admin-token-value"></span></div>
+            <div class="admin-space-row" data-space-token="--space-3"><code>--space-3</code><span class="admin-space-row__bar"></span><span class="admin-token-value"></span></div>
+            <div class="admin-space-row" data-space-token="--space-4"><code>--space-4</code><span class="admin-space-row__bar"></span><span class="admin-token-value"></span></div>
+            <div class="admin-space-row" data-space-token="--space-5"><code>--space-5</code><span class="admin-space-row__bar"></span><span class="admin-token-value"></span></div>
+            <div class="admin-space-row" data-space-token="--space-6"><code>--space-6</code><span class="admin-space-row__bar"></span><span class="admin-token-value"></span></div>
+            <div class="admin-space-row" data-space-token="--space-8"><code>--space-8</code><span class="admin-space-row__bar"></span><span class="admin-token-value"></span></div>
+            <div class="admin-space-row" data-space-token="--space-10"><code>--space-10</code><span class="admin-space-row__bar"></span><span class="admin-token-value"></span></div>
+            <div class="admin-space-row" data-space-token="--space-12"><code>--space-12</code><span class="admin-space-row__bar"></span><span class="admin-token-value"></span></div>
+            <div class="admin-space-row" data-space-token="--space-16"><code>--space-16</code><span class="admin-space-row__bar"></span><span class="admin-token-value"></span></div>
+            <div class="admin-space-row" data-space-token="--space-20"><code>--space-20</code><span class="admin-space-row__bar"></span><span class="admin-token-value"></span></div>
+            <div class="admin-space-row" data-space-token="--space-25"><code>--space-25</code><span class="admin-space-row__bar"></span><span class="admin-token-value"></span></div>
+          </div>
+          <div class="admin-breakpoints l-grid"><p><span>PHONE</span><strong>≤ 560PX</strong></p><p><span>CASE STUDIES</span><strong>≤ 900PX</strong></p><p><span>CV</span><strong>≤ 960PX</strong></p><p><span>WIDE</span><strong>&gt; 1920PX</strong></p></div>
+        </section>
+
+        <section class="admin-section" id="components" aria-labelledby="components-title">
+          <div class="admin-section__heading"><p class="admin-section__eyebrow">05 / INTERFACE</p><h2 id="components-title">COMPONENTS</h2><p>현재 포트폴리오에서 실제로 보이는 요소만 정리했습니다. 각 항목은 해당 화면으로 연결됩니다.</p></div>
+          <div class="admin-inventory">
+            <a href="index.html#works"><span>01 / SITE NAVIGATION</span><strong>ABOUT&nbsp;&nbsp; WORKS&nbsp;&nbsp; CV</strong><small>상단 메뉴</small></a>
+            <a href="index.html#works"><span>02 / PROJECT LIST</span><strong>PROJECT ECHO: MANIFESTATIONS OF OUR DISPERSED SELVES (2026) <em>.ZIP</em></strong><small>WORKS 목록과 페이지 이동 화살표</small></a>
+            <a href="index.html#savy"><span>03 / PROJECT READING</span><strong>Making Saving Feel Real</strong><small>본문, 미디어, 읽기 진행선</small></a>
+            <a href="index.html#project-echo"><span>04 / PROJECT DETAILS</span><strong>PROJECT DETAILS</strong><small>프로젝트 정보</small></a>
+            <a href="index.html#about"><span>05 / PHOTO GALLERY</span><strong>ABOUT</strong><small>사진과 사진 보기 화면</small></a>
+            <a href="index.html#cv"><span>06 / CV DOWNLOAD</span><strong>DOWNLOAD .PDF</strong><small>EN .PDF / KR .PDF</small></a>
+          </div>
+        </section>
+
+        <section class="admin-section" id="motion" aria-labelledby="motion-title">
+          <div class="admin-section__heading"><p class="admin-section__eyebrow">06 / BEHAVIOR</p><h2 id="motion-title">MOTION &amp; RULES</h2><p>움직임은 콘텐츠를 가리지 않고, 스크롤과 미디어는 현재 페이지의 상태를 따릅니다.</p></div>
+          <div class="admin-rules l-grid">
+            <div><span>01 / MOTION</span><strong>Ease out</strong><p><code>--motion-ease-out</code>을 입장 및 이동에 사용합니다. 동작 줄이기 설정을 따릅니다.</p></div>
+            <div><span>02 / MEDIA</span><strong>Original ratio</strong><p>이미지·영상의 원본 비율을 유지하고, 크기를 미리 선언해 로딩 중 레이아웃 이동을 막습니다.</p></div>
+            <div><span>03 / READING</span><strong>Text progress</strong><p>진행률은 화면의 스크롤 길이 대신 본문과 섹션 표시를 기준으로 계산합니다.</p></div>
+          </div>
+          <div class="admin-source"><span>SOURCE OF TRUTH</span><a href="design-system.css">DESIGN TOKENS ↗︎</a><a href="layout-system.css">LAYOUT PRIMITIVES ↗︎</a><a href="components/ui.css">UI COMPONENTS ↗︎</a><a href="DESIGN_SYSTEM.md">USAGE NOTES ↗︎</a></div>
+        </section>
+      </div>
+    </main>
+
+  </body>
+</html>

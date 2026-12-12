@@ -22,16 +22,18 @@
     <meta name="twitter:image" content="https://www.chaebinlee.com/assets/social-preview-v2.png" />
     <title>Works — Chaebin Lee</title>
     <link rel="icon" type="image/png" sizes="80x80" href="assets/favicon.png" />
-    <link rel="stylesheet" href="design-system.css?v=20261210-1" />
-    <link rel="stylesheet" href="styles.css?v=20261211-lieu-preview-mobile" />
-    <link rel="stylesheet" href="case-studies.css?v=20261211-scroll-end" />
-    <link rel="stylesheet" href="lieu.css?v=20261211-storyboard-caption" />
+    <link rel="stylesheet" href="design-system.css?v=20261212-system" />
+    <link rel="stylesheet" href="layout-system.css?v=20261212-system" />
+    <link rel="stylesheet" href="components/ui.css?v=20261212-system" />
+    <link rel="stylesheet" href="styles.css?v=20261212-system" />
+    <link rel="stylesheet" href="case-studies.css?v=20261212-system" />
+    <link rel="stylesheet" href="lieu.css?v=20261212-system" />
     <script src="cv-tags.js" defer></script>
     <script src="about-order.js" defer></script>
-    <script src="about-captions.js?v=20261210" defer></script>
+    <script src="about-captions.js?v=20261211-cms" defer></script>
     <script src="project-echo-captions.js?v=20261210-ko" defer></script>
-    <script src="lieu-gallery-data.js?v=20261210-opt-1" defer></script>
-    <script src="script.js?v=20261211-lieu-preview-mobile" defer></script>
+    <script src="lieu-gallery-data.js?v=20261211-cms" defer></script>
+    <script src="script.js?v=20261212-echo-scroll" defer></script>
   </head>
   <body>
     <main class="screen">
@@ -74,10 +76,10 @@
       <section class="works-view" data-view="works" aria-label="Selected works">
         <div class="projects-shell">
           <div class="project-navigation" aria-label="Project pages">
-            <button type="button" data-step="-1" aria-label="Previous page" aria-controls="projects-list" disabled>
+            <button class="ui-button" data-variant="icon" data-size="compact" type="button" data-step="-1" aria-label="Previous page" aria-controls="projects-list" disabled>
               <img src="assets/figma-arrow-a.svg" width="20" height="20" alt="" />
             </button>
-            <button type="button" data-step="1" aria-label="Next page" aria-controls="projects-list">
+            <button class="ui-button" data-variant="icon" data-size="compact" type="button" data-step="1" aria-label="Next page" aria-controls="projects-list">
               <img src="assets/figma-arrow-a.svg" width="20" height="20" alt="" />
             </button>
           </div>
@@ -104,7 +106,7 @@
                 <div class="project-details__inner">
                   <a class="detail-row" href="#physical-ai-lieu"><span>Physical AI LIEU</span><span>.Physical AI &amp; HRI Research</span></a>
                   <a class="detail-row" href="#lieu-tools"><span>Tools for LIEU Development</span><span>.Creative Coding &amp; Prototyping</span></a>
-                  <a class="detail-row" href="#lieu-website"><span>LIEU Website</span><span>.Art Direction &amp; Web Development</span></a>
+                  <a class="detail-row" href="#lieu-website" data-lieu-website-link><span>LIEU Website</span><span>.Art Direction &amp; Web Development</span></a>
                 </div>
               </div>
             </li>
@@ -135,7 +137,7 @@
         </div>
       </section>
 
-      <section class="echo-view" data-view="embodied-echo" hidden aria-labelledby="echo-page-title">
+      <section class="echo-view l-grid" data-view="embodied-echo" hidden aria-labelledby="echo-page-title">
         <div class="echo-media" data-image-slot="0">
           <figure class="echo-media__rectangle">
             <video class="echo-media__opening-video" muted loop playsinline preload="none" poster="assets/echo/echo-exhibition-opening-poster.jpg" aria-label="The completed ECHO object moving while suspended at the exhibition">
@@ -199,7 +201,7 @@
             <a href="#project-echo" data-cursor-label="MAIN PROJECT"><span>Project ECHO</span><span>.Interactive Media Art Installation</span></a>
             <a href="#on-echo" data-cursor-label="EDITORIAL WORK FOR PROJECT ECHO"><span>On ECHO</span><span>.Exhibition Pamphlet Design</span></a>
           </nav>
-          <div class="echo-story">
+          <div class="echo-story l-stack">
             <section class="echo-story__section">
               <h2><span>The Physicality of the Cloud</span></h2>
               <p>Despite its seemingly immaterial nature, the cloud is entirely dependent on physical infrastructure, including data centers, communication networks, and energy systems.</p>
@@ -366,7 +368,7 @@
         </div>
       </section>
 
-      <section class="echo-view on-echo-view detail-v2" data-view="on-echo" hidden aria-labelledby="on-echo-title">
+      <section class="echo-view l-grid on-echo-view detail-v2" data-view="on-echo" hidden aria-labelledby="on-echo-title">
         <div class="echo-media on-echo-media">
           <figure class="echo-media__rectangle on-echo-media__rectangle">
             <img src="assets/echo/on-echo-pamphlet.png" width="1886" height="1198" alt="On ECHO exhibition pamphlet with a four-column Korean editorial layout about Project ECHO" loading="lazy" decoding="async" />
@@ -393,7 +395,7 @@
         </div>
       </section>
 
-      <section class="echo-view on-echo-view detail-v2 savy-view" data-view="savy" hidden aria-labelledby="savy-title">
+      <section class="echo-view l-grid on-echo-view detail-v2 savy-view" data-view="savy" hidden aria-labelledby="savy-title">
         <div class="echo-media savy-media">
           <figure class="echo-media__rectangle savy-media__rectangle">
             <img src="assets/savy/savy-hero.jpg" width="1920" height="1080" alt="SAVY, a red ceramic savings companion with soft blue fur, sitting on a stack of books" loading="lazy" decoding="async" />
@@ -446,7 +448,7 @@
         </div>
       </section>
 
-      <section class="echo-view project-case-view project-echo-page" data-view="project-echo" hidden aria-labelledby="project-echo-title">
+      <section class="echo-view l-grid project-case-view project-echo-page" data-view="project-echo" hidden aria-labelledby="project-echo-title">
         <div class="echo-media project-case-media project-echo-media" data-visual="opening">
           <figure class="echo-media__rectangle project-case-media__rectangle project-echo-opening">
             <img class="project-echo-media__hero" src="assets/echo/project-echo-exhibition-hero.png" width="1418" height="1890" alt="Project ECHO installation with the suspended ECHO object, vertical display, and visitor interaction stand" loading="lazy" decoding="async" />
@@ -537,7 +539,7 @@
             <a href="#embodied-echo"><span>The Embodied ECHO</span><span>.Design &amp; Fabrication</span></a>
             <a href="#on-echo"><span>On ECHO</span><span>.Exhibition Pamphlet Design</span></a>
           </nav>
-          <div class="echo-story project-echo-story">
+          <div class="echo-story l-stack project-echo-story">
             <section class="echo-story__section project-echo-section" data-echo-visual="witnessing" aria-labelledby="project-echo-overview">
               <h2 id="project-echo-overview"><span>When the Cloud Became Unreachable</span></h2>
               <p>I once watched someone cry after losing access to their cloud storage. Their photos and conversations still existed, but suddenly felt unreachable. That moment made me question what it means to call digital records ours when the systems holding them remain out of sight.</p>
@@ -642,7 +644,7 @@
         </div>
       </section>
 
-      <section class="echo-view project-case-view lieu-case-view" data-view="physical-ai-lieu" hidden aria-labelledby="physical-ai-lieu-title">
+      <section class="echo-view l-grid project-case-view lieu-case-view" data-view="physical-ai-lieu" hidden aria-labelledby="physical-ai-lieu-title">
         <div class="echo-media project-case-media lieu-case-media" data-lieu-current="opening">
           <figure class="echo-media__rectangle project-case-media__rectangle">
             <div class="lieu-visual lieu-visual--color-edges is-active" data-lieu-panel="opening"><img src="assets/lieu/lieu-cover-closeup-web.jpg" width="2306" height="2400" alt="Close-up of the blue LIEU physical AI companion with its illuminated eyes and wordmark" loading="lazy" decoding="async" /></div>
@@ -754,9 +756,9 @@
           <nav class="echo-related" aria-label="Related works">
             <h2>RELATED WORKS</h2>
             <a href="#lieu-tools"><span>LIEU Tools</span><span>.Creative Coding &amp; Prototyping</span></a>
-            <a href="#lieu-website"><span>LIEU Website</span><span>.Art Direction &amp; Web Development</span></a>
+            <a href="#lieu-website" data-lieu-website-link><span>LIEU Website</span><span>.Art Direction &amp; Web Development</span></a>
           </nav>
-          <div class="echo-story lieu-story">
+          <div class="echo-story l-stack lieu-story">
             <section class="echo-story__section lieu-section" data-lieu-visual="research">
               <h2><span>What Disappears With the Driver</span></h2>
               <p>A driver's role is more than steering and navigation. They welcome passengers, explain an unexpected stop and notice when someone needs help. Automation can take over driving, but those moments of human attention still matter in a driverless ride.</p>
@@ -801,7 +803,7 @@
               <h2><span>ROBOWORLD Exhibition</span></h2>
               <p>At ROBOWORLD 2026, the physical LIEU and robotaxi display brought the interaction sequences into an installation visitors could see in action. The exhibition showed how the form, movement and media work together as one service encounter.</p>
               <p>It was a working exhibition prototype. Testing with passengers in a moving vehicle remains a next step for understanding whether the approach, timing and physical distance actually feel reassuring.</p>
-              <p class="story-action"><a href="https://www.robotworld.or.kr/" target="_blank" rel="noopener noreferrer">ROBOWORLD 2026 ↗︎</a><br /><a href="#lieu-website">Open LIEU Website Project ↗︎</a></p>
+              <p class="story-action"><a href="https://www.robotworld.or.kr/" target="_blank" rel="noopener noreferrer">ROBOWORLD 2026 ↗︎</a><br /><a href="#lieu-website" data-lieu-website-link data-mobile-label="Open LIEU Website ↗︎">Open LIEU Website Project ↗︎</a></p>
               <figure class="lieu-evidence lieu-evidence--installation lieu-evidence--mobile"><video class="lieu-inline-video" src="assets/lieu/lieu-roboworld-exhibition-video.mp4" poster="assets/lieu/lieu-roboworld-video-poster.jpg" width="1280" height="720" playsinline controls preload="none" aria-label="Visitors interacting with the LIEU installation at ROBOWORLD 2026"></video><figcaption>LIEU / ROBOWORLD 2026</figcaption></figure>
             </section>
           </div>
@@ -830,7 +832,7 @@
         </div>
       </section>
 
-      <section class="echo-view project-case-view lieu-case-view" data-view="lieu-tools" hidden aria-labelledby="lieu-tools-title">
+      <section class="echo-view l-grid project-case-view lieu-case-view" data-view="lieu-tools" hidden aria-labelledby="lieu-tools-title">
         <div class="echo-media project-case-media lieu-case-media" data-lieu-current="opening">
           <figure class="echo-media__rectangle project-case-media__rectangle">
             <div class="lieu-visual lieu-visual--color-edges is-active" data-lieu-panel="opening"><img src="assets/lieu/lieu-tools-overview-wide.png" alt="LIEU Sequence Editor beside the Robot Eye Motion Editor" loading="lazy" decoding="async" /></div>
@@ -848,9 +850,9 @@
           <nav class="echo-related" aria-label="Related works">
             <h2>RELATED WORKS</h2>
             <a href="#physical-ai-lieu"><span>Physical AI LIEU</span><span>.Physical AI &amp; HRI Research</span></a>
-            <a href="#lieu-website"><span>LIEU Website</span><span>.Art Direction &amp; Web Development</span></a>
+            <a href="#lieu-website" data-lieu-website-link><span>LIEU Website</span><span>.Art Direction &amp; Web Development</span></a>
           </nav>
-          <div class="echo-story lieu-story">
+          <div class="echo-story l-stack lieu-story">
             <section class="echo-story__section lieu-section" data-lieu-visual="mockup">
               <h2><span>What a Static Mockup Could Not Show</span></h2>
               <p>LIEU's service depends on timing: how its eyes respond, when the body turns, and whether light, projection and speech arrive together. A still image could define the form, but it could not answer whether a sequence felt attentive or distracting.</p>
@@ -895,7 +897,7 @@
         </div>
       </section>
 
-      <section class="echo-view project-case-view detail-v2" data-view="lieu-website" hidden aria-labelledby="lieu-website-title">
+      <section class="echo-view l-grid project-case-view detail-v2" data-view="lieu-website" hidden aria-labelledby="lieu-website-title">
         <div class="echo-media project-case-media lieu-website-media">
           <figure class="echo-media__rectangle project-case-media__rectangle lieu-website-preview">
             <div class="lieu-website-preview__viewport">
@@ -1241,15 +1243,15 @@
         </div>
       </section>
     </main>
-    <div class="about-lightbox" role="dialog" aria-modal="true" aria-label="Photograph viewer" tabindex="-1" hidden>
-      <button class="about-lightbox__close" type="button" data-gallery-action="close" aria-label="Close photograph"></button>
-      <button class="about-lightbox__step about-lightbox__step--previous" type="button" data-gallery-action="previous" aria-label="Previous photograph"><img src="assets/figma-arrow-a.svg" width="20" height="20" alt="" /></button>
+    <div class="about-lightbox ui-modal" role="dialog" aria-modal="true" aria-label="Photograph viewer" tabindex="-1" hidden>
+      <button class="about-lightbox__close ui-button" data-variant="icon" type="button" data-gallery-action="close" aria-label="Close photograph"></button>
+      <button class="about-lightbox__step ui-button about-lightbox__step--previous" data-variant="icon" data-size="lightbox" type="button" data-gallery-action="previous" aria-label="Previous photograph"><img src="assets/figma-arrow-a.svg" width="20" height="20" alt="" /></button>
       <figure class="about-lightbox__figure">
         <img class="about-lightbox__image" alt="" />
         <p class="about-lightbox__comment" aria-live="polite" hidden></p>
         <figcaption class="about-lightbox__count"></figcaption>
       </figure>
-      <button class="about-lightbox__step" type="button" data-gallery-action="next" aria-label="Next photograph"><img src="assets/figma-arrow-a.svg" width="20" height="20" alt="" /></button>
+      <button class="about-lightbox__step ui-button" data-variant="icon" data-size="lightbox" type="button" data-gallery-action="next" aria-label="Next photograph"><img src="assets/figma-arrow-a.svg" width="20" height="20" alt="" /></button>
     </div>
     <div class="about-curiosities" aria-label="Current curiosities" hidden>
       <button class="about-curiosities__trigger" type="button" aria-expanded="false" aria-controls="about-curiosity-words"><span>CURRENT CURIOSITIES.ZIP</span></button>

@@ -1,50 +1,55 @@
 # Portfolio design system
 
-## Source of truth
+The portfolio is a static HTML/CSS/JavaScript site. Its design system names the measurements already used by the site; it does not introduce a new visual scale or a build step. The portfolio and local CMS load the same foundations in this order:
 
-The site and local CMS share the colors, font, motion curve, and gallery spacing in `design-system.css`. Change a shared value there. Page layout and component rules are loaded in this order:
+1. `design-system.css` — semantic colors, typography, spacing, layout dimensions, layers, radii, shadows and motion.
+2. `layout-system.css` — the `l-container`, `l-grid`, `l-stack` and `l-section` layout primitives.
+3. `components/ui.css` — shared controls, cards, modal and repeated project-reading UI.
+4. `styles.css` — site shell, routes, About, Works, CV and responsive behavior.
+5. `case-studies.css` and `lieu.css` — project-specific media, galleries and responsive overrides.
 
-1. `design-system.css` — shared tokens.
-2. `styles.css` — site shell, navigation, Works, About, CV, Embodied ECHO, and common responsive rules.
-3. `case-studies.css` — shared case study layout, Project ECHO, and gallery components.
-4. `lieu.css` — Physical AI LIEU and LIEU Tools content, media, and responsive rules.
+The CMS loads the first three files followed by `cms.css`. Later styles intentionally override the shared foundations for route-specific behavior.
 
-The CMS uses `design-system.css` followed by `cms.css`. Keep page-specific adjustments in their owning stylesheet; keep shared values in the token file. Stylesheet order is intentional because later rules refine earlier components.
+This is a partial refactor of the existing design, not a fully tokenized codebase. Shared colors, type roles, major widths, gutters and common controls are centralized. Many route-specific `px` dimensions, `clamp()` expressions, media-query breakpoints and one-off media ratios remain in the page stylesheets to preserve the current layout. The admin page's own presentation sizes are not portfolio tokens. Continue converting only values that are genuinely shared, and compare the affected routes before removing a measured exception.
 
-## Foundations
+`admin.html` is the visual ADMIN MODE reference for these foundations. It reads live values from `design-system.css`, and the content manager links to it. Its component inventory links only to interface elements already present in the portfolio. Its presentation rules live in `admin.css`; its token values and section navigation live in `admin.js`.
 
-| Token | Purpose |
-| --- | --- |
-| `--color-paper`, `--color-black`, `--color-ink` | Background, difference text, and foreground |
-| `--color-quiet`, `--color-subtle` | Secondary text and inactive states |
-| `--color-line`, `--color-rule` | Borders and quiet dividers |
-| `--font-sans` | Portfolio and CMS typeface |
-| `--motion-ease-out` | Shared entrance and movement easing |
-| `--gallery-gap` | Space between gallery items; overridden to 6px on phones |
+## Tokens
 
-The Figma composition uses 1920 × 1080 as its desktop reference. Wide desktop scaling is expressed with `--wide-px` in `case-studies.css`. The five-column grid uses a 24px desktop edge inset and a 20px phone inset. Keep those measurements tied to the relevant page layout instead of creating a global spacing scale that obscures the composition.
-
-## Components and breakpoints
-
-| Component | Owner | Behavior |
+| Group | Examples | Use |
 | --- | --- | --- |
-| Site header, navigation, project list | `styles.css` | Shared across routes |
-| About masonry gallery and lightbox | `styles.css` | Five columns desktop, three tablet, two phone |
-| CV columns and filters | `styles.css` | Independent desktop columns, one responsive flow |
-| Project reading grid and progress | `styles.css`, `case-studies.css` | Text markers determine progress |
-| Project ECHO gallery | `case-studies.css` | Existing case study media sequence |
-| Physical AI LIEU gallery | `case-studies.css`, `lieu.css` | Original media ratios, pinned details, source-size thumbnails |
-| Local content editor | `cms.css` | Uses the same foundation tokens |
+| Surface and text | `--color-bg-primary`, `--color-text-primary`, `--color-text-secondary` | Main paper and typography |
+| States and media | `--color-accent`, `--color-grid-guide`, `--color-tool-surface`, `--color-lieu-dark` | Interactive and project-specific states |
+| Type | `--font-sans`, `--font-weight-light`, `--type-reading-copy`, `--line-height-body` | Common type roles and measured fluid sizes |
+| Spacing | `--space-1` through `--space-25`, `--layout-gutter`, `--gallery-gap-phone` | 4/8px steps plus exact 6px mobile gallery exception |
+| Widths | `--layout-reading-width`, `--layout-detail-width`, `--layout-cms-width` | Repeated maximum widths |
+| Layer and effect | `--z-header`, `--z-gallery-pinned`, `--radius-play`, `--shadow-cms-footer` | Stacking and decoration |
 
-The main breakpoints are 560px for phone composition, 900px for stacked case studies, 960px for the CV layout, 1200px for desktop typography, and 1920px for proportional wide-desktop scaling. Keep breakpoints with the component they alter.
+Legacy `--color-paper`, `--color-ink`, `--color-quiet`, `--color-line` and related names are aliases in the token file. They keep older route rules and the CMS compatible while new rules use the semantic names. Add a new shared value in `design-system.css`, not as another raw color in a page stylesheet.
 
-## Media and motion rules
+## Grid and responsive rules
 
-- Preserve intrinsic image and video ratios. Declare width and height in HTML to reserve space before media loads. For JPEGs with EXIF rotation, use the dimensions as displayed after rotation; the `srcset` width descriptors must follow that same visual width.
-- LIEU gallery images use 1000px thumbnails in the grid and original files in the lightbox. Keep thumbnail and source filenames paired when adding a photo. The gallery distributes items by their declared visual aspect ratios into three desktop columns or two narrow-screen columns; it keeps those columns stable as lazy images load.
-- Keep video playback tied to visibility and pause media when its route is inactive.
-- Schedule scroll-driven DOM work once per animation frame. Read layout only for the active route.
-- Honor `prefers-reduced-motion` for decorative motion. Never make content availability depend on animation.
-- Keep the text presentation selector (U+FE0E) after visible arrow characters so mobile fonts do not replace them with emoji.
+The main composition has five equal guide columns inside a 24px desktop inset and a 20px phone inset. Project reading pages use a 1045:803 media/text grid, a 24px gap and a 535px reading column. The detail opening uses a 510:268 grid with an 850px maximum width. The CMS has a 1500px maximum width and a fluid 20–64px gutter. These measurements are exposed as role tokens and component custom properties; the original aspect ratios and viewport calculations stay with the page that owns them.
 
-LIEU gallery exclusions and captions live in `lieu-gallery-data.js` and are edited through the local CMS. Exclusion removes an item from the rendered gallery while keeping its source file available for restoration.
+The shared breakpoints are phone `max-width: 560px` and stacked project pages `max-width: 900px`. CV has a deliberate `960px` layout change, desktop typography changes at `1200px`, and the 1920px reference design scales proportionally above `1920px`. The CMS also has 700px and 420px content-specific changes. CSS custom properties cannot be used inside native media queries, so breakpoint values remain in those queries. Do not change a breakpoint without checking all its companion rules.
+
+### Layout primitives
+
+- `l-container`: centered width and side padding via `--container-max` and `--container-gutter`. Used by the CMS main area.
+- `l-grid`: grid display, columns and gaps via `--grid-columns` and `--grid-gap`. Used by project views and CMS lists. Responsive page rules can switch it to flex.
+- `l-stack`: vertical distance between direct children via `--stack-space`. Used by project story sections; individual case studies can override their chapter spacing.
+- `l-section`: section end spacing via `--section-space`. Used by CMS sections.
+
+## Shared UI
+
+`components/ui.css` owns the project pagination controls, reading progress, related-work links, project-details block and About photo lightbox. Buttons use `ui-button` with `data-variant="icon|outline|solid"` and optional `data-size="compact|lightbox"`; outline and solid are used by the CMS controls. The CMS also uses `ui-input` and `ui-card`; the portfolio photo viewer uses `ui-modal`. Selected, expanded, disabled and focus states continue to use native ARIA attributes and selectors rather than parallel state classes where possible. The portfolio's custom cursor and CMS editor behavior remain in their owning scripts.
+
+## Media and motion
+
+- Keep image/video width and height attributes so layout is reserved before loading. JPEG dimensions must follow the displayed EXIF orientation; source-set width descriptors must use that same visual width.
+- LIEU gallery thumbnails remain 1000px images, paired with original sources for the lightbox. Its column assignment uses declared intrinsic ratios and stays fixed while lazy media loads.
+- Videos play only when visible on the active route. Scroll-driven DOM work is scheduled once per animation frame. Preserve `prefers-reduced-motion` behavior.
+- Use the text presentation selector (U+FE0E) after visible arrows so mobile fonts do not replace them with emoji.
+- `lieu-gallery-data.js` and `about-captions.js` are content data managed by the CMS, not design tokens.
+
+When adjusting the design, change a shared token or primitive first, then check a phone, tablet, desktop and wide viewport on Works, About, CV and each project page. Keep the CMS usable at 390px and 1440px. This refactor retains the existing visual design and scroll behavior.

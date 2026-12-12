@@ -52,7 +52,7 @@ function renderItems(source) {
   for (const [slug, label] of GROUPS) {
     const sourceGroup = source.querySelector(`.cv-${slug}`);
     const section = document.createElement('section');
-    section.className = 'cms-section';
+    section.className = 'cms-section l-section';
     const heading = document.createElement('h2');
     heading.textContent = label;
     section.append(heading);
@@ -60,7 +60,7 @@ function renderItems(source) {
       const title = item.querySelector('h3').textContent.trim();
       const key = `${slug}:${title}`;
       const row = document.createElement('div');
-      row.className = 'cms-item';
+      row.className = 'cms-item l-grid';
       row.dataset.key = key;
       const info = document.createElement('div');
       const name = document.createElement('h3');
@@ -122,7 +122,8 @@ function renderPhotos(source) {
   savedPhotoOrder = validOrder;
   photoGrid.replaceChildren(...savedPhotoOrder.map(id => {
     const item = document.createElement('li');
-    item.className = 'cms-photo';
+    item.className = 'cms-photo ui-card';
+    item.dataset.variant = 'interactive';
     item.dataset.id = id;
     item.draggable = true;
     const image = document.createElement('img');
@@ -167,7 +168,7 @@ function renderCaptionCards(source, selector, grid, saved, idPrefix) {
   grid.replaceChildren(...images.map((image, index) => {
     const filename = image.getAttribute('src').split('/').pop();
     const card = document.createElement('article');
-    card.className = 'cms-caption-card';
+    card.className = 'cms-caption-card l-grid ui-card';
     card.dataset.filename = filename;
     const previewImage = document.createElement('img');
     previewImage.src = image.getAttribute('src');
@@ -202,7 +203,7 @@ function renderLieuGallery(source) {
   lieuGrid.replaceChildren(...media.map((entry, index) => {
     const filename = entry.getAttribute('src').split('/').pop();
     const card = document.createElement('article');
-    card.className = 'cms-lieu-card';
+    card.className = 'cms-lieu-card ui-card';
     card.dataset.filename = filename;
     const previewImage = document.createElement('img');
     previewImage.src = entry.tagName === 'VIDEO' ? entry.getAttribute('poster') : entry.getAttribute('src');

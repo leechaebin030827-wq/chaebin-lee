@@ -1,0 +1,49 @@
+/* Shared controls and repeated reading UI. Page-specific responsive rules
+   remain in their owning stylesheets and can override these foundations. */
+.ui-button { font: inherit; cursor: pointer; }
+.ui-button[data-variant="icon"] { padding: 0; border: 0; background: none; }
+.ui-button[data-variant="outline"] { border: 1px solid var(--color-text-primary); background: var(--color-bg-primary); color: var(--color-text-primary); }
+.ui-button[data-variant="solid"] { border: 1px solid var(--color-text-primary); background: var(--color-text-primary); color: var(--color-bg-primary); }
+.ui-button[data-size="compact"] { width: var(--space-5); height: var(--space-5); }
+.ui-button[data-size="lightbox"] { width: var(--space-12); height: var(--space-12); }
+.ui-button:disabled { cursor: default; }
+.ui-button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.ui-input { font: inherit; border-radius: var(--radius-none); }
+.ui-card { border: 1px solid var(--color-border-editor); }
+.ui-modal { position: fixed; inset: 0; }
+
+.project-navigation { position: absolute; top: -30px; right: 0; display: flex; gap: 10px; }
+.project-navigation button { width: 20px; height: 20px; padding: 0; border: 0; background: none; opacity: 1; cursor: pointer; }
+.project-navigation button:disabled { opacity: .3; cursor: default; }
+.project-navigation img { display: block; filter: invert(1); }
+.project-navigation button:first-child img { transform: scaleX(-1); }
+
+.echo-progress { position: sticky; top: clamp(74px, 5.78125cqw, 111px); z-index: var(--z-progress); grid-column: 2; grid-row: 1; align-self: start; width: min(100%, 27.8646cqw); max-width: var(--layout-reading-width); height: 2px; margin-top: clamp(102px, 8.02083cqw, 154px); background: var(--color-rule); clip-path: inset(0 0 0 0); pointer-events: none; transition: clip-path .65s var(--motion-ease-out); }
+.echo-media[data-image-slot="0"] + .echo-progress { clip-path: inset(0 100% 0 0); }
+.echo-progress__fill { display: block; width: 100%; height: 100%; background: var(--color-ink); transform: scaleX(0); transform-origin: left center; }
+
+.echo-related { width: min(100%, 268px); margin-top: clamp(27px, 2.08333cqw, var(--space-10)); font-size: clamp(10px, .72917cqw, 14px); }
+.echo-related h2 { margin-bottom: clamp(var(--space-2), .625cqw, var(--space-3)); font-size: inherit; line-height: var(--line-height-body); font-weight: var(--font-weight-regular); }
+.echo-related a { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-5); width: 100%; min-height: clamp(17px, 1.3021cqw, 25px); line-height: var(--line-height-relaxed); font-weight: var(--font-weight-light); letter-spacing: var(--letter-spacing-copy); cursor: pointer; transition: opacity .18s ease; }
+.echo-related a span:last-child { text-align: right; }
+.echo-related a:hover span, .echo-related a:focus-visible span { text-decoration: underline; text-underline-offset: .14em; }
+
+.echo-project-details { width: min(100%, 27.8646cqw); max-width: var(--layout-reading-width); margin-top: clamp(var(--space-25), 7.8125cqw, 150px); color: var(--color-ink); font-size: var(--type-project-details); line-height: var(--line-height-body); letter-spacing: var(--letter-spacing-copy); }
+.echo-project-details h2 { margin: 0 0 10px; font-size: inherit; line-height: inherit; font-weight: var(--font-weight-regular); }
+.echo-project-details dl { margin: 0; }
+.echo-project-details dl > div + div { margin-top: var(--space-4); }
+.echo-project-details dt, .echo-project-details dd { margin: 0; font-weight: var(--font-weight-light); }
+.echo-project-details dd { margin-top: 5px; }
+
+.about-lightbox { z-index: var(--z-overlay); display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; align-items: center; gap: var(--space-4); padding: var(--space-6); background: var(--color-lightbox-scrim); }
+.about-lightbox__figure { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); min-width: 0; margin: 0; }
+.about-lightbox__image { display: block; max-width: min(75vw, 750px, 100%); max-height: 67.5svh; width: auto; height: auto; object-fit: contain; }
+.about-lightbox__count { position: fixed; bottom: var(--space-5); left: 50%; color: var(--color-paper); mix-blend-mode: difference; font-size: var(--type-label); line-height: var(--line-height-body); transform: translateX(-50%); }
+.about-lightbox__comment { flex: none; max-width: 100%; margin: 0; color: var(--color-ink); font-size: var(--type-ui-large); line-height: var(--line-height-note); text-align: left; }
+.about-lightbox button { padding: 0; border: 0; background: none; color: var(--color-ink); cursor: pointer; }
+.about-lightbox__close { position: absolute; top: var(--space-5); right: var(--space-6); width: 22px; height: 22px; }
+.about-lightbox__close::before, .about-lightbox__close::after { content: ''; position: absolute; top: 50%; left: 50%; width: 15px; height: 1px; background: var(--color-ink); transform: translate(-50%, -50%) rotate(45deg); }
+.about-lightbox__close::after { transform: translate(-50%, -50%) rotate(-45deg); }
+.about-lightbox__step { display: grid; place-items: center; width: var(--space-12); height: var(--space-12); }
+.about-lightbox__step img { display: block; width: var(--space-5); height: var(--space-5); filter: invert(1); }
+.about-lightbox__step--previous img { transform: scaleX(-1); }

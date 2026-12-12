@@ -1,0 +1,22 @@
+/* Layout primitives for the static HTML site and CMS.
+   Route styles provide the measured dimensions through custom properties. */
+.l-container {
+  width: 100%;
+  max-width: var(--container-max, none);
+  margin-inline: auto;
+  padding-inline: var(--container-gutter, var(--layout-gutter));
+}
+
+.l-grid {
+  display: grid;
+  grid-template-columns: var(--grid-columns, minmax(0, 1fr));
+  gap: var(--grid-gap, 0);
+}
+
+.l-stack > * + * { margin-block-start: var(--stack-space, var(--space-6)); }
+
+.l-section { margin-block-end: var(--section-space, var(--space-12)); }
+
+@media (max-width: 560px) {
+  .l-container { --container-gutter: var(--layout-gutter-phone); }
+}

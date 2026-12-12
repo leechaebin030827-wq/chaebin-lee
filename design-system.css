@@ -1,14 +1,162 @@
-/* Shared portfolio and editor tokens. Keep page layouts in their own stylesheets. */
+/* Foundations shared by the portfolio and the local content editor.
+   These tokens name existing prototype values without changing the design. */
 :root {
   color-scheme: light;
-  --color-paper: #fff;
-  --color-black: #000;
-  --color-ink: #111;
-  --color-quiet: #555;
-  --color-subtle: #aaa;
-  --color-line: #bdbdbd;
-  --color-rule: #d9d9d9;
+
+  /* Surfaces, text, rules and states */
+  --color-bg-primary: #fff;
+  --color-bg-inverse: #000;
+  --color-text-primary: #111;
+  --color-text-secondary: #555;
+  --color-text-muted: #aaa;
+  --color-border-default: #bdbdbd;
+  --color-border-soft: #d9d9d9;
+  --color-text-tertiary: #666;
+  --color-text-strong: #222;
+  --color-text-on-photo: #eee;
+  --color-border-subtle: #dedede;
+  --color-border-editor: #ddd;
+  --color-border-editor-soft: #e0e0e0;
+  --color-editor-surface: #f4f4f4;
+  --color-editor-surface-active: #e9e9e9;
+  --color-editor-surface-selected: #f5f5f5;
+  --color-editor-border-selected: #888;
+  --color-accent: #e82120;
+  --color-accent-hover: #ff0000;
+  --color-grid-guide: rgba(255, 72, 60, .72);
+  --color-lightbox-scrim: rgba(255, 255, 255, .97);
+  --color-flow-active: rgb(130 130 130 / 16%);
+
+  /* Tool window and LIEU media palettes */
+  --color-tool-surface: #f1f5f8;
+  --color-tool-text: #314150;
+  --color-tool-header: #e7edf0;
+  --color-tool-border: #cbd3d7;
+  --color-tool-tabs: #f8fafb;
+  --color-tool-muted: #60717c;
+  --color-tool-angle: #647885;
+  --color-tool-active: #25445a;
+  --color-tool-accent: #29648c;
+  --color-tool-track: #b8cad6;
+  --color-tool-rule: #e2e9ed;
+  --color-tool-readout: #5d6f7b;
+  --color-tool-placeholder: #8a9ba5;
+  --color-lieu-surface: #f4f5f5;
+  --color-lieu-lilac: #dfe6fb;
+  --color-lieu-dark: #101114;
+  --color-lieu-video: #0b0b0b;
+  --color-lieu-diagram: #f0f0f0;
+  --color-lieu-connector: #c8c8c8;
+
+  /* Existing names remain as aliases for route-specific styles. */
+  --color-paper: var(--color-bg-primary);
+  --color-black: var(--color-bg-inverse);
+  --color-ink: var(--color-text-primary);
+  --color-quiet: var(--color-text-secondary);
+  --color-subtle: var(--color-text-muted);
+  --color-line: var(--color-border-default);
+  --color-rule: var(--color-border-soft);
+
   --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --line-height-tight: 1.2;
+  --line-height-body: 1.3;
+  --line-height-relaxed: 1.8;
+  --line-height-single: 1;
+  --line-height-caption: 1.25;
+  --line-height-compact: 1.35;
+  --line-height-ui: 1.4;
+  --line-height-note: 1.45;
+  --line-height-copy: 1.5;
+  --line-height-mobile-copy: 1.55;
+  --line-height-longform: 1.6;
+  --line-height-display-compact: 1.15;
+  --letter-spacing-copy: -.003em;
+  --letter-spacing-display: -.04em;
+  --letter-spacing-label: .02em;
+  --letter-spacing-eyebrow: .06em;
+  --type-micro: 9px;
+  --type-tiny: 8px;
+  --type-caption: 10px;
+  --type-small: 11px;
+  --type-label: 12px;
+  --type-ui: 13px;
+  --type-ui-large: 14px;
+  --type-body-small: 15px;
+  --type-body: 16px;
+  --type-body-large: 18px;
+  --type-section-heading: 20px;
+  --type-heading: 24px;
+  --type-project-heading: 28px;
+  --type-small-heading: 17px;
+  --type-mobile-heading: 22px;
+  --type-cv-mobile-heading: 23px;
+  --type-project-mobile-heading: 25px;
+  --type-case-mobile-copy: clamp(15px, 2vw, 18px);
+  --type-case-caption: clamp(10px, .625cqw, 12px);
+  --type-site-name: clamp(13px, .9375vw, 18px);
+  --type-site-nav: clamp(11px, .78125vw, 15px);
+  --type-project-row: clamp(18px, 1.4583vw, 28px);
+  --type-reading-heading: clamp(16px, 1.25cqw, 24px);
+  --type-reading-copy: clamp(12px, 1.04167cqw, 20px);
+  --type-project-details: clamp(11px, .625cqw, 12px);
+
+  /* Reusable spacing steps; role tokens retain the measured grid. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-25: 100px;
+  --space-project-heading-copy: clamp(13px, calc(1.25cqw - 3px), 21px);
+  --layout-gutter: var(--space-6);
+  --layout-gutter-phone: var(--space-5);
+  --layout-project-gap: var(--space-6);
+  --layout-reading-width: 535px;
+  --layout-detail-width: 850px;
+  --layout-cms-width: 1500px;
+  --layout-cms-gutter: clamp(20px, 4vw, 64px);
+  --gallery-gap: var(--space-2);
+  --gallery-gap-phone: 6px;
+
+  --radius-none: 0;
+  --radius-play: 10px;
+  --radius-round: 50%;
+  --radius-eye: 0 0 50% 50%;
+  --shadow-cms-footer: 0 -8px 24px #00000008;
+  --shadow-drop-before: -4px 0 var(--color-text-primary);
+  --shadow-drop-after: 4px 0 var(--color-text-primary);
+  --z-media: 1;
+  --z-sticky: 2;
+  --z-progress: 2;
+  --z-header: 3;
+  --z-gallery-layer: 3;
+  --z-guides: 8;
+  --z-overlay: 9;
+  --z-gallery-pinned: 4;
+  --z-gallery-controls: 5;
+  --z-mobile-overlay: 20;
+  --z-cursor: 30;
   --motion-ease-out: cubic-bezier(.22, 1, .36, 1);
-  --gallery-gap: 8px;
+}
+
+@media (max-width: 560px) {
+  :root { --layout-gutter: var(--layout-gutter-phone); --gallery-gap: var(--gallery-gap-phone); }
+}
+
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+  :root { --space-project-heading-copy: clamp(11.4px, calc(1.125cqw - 3px), 18.6px); }
+}
+
+@media (max-width: 900px) {
+  :root { --space-project-heading-copy: 14px; }
 }
