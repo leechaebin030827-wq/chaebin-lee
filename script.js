@@ -46,6 +46,8 @@ mobileLieuWebsiteQuery.addEventListener('change', syncLieuWebsiteLinks);
 syncLieuWebsiteLinks();
 const navLinks = [...document.querySelectorAll('[data-nav]')];
 const views = [...document.querySelectorAll('[data-view]')];
+const readingTitleOverlay = document.querySelector('.reading-title-overlay');
+const readingTitleOverlayHeading = readingTitleOverlay.querySelector('h1');
 const projectEchoPoster = document.querySelector('.project-echo-opening__poster');
 const projectEchoIframe = document.querySelector('.project-echo-opening iframe');
 const projectEchoLocalVideo = document.querySelector('.project-echo-opening video');
@@ -1407,6 +1409,34 @@ function alignWorkDetailTitle() {
   title.style.translate = `${referenceX - title.getBoundingClientRect().left}px 0`;
 }
 
+function updateReadingTitleOverlayVisibility() {
+  const view = views.find(item => item.dataset.view === document.body.dataset.route);
+  if (innerWidth <= 560 || view?.dataset.template !== 'reading') {
+    if (!readingTitleOverlay.hidden) readingTitleOverlay.hidden = true;
+    if (document.body.classList.contains('has-reading-title-overlay')) document.body.classList.remove('has-reading-title-overlay');
+    return;
+  }
+  const source = view.querySelector('.echo-title');
+  const stickyTop = parseFloat(getComputedStyle(source).top) || 0;
+  const visible = scrollY > 0 && source.getBoundingClientRect().top <= stickyTop + 1;
+  if (readingTitleOverlay.hidden === visible) readingTitleOverlay.hidden = !visible;
+  if (document.body.classList.contains('has-reading-title-overlay') !== visible) document.body.classList.toggle('has-reading-title-overlay', visible);
+}
+
+function syncReadingTitleOverlay() {
+  const view = views.find(item => item.dataset.view === document.body.dataset.route);
+  if (innerWidth <= 560 || view?.dataset.template !== 'reading') {
+    updateReadingTitleOverlayVisibility();
+    return;
+  }
+  const source = view.querySelector('.echo-title');
+  const rect = source.getBoundingClientRect();
+  readingTitleOverlayHeading.textContent = source.querySelector('h1').textContent;
+  readingTitleOverlay.style.left = `${rect.left}px`;
+  readingTitleOverlay.style.width = `${rect.width}px`;
+  updateReadingTitleOverlayVisibility();
+}
+
 function showRoute() {
   const route = location.hash.slice(1).toLowerCase();
   const selected = routes.has(route) ? route : (innerWidth <= 560 ? 'about' : 'works');
@@ -1451,6 +1481,7 @@ function showRoute() {
   placeProjectEchoGallery();
   placeLieuGallery();
   alignWorkDetailTitle();
+  syncReadingTitleOverlay();
   if (routeChanged) prepareEchoStoryReveal();
   aboutCuriosities.hidden = selected !== 'about';
   if (selected === 'about') enterCuriosities();
@@ -1705,6 +1736,7 @@ window.addEventListener('resize', () => {
   }
   layoutAboutMobileGallery();
   alignWorkDetailTitle();
+  syncReadingTitleOverlay();
   cancelEchoSnap();
   placeProjectEchoGallery();
   placeLieuGallery();
@@ -1750,12 +1782,15 @@ window.addEventListener('resize', () => {
   queueReadingProgress();
 });
 document.fonts?.ready.then(() => {
+  alignWorkDetailTitle();
+  syncReadingTitleOverlay();
   alignProjectPages();
   alignDetails();
   queueReadingProgress();
   queueGridGuides();
 });
 document.addEventListener('scroll', () => {
+  updateReadingTitleOverlayVisibility();
   const route = document.body.dataset.route;
   if (!echoSnapActive && scrollY !== echoLastScrollY) {
     echoScrollDirection = Math.sign(scrollY - echoLastScrollY);
