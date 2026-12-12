@@ -118,7 +118,7 @@
   --space-20: 80px;
   --space-25: 100px;
   --space-project-heading-copy: clamp(13px, calc(1.25cqw - 3px), 21px);
-  --space-related-heading-links: clamp(var(--space-4), 1.25cqw, var(--space-6));
+  --space-related-heading-links: clamp(var(--space-2), .625cqw, var(--space-3));
   --layout-gutter: var(--space-6);
   --layout-gutter-phone: var(--space-5);
   --layout-project-gap: var(--space-6);
