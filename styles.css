@@ -180,8 +180,12 @@ body[data-route="works"] .works-emblem { display: block; }
 @media (min-width: 561px) {
   .echo-view[data-template="reading"] .echo-title {
     position: sticky;
-    top: clamp(74px, 5.78125cqw, 111px);
+    top: clamp(26px, 2.03125cqw, 39px);
   }
+}
+@media (min-width: 1921px) {
+  body:has(.echo-view:not([hidden])) .screen::before { height: calc(111 * var(--wide-px)); }
+  .echo-view[data-template="reading"] .echo-title { top: calc(39 * var(--wide-px)); }
 }
 .echo-content h1 { color: var(--color-ink); mix-blend-mode: normal; font-size: clamp(23px, 2.08333cqw, 40px); line-height: var(--line-height-relaxed); font-weight: var(--font-weight-regular); }
 .echo-summary { max-width: 802px; font-size: clamp(11px, .83333cqw, 16px); line-height: var(--line-height-body); font-weight: var(--font-weight-light); }
