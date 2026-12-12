@@ -49,7 +49,7 @@
 .lieu-visual.lieu-visual--research > img { object-fit: cover; }
 .lieu-visual > video, .lieu-inline-video { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--color-lieu-video); }
 .lieu-visual.lieu-visual--prototype-pair > :is(img, video) { object-fit: cover; }
-.lieu-inline-video { height: auto; aspect-ratio: 16 / 9; }
+.lieu-inline-video { height: auto; aspect-ratio: auto; }
 .lieu-evidence { display: block; width: 100%; margin: clamp(28px, 2.4cqw, 46px) 0 0; }
 .lieu-evidence img { display: block; width: 100%; height: auto; }
 .lieu-evidence figcaption { margin-top: var(--space-2); color: var(--color-quiet); font-size: var(--type-case-caption); line-height: var(--line-height-ui); font-weight: var(--font-weight-light); text-align: center; }
@@ -93,7 +93,6 @@
 .lieu-controller__source { padding: var(--space-3); border: 1px solid var(--color-ink); text-align: center; }
 .lieu-controller__outputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
 .lieu-controller__outputs span { padding: var(--space-3) 6px; border: 1px solid var(--color-lieu-connector); text-align: center; font-size: .8em; }
-.lieu-inline-sequence { display: none; }
 .lieu-story-diagram { width: 100%; margin-top: clamp(28px, 2.4cqw, 46px); color: var(--color-ink); font-size: clamp(11px, .83cqw, 16px); line-height: var(--line-height-body); font-weight: var(--font-weight-light); }
 .lieu-story-diagram small { color: var(--color-quiet); font-size: .82em; font-weight: var(--font-weight-light); }
 .lieu-story-diagram strong { display: block; font-size: 1.02em; font-weight: var(--font-weight-regular); }
@@ -136,9 +135,6 @@ html:has(body[data-route="physical-ai-lieu"]), html:has(body[data-route="lieu-to
   .lieu-interaction-map.lieu-interaction-map--inline { display: flex; }
   .lieu-interaction-map--inline { aspect-ratio: 1.72; }
   .lieu-references { margin-top: var(--space-12); }
-  .lieu-inline-sequence { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin-top: 22px; border-top: 1px solid var(--color-ink); border-bottom: 1px solid var(--color-ink); color: var(--color-ink); font-size: var(--type-small); }
-  .lieu-inline-sequence span { padding: var(--space-3) var(--space-1); }
-  .lieu-inline-sequence span:nth-child(2n) { text-align: right; }
   .lieu-section { scroll-snap-align: none; scroll-margin-top: 0; }
 }
 @media (min-width: 561px) and (max-width: 900px) {

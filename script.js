@@ -5,6 +5,57 @@ if (location.hash.toLowerCase() === '#embodied-echo') {
 
 const workDetailRoutes = new Set(['embodied-echo', 'on-echo', 'savy', 'project-echo', 'physical-ai-lieu', 'lieu-tools', 'lieu-website']);
 const routes = new Set(['about', 'works', 'cv', ...workDetailRoutes]);
+const projectTitleCarry = document.createElement('div');
+projectTitleCarry.className = 'project-title-carry';
+projectTitleCarry.setAttribute('aria-hidden', 'true');
+const projectTitleCarryText = document.createElement('span');
+projectTitleCarryText.style.display = 'block';
+projectTitleCarry.append(projectTitleCarryText);
+document.body.append(projectTitleCarry);
+let projectTitleCarryFrame = 0;
+let projectTitleCarryNeedsMeasure = false;
+function updateProjectTitleCarry(forceMeasure = false) {
+  const route = document.body.dataset.route;
+  const view = workDetailRoutes.has(route) ? document.querySelector(`[data-view="${route}"]`) : null;
+  const source = view?.querySelector('.echo-title');
+  if (!source || view.hidden) {
+    projectTitleCarry.classList.remove('is-visible');
+    return;
+  }
+  const sourceStyle = getComputedStyle(source);
+  const calculatedTop = view.classList.contains('detail-v2')
+    ? parseFloat(getComputedStyle(view).paddingTop) || 0
+    : parseFloat(sourceStyle.top) || 0;
+  const pinTop = Math.max(calculatedTop, innerWidth <= 900 ? 72 : 0);
+  const rect = source.getBoundingClientRect();
+  if (scrollY <= 0 || rect.bottom > pinTop + 1) {
+    projectTitleCarry.classList.remove('is-visible');
+    return;
+  }
+  if (forceMeasure || !projectTitleCarry.classList.contains('is-visible') || projectTitleCarry.dataset.route !== route) {
+    const heading = source.querySelector('h1');
+    const headingStyle = getComputedStyle(heading);
+    projectTitleCarry.dataset.route = route;
+    projectTitleCarryText.textContent = heading.textContent;
+    projectTitleCarry.style.top = `${pinTop}px`;
+    projectTitleCarry.style.left = `${rect.left}px`;
+    projectTitleCarry.style.width = `${rect.width}px`;
+    projectTitleCarry.style.backgroundColor = sourceStyle.backgroundColor;
+    for (const property of ['fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'letterSpacing', 'textTransform', 'color', 'mixBlendMode']) {
+      projectTitleCarryText.style[property] = headingStyle[property];
+    }
+  }
+  projectTitleCarry.classList.add('is-visible');
+}
+function queueProjectTitleCarry(forceMeasure = false) {
+  projectTitleCarryNeedsMeasure ||= forceMeasure;
+  if (projectTitleCarryFrame) return;
+  projectTitleCarryFrame = requestAnimationFrame(() => {
+    projectTitleCarryFrame = 0;
+    updateProjectTitleCarry(projectTitleCarryNeedsMeasure);
+    projectTitleCarryNeedsMeasure = false;
+  });
+}
 const mobileLieuWebsiteQuery = window.matchMedia('(max-width: 900px)');
 const lieuWebsiteLinks = [...document.querySelectorAll('[data-lieu-website-link]')];
 const lieuWebsiteUrl = document.querySelector('.lieu-website-preview__open').href;
@@ -1393,6 +1444,7 @@ function showRoute() {
   if (routeChanged) {
     cancelEchoSnap();
     projectHoverAnchor = null;
+    projectTitleCarry.classList.remove('is-visible');
   }
   if (routeChanged) closeAboutPhoto(false);
   const previousRoute = document.body.dataset.route;
@@ -1422,11 +1474,13 @@ function showRoute() {
   }
   customCursor.classList.remove('is-visible', 'is-about-note', 'is-about-action', 'is-coming-soon', 'is-default', 'is-square', 'is-pressed');
   for (const view of views) view.hidden = view.dataset.view !== selected;
+  syncLieuToolsInlineVideos();
   syncLieuWebsitePreview(selected);
   if (selected === 'about') layoutAboutMobileGallery();
   placeProjectEchoGallery();
   placeLieuGallery();
   alignWorkDetailTitle();
+  queueProjectTitleCarry(true);
   if (routeChanged) prepareEchoStoryReveal();
   aboutCuriosities.hidden = selected !== 'about';
   if (selected === 'about') enterCuriosities();
@@ -1681,6 +1735,7 @@ window.addEventListener('resize', () => {
   }
   layoutAboutMobileGallery();
   alignWorkDetailTitle();
+  queueProjectTitleCarry(true);
   cancelEchoSnap();
   placeProjectEchoGallery();
   placeLieuGallery();
@@ -1733,6 +1788,7 @@ document.fonts?.ready.then(() => {
 });
 document.addEventListener('scroll', () => {
   const route = document.body.dataset.route;
+  if (workDetailRoutes.has(route)) queueProjectTitleCarry();
   if (!echoSnapActive && scrollY !== echoLastScrollY) {
     echoScrollDirection = Math.sign(scrollY - echoLastScrollY);
   }
@@ -1748,6 +1804,7 @@ document.addEventListener('scroll', () => {
   queueGridGuides();
 }, { capture: true, passive: true });
 document.addEventListener('visibilitychange', syncLieuGalleryVideos);
+document.addEventListener('visibilitychange', syncLieuToolsInlineVideos);
 function interruptEchoMotion() {
   cancelEchoSnap();
 }
@@ -1990,20 +2047,28 @@ if (lieuPrototypeInlineVideo && 'IntersectionObserver' in window) {
   lieuPrototypeInlineObserver.observe(lieuPrototypeInlineVideo);
 }
 
-const lieuEyeInlineVideo = document.querySelector('[data-view="lieu-tools"] .lieu-inline-video');
-if (lieuEyeInlineVideo && 'IntersectionObserver' in window) {
-  const lieuEyeInlineObserver = new IntersectionObserver(entries => {
+const lieuToolsInlineVideos = [...document.querySelectorAll('[data-view="lieu-tools"] .lieu-inline-video')];
+const lieuToolsInlineVideosInView = new Set();
+function syncLieuToolsInlineVideos() {
+  for (const video of lieuToolsInlineVideos) {
+    const shouldPlay = document.body.dataset.route === 'lieu-tools' && !document.hidden && !curiosityMotionPreference.matches && lieuToolsInlineVideosInView.has(video);
+    if (shouldPlay && video.paused) video.play().then(() => { video.controls = false; }).catch(error => {
+      if (error.name === 'NotAllowedError' && lieuToolsInlineVideosInView.has(video)) video.controls = true;
+    });
+    else if (!shouldPlay && !video.paused) video.pause();
+  }
+}
+if (lieuToolsInlineVideos.length && 'IntersectionObserver' in window) {
+  const lieuToolsInlineObserver = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      if (entry.isIntersecting && document.body.dataset.route === 'lieu-tools' && !curiosityMotionPreference.matches) {
-        lieuEyeInlineVideo.play().catch(() => { lieuEyeInlineVideo.controls = true; });
-      } else {
-        lieuEyeInlineVideo.pause();
-      }
+      if (entry.isIntersecting) lieuToolsInlineVideosInView.add(entry.target);
+      else lieuToolsInlineVideosInView.delete(entry.target);
     }
+    syncLieuToolsInlineVideos();
   }, { threshold: .25 });
-  lieuEyeInlineObserver.observe(lieuEyeInlineVideo);
-} else if (lieuEyeInlineVideo) {
-  lieuEyeInlineVideo.controls = true;
+  lieuToolsInlineVideos.forEach(video => lieuToolsInlineObserver.observe(video));
+} else {
+  lieuToolsInlineVideos.forEach(video => { video.controls = true; });
 }
 
 applyAboutPhotoOrder();

@@ -25,15 +25,15 @@
     <link rel="stylesheet" href="design-system.css?v=20261212-system" />
     <link rel="stylesheet" href="layout-system.css?v=20261212-system" />
     <link rel="stylesheet" href="components/ui.css?v=20261212-system" />
-    <link rel="stylesheet" href="styles.css?v=20261212-system" />
+    <link rel="stylesheet" href="styles.css?v=20261212-title-video-cv" />
     <link rel="stylesheet" href="case-studies.css?v=20261212-system" />
-    <link rel="stylesheet" href="lieu.css?v=20261212-system" />
+    <link rel="stylesheet" href="lieu.css?v=20261212-title-video-cv" />
     <script src="cv-tags.js" defer></script>
     <script src="about-order.js" defer></script>
     <script src="about-captions.js?v=20261211-cms" defer></script>
     <script src="project-echo-captions.js?v=20261210-ko" defer></script>
     <script src="lieu-gallery-data.js?v=20261211-cms" defer></script>
-    <script src="script.js?v=20261212-echo-scroll" defer></script>
+    <script src="script.js?v=20261212-title-video-cv" defer></script>
   </head>
   <body>
     <main class="screen">
@@ -837,7 +837,7 @@
           <figure class="echo-media__rectangle project-case-media__rectangle">
             <div class="lieu-visual lieu-visual--color-edges is-active" data-lieu-panel="opening"><img src="assets/lieu/lieu-tools-overview-wide.png" alt="LIEU Sequence Editor beside the Robot Eye Motion Editor" loading="lazy" decoding="async" /></div>
             <div class="lieu-visual lieu-visual--color-edges" data-lieu-panel="mockup"><img src="assets/lieu/lieu-tools-physical-prototype.png" alt="Early physical LIEU prototype and wiring on a worktable" loading="lazy" decoding="async" /></div>
-            <div class="lieu-visual lieu-visual--color-edges" data-lieu-panel="eyes"><video src="assets/lieu/lieu-eye-editor-output-v2.mp4" poster="assets/lieu/lieu-eye-editor-output-v2-poster.jpg" muted loop playsinline preload="none" aria-label="Eye animation exported from the working Robot Eye Motion Editor"></video></div>
+            <div class="lieu-visual lieu-visual--color-edges" data-lieu-panel="eyes"><video src="assets/lieu/lieu-eye-editor-output-v2.mp4?v=20261212-clean" poster="assets/lieu/lieu-eye-editor-output-v2-poster.jpg" muted loop playsinline preload="none" aria-label="Eye animation exported from the working Robot Eye Motion Editor"></video></div>
             <div class="lieu-visual lieu-visual--color-edges lieu-visual--controller" data-lieu-panel="controller"><img src="assets/lieu/lieu-tools-installed-prototype.png" alt="LIEU prototype suspended above a robotaxi display" loading="lazy" decoding="async" /><video src="assets/lieu/lieu-sequence-editor-screen.mp4" poster="assets/lieu/lieu-sequence-editor-poster.jpg" muted loop playsinline controls preload="none" aria-label="LIEU Sequence Editor screen recording"></video></div>
             <div class="lieu-visual lieu-visual--color-edges" data-lieu-panel="refining"><img src="assets/lieu/lieu-refining-controls.png" alt="LIEU Sequence Editor controls for motion, LED ring, and robot eyes shown side by side" loading="lazy" decoding="async" /></div>
             <figcaption class="echo-media__caption" data-lieu-caption>LIEU / DESIGN TOOLS</figcaption>
@@ -868,15 +868,14 @@
               <h2><span>Editing the Language of the Eyes</span></h2>
               <p>The Robot Eye Motion Editor lets me compare eye styles, choose expressions and gaze directions, and arrange them on a timeline. Spacing, glow and the transition between expressions can be adjusted before exporting a sequence.</p>
               <p>This separates a concrete question from the rest of the robot: what can a restrained eye movement communicate at the moment LIEU notices, welcomes or reassures someone? The video shows an expression sequence exported from the working editor.</p>
-              <figure class="echo-story__inline-figure lieu-inline"><video class="lieu-inline-video" src="assets/lieu/lieu-eye-editor-output-v2.mp4" poster="assets/lieu/lieu-eye-editor-output-v2-poster.jpg" muted loop playsinline preload="none" aria-label="LIEU eye expression sequence"></video><figcaption>EXPRESSION SEQUENCE / EDITOR OUTPUT</figcaption></figure>
-              <div class="lieu-inline-sequence" aria-label="Expression states"><span>01 EXPRESSION</span><span>02 GAZE</span><span>03 TIMING</span><span>04 EXPORT</span></div>
+              <figure class="echo-story__inline-figure lieu-inline"><video class="lieu-inline-video" src="assets/lieu/lieu-eye-editor-output-v2.mp4?v=20261212-clean" poster="assets/lieu/lieu-eye-editor-output-v2-poster.jpg" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="LIEU eye expression sequence"></video><figcaption>EXPRESSION SEQUENCE / EDITOR OUTPUT</figcaption></figure>
               <p class="story-action"><a href="https://robot-eye-extractor.vercel.app/" target="_blank" rel="noopener noreferrer">Open Robot Eye Motion Editor ↗︎</a></p>
             </section>
             <section class="echo-story__section lieu-section" data-lieu-visual="controller">
               <h2><span>Rehearsing the Whole Encounter</span></h2>
               <p>The LIEU Sequence Editor combines a 3D view with a timeline for rail movement, body rotation, yaw and tilt. Separate tracks describe eye states, the LED ring, screen footage, projection, sound and events.</p>
               <p>Placing these tracks against the same time axis makes a service response inspectable as a sequence. I can preview an approach, adjust its pace, check what the passenger sees and hear when the explanation begins.</p>
-              <div class="lieu-inline-sequence" aria-label="Sequence editor tracks"><span>01 MOTION</span><span>02 EXPRESSION</span><span>03 LIGHT</span><span>04 MEDIA</span><span>05 PROJECTION</span><span>06 SOUND</span></div>
+              <figure class="echo-story__inline-figure lieu-inline"><video class="lieu-inline-video" src="assets/lieu/lieu-sequence-editor-screen.mp4" poster="assets/lieu/lieu-sequence-editor-poster.jpg" width="1222" height="776" muted loop playsinline preload="metadata" aria-label="LIEU Sequence Editor screen recording"></video><figcaption>LIEU SEQUENCE EDITOR / MOTION AND MEDIA TIMELINE</figcaption></figure>
               <p class="story-action"><a href="https://lieu-simulator.vercel.app/" target="_blank" rel="noopener noreferrer">Open LIEU Sequence Editor ↗︎</a></p>
             </section>
             <section class="echo-story__section lieu-section" data-lieu-visual="refining">
