@@ -298,8 +298,6 @@ body[data-route="works"] .works-emblem { display: block; }
 @media (max-width: 560px) { .detail-v2 { padding-inline: var(--layout-gutter-phone); } }
 
 /* SAVY keeps the ON ECHO opening grid and presents one media chapter per screen. */
-body[data-route="savy"] .site-header { height: 64px; background: var(--color-paper); color: var(--color-ink); mix-blend-mode: normal; --tone-strong: var(--color-ink); --tone-mid: var(--color-quiet); }
-body[data-route="savy"] .identity__mark { filter: none; }
 .savy-view { --savy-chapter-width: 100%; }
 .savy-view .echo-content h1 { color: var(--color-ink); mix-blend-mode: normal; }
 .savy-view .echo-content h1.route-enter { animation: none; }
