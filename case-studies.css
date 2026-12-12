@@ -120,7 +120,6 @@
   .echo-summary { max-width: calc(802 * var(--wide-px)); font-size: calc(16 * var(--wide-px)); }
   .echo-related { width: min(100%, calc(268 * var(--wide-px))); margin-top: calc(40 * var(--wide-px)); font-size: calc(14 * var(--wide-px)); }
   .project-case-view:not([data-view="project-echo"]) .echo-related { width: min(100%, calc(535 * var(--wide-px))); }
-  .echo-related h2 { margin-bottom: calc(12 * var(--wide-px)); }
   .echo-related a { gap: calc(20 * var(--wide-px)); min-height: calc(25 * var(--wide-px)); }
   .echo-story, .echo-project-details { width: min(100%, calc(535 * var(--wide-px))); max-width: none; }
   .echo-story { margin-top: calc(75 * var(--wide-px)); }

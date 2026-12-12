@@ -23,7 +23,7 @@
 .echo-progress__fill { display: block; width: 100%; height: 100%; background: var(--color-ink); transform: scaleX(0); transform-origin: left center; }
 
 .echo-related { width: min(100%, 268px); margin-top: clamp(27px, 2.08333cqw, var(--space-10)); font-size: clamp(10px, .72917cqw, 14px); }
-.echo-related h2 { margin-bottom: clamp(var(--space-2), .625cqw, var(--space-3)); font-size: inherit; line-height: var(--line-height-body); font-weight: var(--font-weight-regular); }
+.echo-view .echo-related h2 { margin-bottom: var(--space-related-heading-links); font-size: inherit; line-height: var(--line-height-body); font-weight: var(--font-weight-regular); }
 .echo-related a { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-5); width: 100%; min-height: clamp(17px, 1.3021cqw, 25px); line-height: var(--line-height-relaxed); font-weight: var(--font-weight-light); letter-spacing: var(--letter-spacing-copy); cursor: pointer; transition: opacity .18s ease; }
 .echo-related a span:last-child { text-align: right; }
 .echo-related a:hover span, .echo-related a:focus-visible span { text-decoration: underline; text-underline-offset: .14em; }
