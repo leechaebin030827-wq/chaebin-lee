@@ -201,7 +201,7 @@ body[data-route="works"] .works-emblem { display: block; }
     position: sticky;
     top: clamp(26px, 2.03125cqw, 39px);
   }
-  body.has-reading-title-overlay .echo-view[data-template="reading"]:not([hidden]) .echo-title { opacity: 0; }
+  body.has-reading-title-overlay .echo-view:not([hidden]) .echo-title { opacity: 0; }
   .reading-title-overlay.echo-content {
     position: fixed;
     top: clamp(26px, 2.03125cqw, 39px);

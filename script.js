@@ -259,7 +259,7 @@ function alignProjectEchoGallery() {
   const contentTop = content.getBoundingClientRect().top - pageRect.top;
   // The content must reach the last gallery image without adding a blank final viewport.
   content.style.minHeight = `${Math.max(0, galleryTop + projectEchoGallerySection.offsetHeight - contentTop)}px`;
-  projectEchoPage.style.paddingBottom = '0px';
+  projectEchoPage.style.paddingBottom = '100svh';
 }
 function placeLieuGallery() {
   layoutLieuGalleryColumns();
@@ -292,7 +292,7 @@ function alignLieuGallery() {
   const content = lieuGalleryPage.querySelector('.echo-content');
   const contentTop = content.getBoundingClientRect().top - pageRect.top;
   content.style.minHeight = `${Math.max(0, galleryTop + lieuGallerySection.offsetHeight - contentTop)}px`;
-  lieuGalleryPage.style.paddingBottom = '0px';
+  lieuGalleryPage.style.paddingBottom = '100svh';
 }
 const projectEchoSystemDesktop = projectEchoMedia.querySelector('[data-echo-system]');
 const projectEchoSystemMobile = projectEchoSystemDesktop.cloneNode(true);
@@ -1428,7 +1428,7 @@ function alignWorkDetailTitle() {
 
 function updateReadingTitleOverlayVisibility() {
   const view = views.find(item => item.dataset.view === document.body.dataset.route);
-  if (innerWidth <= 560 || view?.dataset.template !== 'reading') {
+  if (innerWidth <= 560 || !view || !workDetailRoutes.has(view.dataset.view)) {
     if (!readingTitleOverlay.hidden) readingTitleOverlay.hidden = true;
     if (document.body.classList.contains('has-reading-title-overlay')) document.body.classList.remove('has-reading-title-overlay');
     return;
@@ -1440,13 +1440,23 @@ function updateReadingTitleOverlayVisibility() {
 
 function syncReadingTitleOverlay() {
   const view = views.find(item => item.dataset.view === document.body.dataset.route);
-  if (innerWidth <= 560 || view?.dataset.template !== 'reading') {
+  if (innerWidth <= 560 || !view || !workDetailRoutes.has(view.dataset.view)) {
     updateReadingTitleOverlayVisibility();
     return;
   }
   const source = view.querySelector('.echo-title');
   const rect = source.getBoundingClientRect();
-  readingTitleOverlayHeading.textContent = source.querySelector('h1').textContent;
+  const sourceHeading = source.querySelector('h1');
+  const headingStyle = getComputedStyle(sourceHeading);
+  readingTitleOverlayHeading.textContent = sourceHeading.textContent;
+  readingTitleOverlayHeading.style.fontSize = headingStyle.fontSize;
+  readingTitleOverlayHeading.style.lineHeight = headingStyle.lineHeight;
+  readingTitleOverlayHeading.style.fontWeight = headingStyle.fontWeight;
+  readingTitleOverlayHeading.style.letterSpacing = headingStyle.letterSpacing;
+  if (readingTitleOverlay.dataset.sourceRoute !== view.dataset.view || scrollY <= 1) {
+    readingTitleOverlay.style.top = `${rect.top}px`;
+    readingTitleOverlay.dataset.sourceRoute = view.dataset.view;
+  }
   readingTitleOverlay.style.left = `${rect.left}px`;
   readingTitleOverlay.style.width = `${rect.width}px`;
   updateReadingTitleOverlayVisibility();

@@ -310,3 +310,8 @@ html:has(body[data-route="physical-ai-lieu"]), html:has(body[data-route="lieu-to
   .echo-view .echo-project-details h2 { font-size: inherit; }
   .echo-view[data-view="embodied-echo"] .echo-related { width: min(100%, 268px); }
 }
+
+/* Let every project finish scrolling past its pinned title. */
+@media (min-width: 561px) {
+  .echo-view { padding-bottom: 100svh; }
+}
