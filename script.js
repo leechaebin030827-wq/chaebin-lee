@@ -1558,6 +1558,27 @@ function alignProjectPages() {
     .reduce((height, item) => height + item.querySelector('.project-trigger').offsetHeight, 0);
   projectItems.forEach((item, index) => { item.hidden = hiddenItems[index]; });
   projectsShell.style.minHeight = `${Math.min(firstPageHeight, projectsList.closest('.works-view').clientHeight)}px`;
+  alignWorksEmblem();
+}
+
+function alignWorksEmblem() {
+  if (document.body.dataset.route !== 'works') return;
+  const header = document.querySelector('.site-header');
+  const headerBottom = Math.max(
+    header.getBoundingClientRect().bottom,
+    header.querySelector('.identity').getBoundingClientRect().bottom,
+    header.querySelector('.site-nav').getBoundingClientRect().bottom
+  );
+  const listTop = projectsList.getBoundingClientRect().top;
+  const emblemHeight = worksEmblem.getBoundingClientRect().height;
+  const top = headerBottom + (listTop - headerBottom - emblemHeight) / 2;
+  worksEmblem.style.setProperty('--works-emblem-top', `${Math.max(headerBottom + 8, top)}px`);
+}
+
+if ('ResizeObserver' in window) {
+  const worksLayoutObserver = new ResizeObserver(alignWorksEmblem);
+  worksLayoutObserver.observe(projectsList);
+  worksLayoutObserver.observe(projectsList.closest('.works-view'));
 }
 
 function alignDetails() {
