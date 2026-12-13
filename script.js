@@ -1201,11 +1201,7 @@ function scheduleEchoSnap() {
 
 function updateAboutBio() {
   if (document.body.dataset.route !== 'about' && !aboutBio.classList.contains('is-photo-mode')) return;
-  const galleryRect = aboutGallery.getBoundingClientRect();
-  const centerRect = aboutCenter.getBoundingClientRect();
-  aboutCenter.classList.toggle('is-over-gallery', document.body.dataset.route === 'about'
-    && galleryRect.top < centerRect.bottom && galleryRect.bottom > centerRect.top);
-  const galleryTop = galleryRect.top;
+  const galleryTop = aboutGallery.getBoundingClientRect().top;
   const photoMode = document.body.dataset.route === 'about'
     && galleryTop <= (aboutBio.classList.contains('is-photo-mode') ? 40 : 0);
   if (photoMode === aboutBio.classList.contains('is-photo-mode')
