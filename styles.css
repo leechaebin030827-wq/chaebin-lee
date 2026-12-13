@@ -802,3 +802,46 @@ html.has-custom-cursor .custom-cursor.is-visible { display: block; }
   .about-bio { margin-top: 28px; }
   .about-links { margin-top: 10px; }
 }
+
+/* Tablet layouts share a measured content gutter and a readable type scale. */
+@media (min-width: 561px) and (max-width: 1200px) {
+  :root { --layout-gutter: clamp(28px, 4vw, 48px); --type-project-row: clamp(16px, 1.8vw, 20px); }
+  .identity { top: 20px; }
+  .site-nav { top: 22px; gap: clamp(18px, 2.5vw, 28px); }
+  .works-view { --works-bottom: clamp(24px, 3.5vw, 40px); }
+  .project-trigger { line-height: 1.45; }
+  .project-details.is-open { margin: 8px 0 20px; }
+  .detail-row { font-size: clamp(12px, 1.4vw, 16px); line-height: 1.4; }
+
+  .echo-view, .detail-v2 { padding: 86px var(--layout-gutter) 88px; }
+  .echo-content h1 { font-size: clamp(30px, 3.6vw, 38px); line-height: 1.17; }
+  .echo-summary, .detail-v2 .echo-summary { max-width: 820px; margin-top: 14px !important; font-size: clamp(15px, 1.7vw, 18px); line-height: 1.45; }
+  .echo-related, .detail-v2 .echo-related { width: min(100%, 440px); margin-top: 28px; font-size: clamp(11px, 1.25vw, 13px); }
+  .echo-related a { min-height: 24px; gap: 16px; line-height: 1.35; }
+  .echo-media, .detail-v2 .echo-media { margin-top: clamp(28px, 4vw, 44px); }
+  .echo-view[data-view="embodied-echo"] .echo-media { display: block; aspect-ratio: 1045 / 435; }
+  .echo-story, .echo-view[data-template="reading"] .echo-story { width: min(100%, 720px); max-width: none; margin-top: clamp(58px, 7vw, 80px); }
+  .echo-story h2 { font-size: clamp(20px, 2.3vw, 25px); line-height: 1.3; }
+  .echo-story p { font-size: clamp(15px, 1.65vw, 18px); line-height: 1.5; }
+  .echo-story__section + .echo-story__section, .echo-view[data-template="reading"] .echo-story__section + .echo-story__section { margin-top: clamp(58px, 6.5vw, 76px); }
+  .echo-project-details, .echo-view[data-template="reading"] .echo-project-details { width: min(100%, 720px); max-width: none; margin-top: 76px; }
+
+  .cv-view { margin-inline: var(--layout-gutter); padding-top: 88px; }
+  .cv-title { font-size: clamp(28px, 3vw, 34px); line-height: 1.2; }
+  .cv-intro h2 { font-size: clamp(17px, 1.9vw, 21px); line-height: 1.3; }
+  .cv-intro { margin-top: 24px; }
+  .cv-disciplines { gap: 10px 22px; margin-top: 12px !important; }
+  .cv-disciplines li { font-size: clamp(12px, 1.25vw, 14px); }
+  .cv-columns { gap: 52px; margin-top: 48px; }
+  .cv-group, .cv-right-column .cv-group { grid-template-columns: clamp(150px, 22vw, 240px) minmax(0, 1fr); }
+  .cv-group h2 { font-size: clamp(17px, 1.8vw, 20px); line-height: 1.3; }
+  .cv-group__body { padding-top: 4px; }
+  .cv-left-column .cv-group__body { max-width: 620px; }
+  .cv-date, .cv-entry p, .cv-project__meta, .cv-project p { font-size: clamp(13px, 1.3vw, 15px); line-height: 1.45; }
+  .cv-entry h3, .cv-project h3 { margin-top: 8px; font-size: clamp(15px, 1.5vw, 17px); line-height: 1.35; }
+  .cv-entry + .cv-entry, .cv-project + .cv-project { margin-top: 30px; }
+  .cv-experience, .cv-exhibitions, .cv-right-column .cv-group + .cv-group { margin-top: 52px; }
+
+  .about-center { width: min(580px, calc(100vw - 2 * var(--layout-gutter))); }
+  .about-bio { font-size: clamp(16px, 1.7vw, 18px); line-height: 1.45; }
+}

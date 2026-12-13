@@ -165,7 +165,7 @@
     const settings = normalize(source);
     const chunks = [];
     for (const template of scopes) {
-      const cutoff = template === 'cv' ? 960 : 900;
+      const cutoff = 560;
       for (const device of ['desktop', 'mobile']) {
         const media = device === 'desktop' ? `(min-width: ${cutoff + 1}px)` : `(max-width: ${cutoff}px)`;
         const rules = [];
