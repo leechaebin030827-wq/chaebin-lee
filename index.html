@@ -20,7 +20,7 @@
     <meta name="twitter:title" content="CHAEP.ZIP — Chaebin Lee" />
     <meta name="twitter:description" content="The portfolio of Chaebin Lee, a designer based in Seoul, Korea." />
     <meta name="twitter:image" content="https://www.chaebinlee.com/assets/social-preview-v2.png" />
-    <title>Works — Chaebin Lee</title>
+    <title>ABOUT — Chaebin Lee</title>
     <link rel="icon" type="image/png" sizes="80x80" href="assets/favicon.png" />
     <link rel="stylesheet" href="design-system.css?v=20261213-tablet-layout" />
     <link rel="stylesheet" href="layout-system.css?v=20261212-system" />
@@ -35,9 +35,9 @@
     <script src="about-captions.js?v=20261211-cms" defer></script>
     <script src="project-echo-captions.js?v=20261210-ko" defer></script>
     <script src="lieu-gallery-data.js?v=20261211-cms" defer></script>
-    <script src="script.js?v=20261213-project-scroll-through" defer></script>
+    <script src="script.js?v=20261213-about-home" defer></script>
   </head>
-  <body>
+  <body data-route="about">
     <main class="screen">
       <header class="site-header">
         <a class="identity" href="#about" aria-label="Chaebin Lee, About">
@@ -45,8 +45,8 @@
           <span class="identity__name">CHAEBIN LEE</span>
         </a>
         <nav class="site-nav" aria-label="Main navigation">
-          <a href="#about" data-nav="about">ABOUT</a>
-          <a href="#works" data-nav="works" aria-current="page">WORKS</a>
+          <a href="#about" data-nav="about" aria-current="page">ABOUT</a>
+          <a href="#works" data-nav="works">WORKS</a>
           <a href="#cv" data-nav="cv">CV</a>
         </nav>
       </header>
@@ -76,7 +76,7 @@
         <path d="M217 139L395 139L395 164L217 164L217 139Z" fill="black" mask="url(#works-wipe-right)" />
         <path d="M-7.7196e-07 139L178 139L178 164L0 164L-7.7196e-07 139Z" fill="black" mask="url(#works-wipe-left)" />
       </svg>
-      <section class="works-view" data-view="works" aria-label="Selected works">
+      <section class="works-view" data-view="works" hidden aria-label="Selected works">
         <div class="projects-shell">
           <div class="project-navigation" aria-label="Project pages">
             <button class="ui-button" data-variant="icon" data-size="compact" type="button" data-step="-1" aria-label="Previous page" aria-controls="projects-list" disabled>
@@ -934,7 +934,7 @@
         </div>
       </section>
 
-      <section class="about-view" data-view="about" hidden aria-label="About Chaebin Lee">
+      <section class="about-view" data-view="about" aria-label="About Chaebin Lee">
         <div class="about-center">
           <a class="about-brand" href="#works" aria-label="CHAEP.ZIP — view works">
             <img class="about-mark" src="assets/figma-about-mark.svg" width="112" height="47" alt="" />

@@ -1464,7 +1464,7 @@ function syncReadingTitleOverlay() {
 
 function showRoute() {
   const route = location.hash.slice(1).toLowerCase();
-  const selected = routes.has(route) ? route : (innerWidth <= 560 ? 'about' : 'works');
+  const selected = routes.has(route) ? route : 'about';
   const routeChanged = document.body.dataset.route !== selected;
   const selectedView = views.find(view => view.dataset.view === selected);
   if (routeChanged) resetProjectEntry();
