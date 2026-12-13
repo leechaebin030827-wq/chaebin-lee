@@ -20,7 +20,10 @@
     bodyLeading: { label: '본문 행간', min: 1, max: 2.5, step: 0.05, unit: '', property: 'line-height', target: 'body' },
     paragraphGap: { label: '문단 사이', min: 0, max: 80, step: 1, unit: 'px', property: 'margin-top', target: 'paragraph' },
     sectionGap: { label: '섹션 사이', min: 0, max: 180, step: 1, unit: 'px', property: 'margin-top', target: 'section' },
-    relatedGap: { label: 'RELATED WORKS ↔ 목록', min: 0, max: 60, step: 1, unit: 'px', property: 'margin-bottom', target: 'related' },
+    relatedHeadingSize: { label: 'RELATED WORKS 제목 크기', min: 8, max: 32, step: 1, unit: 'px', property: 'font-size', target: 'related' },
+    relatedGap: { label: 'RELATED WORKS 제목 ↔ 목록', min: 0, max: 120, step: 1, unit: 'px', property: 'margin-bottom', target: 'related' },
+    relatedItemSize: { label: 'RELATED WORKS 목록 크기', min: 8, max: 32, step: 1, unit: 'px', property: 'font-size', target: 'relatedItem' },
+    relatedItemGap: { label: 'RELATED WORKS 목록 항목 사이', min: 0, max: 80, step: 1, unit: 'px', property: 'margin-top', target: 'relatedNextItem' },
     detailsGap: { label: 'PROJECT DETAILS ↔ 내용', min: 0, max: 60, step: 1, unit: 'px', property: 'margin-bottom', target: 'details' },
     figureTopGap: { label: '본문 ↔ 사진·영상', min: 0, max: 160, step: 1, unit: 'px', property: 'margin-top', target: 'storyFigure' },
     figureCaptionGap: { label: '사진·영상 ↔ 캡션', min: 0, max: 80, step: 1, unit: 'px', property: 'margin-top', target: 'figureCaption' },
@@ -94,6 +97,8 @@
     if (target === 'storyFigure') return template === 'reading' ? `${base} .echo-story__inline-figure` : `${base} .savy-intro figure, ${base} .savy-story figure, ${base} .savy-story iframe`;
     if (target === 'figureCaption') return template === 'reading' ? `${base} .echo-media__caption, ${base} .echo-story__inline-figure figcaption` : `${base} .echo-media__caption, ${base} .savy-intro figcaption, ${base} .savy-story figcaption`;
     if (target === 'related') return `${base} .echo-related h2`;
+    if (target === 'relatedItem') return `${base} .echo-related a`;
+    if (target === 'relatedNextItem') return `${base} .echo-related a + a`;
     if (target === 'details') return `${base} .echo-project-details h2`;
     if (template === 'reading') {
       return {
@@ -158,6 +163,7 @@
           const field = fields[key];
           const target = selector(template, field.target);
           if (target) rules.push(`${target} { ${field.property}: ${value}${field.unit || ''} !important; }`);
+          if (key === 'relatedItemGap') rules.push(`${selector(template, 'relatedItem')} { min-height: 0 !important; padding-block: 0 !important; }`);
           if (key === 'titleTopGap' && template === 'reading' && device === 'desktop') {
             rules.push(`.echo-view[data-template="reading"] .echo-title, body:has(.echo-view[data-template="reading"]:not([hidden])) .reading-title-overlay.echo-content { top: ${value}px !important; }`);
           }
