@@ -1,5 +1,40 @@
 # Chaebin Lee — Portfolio
 
+Personal portfolio for my work in interaction design and creative technology. The site presents selected projects, an About gallery, and a filterable CV.
+
+**Live site:** [chaebinlee.com](https://www.chaebinlee.com/)
+
+## My contribution
+
+I designed and implemented the front end, translated layouts from Figma into responsive HTML and CSS, and built small local tools for updating site content and design settings. The case studies describe projects with their own collaborators; their outcomes are separate from the implementation of this website.
+
+## Key features
+
+- Responsive About, Works, and CV views with hash-based navigation and keyboard and touch interactions.
+- Project previews, image galleries, and a CV that can be filtered by discipline and exported as English or Korean PDFs.
+- A local-only content editor for CV tags, photo order, captions, and design settings. Saved changes become part of the static site when committed and deployed.
+- Reduced-motion handling for page transitions.
+
+## Tech stack and implementation
+
+The public site uses HTML, CSS, and JavaScript. Layout tokens and reusable styles are documented in [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). `script.js` handles navigation and interactions, `cv-pdf.js` generates the CV export in the browser, and `cms_server.py` serves the local content editor on `127.0.0.1`.
+
+## Getting started
+
+Use Python 3 to start the local server from the repository root:
+
+```sh
+python3 cms_server.py
+```
+
+Open `http://127.0.0.1:8765/` for the site or `http://127.0.0.1:8765/cms.html` for the local editor. The editor's save actions modify content files in the working directory; review those changes before committing.
+
+## Credits
+
+Project images and case studies may include work by collaborators. See the credits shown with individual projects and [image-credits.html](image-credits.html) for image attribution.
+
+## Detailed implementation notes (Korean)
+
 공통 토큰, 그리드·레이아웃 프리미티브, UI 컴포넌트와 페이지별 CSS 소유 범위는 [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)에 정리했습니다.
 
 [Figma의 이 프레임](https://www.figma.com/design/QZPSrHLiwno6DysYVifS9R/2026-Portfilio---CV?node-id=100-105&m=dev) 한 장에서 확인한 요소와 값으로 웹 화면을 구현했습니다.
