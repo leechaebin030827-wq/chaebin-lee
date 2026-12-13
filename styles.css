@@ -347,7 +347,7 @@ body[data-route="works"] .works-emblem { display: block; }
 }
 @media (max-width: 560px) { .detail-v2 { padding-inline: var(--layout-gutter-phone); } }
 
-/* SAVY keeps the ON ECHO opening grid and presents one media chapter per screen. */
+/* SAVY keeps the ECHO STORY opening grid and presents one media chapter per screen. */
 .savy-view { --savy-chapter-width: 100%; }
 .savy-view .echo-content h1 { color: var(--color-ink); mix-blend-mode: normal; }
 .savy-view .echo-content h1.route-enter { animation: none; }

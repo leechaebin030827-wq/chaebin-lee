@@ -141,7 +141,7 @@ const echoMediaCaptions = [
   'WEB SIMULATOR / FOUR LEGS →︎ SINGLE LEG →︎ LINK DIMENSIONS · FUSION 360 / MODELING',
   'FUSION 360 / JOINT MOTION · FULL ASSEMBLY',
   'FABRICATION / PRINTING · ELECTRONICS · SURFACE FINISHING',
-  'THE EMBODIED ECHO / EXHIBITION'
+  'PHYSICAL ECHO / EXHIBITION'
 ];
 const echoOpeningVideo = echoMedia.querySelector('.echo-media__opening-video');
 const echoVideo = echoMedia.querySelector('.echo-media__video');

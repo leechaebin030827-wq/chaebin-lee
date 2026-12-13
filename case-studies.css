@@ -191,7 +191,7 @@
   .project-echo-build__lane h3, .project-echo-build__result strong, .project-echo-exhibitions > div { font-size: calc(12 * var(--wide-px)); }
 }
 
-/* Project ECHO follows the Embodied ECHO reading grid and media rhythm. */
+/* Project ECHO follows the Physical ECHO reading grid and media rhythm. */
 .project-echo-page, .lieu-case-view {
   --echo-title-bottom: calc(clamp(26px, 2.03125cqw, 39px) + clamp(41.4px, 3.75cqw, 72px));
   --echo-details-pin-top: calc(var(--echo-title-bottom) + clamp(18px, 1.25cqw, var(--space-6)));

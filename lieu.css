@@ -247,7 +247,7 @@ html:has(body[data-route="physical-ai-lieu"]), html:has(body[data-route="lieu-to
   .project-echo-gallery-feature { margin-top: 6px; }
 }
 
-/* Share the Embodied ECHO title baseline on smaller project pages. */
+/* Share the Physical ECHO title baseline on smaller project pages. */
 @media (min-width: 561px) and (max-width: 1200px) {
   .project-echo-page, .lieu-case-view { padding-top: 76px; }
 }

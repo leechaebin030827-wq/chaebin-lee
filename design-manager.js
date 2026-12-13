@@ -26,14 +26,14 @@
   };
   const routes = { reading: 'project-echo', feature: 'savy', about: 'about', works: 'works', cv: 'cv' };
   const pageNames = {
-    'project-echo': 'Project ECHO', 'embodied-echo': 'The Embodied ECHO',
-    'physical-ai-lieu': 'Physical AI LIEU', 'lieu-tools': 'LIEU Tools',
-    savy: 'SAVY', 'on-echo': 'On ECHO', 'lieu-website': 'LIEU Website'
+    'project-echo': 'Project ECHO', 'embodied-echo': 'Physical ECHO',
+    'physical-ai-lieu': 'Physical AI LIEU', 'lieu-tools': 'Tools for LIEU',
+    savy: 'SAVY', 'on-echo': 'ECHO Story', 'lieu-website': 'LIEU Website'
   };
   const names = { reading: 'PROJECT ECHO', feature: 'SAVY', about: 'ABOUT', works: 'WORKS', cv: 'CV' };
   const scope = {
-    reading: '적용: Project ECHO · The Embodied ECHO · Physical AI LIEU · LIEU Tools',
-    feature: '적용: SAVY · On ECHO · LIEU Website. 본문 설정은 본문이 있는 SAVY에 표시됩니다.',
+    reading: '적용: Project ECHO · Physical ECHO · Physical AI LIEU · Tools for LIEU',
+    feature: '적용: SAVY · ECHO Story · LIEU Website. 본문 설정은 본문이 있는 SAVY에 표시됩니다.',
     about: '적용: About 페이지의 소개, 연락처 간격과 글자.',
     works: '적용: Works 메인페이지의 프로젝트 목록과 펼친 항목.',
     cv: '적용: CV 페이지의 제목, 분야, 경력 및 프로젝트 항목.'
