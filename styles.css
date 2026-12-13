@@ -716,6 +716,7 @@ html.has-custom-cursor .custom-cursor.is-visible { display: block; }
   .about-bio__intro, .about-bio__photo { transition: opacity .25s linear; }
   .about-links { transition: none; }
   .about-bio.is-photo-mode .about-links { visibility: hidden; }
+  .about-view:has(.about-bio.is-photo-mode) .about-center { visibility: hidden; }
   .about-bio__photo, .about-bio.is-photo-mode .about-bio__intro,
   .about-bio.is-photo-mode .about-bio__photo, .about-bio.is-photo-mode .about-links { transform: none; }
   body[data-route="about"]:has(.about-bio.is-photo-mode) .site-header { color: var(--color-ink); mix-blend-mode: normal; }

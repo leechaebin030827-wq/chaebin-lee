@@ -241,9 +241,11 @@
     try { frame.contentWindow.TemplateDesign?.apply(draft); } catch { /* Preview is still loading. */ }
   }
   function scalePreview() {
-    const width = device === 'desktop' ? 1440 : 390;
-    const height = device === 'desktop' ? 900 : 844;
-    const scale = Math.min(1, Math.max(.25, (stage.clientWidth - 40) / width));
+    const width = device === 'desktop' ? 1440 : 402;
+    const height = device === 'desktop' ? 900 : 874;
+    const widthScale = Math.max(.25, (stage.clientWidth - 40) / width);
+    const heightScale = Math.max(.25, (window.innerHeight - stage.getBoundingClientRect().top - 40) / height);
+    const scale = Math.min(1, widthScale, device === 'mobile' ? heightScale : 1);
     frame.style.width = `${width}px`;
     frame.style.height = `${height}px`;
     frame.style.transform = `scale(${scale})`;
@@ -262,7 +264,7 @@
   }
   function loadPreview() {
     clearSelection();
-    document.getElementById('preview-title').textContent = `${names[template]} / ${device === 'desktop' ? 'PC' : 'MOBILE'}`;
+    document.getElementById('preview-title').textContent = `${names[template]} / ${device === 'desktop' ? 'PC' : 'iPhone 16 Pro · 402 × 874'}`;
     document.getElementById('manager-scope').textContent = scope[template];
     document.getElementById('manager-save').textContent = ['reading', 'feature'].includes(template) ? '템플릿 전체에 저장' : '현재 페이지에 저장';
     const link = `index.html#${routes[template]}`;
@@ -330,6 +332,7 @@
     renderControls();
   });
   new ResizeObserver(scalePreview).observe(stage);
+  window.addEventListener('resize', scalePreview);
   document.getElementById('manager-reset').addEventListener('click', () => {
     draft[template][device] = {};
     syncControls();
