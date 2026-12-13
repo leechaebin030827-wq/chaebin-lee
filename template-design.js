@@ -36,6 +36,7 @@
     aboutTitleSize: { label: '로고 제목 크기', min: 14, max: 72, step: 1, unit: 'px', property: 'font-size', target: 'aboutTitle' },
     aboutTitleTracking: { label: '로고 제목 자간', min: -4, max: 8, step: .1, unit: 'px', property: 'letter-spacing', target: 'aboutTitle' },
     aboutBioSize: { label: '소개 본문 크기', min: 11, max: 32, step: 1, unit: 'px', property: 'font-size', target: 'aboutBio' },
+    aboutBioWidth: { label: '소개 본문 폭 (화면 가로 비율)', min: 20, max: 100, step: 1, unit: '%', cssUnit: 'vw', property: 'width', target: 'aboutBioCopy' },
     aboutBioTracking: { label: '소개 본문 자간', min: -2, max: 5, step: .1, unit: 'px', property: 'letter-spacing', target: 'aboutBio' },
     aboutBioLeading: { label: '소개 본문 행간', min: 1, max: 2.5, step: .05, unit: '', property: 'line-height', target: 'aboutBio' },
     aboutBioAlign: { label: '소개 본문 정렬', options: ['left', 'justify'], property: 'text-align', target: 'aboutBio' },
@@ -47,6 +48,7 @@
     worksRowTracking: { label: '프로젝트 이름 자간', min: -2, max: 5, step: .1, unit: 'px', property: 'letter-spacing', target: 'worksRow' },
     worksRowLeading: { label: '프로젝트 행간', min: 1, max: 2.5, step: .05, unit: '', property: 'line-height', target: 'worksRow' },
     worksRowGap: { label: '프로젝트 항목 사이', min: 0, max: 60, step: 1, unit: 'px', property: 'margin-top', target: 'worksNextRow' },
+    worksBottomGap: { label: '마지막 프로젝트 ↔ 화면 하단', min: 0, max: 200, step: 1, unit: 'px', property: '--works-bottom', target: 'worksBlock' },
     worksDetailSize: { label: '펼친 프로젝트 크기', min: 10, max: 32, step: 1, unit: 'px', property: 'font-size', target: 'worksDetail' },
     worksDetailTracking: { label: '펼친 프로젝트 자간', min: -2, max: 5, step: .1, unit: 'px', property: 'letter-spacing', target: 'worksDetail' },
     worksDetailLeading: { label: '펼친 프로젝트 행간', min: 1, max: 2.5, step: .05, unit: '', property: 'line-height', target: 'worksDetail' },
@@ -66,11 +68,11 @@
   };
   const pageSelectors = {
     about: {
-      aboutTitle: '.about-view .about-title', aboutBio: '.about-view .about-bio',
+      aboutTitle: '.about-view .about-title', aboutBio: '.about-view .about-bio', aboutBioCopy: '.about-view .about-bio__intro',
       aboutParagraph: '.about-view .about-bio__intro p + p', aboutLinks: '.about-view .about-links'
     },
     works: {
-      worksRow: '.works-view .project-trigger', worksNextRow: '.works-view .project-item + .project-item',
+      worksBlock: '.works-view', worksRow: '.works-view .project-trigger', worksNextRow: '.works-view .project-item + .project-item',
       worksDetail: '.works-view .detail-row', worksNextDetail: '.works-view .detail-row + .detail-row'
     },
     cv: {
@@ -171,7 +173,11 @@
           if (key === 'elementSpacing') continue;
           const field = fields[key];
           const target = selector(template, field.target);
-          if (target) rules.push(`${target} { ${field.property}: ${value}${field.unit || ''} !important; }`);
+          if (target) rules.push(`${target} { ${field.property}: ${value}${field.cssUnit ?? field.unit ?? ''} !important; }`);
+          if (key === 'aboutBioWidth') {
+            rules.push('.about-view .about-bio { display: flex !important; flex-direction: column !important; align-items: center !important; }');
+            rules.push(`${target} { max-width: calc(100vw - 40px) !important; }`);
+          }
           if (key === 'relatedItemGap') rules.push(`${selector(template, 'relatedItem')} { min-height: 0 !important; padding-block: 0 !important; }`);
           if (key === 'titleTopGap' && template === 'reading' && device === 'desktop') {
             rules.push(`.echo-view[data-template="reading"] .echo-title, body:has(.echo-view[data-template="reading"]:not([hidden])) .reading-title-overlay.echo-content { top: ${value}px !important; }`);

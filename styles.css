@@ -690,6 +690,7 @@ html.has-custom-cursor .custom-cursor.is-visible { display: block; }
   .about-center {
     position: fixed;
     top: 50svh;
+    top: 50dvh;
     left: 50%;
     display: flex;
     flex-direction: column;

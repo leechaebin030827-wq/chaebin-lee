@@ -12,11 +12,11 @@
   const groupsByTemplate = {
     reading: projectGroups, feature: projectGroups,
     about: [
-      ['이름과 소개', ['aboutTitleSize', 'aboutTitleTracking', 'aboutTitleBioGap', 'aboutBioSize', 'aboutBioTracking', 'aboutBioAlign', 'aboutBioLeading', 'aboutParagraphGap']],
+      ['이름과 소개', ['aboutTitleSize', 'aboutTitleTracking', 'aboutTitleBioGap', 'aboutBioWidth', 'aboutBioSize', 'aboutBioTracking', 'aboutBioAlign', 'aboutBioLeading', 'aboutParagraphGap']],
       ['연락처', ['aboutLinksSize', 'aboutLinksGap']]
     ],
     works: [
-      ['프로젝트 목록', ['worksRowSize', 'worksRowTracking', 'worksRowLeading', 'worksRowGap']],
+      ['프로젝트 목록', ['worksRowSize', 'worksRowTracking', 'worksRowLeading', 'worksRowGap', 'worksBottomGap']],
       ['펼친 프로젝트', ['worksDetailSize', 'worksDetailTracking', 'worksDetailLeading', 'worksDetailGap']]
     ],
     cv: [
@@ -90,12 +90,13 @@
     about: [
       ['.about-title', 'About 제목', ['aboutTitleSize', 'aboutTitleTracking', 'aboutTitleBioGap']],
       ['.about-links', '연락처', ['aboutLinksSize', 'aboutLinksGap']],
-      ['.about-bio', '소개 본문', ['aboutTitleBioGap', 'aboutBioSize', 'aboutBioTracking', 'aboutBioAlign', 'aboutBioLeading', 'aboutParagraphGap']],
+      ['.about-bio', '소개 본문', ['aboutTitleBioGap', 'aboutBioWidth', 'aboutBioSize', 'aboutBioTracking', 'aboutBioAlign', 'aboutBioLeading', 'aboutParagraphGap']],
       ['.about-gallery, .about-photo', 'About 사진', []]
     ],
     works: [
       ['.detail-row', '펼친 프로젝트', ['worksDetailSize', 'worksDetailTracking', 'worksDetailLeading', 'worksDetailGap']],
-      ['.project-item, .project-trigger', '프로젝트 목록', ['worksRowSize', 'worksRowTracking', 'worksRowLeading', 'worksRowGap']],
+      ['.project-item, .project-trigger', '프로젝트 목록', ['worksRowSize', 'worksRowTracking', 'worksRowLeading', 'worksRowGap', 'worksBottomGap']],
+      ['.projects, .projects-shell, .works-view', '프로젝트 목록 위치', ['worksBottomGap']],
       ['.works-view img, .works-view video', '프로젝트 미디어', []]
     ],
     cv: [
@@ -207,6 +208,7 @@
       const node = matches.find(item => item.closest('.echo-view')?.dataset.view === route) || matches[0];
       if (!node) return null;
       const style = frame.contentWindow.getComputedStyle(node);
+      if (key === 'aboutBioWidth') return +(node.getBoundingClientRect().width / frame.contentWindow.innerWidth * 100).toFixed(1);
       if (field.options) return style.getPropertyValue(field.property).trim();
       if (field.property === 'line-height') return +(parseFloat(style.lineHeight) / parseFloat(style.fontSize)).toFixed(2);
       const value = parseFloat(style.getPropertyValue(field.property));
