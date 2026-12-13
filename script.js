@@ -469,6 +469,8 @@ let projectExpanded = false;
 let projectHoverAnchor = null;
 let filterTimer;
 let entranceTimer;
+let projectEntryFrame = 0;
+let projectEntryTimer = 0;
 let gridGuideFrame = 0;
 let gridGuideUntil = 0;
 let echoFadeFrame = 0;
@@ -819,7 +821,8 @@ function applyCvFilters() {
 function animateRoute(view) {
   clearTimeout(entranceTimer);
   document.querySelectorAll('.route-enter').forEach(item => item.classList.remove('route-enter'));
-  if (innerWidth <= 560 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (innerWidth <= 560 || workDetailRoutes.has(view.dataset.view)
+    || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const isVisible = item => {
     if (item.hidden || item.closest('[hidden]')) return false;
     const rect = item.getBoundingClientRect();
@@ -842,17 +845,30 @@ function animateRoute(view) {
   } else if (view.dataset.view === 'works') {
     addLane(view.querySelectorAll('.project-trigger'), 0, 85);
     addLane(view.querySelectorAll('.project-navigation'), 0, 85);
-  } else if (view.dataset.view === 'embodied-echo') {
-    addLane(view.querySelectorAll('.echo-content h1, .echo-summary, .echo-media, .echo-related'), 0, 80);
-  } else if (view.classList.contains('detail-v2') || view.classList.contains('project-case-view')) {
-    addLane(view.querySelectorAll('.echo-content h1, .echo-summary, .echo-media, .echo-related'), 0, 80);
   } else {
     addLane(view.querySelectorAll('.about-mark, .about-title, .about-bio__intro p'), 0, 75);
   }
-  if (workDetailRoutes.has(view.dataset.view)) {
-    addLane(view.querySelectorAll('.echo-story__section, .savy-intro, .savy-story__chapter, .echo-project-details'), 320, 80);
-  }
   entranceTimer = setTimeout(() => shown.forEach(item => item.classList.remove('route-enter')), 1850);
+}
+
+function resetProjectEntry() {
+  cancelAnimationFrame(projectEntryFrame);
+  clearTimeout(projectEntryTimer);
+  document.querySelectorAll('.echo-view.is-project-entering').forEach(view => {
+    view.classList.remove('is-project-entering', 'is-project-revealed');
+  });
+}
+
+function revealProjectEntry(view) {
+  projectEntryFrame = requestAnimationFrame(() => {
+    projectEntryFrame = requestAnimationFrame(() => {
+      if (view.hidden) return;
+      view.classList.add('is-project-revealed');
+      projectEntryTimer = setTimeout(() => {
+        view.classList.remove('is-project-entering', 'is-project-revealed');
+      }, 700);
+    });
+  });
 }
 
 function prepareCvScrollReveal() {
@@ -1190,8 +1206,9 @@ function scheduleEchoSnap() {
 function updateAboutBio() {
   if (document.body.dataset.route !== 'about' && !aboutBio.classList.contains('is-photo-mode')) return;
   const galleryTop = aboutGallery.getBoundingClientRect().top;
+  const mobileThreshold = innerWidth <= 560 ? aboutCenter.getBoundingClientRect().bottom + 20 : 0;
   const photoMode = document.body.dataset.route === 'about'
-    && galleryTop <= (aboutBio.classList.contains('is-photo-mode') ? 40 : 0);
+    && galleryTop <= mobileThreshold + (aboutBio.classList.contains('is-photo-mode') ? 40 : 0);
   if (photoMode === aboutBio.classList.contains('is-photo-mode')
     && aboutBioIntro.getAttribute('aria-hidden') === String(photoMode)) return;
   aboutBio.classList.toggle('is-photo-mode', photoMode);
@@ -1447,6 +1464,12 @@ function showRoute() {
   const selected = routes.has(route) ? route : (innerWidth <= 560 ? 'about' : 'works');
   const initialRoute = !document.body.dataset.route;
   const routeChanged = document.body.dataset.route !== selected;
+  const selectedView = views.find(view => view.dataset.view === selected);
+  if (routeChanged) resetProjectEntry();
+  const projectEntering = routeChanged && workDetailRoutes.has(selected) && innerWidth > 560
+    && !(initialRoute && selected === 'embodied-echo')
+    && !curiosityMotionPreference.matches;
+  if (projectEntering) selectedView.classList.add('is-project-entering');
   if (routeChanged) {
     cancelEchoSnap();
     projectHoverAnchor = null;
@@ -1479,7 +1502,6 @@ function showRoute() {
   }
   customCursor.classList.remove('is-visible', 'is-about-note', 'is-about-action', 'is-coming-soon', 'is-default', 'is-square', 'is-pressed');
   for (const view of views) view.hidden = view.dataset.view !== selected;
-  if (selected === 'savy') document.querySelectorAll('[data-view="savy"] img[loading="lazy"]').forEach(image => { image.loading = 'eager'; });
   syncLieuToolsInlineVideos();
   syncLieuWebsitePreview(selected);
   if (selected === 'about') layoutAboutMobileGallery();
@@ -1504,11 +1526,11 @@ function showRoute() {
     alignProjectPages();
     alignDetails();
   }
-  const pageTitle = workDetailRoutes.has(selected) ? views.find(view => view.dataset.view === selected)?.querySelector('h1')?.textContent : selected.toUpperCase();
+  const pageTitle = workDetailRoutes.has(selected) ? selectedView.querySelector('h1')?.textContent : selected.toUpperCase();
   document.title = `${pageTitle || selected.toUpperCase()} — Chaebin Lee`;
   updateAboutBio();
   if (!(initialRoute && selected === 'embodied-echo')) {
-    animateRoute(views.find(view => view.dataset.view === selected));
+    animateRoute(selectedView);
   }
   if (routeChanged) prepareCvScrollReveal();
   updateEchoBlockOpacity();
@@ -1516,6 +1538,7 @@ function showRoute() {
   updateLieuCaseMedia();
   queueReadingProgress();
   queueGridGuides(1850);
+  if (projectEntering) revealProjectEntry(selectedView);
 }
 
 function showProject(index, expanded = false) {
