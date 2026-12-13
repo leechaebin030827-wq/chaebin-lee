@@ -1,5 +1,6 @@
 (function () {
   const fields = {
+    titleTopGap: { label: '상단 ↔ 제목', min: 0, max: 180, step: 1, unit: 'px', property: 'padding-top', target: 'pageTop' },
     titleSize: { label: '제목 크기', min: 18, max: 90, step: 1, unit: 'px', property: 'font-size', target: 'title' },
     titleTracking: { label: '제목 자간', min: -4, max: 8, step: 0.1, unit: 'px', property: 'letter-spacing', target: 'title' },
     summarySize: { label: '요약 크기', min: 10, max: 32, step: 1, unit: 'px', property: 'font-size', target: 'summary' },
@@ -33,6 +34,7 @@
     worksDetailTracking: { label: '펼친 프로젝트 자간', min: -2, max: 5, step: .1, unit: 'px', property: 'letter-spacing', target: 'worksDetail' },
     worksDetailLeading: { label: '펼친 프로젝트 행간', min: 1, max: 2.5, step: .05, unit: '', property: 'line-height', target: 'worksDetail' },
     worksDetailGap: { label: '펼친 프로젝트 사이', min: 0, max: 60, step: 1, unit: 'px', property: 'margin-top', target: 'worksNextDetail' },
+    cvTitleTopGap: { label: '상단 ↔ CV 제목', min: 0, max: 180, step: 1, unit: 'px', property: 'padding-top', target: 'cvPageTop' },
     cvTitleSize: { label: 'CV 제목 크기', min: 14, max: 70, step: 1, unit: 'px', property: 'font-size', target: 'cvTitle' },
     cvIntroSize: { label: '소개 문구 크기', min: 11, max: 36, step: 1, unit: 'px', property: 'font-size', target: 'cvIntro' },
     cvIntroGap: { label: 'CV 제목 ↔ 소개', min: 0, max: 100, step: 1, unit: 'px', property: 'margin-top', target: 'cvIntroBlock' },
@@ -55,7 +57,7 @@
       worksDetail: '.works-view .detail-row', worksNextDetail: '.works-view .detail-row + .detail-row'
     },
     cv: {
-      cvTitle: '.cv-view .cv-title', cvIntro: '.cv-view .cv-intro h2', cvIntroBlock: '.cv-view .cv-intro',
+      cvPageTop: '.cv-view', cvTitle: '.cv-view .cv-title', cvIntro: '.cv-view .cv-intro h2', cvIntroBlock: '.cv-view .cv-intro',
       cvTags: '.cv-view .cv-disciplines li', cvGroup: '.cv-view .cv-group > h2',
       cvEntryTitle: '.cv-view .cv-entry h3, .cv-view .cv-project h3',
       cvBody: '.cv-view .cv-date, .cv-view .cv-entry p, .cv-view .cv-project__meta, .cv-view .cv-project p',
@@ -67,6 +69,7 @@
   const selector = (template, target) => {
     if (pageSelectors[template]) return pageSelectors[template][target];
     const base = `.echo-view[data-template="${template}"]`;
+    if (target === 'pageTop') return base;
     if (target === 'title') return template === 'reading'
       ? `${base} .echo-content h1, body:has(${base}:not([hidden])) .reading-title-overlay h1`
       : `${base} .echo-content h1`;
@@ -117,6 +120,9 @@
           const field = fields[key];
           const target = selector(template, field.target);
           if (target) rules.push(`${target} { ${field.property}: ${value}${field.unit || ''} !important; }`);
+          if (key === 'titleTopGap' && template === 'reading' && device === 'desktop') {
+            rules.push(`.echo-view[data-template="reading"] .echo-title, body:has(.echo-view[data-template="reading"]:not([hidden])) .reading-title-overlay.echo-content { top: ${value}px !important; }`);
+          }
         }
         if (rules.length) chunks.push(`@media ${media} {\n${rules.join('\n')}\n}`);
       }

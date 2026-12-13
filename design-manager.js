@@ -2,7 +2,7 @@
   const design = window.TemplateDesign;
   const fields = design.fields;
   const projectGroups = [
-    ['제목과 요약', ['titleSize', 'titleTracking', 'summarySize', 'summaryTracking']],
+    ['제목과 요약', ['titleTopGap', 'titleSize', 'titleTracking', 'summarySize', 'summaryTracking']],
     ['본문과 소제목', ['headingSize', 'headingTracking', 'headingGap', 'bodySize', 'bodyTracking', 'bodyAlign', 'bodyLeading', 'paragraphGap', 'sectionGap']],
     ['공통 정보', ['relatedGap', 'detailsGap']]
   ];
@@ -17,7 +17,7 @@
       ['펼친 프로젝트', ['worksDetailSize', 'worksDetailTracking', 'worksDetailLeading', 'worksDetailGap']]
     ],
     cv: [
-      ['제목과 분야', ['cvTitleSize', 'cvIntroSize', 'cvIntroGap', 'cvTagSize']],
+      ['제목과 분야', ['cvTitleTopGap', 'cvTitleSize', 'cvIntroSize', 'cvIntroGap', 'cvTagSize']],
       ['경력과 프로젝트', ['cvGroupSize', 'cvEntryTitleSize', 'cvBodySize', 'cvBodyTracking', 'cvBodyLeading', 'cvEntryGap', 'cvGroupGap']]
     ]
   };
@@ -36,10 +36,102 @@
   const wrap = document.getElementById('preview-wrap');
   const controls = document.getElementById('manager-controls');
   const status = document.getElementById('manager-status');
+  const selectionTitle = document.getElementById('manager-selection-title');
+  const selectionDetail = document.getElementById('manager-selection-detail');
+  const showAll = document.getElementById('manager-show-all');
   let draft = design.normalize(window.TEMPLATE_DESIGN_SETTINGS);
   let template = 'reading';
   let device = 'desktop';
   let position = 'body';
+  let selected = null;
+
+  const inspectRules = {
+    reading: [
+      ['.reading-title-overlay h1, .echo-content h1', '프로젝트 제목', ['titleTopGap', 'titleSize', 'titleTracking']],
+      ['.echo-summary', '프로젝트 요약', ['summarySize', 'summaryTracking']],
+      ['.echo-story h2', '본문 소제목', ['headingSize', 'headingTracking', 'headingGap']],
+      ['.echo-story p:not(.story-action)', '본문 문단', ['bodySize', 'bodyTracking', 'bodyAlign', 'bodyLeading', 'paragraphGap']],
+      ['.echo-related', 'RELATED WORKS', ['relatedGap']],
+      ['.echo-project-details', 'PROJECT DETAILS', ['detailsGap']],
+      ['.echo-media', '프로젝트 이미지·영상', []]
+    ],
+    feature: [
+      ['.echo-content h1', '프로젝트 제목', ['titleTopGap', 'titleSize', 'titleTracking']],
+      ['.echo-summary', '프로젝트 요약', ['summarySize', 'summaryTracking']],
+      ['.savy-intro h2, .savy-story h2', '본문 소제목', ['headingSize', 'headingTracking', 'headingGap']],
+      ['.savy-intro p, .savy-story p', '본문 문단', ['bodySize', 'bodyTracking', 'bodyAlign', 'bodyLeading', 'paragraphGap']],
+      ['.echo-related', 'RELATED WORKS', ['relatedGap']],
+      ['.echo-project-details', 'PROJECT DETAILS', ['detailsGap']],
+      ['.echo-media, .savy-view picture, .savy-view video', '프로젝트 이미지·영상', []]
+    ],
+    about: [
+      ['.about-title', 'About 제목', ['aboutTitleSize', 'aboutTitleTracking', 'aboutTitleBioGap']],
+      ['.about-links', '연락처', ['aboutLinksSize', 'aboutLinksGap']],
+      ['.about-bio', '소개 본문', ['aboutTitleBioGap', 'aboutBioSize', 'aboutBioTracking', 'aboutBioAlign', 'aboutBioLeading', 'aboutParagraphGap']],
+      ['.about-gallery, .about-photo', 'About 사진', []]
+    ],
+    works: [
+      ['.detail-row', '펼친 프로젝트', ['worksDetailSize', 'worksDetailTracking', 'worksDetailLeading', 'worksDetailGap']],
+      ['.project-item, .project-trigger', '프로젝트 목록', ['worksRowSize', 'worksRowTracking', 'worksRowLeading', 'worksRowGap']],
+      ['.works-view img, .works-view video', '프로젝트 미디어', []]
+    ],
+    cv: [
+      ['.cv-title', 'CV 제목', ['cvTitleTopGap', 'cvTitleSize']],
+      ['.cv-intro', '소개 문구', ['cvIntroSize', 'cvIntroGap']],
+      ['.cv-disciplines', '분야 태그', ['cvTagSize']],
+      ['.cv-group > h2', 'CV 섹션 제목', ['cvGroupSize', 'cvGroupGap']],
+      ['.cv-entry h3, .cv-project h3', '경력·프로젝트 이름', ['cvEntryTitleSize', 'cvEntryGap']],
+      ['.cv-date, .cv-entry p, .cv-project__meta, .cv-project p', 'CV 본문', ['cvBodySize', 'cvBodyTracking', 'cvBodyLeading', 'cvEntryGap']]
+    ]
+  };
+
+  function clearSelection() {
+    frame.contentDocument?.querySelector('[data-design-inspected]')?.removeAttribute('data-design-inspected');
+    selected = null;
+    selectionTitle.textContent = '미리보기 요소를 클릭하세요';
+    selectionDetail.textContent = '클릭한 요소의 설정이 여기에 표시됩니다.';
+    showAll.hidden = true;
+  }
+
+  function inspectClick(event) {
+    const target = event.target.nodeType === 1 ? event.target : event.target.parentElement;
+    if (!target) return;
+    if (target.closest('a')) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    const doc = frame.contentDocument;
+    const activeRoot = doc.querySelector(template === 'reading' || template === 'feature'
+      ? `.echo-view[data-view="${routes[template]}"]` : `.${template}-view`);
+    const overlay = template === 'reading' && target.closest('.reading-title-overlay');
+    if (!activeRoot?.contains(target) && !overlay) return;
+    const match = inspectRules[template].map(([selector, label, keys]) => {
+      const node = target.closest(selector);
+      return node && (activeRoot.contains(node) || overlay) ? { node, label, keys } : null;
+    }).find(Boolean);
+    const node = match?.node || target;
+    const label = match?.label || '선택한 요소';
+    const keys = match?.keys || [];
+    doc.querySelector('[data-design-inspected]')?.removeAttribute('data-design-inspected');
+    node.setAttribute('data-design-inspected', '');
+    selected = { label, keys };
+    selectionTitle.textContent = label;
+    const text = node.textContent?.trim().replace(/\s+/g, ' ').slice(0, 70);
+    const box = node.getBoundingClientRect();
+    selectionDetail.textContent = `${text || node.tagName.toLowerCase()} · ${Math.round(box.width)} × ${Math.round(box.height)}px${keys.length ? ' · 아래에서 조절' : ' · 조절 항목 없음'}`;
+    showAll.hidden = false;
+    renderControls();
+    document.querySelector('.manager-panel').scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function enableInspector() {
+    const doc = frame.contentDocument;
+    if (!doc) return;
+    const style = doc.createElement('style');
+    style.textContent = '[data-design-inspected] { outline: 2px solid #d42b21 !important; outline-offset: 3px !important; } .reading-title-overlay { pointer-events: auto !important; }';
+    doc.head.append(style);
+    doc.addEventListener('click', inspectClick, true);
+  }
 
   function current() { return draft[template][device]; }
   function baseline(key) {
@@ -78,12 +170,14 @@
   function renderControls() {
     controls.replaceChildren();
     for (const [heading, keys] of groupsByTemplate[template]) {
+      const visibleKeys = selected ? keys.filter(key => selected.keys.includes(key)) : keys;
+      if (!visibleKeys.length) continue;
       const section = document.createElement('section');
       section.className = 'control-group';
       const title = document.createElement('h2');
       title.textContent = heading;
       section.append(title);
-      for (const key of keys) {
+      for (const key of visibleKeys) {
         const field = fields[key];
         const row = document.createElement('div');
         row.className = 'control';
@@ -167,6 +261,7 @@
     target?.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
   function loadPreview() {
+    clearSelection();
     document.getElementById('preview-title').textContent = `${names[template]} / ${device === 'desktop' ? 'PC' : 'MOBILE'}`;
     document.getElementById('manager-scope').textContent = scope[template];
     document.getElementById('manager-save').textContent = ['reading', 'feature'].includes(template) ? '템플릿 전체에 저장' : '현재 페이지에 저장';
@@ -223,7 +318,16 @@
   }));
   frame.addEventListener('load', () => {
     applyPreview();
+    enableInspector();
     setTimeout(() => { syncControls(); scrollPreview(); }, 180);
+  });
+  showAll.addEventListener('click', () => {
+    frame.contentDocument?.querySelector('[data-design-inspected]')?.removeAttribute('data-design-inspected');
+    selected = null;
+    selectionTitle.textContent = '전체 설정';
+    selectionDetail.textContent = '현재 페이지의 모든 조절 항목을 표시합니다.';
+    showAll.hidden = true;
+    renderControls();
   });
   new ResizeObserver(scalePreview).observe(stage);
   document.getElementById('manager-reset').addEventListener('click', () => {

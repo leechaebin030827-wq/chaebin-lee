@@ -11,6 +11,7 @@ PORT = 8765
 TAGS = {"ux-design", "creative-technology", "physical-ai", "web-development", "research"}
 TAG_GROUPS = {"projects", "research"}
 DESIGN_RANGES = {
+    "titleTopGap": (0, 180), "cvTitleTopGap": (0, 180),
     "titleSize": (18, 90), "titleTracking": (-4, 8),
     "summarySize": (10, 32), "summaryTracking": (-2, 5),
     "headingSize": (12, 48), "headingTracking": (-2, 5),

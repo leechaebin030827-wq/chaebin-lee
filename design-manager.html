@@ -26,6 +26,11 @@
       </div>
       <div class="manager-device" role="group" aria-label="화면 크기"><button type="button" data-device="desktop" aria-pressed="true">PC</button><button type="button" data-device="mobile" aria-pressed="false">모바일</button></div>
       <p class="manager-scope" id="manager-scope"></p>
+      <div class="manager-selection" id="manager-selection" aria-live="polite">
+        <div><span class="eyebrow">SELECTED ELEMENT</span><strong id="manager-selection-title">미리보기 요소를 클릭하세요</strong></div>
+        <p id="manager-selection-detail">클릭한 요소의 설정이 여기에 표시됩니다.</p>
+        <button type="button" id="manager-show-all" hidden>전체 설정 보기</button>
+      </div>
       <div id="manager-controls"></div>
       <div class="manager-actions"><button type="button" id="manager-reset">이 화면 값 초기화</button><button type="button" id="manager-save">템플릿 전체에 저장</button></div>
       <p class="manager-status" id="manager-status" role="status">값을 조절하면 오른쪽 미리보기에 바로 반영됩니다.</p>
