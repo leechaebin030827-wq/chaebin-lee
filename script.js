@@ -1378,7 +1378,7 @@ function updateReadingTitleOverlayVisibility() {
     if (document.body.classList.contains('has-reading-title-overlay')) document.body.classList.remove('has-reading-title-overlay');
     return;
   }
-  const visible = scrollY > (innerWidth <= 1200 ? 50 : 0);
+  const visible = scrollY > (innerWidth <= 1200 ? 12 : 0);
   if (readingTitleOverlay.hidden === visible) readingTitleOverlay.hidden = !visible;
   if (document.body.classList.contains('has-reading-title-overlay') !== visible) document.body.classList.toggle('has-reading-title-overlay', visible);
 }

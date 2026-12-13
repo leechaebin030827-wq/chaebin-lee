@@ -796,6 +796,7 @@ html.has-custom-cursor .custom-cursor.is-visible { display: block; }
   :root { --layout-gutter: clamp(28px, 4vw, 48px); --type-project-row: clamp(16px, 1.8vw, 20px); }
   .identity { top: 20px; }
   .site-nav { top: 22px; gap: clamp(18px, 2.5vw, 28px); }
+  .reading-title-overlay.echo-content { top: 74px; }
   .works-view { --works-bottom: clamp(24px, 3.5vw, 40px); }
   .project-trigger { line-height: 1.45; }
   .project-details.is-open { margin: 8px 0 20px; }
