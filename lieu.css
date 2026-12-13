@@ -141,7 +141,7 @@ html:has(body[data-route="physical-ai-lieu"]), html:has(body[data-route="lieu-to
   .lieu-case-view[data-view="physical-ai-lieu"] .echo-media__rectangle:has([data-lieu-panel="prototype"].is-active) { width: 100%; margin-left: auto; }
 }
 @media (max-width: 560px) {
-  .lieu-case-view { padding: var(--space-20) 18px var(--space-16); }
+  .lieu-case-view { padding: var(--space-20) var(--layout-gutter-phone) var(--space-16); }
   .lieu-case-view .echo-content h1 { font-size: clamp(28px, 8vw, 36px); }
   .lieu-case-view .echo-summary { font-size: var(--type-body-small); line-height: var(--line-height-mobile-copy); }
   .lieu-case-view .lieu-case-media { margin-top: var(--space-6); }
@@ -242,7 +242,7 @@ html:has(body[data-route="physical-ai-lieu"]), html:has(body[data-route="lieu-to
   .project-echo-system--mobile strong, .project-echo-system--mobile .project-echo-system__outputs strong { font-size: var(--type-body-small); }
   .project-echo-system--mobile small { font-size: var(--type-small); }
   .project-echo-system--mobile > figcaption { margin-top: var(--space-4); font-size: var(--type-small); }
-  .project-echo-page .project-echo-details { margin-top: 72px; }
+  .project-echo-page .project-echo-details { margin-top: var(--space-reading-mobile-story-details); }
   .project-echo-photo-grid { --gallery-gap: var(--gallery-gap-phone); }
   .project-echo-gallery-feature { margin-top: 6px; }
 }

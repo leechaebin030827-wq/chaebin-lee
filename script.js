@@ -1381,21 +1381,20 @@ function alignWorkDetailTitle() {
   if (!view || view.classList.contains('detail-v2')) return;
   const title = view.querySelector('.echo-title');
   const referenceView = document.querySelector('[data-view="embodied-echo"]');
-  const referenceTitle = referenceView.querySelector('.echo-title');
   const screen = document.querySelector('.screen');
   if (!title || !screen) return;
 
   title.style.translate = 'none';
   title.style.maxWidth = '';
   const referenceStyle = getComputedStyle(referenceView);
-  const leftPadding = parseFloat(referenceStyle.paddingLeft);
   let referenceX;
   if (innerWidth <= 900) {
-    referenceX = leftPadding + parseFloat(getComputedStyle(referenceTitle).marginLeft);
+    referenceX = title.getBoundingClientRect().left;
   } else if (route === 'project-echo' || route === 'physical-ai-lieu' || route === 'lieu-tools') {
     // These pages place the title on the right edge of the opening media.
     referenceX = document.querySelector(`[data-view="${route}"] .echo-media`).getBoundingClientRect().right;
   } else {
+    const leftPadding = parseFloat(referenceStyle.paddingLeft);
     const rightPadding = parseFloat(referenceStyle.paddingRight);
     const gap = parseFloat(referenceStyle.columnGap);
     referenceX = screen.getBoundingClientRect().left + leftPadding

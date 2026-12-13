@@ -280,7 +280,7 @@ body[data-route="works"] .works-emblem { display: block; }
 }
 @media (min-width: 561px) and (max-width: 900px) {
   .echo-view { padding: 76px var(--space-6) var(--space-20) clamp(var(--space-10), 11vw, 88px); }
-  .echo-title { margin-left: -20px; }
+  .echo-title { margin-left: 0; }
   .echo-content h1 { font-size: clamp(28px, 4vw, 32px); line-height: var(--line-height-caption); }
   .echo-summary { max-width: none; margin-top: 6px !important; font-size: var(--type-ui-large); }
   .echo-media { display: none; }
@@ -291,6 +291,10 @@ body[data-route="works"] .works-emblem { display: block; }
   .echo-story h2 { font-size: var(--type-small-heading); }
   .echo-story p { font-size: var(--type-ui-large); }
   .echo-story__section + .echo-story__section { margin-top: 78px; }
+  .echo-view[data-template="reading"] .echo-summary { margin-top: var(--space-4) !important; }
+  .echo-view[data-template="reading"] .echo-story { margin-top: 68px; }
+  .echo-view[data-template="reading"] .echo-story__section + .echo-story__section { margin-top: var(--space-16); }
+  .echo-view[data-template="reading"] .echo-project-details { margin-top: 84px; }
 }
 @media (max-width: 560px) {
   .echo-view { padding-inline: var(--layout-gutter-phone); }
@@ -749,6 +753,10 @@ html.has-custom-cursor .custom-cursor.is-visible { display: block; }
   .echo-story p { font-size: var(--type-body-small); line-height: var(--line-height-copy); text-align: left; }
   .echo-story__section + .echo-story__section { margin-top: 56px; }
   .echo-project-details, .detail-v2 .echo-project-details { margin-top: var(--space-16); }
+  .echo-view[data-template="reading"] .echo-summary { margin-top: var(--space-reading-mobile-title-summary) !important; }
+  .echo-view[data-template="reading"] .echo-media { margin-top: var(--space-reading-mobile-summary-media); }
+  .echo-view[data-template="reading"] .echo-related { margin-top: var(--space-reading-mobile-media-related); }
+  .echo-view[data-template="reading"] .echo-project-details { margin-top: var(--space-reading-mobile-story-details); }
 }
 
 @media (max-width: 560px) and (prefers-reduced-motion: reduce) {
