@@ -544,14 +544,23 @@ function placeCuriosity(entity) {
   entity.element.style.transform = `translate3d(${entity.x}px, ${entity.y}px, 0)`;
 }
 
+function cvDownloadLaneBounds(width) {
+  const left = document.querySelector('.cv-left-column').getBoundingClientRect().right + 12;
+  const right = document.querySelector('.cv-projects > h2').getBoundingClientRect().left - 12;
+  return { minX: left, maxX: Math.max(left, right - width) };
+}
+
 function curiosityBounds(entity) {
   const inset = innerWidth <= 560 ? 20 : 24;
   const tabletLabelTop = entity === curiosityLabel && innerWidth > 560 && innerWidth <= 1200
     ? aboutCenter.getBoundingClientRect().top - entity.height - 24
     : Infinity;
+  const cvLane = entity === cvDownloadLabel && innerWidth > 1200 && document.body.dataset.route === 'cv'
+    ? cvDownloadLaneBounds(entity.width)
+    : null;
   return {
-    minX: inset,
-    maxX: Math.max(inset, innerWidth - entity.width - inset),
+    minX: cvLane?.minX ?? inset,
+    maxX: cvLane?.maxX ?? Math.max(inset, innerWidth - entity.width - inset),
     minY: 72,
     maxY: Math.max(72, Math.min(innerHeight - entity.height - inset, tabletLabelTop))
   };
@@ -724,7 +733,7 @@ function animateCvDownload(now) {
 }
 
 function startCvDownloadMotion() {
-  if (cvDownloadFrame || innerWidth <= 560 || curiosityMotionPreference.matches || document.body.dataset.route !== 'cv' || cvDownloadExpanded) return;
+  if (cvDownloadFrame || innerWidth <= 1200 || curiosityMotionPreference.matches || document.body.dataset.route !== 'cv' || cvDownloadExpanded) return;
   cvDownloadLastTime = performance.now();
   cvDownloadFrame = requestAnimationFrame(animateCvDownload);
 }
@@ -746,6 +755,10 @@ function resetCvDownload() {
 
 function enterCvDownload() {
   resetCvDownload();
+  if (innerWidth <= 1200) {
+    stopCvDownloadMotion();
+    return;
+  }
   cvDownloadLabel.width = cvDownloadTrigger.offsetWidth;
   cvDownloadLabel.height = cvDownloadTrigger.offsetHeight;
   const bounds = curiosityBounds(cvDownloadLabel);
@@ -769,12 +782,13 @@ function openCvDownload() {
   cvDownloadChoices.forEach((choice, index) => {
     const entity = { width: choice.offsetWidth, height: choice.offsetHeight };
     const bounds = curiosityBounds(entity);
+    const lane = innerWidth > 1200 ? cvDownloadLaneBounds(entity.width) : bounds;
     const originX = centerX - entity.width / 2;
     const originY = centerY - entity.height / 2;
     choice.style.setProperty('--origin-x', `${originX}px`);
     choice.style.setProperty('--origin-y', `${originY}px`);
-    choice.style.setProperty('--target-x', `${clampCuriosity(originX + (index === 0 ? -spread : spread), bounds.minX, bounds.maxX)}px`);
-    choice.style.setProperty('--target-y', `${clampCuriosity(originY + (index === 0 ? -24 : 24), bounds.minY, bounds.maxY)}px`);
+    choice.style.setProperty('--target-x', `${clampCuriosity(innerWidth > 1200 ? originX : originX + (index === 0 ? -spread : spread), lane.minX, lane.maxX)}px`);
+    choice.style.setProperty('--target-y', `${clampCuriosity(originY + (index === 0 ? -30 : 30), bounds.minY, bounds.maxY)}px`);
   });
   void cvDownloadOptions.offsetWidth;
   requestAnimationFrame(() => cvDownloadOptions.classList.add('is-open'));
@@ -1797,7 +1811,7 @@ window.addEventListener('resize', () => {
   updateAboutBio();
   cvScrollPanels.forEach(updateCvBlockOpacity);
   if (document.body.dataset.route === 'cv') {
-    if (cvDownloadExpanded || innerWidth <= 560) enterCvDownload();
+    if (cvDownloadExpanded || innerWidth <= 1200) enterCvDownload();
     else {
       cvDownloadLabel.width = cvDownloadTrigger.offsetWidth;
       cvDownloadLabel.height = cvDownloadTrigger.offsetHeight;

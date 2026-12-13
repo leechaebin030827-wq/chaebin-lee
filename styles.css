@@ -511,6 +511,9 @@ body.is-lightbox-open { overflow: hidden; }
 }
 @media (max-width: 1200px) {
   body[data-route="cv"] { height: auto; overflow: visible; }
+  .cv-mobile-download { display: flex; gap: var(--space-5); margin-top: 20px; }
+  .cv-mobile-download :is(a, button) { padding: 0; border: 0; background: none; color: var(--color-ink); font-size: var(--type-caption); line-height: var(--line-height-ui); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .cv-download-float { display: none; }
   html:has(body[data-route="cv"]) { scroll-snap-type: y proximity; scroll-padding-top: 72px; }
   .cv-view { color: var(--color-ink); scroll-snap-align: start; }
   .cv-title, .cv-intro h2, .cv-disciplines li, .cv-group > h2, .cv-entry, .cv-project { mix-blend-mode: normal; }
@@ -766,9 +769,7 @@ html.has-custom-cursor .custom-cursor.is-visible { display: block; }
   .cv-intro h2 { font-size: var(--type-body-small); line-height: var(--line-height-ui); }
   .cv-disciplines { margin-top: 10px !important; gap: var(--space-2) 14px; }
   .cv-disciplines li { font-size: var(--type-caption); }
-  .cv-mobile-download { display: flex; gap: var(--space-5); margin-top: 22px; }
-  .cv-mobile-download :is(a, button) { padding: 0; border: 0; background: none; color: var(--color-ink); font-size: var(--type-caption); line-height: var(--line-height-ui); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-  .cv-download-float { display: none; }
+  .cv-mobile-download { margin-top: 22px; }
   .cv-columns { gap: 44px; margin-top: 42px; transition: none; }
   .cv-group, .cv-right-column .cv-group { display: block; scroll-snap-align: none; }
   .cv-group > h2 { width: 100%; padding-top: 10px; border-top: 0; font-size: var(--type-small); line-height: var(--line-height-body); }
