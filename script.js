@@ -469,8 +469,6 @@ let projectExpanded = false;
 let projectHoverAnchor = null;
 let filterTimer;
 let entranceTimer;
-let projectEntryFrame = 0;
-let projectEntryTimer = 0;
 let gridGuideFrame = 0;
 let gridGuideUntil = 0;
 let echoFadeFrame = 0;
@@ -851,23 +849,7 @@ function animateRoute(view) {
 }
 
 function resetProjectEntry() {
-  cancelAnimationFrame(projectEntryFrame);
-  clearTimeout(projectEntryTimer);
-  document.querySelectorAll('.echo-view.is-project-entering').forEach(view => {
-    view.classList.remove('is-project-entering', 'is-project-revealed');
-  });
-}
-
-function revealProjectEntry(view) {
-  projectEntryFrame = requestAnimationFrame(() => {
-    projectEntryFrame = requestAnimationFrame(() => {
-      if (view.hidden) return;
-      view.classList.add('is-project-revealed');
-      projectEntryTimer = setTimeout(() => {
-        view.classList.remove('is-project-entering', 'is-project-revealed');
-      }, 700);
-    });
-  });
+  document.querySelectorAll('.echo-view.is-project-entering').forEach(view => view.classList.remove('is-project-entering'));
 }
 
 function prepareCvScrollReveal() {
@@ -1090,28 +1072,8 @@ function queueLieuCaseMedia() {
 }
 
 function updateEchoBlockOpacity() {
-  if (document.body.dataset.route === 'embodied-echo') {
-    updateEchoImage();
-  }
-  if (document.body.dataset.route !== 'embodied-echo' || curiosityMotionPreference.matches || innerWidth <= 1200) {
-    echoFadeBlocks.forEach(block => block.style.removeProperty('--echo-block-opacity'));
-    return;
-  }
-  const titleBottom = projectTitleReadingLine(document.querySelector('[data-view="embodied-echo"]'));
-  const fadeScale = Math.max(.65, Math.min(1, innerWidth / 1920));
-  const values = echoFadeBlocks.map(block => {
-    const bounds = block.getBoundingClientRect();
-    const leaving = block.classList.contains('echo-story__section')
-      ? (bounds.bottom - titleBottom + 20 * fadeScale) / (160 * fadeScale)
-      : block.classList.contains('echo-summary')
-        ? (bounds.bottom - titleBottom + 100 * fadeScale) / (140 * fadeScale)
-        : block.classList.contains('echo-media')
-          ? (bounds.top + 90 * fadeScale) / (200 * fadeScale)
-          : (bounds.top - titleBottom + 140 * fadeScale) / (220 * fadeScale);
-    const entering = (innerHeight - bounds.top) / (120 * fadeScale);
-    return Math.max(0, Math.min(1, leaving, block.classList.contains('echo-story__section') ? 1 : entering)).toFixed(3);
-  });
-  echoFadeBlocks.forEach((block, index) => block.style.setProperty('--echo-block-opacity', values[index]));
+  if (document.body.dataset.route === 'embodied-echo') updateEchoImage();
+  echoFadeBlocks.forEach(block => block.style.removeProperty('--echo-block-opacity'));
 }
 
 function queueEchoBlockOpacity() {
@@ -1185,9 +1147,8 @@ function scheduleEchoSnap() {
 function updateAboutBio() {
   if (document.body.dataset.route !== 'about' && !aboutBio.classList.contains('is-photo-mode')) return;
   const galleryTop = aboutGallery.getBoundingClientRect().top;
-  const mobileThreshold = innerWidth <= 560 ? aboutCenter.getBoundingClientRect().bottom + 20 : 0;
   const photoMode = document.body.dataset.route === 'about'
-    && galleryTop <= mobileThreshold + (aboutBio.classList.contains('is-photo-mode') ? 40 : 0);
+    && galleryTop <= (aboutBio.classList.contains('is-photo-mode') ? 40 : 0);
   if (photoMode === aboutBio.classList.contains('is-photo-mode')
     && aboutBioIntro.getAttribute('aria-hidden') === String(photoMode)) return;
   aboutBio.classList.toggle('is-photo-mode', photoMode);
@@ -1417,9 +1378,7 @@ function updateReadingTitleOverlayVisibility() {
     if (document.body.classList.contains('has-reading-title-overlay')) document.body.classList.remove('has-reading-title-overlay');
     return;
   }
-  const source = view.querySelector('.echo-title');
-  const stickyTop = parseFloat(getComputedStyle(source).top) || 0;
-  const visible = scrollY > 0 && source.getBoundingClientRect().top <= stickyTop + 1;
+  const visible = scrollY > (innerWidth <= 1200 ? 50 : 0);
   if (readingTitleOverlay.hidden === visible) readingTitleOverlay.hidden = !visible;
   if (document.body.classList.contains('has-reading-title-overlay') !== visible) document.body.classList.toggle('has-reading-title-overlay', visible);
 }
@@ -1441,12 +1400,10 @@ function syncReadingTitleOverlay() {
 function showRoute() {
   const route = location.hash.slice(1).toLowerCase();
   const selected = routes.has(route) ? route : (innerWidth <= 560 ? 'about' : 'works');
-  const initialRoute = !document.body.dataset.route;
   const routeChanged = document.body.dataset.route !== selected;
   const selectedView = views.find(view => view.dataset.view === selected);
   if (routeChanged) resetProjectEntry();
   const projectEntering = routeChanged && workDetailRoutes.has(selected) && innerWidth > 560
-    && !(initialRoute && selected === 'embodied-echo')
     && !curiosityMotionPreference.matches;
   if (projectEntering) selectedView.classList.add('is-project-entering');
   if (routeChanged) {
@@ -1507,16 +1464,13 @@ function showRoute() {
   const pageTitle = workDetailRoutes.has(selected) ? selectedView.querySelector('h1')?.textContent : selected.toUpperCase();
   document.title = `${pageTitle || selected.toUpperCase()} — Chaebin Lee`;
   updateAboutBio();
-  if (!(initialRoute && selected === 'embodied-echo')) {
-    animateRoute(selectedView);
-  }
+  animateRoute(selectedView);
   if (routeChanged) prepareCvScrollReveal();
   updateEchoBlockOpacity();
   updateProjectEchoMedia();
   updateLieuCaseMedia();
   queueReadingProgress();
   queueGridGuides(1850);
-  if (projectEntering) revealProjectEntry(selectedView);
 }
 
 function showProject(index, expanded = false) {
