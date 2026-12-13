@@ -13,7 +13,7 @@ a:focus-visible, button:focus-visible { outline: 1px solid currentColor; outline
 [hidden] { display: none !important; }
 .route-enter { animation: route-rise .56s var(--motion-ease-out) both; animation-delay: var(--enter-delay, 0ms); }
 @keyframes route-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-@media (min-width: 561px) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   .screen:has(.echo-view.is-project-entering)::after {
     content: '';
     position: fixed;
@@ -21,7 +21,7 @@ a:focus-visible, button:focus-visible { outline: 1px solid currentColor; outline
     z-index: 10;
     background: var(--color-paper);
     pointer-events: none;
-    animation: project-page-enter .46s var(--motion-ease-out) both;
+    animation: project-page-enter .8s ease-in-out both;
   }
 }
 @keyframes project-page-enter { from { opacity: 1; } to { opacity: 0; } }

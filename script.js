@@ -1400,9 +1400,7 @@ function showRoute() {
   const routeChanged = document.body.dataset.route !== selected;
   const selectedView = views.find(view => view.dataset.view === selected);
   if (routeChanged) resetProjectEntry();
-  const projectEntering = routeChanged && workDetailRoutes.has(selected) && innerWidth > 560
-    && !curiosityMotionPreference.matches;
-  if (projectEntering) selectedView.classList.add('is-project-entering');
+  const projectEntering = routeChanged && workDetailRoutes.has(selected) && !curiosityMotionPreference.matches;
   if (routeChanged) {
     cancelEchoSnap();
     projectHoverAnchor = null;
@@ -1468,6 +1466,7 @@ function showRoute() {
   updateLieuCaseMedia();
   queueReadingProgress();
   queueGridGuides(1850);
+  if (projectEntering) selectedView.classList.add('is-project-entering');
 }
 
 function showProject(index, expanded = false) {
