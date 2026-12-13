@@ -846,7 +846,7 @@ function resetProjectEntry() {
 }
 
 document.querySelector('.screen').addEventListener('animationend', event => {
-  if (event.animationName === 'project-page-enter' && event.pseudoElement === '::after') resetProjectEntry();
+  if (event.animationName === 'route-rise' && event.target.classList?.contains('is-project-entering')) resetProjectEntry();
 });
 
 function prepareCvScrollReveal() {

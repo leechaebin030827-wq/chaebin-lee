@@ -14,17 +14,8 @@ a:focus-visible, button:focus-visible { outline: 1px solid currentColor; outline
 .route-enter { animation: route-rise .56s var(--motion-ease-out) both; animation-delay: var(--enter-delay, 0ms); }
 @keyframes route-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: no-preference) {
-  .screen:has(.echo-view.is-project-entering)::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 10;
-    background: var(--color-paper);
-    pointer-events: none;
-    animation: project-page-enter .8s ease-in-out both;
-  }
+  .echo-view.is-project-entering { animation: route-rise .56s var(--motion-ease-out) both; }
 }
-@keyframes project-page-enter { from { opacity: 1; } to { opacity: 0; } }
 
 .screen { position: relative; container-type: inline-size; min-height: 100vh; min-height: 100svh; background: var(--color-paper); }
 body[data-route="about"] .screen { container-type: normal; }
@@ -429,7 +420,7 @@ body.is-lightbox-open { overflow: hidden; }
 .about-curiosities__words li { position: absolute; top: 0; left: 0; max-width: calc(100vw - 40px); color: var(--color-paper); font-size: var(--type-caption); line-height: var(--line-height-body); font-weight: var(--font-weight-regular); letter-spacing: var(--letter-spacing-copy); text-transform: uppercase; white-space: normal; opacity: 0; will-change: transform, opacity; }
 @keyframes curiosity-pop { from { opacity: 1; } to { opacity: 0; } }
 .cv-download-float { position: fixed; inset: 0; z-index: var(--z-sticky); mix-blend-mode: difference; pointer-events: none; }
-.cv-download-float__trigger, .cv-download-float__options :is(a, button) { position: absolute; top: 0; left: 0; padding: 0; border: 0; background: none; color: var(--tone-strong); font-size: var(--type-tiny); line-height: var(--line-height-body); font-weight: var(--font-weight-regular); letter-spacing: var(--letter-spacing-copy); text-decoration: none; white-space: nowrap; cursor: pointer; }
+.cv-download-float__trigger, .cv-download-float__options :is(a, button) { position: absolute; top: 0; left: 0; padding: 0; border: 0; background: none; color: var(--tone-strong); font-size: var(--type-caption); line-height: var(--line-height-body); font-weight: var(--font-weight-regular); letter-spacing: var(--letter-spacing-copy); text-decoration: none; white-space: nowrap; cursor: pointer; }
 .cv-download-float__trigger { pointer-events: auto; will-change: transform; }
 .cv-download-float__trigger.is-bursting span { display: block; animation: curiosity-pop .34s ease-out both; }
 .cv-download-float__options { position: absolute; inset: 0; }
