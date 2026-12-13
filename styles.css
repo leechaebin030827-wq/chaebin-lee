@@ -2,10 +2,10 @@
 :root { --tone-strong: var(--color-paper); --tone-mid: var(--color-subtle); }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
 body { background: var(--color-paper); color: var(--tone-strong); font-family: var(--font-sans); font-weight: var(--font-weight-light); }
 body[data-route="cv"] { height: 100svh; overflow: hidden; }
-html:has(body[data-route="embodied-echo"]), html:has(body[data-route="project-echo"]) { scrollbar-width: none; }
-html:has(body[data-route="embodied-echo"])::-webkit-scrollbar, html:has(body[data-route="project-echo"])::-webkit-scrollbar { display: none; }
 button, a { color: inherit; font: inherit; }
 button { -webkit-tap-highlight-color: transparent; }
 a { text-decoration: none; }
@@ -675,7 +675,17 @@ html.has-custom-cursor .custom-cursor.is-visible { display: block; }
   }
   .works-emblem.is-wiped { transform: translate(-50%, -18svh); opacity: 0; }
   .works-emblem__wipe { transition: stroke-dashoffset .52s var(--motion-ease-out); }
-  .works-view { --works-top: 46svh; --works-bottom: var(--space-5); }
+  .works-view {
+    --works-top: 46svh;
+    --works-bottom: var(--space-5);
+    position: relative;
+    inset: auto;
+    min-height: calc(100svh - var(--works-top));
+    margin: var(--works-top) var(--layout-gutter) 0;
+    padding-bottom: calc(var(--works-bottom) + clamp(72px, 11svh, 104px));
+  }
+  .works-view .projects-shell { position: relative; inset: auto; }
+  .projects { max-height: none; overflow: visible; }
   .project-trigger {
     align-items: start;
     gap: var(--space-3);
@@ -690,7 +700,9 @@ html.has-custom-cursor .custom-cursor.is-visible { display: block; }
   .project-ext { transition: color .25s ease; }
   .project-details { transition-duration: .52s; transition-timing-function: var(--motion-ease-out); }
   .project-details.is-open { margin: 0 0 var(--space-3); }
-  .detail-row { margin: 0; padding: 7px 0; font-size: var(--type-ui); line-height: var(--line-height-ui); }
+  .detail-row { margin: 0; padding: 7px 0; font-size: var(--type-ui); line-height: var(--line-height-ui); white-space: normal; }
+  .detail-row span { min-width: 0; }
+  .detail-row span:last-child { max-width: 60%; }
   .detail-row span:last-child { color: var(--color-text-tertiary); }
 
   .about-view { --gallery-peek: clamp(64px, 9svh, 84px); padding: calc(100svh - var(--gallery-peek)) var(--space-5) var(--space-16); }
