@@ -10,6 +10,28 @@ ROOT = Path(__file__).resolve().parent
 PORT = 8765
 TAGS = {"ux-design", "creative-technology", "physical-ai", "web-development", "research"}
 TAG_GROUPS = {"projects", "research"}
+DESIGN_RANGES = {
+    "titleSize": (18, 90), "titleTracking": (-4, 8),
+    "summarySize": (10, 32), "summaryTracking": (-2, 5),
+    "headingSize": (12, 48), "headingTracking": (-2, 5),
+    "headingGap": (0, 64), "bodySize": (10, 32),
+    "bodyTracking": (-2, 5), "bodyLeading": (1, 2.5),
+    "paragraphGap": (0, 80), "sectionGap": (0, 180),
+    "relatedGap": (0, 60), "detailsGap": (0, 60),
+    "aboutTitleSize": (14, 72), "aboutTitleTracking": (-4, 8),
+    "aboutBioSize": (11, 32), "aboutBioTracking": (-2, 5),
+    "aboutBioLeading": (1, 2.5), "aboutTitleBioGap": (0, 100),
+    "aboutParagraphGap": (0, 80), "aboutLinksSize": (8, 24), "aboutLinksGap": (0, 100),
+    "worksRowSize": (12, 48), "worksRowTracking": (-2, 5),
+    "worksRowLeading": (1, 2.5), "worksRowGap": (0, 60),
+    "worksDetailSize": (10, 32), "worksDetailTracking": (-2, 5),
+    "worksDetailLeading": (1, 2.5), "worksDetailGap": (0, 60),
+    "cvTitleSize": (14, 70), "cvIntroSize": (11, 36), "cvIntroGap": (0, 100),
+    "cvTagSize": (8, 28), "cvGroupSize": (10, 36),
+    "cvEntryTitleSize": (10, 32), "cvBodySize": (9, 28),
+    "cvBodyTracking": (-2, 5), "cvBodyLeading": (1, 2.5),
+    "cvEntryGap": (0, 100), "cvGroupGap": (0, 180),
+}
 CAPTION_FILES = {
     "/api/project-echo-captions": ("project-echo-captions.js", "window.PROJECT_ECHO_CAPTIONS = "),
     "/api/about-captions": ("about-captions.js", "window.ABOUT_PHOTO_CAPTIONS = "),
@@ -48,7 +70,7 @@ class Handler(SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_POST(self):
-        if self.path not in ("/api/tags", "/api/about-order", "/api/lieu-gallery", *CAPTION_FILES) or self.headers.get("Content-Type", "").split(";", 1)[0] != "application/json":
+        if self.path not in ("/api/tags", "/api/about-order", "/api/lieu-gallery", "/api/design-settings", *CAPTION_FILES) or self.headers.get("Content-Type", "").split(";", 1)[0] != "application/json":
             self.send_error(404)
             return
         if self.headers.get("Origin") not in (None, f"http://127.0.0.1:{PORT}", f"http://localhost:{PORT}"):
@@ -59,7 +81,24 @@ class Handler(SimpleHTTPRequestHandler):
             if not 0 < length < 200_000:
                 raise ValueError("Invalid payload size")
             payload = json.loads(self.rfile.read(length))
-            if self.path == "/api/tags":
+            if self.path == "/api/design-settings":
+                if not isinstance(payload, dict) or set(payload) != {"reading", "feature", "about", "works", "cv"}:
+                    raise ValueError("Invalid template settings")
+                for template in payload.values():
+                    if not isinstance(template, dict) or set(template) != {"desktop", "mobile"}:
+                        raise ValueError("Invalid device settings")
+                    for values in template.values():
+                        if not isinstance(values, dict) or not set(values) <= set(DESIGN_RANGES) | {"bodyAlign", "aboutBioAlign"}:
+                            raise ValueError("Invalid design controls")
+                        for key, value in values.items():
+                            if key in ("bodyAlign", "aboutBioAlign"):
+                                if value not in ("left", "justify"):
+                                    raise ValueError("Invalid body alignment")
+                                continue
+                            minimum, maximum = DESIGN_RANGES[key]
+                            if type(value) not in (int, float) or not minimum <= value <= maximum:
+                                raise ValueError(f"Invalid value for {key}")
+            elif self.path == "/api/tags":
                 if not isinstance(payload, dict) or len(payload) > 100:
                     raise ValueError("Invalid tag mapping")
                 for key, values in payload.items():
@@ -95,7 +134,10 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_json(400, {"error": str(error)})
             return
 
-        if self.path == "/api/lieu-gallery":
+        if self.path == "/api/design-settings":
+            filename, prefix = "design-settings.js", ".design-settings-"
+            content = "// Saved by the local design manager.\nwindow.TEMPLATE_DESIGN_SETTINGS = " + json.dumps(payload, ensure_ascii=False, indent=2) + ";\n"
+        elif self.path == "/api/lieu-gallery":
             filename, prefix = "lieu-gallery-data.js", ".lieu-gallery-data-"
             gallery_data = {
                 "hidden": payload["hidden"],

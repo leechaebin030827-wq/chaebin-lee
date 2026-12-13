@@ -14,6 +14,8 @@ This is a partial refactor of the existing design, not a fully tokenized codebas
 
 `admin.html` is the visual ADMIN MODE reference for these foundations. It reads live values from `design-system.css`, and the content manager links to it. Its component inventory links only to interface elements already present in the portfolio. Its presentation rules live in `admin.css`; its token values and section navigation live in `admin.js`.
 
+`design-manager.html` edits typography and vertical rhythm. Project ECHO previews the `reading` template (Project ECHO, Embodied ECHO, Physical AI LIEU, LIEU Tools); SAVY previews the `feature` template (SAVY, On ECHO, LIEU Website). About, Works and CV have separate page settings. Desktop and mobile overrides are stored in `design-settings.js` by the local `cms_server.py` endpoint. `template-design.js` applies only saved overrides, so empty settings retain the existing CSS. The feature template's body controls affect SAVY, the only feature page with long-form body sections.
+
 ## Tokens
 
 | Group | Examples | Use |

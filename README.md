@@ -49,6 +49,8 @@ ABOUT 화면은 [ABOUT 프레임](https://www.figma.com/design/QZPSrHLiwno6DysYV
 
 터미널에서 프로젝트 폴더로 이동한 뒤 `python3 cms_server.py`를 실행하고 `http://127.0.0.1:8765/cms.html`을 엽니다.
 
+프로젝트의 글자 크기·자간·행간·소제목/본문 간격은 `http://127.0.0.1:8765/design-manager.html`에서 편집합니다. 템플릿 1은 Project ECHO, 템플릿 2는 SAVY가 기준 미리보기이며 About, Works 메인, CV도 각각 편집할 수 있습니다. PC와 모바일 값을 따로 조절하고 저장 버튼을 누르면 `design-settings.js`에 기록됩니다. 프로젝트 설정은 같은 템플릿의 모든 프로젝트에, About·Works·CV 설정은 각 페이지에 적용됩니다. 저장된 파일을 배포하려면 Git에 커밋하고 푸시합니다.
+
 - **CV 태그**에서 검색으로 항목을 찾고 5개 분야 태그를 선택한 다음 **태그 저장**을 누르면 `cv-tags.js`에 저장됩니다.
 - **About 사진 순서**에서 사진 카드를 드래그하거나 좌우 이동 버튼을 누르고 **순서 저장**을 누르면 `about-order.js`에 저장됩니다. About 미리보기를 새로고침하면 새 순서가 적용됩니다.
 - **About 코멘트**에서 About 사진마다 한국어 코멘트를 입력하고 **코멘트 저장**을 누르면 `about-captions.js`에 저장됩니다. 사진을 크게 열면 코멘트가 나타납니다.
