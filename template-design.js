@@ -5,6 +5,7 @@
     titleTracking: { label: '제목 자간', min: -4, max: 8, step: 0.1, unit: 'px', property: 'letter-spacing', target: 'title' },
     summarySize: { label: '요약 크기', min: 10, max: 32, step: 1, unit: 'px', property: 'font-size', target: 'summary' },
     summaryTracking: { label: '요약 자간', min: -2, max: 5, step: 0.1, unit: 'px', property: 'letter-spacing', target: 'summary' },
+    summaryLeading: { label: '요약 행간', min: 1, max: 2.5, step: 0.05, unit: '', property: 'line-height', target: 'summary' },
     headingSize: { label: '소제목 크기', min: 12, max: 48, step: 1, unit: 'px', property: 'font-size', target: 'heading' },
     headingTracking: { label: '소제목 자간', min: -2, max: 5, step: 0.1, unit: 'px', property: 'letter-spacing', target: 'heading' },
     headingGap: { label: '소제목 ↔ 본문', min: 0, max: 64, step: 1, unit: 'px', property: 'margin-bottom', target: 'heading' },

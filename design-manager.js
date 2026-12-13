@@ -2,7 +2,7 @@
   const design = window.TemplateDesign;
   const fields = design.fields;
   const projectGroups = [
-    ['제목과 요약', ['titleTopGap', 'titleSize', 'titleTracking', 'summarySize', 'summaryTracking']],
+    ['제목과 요약', ['titleTopGap', 'titleSize', 'titleTracking', 'summarySize', 'summaryTracking', 'summaryLeading']],
     ['본문과 소제목', ['headingSize', 'headingTracking', 'headingGap', 'bodySize', 'bodyTracking', 'bodyAlign', 'bodyLeading', 'paragraphGap', 'sectionGap']],
     ['공통 정보', ['relatedGap', 'detailsGap']]
   ];
@@ -48,7 +48,7 @@
   const inspectRules = {
     reading: [
       ['.reading-title-overlay h1, .echo-content h1', '프로젝트 제목', ['titleTopGap', 'titleSize', 'titleTracking']],
-      ['.echo-summary', '프로젝트 요약', ['summarySize', 'summaryTracking']],
+      ['.echo-summary', '프로젝트 요약', ['summarySize', 'summaryTracking', 'summaryLeading']],
       ['.echo-story h2', '본문 소제목', ['headingSize', 'headingTracking', 'headingGap']],
       ['.echo-story p:not(.story-action)', '본문 문단', ['bodySize', 'bodyTracking', 'bodyAlign', 'bodyLeading', 'paragraphGap']],
       ['.echo-related', 'RELATED WORKS', ['relatedGap']],
@@ -57,7 +57,7 @@
     ],
     feature: [
       ['.echo-content h1', '프로젝트 제목', ['titleTopGap', 'titleSize', 'titleTracking']],
-      ['.echo-summary', '프로젝트 요약', ['summarySize', 'summaryTracking']],
+      ['.echo-summary', '프로젝트 요약', ['summarySize', 'summaryTracking', 'summaryLeading']],
       ['.savy-intro h2, .savy-story h2', '본문 소제목', ['headingSize', 'headingTracking', 'headingGap']],
       ['.savy-intro p, .savy-story p', '본문 문단', ['bodySize', 'bodyTracking', 'bodyAlign', 'bodyLeading', 'paragraphGap']],
       ['.echo-related', 'RELATED WORKS', ['relatedGap']],
@@ -142,7 +142,7 @@
       const node = matches.find(item => item.closest('.echo-view')?.dataset.view === routes[template]) || matches[0];
       if (!node) return null;
       const style = frame.contentWindow.getComputedStyle(node);
-      if (key === 'bodyAlign') return style.textAlign;
+      if (field.options) return style.getPropertyValue(field.property).trim();
       if (field.property === 'line-height') return +(parseFloat(style.lineHeight) / parseFloat(style.fontSize)).toFixed(2);
       const value = parseFloat(style.getPropertyValue(field.property));
       return Number.isFinite(value) ? +value.toFixed(1) : 0;
@@ -161,7 +161,7 @@
       const fallback = (fields[key].min + fields[key].max) / 2;
       const input = row.querySelector('input[type="number"]');
       const slider = row.querySelector('input[type="range"]');
-      input.value = value ?? '';
+      input.value = value ?? base ?? '';
       input.placeholder = base === null ? '기본' : String(base);
       slider.value = value ?? base ?? fallback;
       row.querySelector('.clear-control').title = `${fields[key].label} 기본값 사용`;
@@ -282,6 +282,7 @@
       if (event.target.value) current()[key] = event.target.value;
       else delete current()[key];
       applyPreview();
+      syncControls();
       setStatus(`미리보기에 반영됨 · 저장하면 ${saveScope()}에 적용됩니다.`);
       return;
     }
@@ -292,15 +293,15 @@
       if (!Number.isFinite(number) || number < field.min || number > field.max) return;
       current()[key] = number;
     }
-    syncControls();
     applyPreview();
+    syncControls();
     setStatus(`미리보기에 반영됨 · 저장하면 ${saveScope()}에 적용됩니다.`);
   });
   controls.addEventListener('click', event => {
     if (!event.target.matches('.clear-control')) return;
     delete current()[event.target.closest('.control').dataset.key];
-    syncControls();
     applyPreview();
+    syncControls();
     setStatus('기본값으로 되돌림 · 저장 전입니다.');
   });
   document.querySelectorAll('[data-template]').forEach(button => button.addEventListener('click', () => {
@@ -335,8 +336,8 @@
   window.addEventListener('resize', scalePreview);
   document.getElementById('manager-reset').addEventListener('click', () => {
     draft[template][device] = {};
-    syncControls();
     applyPreview();
+    syncControls();
     setStatus('현재 PC 또는 모바일 설정을 기본값으로 되돌렸습니다. 저장 전입니다.');
   });
   document.getElementById('manager-save').addEventListener('click', async () => {
