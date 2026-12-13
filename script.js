@@ -842,15 +842,26 @@ function animateRoute(view) {
 }
 
 let projectEntryVersion = 0;
+let projectEntryRemaining = 0;
 
 function resetProjectEntry() {
   projectEntryVersion++;
+  projectEntryRemaining = 0;
   document.querySelectorAll('.echo-view.is-project-pending, .echo-view.is-project-entering')
     .forEach(view => view.classList.remove('is-project-pending', 'is-project-entering'));
+  document.querySelectorAll('.is-project-entry-piece')
+    .forEach(piece => piece.classList.remove('is-project-entry-piece'));
 }
 
 async function startProjectEntry(view) {
   const version = projectEntryVersion;
+  const pieces = [...view.querySelectorAll('.echo-media, .echo-title, .echo-summary, .echo-related, .echo-story__section, .echo-project-details')]
+    .filter(element => {
+      const rect = element.getBoundingClientRect();
+      return rect.width > 0 && rect.height > 0 && rect.top < innerHeight && rect.bottom > 0
+        && getComputedStyle(element).visibility !== 'hidden';
+    });
+  pieces.forEach(piece => piece.classList.add('is-project-entry-piece'));
   const images = [...view.querySelectorAll('img')].filter(image => {
     const rect = image.getBoundingClientRect();
     return rect.width > 0 && rect.height > 0 && rect.top < innerHeight && rect.bottom > 0
@@ -867,14 +878,19 @@ async function startProjectEntry(view) {
   requestAnimationFrame(() => requestAnimationFrame(() => {
     if (version !== projectEntryVersion || view.hidden) return;
     view.classList.remove('is-project-pending');
-    if (!curiosityMotionPreference.matches) view.classList.add('is-project-entering');
+    if (curiosityMotionPreference.matches || !pieces.length) {
+      pieces.forEach(piece => piece.classList.remove('is-project-entry-piece'));
+      return;
+    }
+    projectEntryRemaining = pieces.length;
+    view.classList.add('is-project-entering');
   }));
 }
 
 document.querySelector('.screen').addEventListener('animationend', event => {
-  if (event.animationName === 'route-rise' && event.target.classList?.contains('is-project-entering')) {
-    resetProjectEntry();
-  }
+  if (event.animationName !== 'project-route-rise' || !event.target.classList?.contains('is-project-entry-piece')) return;
+  projectEntryRemaining--;
+  if (projectEntryRemaining <= 0) resetProjectEntry();
 });
 
 function prepareCvScrollReveal() {
@@ -1718,6 +1734,7 @@ curiosityMotionPreference.addEventListener('change', () => {
   prepareCvScrollReveal();
   queueEchoBlockOpacity();
   if (curiosityMotionPreference.matches) {
+    resetProjectEntry();
     stopCuriosityMotion();
     stopCvDownloadMotion();
     for (const particle of curiosityParticles) {

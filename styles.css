@@ -14,9 +14,16 @@ a:focus-visible, button:focus-visible { outline: 1px solid currentColor; outline
 .route-enter { animation: route-rise .56s var(--motion-ease-out) both; animation-delay: var(--enter-delay, 0ms); }
 @keyframes route-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: no-preference) {
-  .echo-view.is-project-pending { opacity: .001; transform: translateY(12px); }
-  .echo-view.is-project-entering { animation: route-rise .56s var(--motion-ease-out) both; }
+  .echo-view:is(.is-project-pending, .is-project-entering) .is-project-entry-piece { transition: none; }
+  .echo-view:is(.is-project-pending, .is-project-entering) :is(.echo-summary, .echo-related).is-project-entry-piece,
+  .echo-view:is(.is-project-pending, .is-project-entering) .is-project-entry-piece.echo-story__section :is(h2, p) {
+    color: var(--color-ink);
+    mix-blend-mode: normal;
+  }
+  .echo-view.is-project-pending .is-project-entry-piece { opacity: .001; transform: translateY(28px); }
+  .echo-view.is-project-entering .is-project-entry-piece { animation: project-route-rise .85s ease-in-out both; }
 }
+@keyframes project-route-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
 
 .screen { position: relative; container-type: inline-size; min-height: 100vh; min-height: 100svh; background: var(--color-paper); }
 body[data-route="about"] .screen { container-type: normal; }
