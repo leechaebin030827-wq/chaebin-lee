@@ -65,7 +65,6 @@ window.ABOUT_PHOTO_ORDER = [
   65,
   66,
   67,
-  68,
   69,
   70,
   71,
