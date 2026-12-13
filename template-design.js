@@ -9,7 +9,7 @@
     titleSummaryGap: { label: '제목 ↔ 요약', min: 0, max: 240, step: 1, unit: 'px', property: 'margin-top', target: 'summary' },
     relatedTopGap: { label: '앞 요소 ↔ RELATED WORKS', min: 0, max: 240, step: 1, unit: 'px', property: 'margin-top', target: 'relatedBlock' },
     mediaTopGap: { label: '앞 요소 ↔ 대표 이미지', min: 0, max: 240, step: 1, unit: 'px', property: 'margin-top', target: 'mediaBlock' },
-    storyTopGap: { label: '상단 정보 ↔ 첫 소제목', min: 0, max: 240, step: 1, unit: 'px', property: 'margin-top', target: 'storyBlock' },
+    storyTopGap: { label: '대표 사진·캡션 ↔ 첫 소제목', min: 0, max: 240, step: 1, unit: 'px', property: 'margin-top', target: 'storyBlock' },
     detailsTopGap: { label: '본문 ↔ PROJECT DETAILS', min: 0, max: 240, step: 1, unit: 'px', property: 'margin-top', target: 'detailsBlock' },
     headingSize: { label: '소제목 크기', min: 12, max: 48, step: 1, unit: 'px', property: 'font-size', target: 'heading' },
     headingTracking: { label: '소제목 자간', min: -2, max: 5, step: 0.1, unit: 'px', property: 'letter-spacing', target: 'heading' },

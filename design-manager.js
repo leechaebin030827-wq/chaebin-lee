@@ -2,11 +2,11 @@
   const design = window.TemplateDesign;
   const fields = design.fields;
   const projectGroups = [
-    ['상단 간격', ['titleTopGap', 'titleSummaryGap', 'mediaTopGap', 'storyTopGap']],
+    ['상단 간격', ['titleTopGap', 'titleSummaryGap', 'mediaTopGap']],
     ['RELATED WORKS', ['relatedTopGap', 'relatedHeadingSize', 'relatedGap', 'relatedItemSize', 'relatedItemGap']],
     ['제목과 요약', ['titleSize', 'titleTracking', 'summarySize', 'summaryTracking', 'summaryLeading']],
     ['본문과 소제목', ['headingSize', 'headingTracking', 'headingGap', 'bodySize', 'bodyTracking', 'bodyAlign', 'bodyLeading', 'paragraphGap', 'sectionGap']],
-    ['사진·영상', ['figureTopGap', 'figureCaptionGap']],
+    ['사진·영상', ['figureCaptionGap', 'storyTopGap', 'figureTopGap']],
     ['PROJECT DETAILS', ['detailsTopGap', 'detailsHeadingSize', 'detailsGap', 'detailsItemGap', 'detailsLabelSize', 'detailsValueSize', 'detailsLabelValueGap', 'detailsValueLeading']]
   ];
   const groupsByTemplate = {
@@ -60,6 +60,7 @@
     reading: [
       ['.reading-title-overlay h1, .echo-content h1', '프로젝트 제목', ['titleTopGap', 'titleSize', 'titleTracking']],
       ['.echo-summary', '프로젝트 요약', ['titleSummaryGap', 'summarySize', 'summaryTracking', 'summaryLeading']],
+      ['.echo-story__section:first-child h2', '첫 소제목', ['storyTopGap', 'headingSize', 'headingTracking', 'headingGap']],
       ['.echo-story h2', '본문 소제목', ['headingSize', 'headingTracking', 'headingGap']],
       ['.echo-story p:not(.story-action)', '본문 문단', ['bodySize', 'bodyTracking', 'bodyAlign', 'bodyLeading', 'paragraphGap']],
       ['.echo-related', 'RELATED WORKS', ['relatedTopGap', 'relatedHeadingSize', 'relatedGap', 'relatedItemSize', 'relatedItemGap']],
@@ -69,12 +70,13 @@
       ['.echo-project-details dl > div', '상세 정보 항목', ['detailsItemGap', 'detailsLabelSize', 'detailsValueSize', 'detailsLabelValueGap']],
       ['.echo-project-details', 'PROJECT DETAILS', ['detailsTopGap', 'detailsHeadingSize', 'detailsGap', 'detailsItemGap', 'detailsLabelSize', 'detailsValueSize', 'detailsLabelValueGap', 'detailsValueLeading']],
       ['.echo-story__inline-figure', '본문 사진·영상', ['figureTopGap', 'figureCaptionGap']],
-      ['.echo-media', '대표 이미지·영상', ['mediaTopGap', 'figureCaptionGap']]
+      ['.echo-media', '대표 이미지·영상', ['mediaTopGap', 'figureCaptionGap', 'storyTopGap']]
     ],
     feature: [
       ['.echo-content h1', '프로젝트 제목', ['titleTopGap', 'titleSize', 'titleTracking']],
       ['.echo-summary', '프로젝트 요약', ['titleSummaryGap', 'summarySize', 'summaryTracking', 'summaryLeading']],
-      ['.savy-intro h2, .savy-story h2', '본문 소제목', ['headingSize', 'headingTracking', 'headingGap']],
+      ['.savy-intro h2', '첫 소제목', ['storyTopGap', 'headingSize', 'headingTracking', 'headingGap']],
+      ['.savy-story h2', '본문 소제목', ['headingSize', 'headingTracking', 'headingGap']],
       ['.savy-intro p, .savy-story p', '본문 문단', ['bodySize', 'bodyTracking', 'bodyAlign', 'bodyLeading', 'paragraphGap']],
       ['.echo-related', 'RELATED WORKS', ['relatedTopGap', 'relatedHeadingSize', 'relatedGap', 'relatedItemSize', 'relatedItemGap']],
       ['.echo-project-details h2', 'PROJECT DETAILS 제목', ['detailsHeadingSize', 'detailsGap']],
@@ -83,7 +85,7 @@
       ['.echo-project-details dl > div', '상세 정보 항목', ['detailsItemGap', 'detailsLabelSize', 'detailsValueSize', 'detailsLabelValueGap']],
       ['.echo-project-details', 'PROJECT DETAILS', ['detailsTopGap', 'detailsHeadingSize', 'detailsGap', 'detailsItemGap', 'detailsLabelSize', 'detailsValueSize', 'detailsLabelValueGap', 'detailsValueLeading']],
       ['.savy-intro figure, .savy-story figure, .savy-story iframe', '본문 사진·영상', ['figureTopGap', 'figureCaptionGap']],
-      ['.echo-media, .savy-view picture, .savy-view video', '대표 이미지·영상', ['mediaTopGap', 'figureCaptionGap']]
+      ['.echo-media, .savy-view picture, .savy-view video', '대표 이미지·영상', ['mediaTopGap', 'figureCaptionGap', 'storyTopGap']]
     ],
     about: [
       ['.about-title', 'About 제목', ['aboutTitleSize', 'aboutTitleTracking', 'aboutTitleBioGap']],
