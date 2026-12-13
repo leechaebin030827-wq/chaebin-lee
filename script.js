@@ -1505,10 +1505,12 @@ function syncReadingTitleOverlay() {
   readingTitleOverlayHeading.style.lineHeight = headingStyle.lineHeight;
   readingTitleOverlayHeading.style.fontWeight = headingStyle.fontWeight;
   readingTitleOverlayHeading.style.letterSpacing = headingStyle.letterSpacing;
-  if (readingTitleOverlay.dataset.sourceRoute !== view.dataset.view || scrollY <= 1) {
+  if (view.dataset.template === 'reading' && innerWidth > 1200) {
+    readingTitleOverlay.style.top = getComputedStyle(source).top;
+  } else if (readingTitleOverlay.dataset.sourceRoute !== view.dataset.view || scrollY <= 1) {
     readingTitleOverlay.style.top = `${rect.top}px`;
-    readingTitleOverlay.dataset.sourceRoute = view.dataset.view;
   }
+  readingTitleOverlay.dataset.sourceRoute = view.dataset.view;
   readingTitleOverlay.style.left = `${rect.left}px`;
   readingTitleOverlay.style.width = `${rect.width}px`;
   updateReadingTitleOverlayVisibility();
