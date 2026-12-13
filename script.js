@@ -1248,41 +1248,76 @@ function applyAboutPhotoOrder() {
   aboutGallery.replaceChildren(...order.map(id => byId.get(id)));
 }
 
-let aboutGalleryLayoutWidth = 0;
-function layoutAboutMobileGallery() {
-  if (innerWidth > 560) {
-    if (!aboutGallery.classList.contains('is-mobile-masonry')) return;
-    const items = [...aboutGallery.children];
-    aboutGallery.classList.remove('is-mobile-masonry');
-    aboutGallery.style.height = '';
-    items.forEach(item => {
-      item.style.width = '';
-      item.style.left = '';
-      item.style.top = '';
-    });
-    aboutGalleryLayoutWidth = 0;
-    return;
-  }
+let aboutGalleryLayoutKey = '';
+function layoutAboutGallery() {
   if (aboutGallery.closest('[hidden]')) return;
   const galleryWidth = aboutGallery.clientWidth;
-  if (!galleryWidth || (aboutGallery.classList.contains('is-mobile-masonry') && galleryWidth === aboutGalleryLayoutWidth)) return;
+  const columnCount = innerWidth <= 560 ? 2 : innerWidth <= 1200 ? 3 : 5;
+  const layoutKey = `${galleryWidth}:${columnCount}`;
+  if (!galleryWidth || layoutKey === aboutGalleryLayoutKey) return;
   const items = [...aboutGallery.children];
-  aboutGalleryLayoutWidth = galleryWidth;
-  aboutGallery.classList.add('is-mobile-masonry');
-  const gap = parseFloat(getComputedStyle(aboutGallery).getPropertyValue('--gallery-gap')) || 6;
-  const columnWidth = (galleryWidth - gap) / 2;
-  const columnHeights = [0, 0];
-  for (const item of items) {
+  const gap = parseFloat(getComputedStyle(aboutGallery).columnGap) || 6;
+  let verticalGap = parseFloat(getComputedStyle(aboutGallery).getPropertyValue('--gallery-gap')) || gap;
+  const columnWidth = (galleryWidth - gap * (columnCount - 1)) / columnCount;
+  const photos = items.map(item => {
     const image = item.querySelector('img');
-    const imageWidth = Number(image?.getAttribute('width')) || image?.naturalWidth || 1;
-    const imageHeight = Number(image?.getAttribute('height')) || image?.naturalHeight || 1;
-    const column = columnHeights[0] <= columnHeights[1] ? 0 : 1;
+    return {
+      item,
+      id: Number(image?.getAttribute('src')?.match(/photo-(\d{3})\.jpg$/)?.[1]),
+      width: Number(image?.getAttribute('width')) || image?.naturalWidth || 1,
+      height: Number(image?.getAttribute('height')) || image?.naturalHeight || 1
+    };
+  });
+  // Keep the removed photo as a layout-only slot when assigning original columns.
+  const originalPhotos = [...photos];
+  const removedIndex = originalPhotos.findIndex(photo => photo.id === 67);
+  originalPhotos.splice(removedIndex < 0 ? originalPhotos.length : removedIndex + 1, 0,
+    { id: 68, width: 750, height: 1000 });
+
+  const columns = new Map();
+  if (columnCount === 2) {
+    const originalHeights = [0, 0];
+    for (const photo of originalPhotos) {
+      const column = originalHeights[0] <= originalHeights[1] ? 0 : 1;
+      columns.set(photo.id, column);
+      originalHeights[column] += columnWidth * photo.height / photo.width + verticalGap;
+    }
+  } else {
+    const measure = document.createElement('ol');
+    measure.className = 'about-gallery';
+    Object.assign(measure.style, {
+      position: 'fixed', left: '0', top: '0', width: `${galleryWidth}px`,
+      margin: '0', visibility: 'hidden', pointerEvents: 'none',
+      columnCount: String(columnCount), columnGap: `${gap}px`
+    });
+    for (const photo of originalPhotos) {
+      const row = document.createElement('li');
+      const box = document.createElement('div');
+      box.style.aspectRatio = `${photo.width} / ${photo.height}`;
+      row.append(box);
+      measure.append(row);
+    }
+    document.body.append(measure);
+    verticalGap = parseFloat(getComputedStyle(measure.firstElementChild).marginBottom) || verticalGap;
+    const measureLeft = measure.getBoundingClientRect().left;
+    [...measure.children].forEach((row, index) => {
+      const column = Math.round((row.getBoundingClientRect().left - measureLeft) / (columnWidth + gap));
+      columns.set(originalPhotos[index].id, Math.max(0, Math.min(columnCount - 1, column)));
+    });
+    measure.remove();
+  }
+
+  aboutGallery.classList.add('is-stable-masonry');
+  const columnHeights = Array(columnCount).fill(0);
+  for (const { item, id, width, height } of photos) {
+    const column = columns.get(id) ?? 0;
     item.style.width = `${columnWidth}px`;
     item.style.left = `${column * (columnWidth + gap)}px`;
     item.style.top = `${columnHeights[column]}px`;
-    columnHeights[column] += columnWidth * imageHeight / imageWidth + gap;
+    columnHeights[column] += columnWidth * height / width + verticalGap;
   }
-  aboutGallery.style.height = `${Math.max(...columnHeights) - gap}px`;
+  aboutGallery.style.height = `${Math.max(...columnHeights) - verticalGap}px`;
+  aboutGalleryLayoutKey = layoutKey;
 }
 
 function alignLightboxComment() {
@@ -1520,7 +1555,7 @@ function showRoute() {
   for (const view of views) view.hidden = view.dataset.view !== selected;
   syncLieuToolsInlineVideos();
   syncLieuWebsitePreview(selected);
-  if (selected === 'about') layoutAboutMobileGallery();
+  if (selected === 'about') layoutAboutGallery();
   placeProjectEchoGallery();
   placeLieuGallery();
   alignWorkDetailTitle();
@@ -1796,10 +1831,10 @@ window.addEventListener('hashchange', () => cvScrollPanels.forEach(updateCvBlock
 window.addEventListener('resize', () => {
   syncLieuWebsitePreview();
   if (document.body.dataset.route === 'about' && innerWidth <= 560) {
-    layoutAboutMobileGallery();
+    layoutAboutGallery();
     return;
   }
-  layoutAboutMobileGallery();
+  layoutAboutGallery();
   alignWorkDetailTitle();
   syncReadingTitleOverlay();
   cancelEchoSnap();
