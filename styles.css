@@ -492,6 +492,16 @@ body.is-lightbox-open { overflow: hidden; }
   .cv-entry, .cv-project { scroll-snap-align: start; scroll-margin-top: 36px; }
   .cv-group > h2 { grid-column: 1; grid-row: 1; }
   .cv-group__body { grid-column: 2; grid-row: 1; }
+  /* Safari can isolate a blended item when opacity or its entrance animation changes. */
+  html.is-safari .cv-view,
+  html.is-safari .cv-left-column,
+  html.is-safari .cv-right-column { isolation: isolate; background: var(--color-paper); }
+  html.is-safari .cv-view .route-enter { animation: none; }
+  html.is-safari .cv-entry,
+  html.is-safari .cv-project { opacity: 1; transition: none; }
+  html.is-safari .cv-columns.is-filtering,
+  html.is-safari .cv-left-column.is-wrapping,
+  html.is-safari .cv-right-column.is-wrapping { opacity: 1; }
 }
 @media (max-width: 1200px) {
   body[data-route="cv"] { height: auto; overflow: visible; }

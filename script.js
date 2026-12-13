@@ -1,3 +1,6 @@
+const isSafari = navigator.vendor === 'Apple Computer, Inc.' && /Safari/.test(navigator.userAgent);
+document.documentElement.classList.toggle('is-safari', isSafari);
+
 function resetInitialScroll() {
   window.scrollTo(0, 0);
   document.querySelectorAll('.projects, .cv-left-column, .cv-right-column').forEach(container => {
@@ -1639,7 +1642,7 @@ function updateCvBlockOpacity(panel) {
   const desktop = isDesktopCv();
   const bounds = panel.getBoundingClientRect();
   for (const block of panel.querySelectorAll('.cv-entry, .cv-project')) {
-    if (!desktop) {
+    if (!desktop || isSafari) {
       block.style.removeProperty('--block-opacity');
       continue;
     }
