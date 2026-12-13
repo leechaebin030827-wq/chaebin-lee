@@ -814,6 +814,7 @@ html.has-custom-cursor .custom-cursor.is-visible { display: block; }
   .echo-project-details, .detail-v2 .echo-project-details { margin-top: var(--space-16); }
   .echo-view[data-template="reading"] .echo-summary { margin-top: var(--space-reading-mobile-title-summary) !important; }
   .echo-view[data-template="reading"] .echo-media { margin-top: var(--space-reading-mobile-summary-media); }
+  .echo-view[data-view="embodied-echo"] .echo-media[data-image-slot="0"] .echo-media__credit { display: block; }
   .echo-view[data-template="reading"] .echo-related { margin-top: var(--space-reading-mobile-media-related); }
   .echo-view[data-template="reading"] .echo-project-details { margin-top: var(--space-reading-mobile-story-details); }
 }

@@ -968,6 +968,14 @@ function setEchoMediaSlot(slot) {
 }
 
 function updateEchoImage() {
+  if (innerWidth <= 560) {
+    clearTimeout(echoImageSwitchTimer);
+    pendingEchoImage = 0;
+    if (echoMedia.dataset.imageSlot !== '0') setEchoMediaSlot(0);
+    echoMedia.classList.remove('is-switching');
+    syncEchoVideo();
+    return;
+  }
   const focusLine = projectTitleReadingLine(document.querySelector('[data-view="embodied-echo"]')) + 120;
   let nextImage = 0;
   echoStorySections.forEach((section, index) => {
