@@ -15,6 +15,10 @@ DESIGN_RANGES = {
     "titleSize": (18, 90), "titleTracking": (-4, 8),
     "summarySize": (10, 32), "summaryTracking": (-2, 5),
     "summaryLeading": (1, 2.5),
+    "titleSummaryGap": (0, 240), "relatedTopGap": (0, 240),
+    "mediaTopGap": (0, 240), "storyTopGap": (0, 240),
+    "detailsTopGap": (0, 240), "figureTopGap": (0, 160),
+    "figureCaptionGap": (0, 80),
     "headingSize": (12, 48), "headingTracking": (-2, 5),
     "headingGap": (0, 64), "bodySize": (10, 32),
     "bodyTracking": (-2, 5), "bodyLeading": (1, 2.5),
@@ -37,6 +41,11 @@ DESIGN_RANGES = {
 CAPTION_FILES = {
     "/api/project-echo-captions": ("project-echo-captions.js", "window.PROJECT_ECHO_CAPTIONS = "),
     "/api/about-captions": ("about-captions.js", "window.ABOUT_PHOTO_CAPTIONS = "),
+}
+DESIGN_ROUTES = {
+    "reading": {"project-echo", "embodied-echo", "physical-ai-lieu", "lieu-tools"},
+    "feature": {"savy", "on-echo", "lieu-website"},
+    "about": {"about"}, "works": {"works"}, "cv": {"cv"},
 }
 
 
@@ -86,13 +95,25 @@ class Handler(SimpleHTTPRequestHandler):
             if self.path == "/api/design-settings":
                 if not isinstance(payload, dict) or set(payload) != {"reading", "feature", "about", "works", "cv"}:
                     raise ValueError("Invalid template settings")
-                for template in payload.values():
+                for scope, template in payload.items():
                     if not isinstance(template, dict) or set(template) != {"desktop", "mobile"}:
                         raise ValueError("Invalid device settings")
                     for values in template.values():
-                        if not isinstance(values, dict) or not set(values) <= set(DESIGN_RANGES) | {"bodyAlign", "aboutBioAlign"}:
+                        if not isinstance(values, dict) or not set(values) <= set(DESIGN_RANGES) | {"bodyAlign", "aboutBioAlign", "elementSpacing"}:
                             raise ValueError("Invalid design controls")
                         for key, value in values.items():
+                            if key == "elementSpacing":
+                                if not isinstance(value, list) or len(value) > 200:
+                                    raise ValueError("Invalid element spacing")
+                                for item in value:
+                                    if not isinstance(item, dict) or not {"route", "path"} <= set(item) or not set(item) <= {"route", "path", "top", "bottom"} or not isinstance(item["route"], str) or item["route"] not in DESIGN_ROUTES[scope]:
+                                        raise ValueError("Invalid element spacing target")
+                                    path = item["path"]
+                                    if not isinstance(path, list) or not 1 <= len(path) <= 16 or any(type(index) is not int or not 1 <= index <= 500 for index in path):
+                                        raise ValueError("Invalid element spacing path")
+                                    if not {"top", "bottom"} & set(item) or any(type(item[side]) not in (int, float) or not 0 <= item[side] <= 240 for side in ("top", "bottom") if side in item):
+                                        raise ValueError("Invalid element spacing value")
+                                continue
                             if key in ("bodyAlign", "aboutBioAlign"):
                                 if value not in ("left", "justify"):
                                     raise ValueError("Invalid body alignment")

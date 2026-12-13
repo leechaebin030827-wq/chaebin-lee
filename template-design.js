@@ -6,6 +6,11 @@
     summarySize: { label: '요약 크기', min: 10, max: 32, step: 1, unit: 'px', property: 'font-size', target: 'summary' },
     summaryTracking: { label: '요약 자간', min: -2, max: 5, step: 0.1, unit: 'px', property: 'letter-spacing', target: 'summary' },
     summaryLeading: { label: '요약 행간', min: 1, max: 2.5, step: 0.05, unit: '', property: 'line-height', target: 'summary' },
+    titleSummaryGap: { label: '제목 ↔ 요약', min: 0, max: 240, step: 1, unit: 'px', property: 'margin-top', target: 'summary' },
+    relatedTopGap: { label: '앞 요소 ↔ RELATED WORKS', min: 0, max: 240, step: 1, unit: 'px', property: 'margin-top', target: 'relatedBlock' },
+    mediaTopGap: { label: '앞 요소 ↔ 대표 이미지', min: 0, max: 240, step: 1, unit: 'px', property: 'margin-top', target: 'mediaBlock' },
+    storyTopGap: { label: '상단 정보 ↔ 첫 소제목', min: 0, max: 240, step: 1, unit: 'px', property: 'margin-top', target: 'storyBlock' },
+    detailsTopGap: { label: '본문 ↔ PROJECT DETAILS', min: 0, max: 240, step: 1, unit: 'px', property: 'margin-top', target: 'detailsBlock' },
     headingSize: { label: '소제목 크기', min: 12, max: 48, step: 1, unit: 'px', property: 'font-size', target: 'heading' },
     headingTracking: { label: '소제목 자간', min: -2, max: 5, step: 0.1, unit: 'px', property: 'letter-spacing', target: 'heading' },
     headingGap: { label: '소제목 ↔ 본문', min: 0, max: 64, step: 1, unit: 'px', property: 'margin-bottom', target: 'heading' },
@@ -17,6 +22,8 @@
     sectionGap: { label: '섹션 사이', min: 0, max: 180, step: 1, unit: 'px', property: 'margin-top', target: 'section' },
     relatedGap: { label: 'RELATED WORKS ↔ 목록', min: 0, max: 60, step: 1, unit: 'px', property: 'margin-bottom', target: 'related' },
     detailsGap: { label: 'PROJECT DETAILS ↔ 내용', min: 0, max: 60, step: 1, unit: 'px', property: 'margin-bottom', target: 'details' },
+    figureTopGap: { label: '본문 ↔ 사진·영상', min: 0, max: 160, step: 1, unit: 'px', property: 'margin-top', target: 'storyFigure' },
+    figureCaptionGap: { label: '사진·영상 ↔ 캡션', min: 0, max: 80, step: 1, unit: 'px', property: 'margin-top', target: 'figureCaption' },
     aboutTitleSize: { label: '로고 제목 크기', min: 14, max: 72, step: 1, unit: 'px', property: 'font-size', target: 'aboutTitle' },
     aboutTitleTracking: { label: '로고 제목 자간', min: -4, max: 8, step: .1, unit: 'px', property: 'letter-spacing', target: 'aboutTitle' },
     aboutBioSize: { label: '소개 본문 크기', min: 11, max: 32, step: 1, unit: 'px', property: 'font-size', target: 'aboutBio' },
@@ -67,6 +74,11 @@
     }
   };
   const scopes = ['reading', 'feature', 'about', 'works', 'cv'];
+  const routes = {
+    reading: ['project-echo', 'embodied-echo', 'physical-ai-lieu', 'lieu-tools'],
+    feature: ['savy', 'on-echo', 'lieu-website'],
+    about: ['about'], works: ['works'], cv: ['cv']
+  };
   const selector = (template, target) => {
     if (pageSelectors[template]) return pageSelectors[template][target];
     const base = `.echo-view[data-template="${template}"]`;
@@ -75,6 +87,12 @@
       ? `${base} .echo-content h1, body:has(${base}:not([hidden])) .reading-title-overlay h1`
       : `${base} .echo-content h1`;
     if (target === 'summary') return `${base} .echo-summary`;
+    if (target === 'relatedBlock') return `${base} .echo-related`;
+    if (target === 'mediaBlock') return `${base} .echo-media`;
+    if (target === 'storyBlock') return template === 'reading' ? `${base} .echo-story` : `${base} .savy-intro`;
+    if (target === 'detailsBlock') return `${base} .echo-project-details`;
+    if (target === 'storyFigure') return template === 'reading' ? `${base} .echo-story__inline-figure` : `${base} .savy-intro figure, ${base} .savy-story figure, ${base} .savy-story iframe`;
+    if (target === 'figureCaption') return template === 'reading' ? `${base} .echo-media__caption, ${base} .echo-story__inline-figure figcaption` : `${base} .echo-media__caption, ${base} .savy-intro figcaption, ${base} .savy-story figcaption`;
     if (target === 'related') return `${base} .echo-related h2`;
     if (target === 'details') return `${base} .echo-project-details h2`;
     if (template === 'reading') {
@@ -106,6 +124,24 @@
         const number = Number(value);
         if (Number.isFinite(number) && number >= field.min && number <= field.max) result[template][device][key] = number;
       }
+      if (Array.isArray(values.elementSpacing)) {
+        const items = values.elementSpacing.slice(0, 200).flatMap(item => {
+          if (!item || !routes[template].includes(item.route) || !Array.isArray(item.path) || !item.path.length || item.path.length > 16 || !item.path.every(index => Number.isInteger(index) && index >= 1 && index <= 500)) return [];
+          const entry = { route: item.route, path: item.path };
+          for (const side of ['top', 'bottom']) {
+            if (typeof item[side] === 'number' && Number.isFinite(item[side]) && item[side] >= 0 && item[side] <= 240) entry[side] = item[side];
+          }
+          return 'top' in entry || 'bottom' in entry ? [entry] : [];
+        });
+        if (items.length) result[template][device].elementSpacing = items;
+      }
+    }
+    // Both project layouts use one mobile design scale. Keep per-page spacing targets separate.
+    const sharedMobile = { ...result.feature.mobile, ...result.reading.mobile };
+    delete sharedMobile.elementSpacing;
+    for (const template of ['reading', 'feature']) {
+      const elementSpacing = result[template].mobile.elementSpacing;
+      result[template].mobile = { ...sharedMobile, ...(elementSpacing ? { elementSpacing } : {}) };
     }
     return result;
   }
@@ -118,12 +154,19 @@
         const media = device === 'desktop' ? `(min-width: ${cutoff + 1}px)` : `(max-width: ${cutoff}px)`;
         const rules = [];
         for (const [key, value] of Object.entries(settings[template][device])) {
+          if (key === 'elementSpacing') continue;
           const field = fields[key];
           const target = selector(template, field.target);
           if (target) rules.push(`${target} { ${field.property}: ${value}${field.unit || ''} !important; }`);
           if (key === 'titleTopGap' && template === 'reading' && device === 'desktop') {
             rules.push(`.echo-view[data-template="reading"] .echo-title, body:has(.echo-view[data-template="reading"]:not([hidden])) .reading-title-overlay.echo-content { top: ${value}px !important; }`);
           }
+        }
+        for (const item of settings[template][device].elementSpacing || []) {
+          const root = ['reading', 'feature'].includes(template) ? `.echo-view[data-view="${item.route}"]` : `.${template}-view`;
+          const path = item.path.map(index => ` > :nth-child(${index})`).join('');
+          const declarations = ['top', 'bottom'].filter(side => side in item).map(side => `margin-${side}: ${item[side]}px !important;`);
+          if (declarations.length) rules.push(`${root}${path} { ${declarations.join(' ')} }`);
         }
         if (rules.length) chunks.push(`@media ${media} {\n${rules.join('\n')}\n}`);
       }
@@ -139,6 +182,6 @@
     }
     style.textContent = css(source);
   }
-  window.TemplateDesign = { fields, selector, normalize, css, apply };
+  window.TemplateDesign = { fields, selector, normalize, css, apply, routes };
   apply(window.TEMPLATE_DESIGN_SETTINGS);
 }());

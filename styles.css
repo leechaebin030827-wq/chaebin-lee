@@ -274,8 +274,8 @@ body[data-route="works"] .works-emblem { display: block; }
   .echo-title { order: 1; }
   .echo-content h1 { font-size: clamp(27px, 5vw, 40px); line-height: var(--line-height-body); }
   .echo-summary { order: 2; max-width: 660px; margin-top: var(--space-3) !important; font-size: var(--type-ui-large); }
-  .echo-media { order: 3; flex: none; margin-top: 36px; }
-  .echo-related { order: 4; width: 100%; margin-top: 28px; font-size: var(--type-label); }
+  .echo-media { order: 4; flex: none; margin-top: 36px; }
+  .echo-related { order: 3; width: 100%; margin-top: 28px; font-size: var(--type-label); }
   .echo-story { order: 5; width: 100%; max-width: var(--layout-reading-width); margin-top: var(--space-20); }
   .echo-project-details { order: 6; width: 100%; max-width: var(--layout-reading-width); margin-top: 90px; font-size: var(--type-label); }
   .echo-media { position: static; }
@@ -673,7 +673,7 @@ html.has-custom-cursor .custom-cursor.is-visible { display: block; }
     align-items: start;
     gap: var(--space-3);
     padding: 9px 0;
-    border-top: 1px solid var(--color-border-subtle);
+    border-top: 0;
     font-size: var(--type-body-small);
     line-height: var(--line-height-compact);
     transition: color .25s ease;
@@ -734,7 +734,7 @@ html.has-custom-cursor .custom-cursor.is-visible { display: block; }
   .cv-download-float { display: none; }
   .cv-columns { gap: 44px; margin-top: 42px; transition: none; }
   .cv-group, .cv-right-column .cv-group { display: block; scroll-snap-align: none; }
-  .cv-group > h2 { width: 100%; padding-top: 10px; border-color: var(--color-border-subtle); font-size: var(--type-small); line-height: var(--line-height-body); }
+  .cv-group > h2 { width: 100%; padding-top: 10px; border-top: 0; font-size: var(--type-small); line-height: var(--line-height-body); }
   .cv-left-column .cv-group > h2,
   .cv-right-column .cv-group > h2 { width: 100%; }
   .cv-group__body { padding-top: var(--space-4); }

@@ -12,7 +12,7 @@
 </head>
 <body>
   <header class="manager-header">
-    <div><span class="eyebrow">CHAEBIN LEE / DESIGN MANAGEMENT SYSTEM</span><h1>디자인 관리</h1><p>프로젝트 템플릿 1·2와 About, Works, CV의 글자와 간격을 조절합니다.</p></div>
+    <div><span class="eyebrow">CHAEBIN LEE / DESIGN MANAGEMENT SYSTEM</span><h1>디자인 관리</h1><p>공통 간격은 템플릿 전체에, 미리보기에서 클릭한 요소의 간격은 그 페이지에 적용합니다. PC와 모바일은 따로 조절합니다.</p></div>
     <nav aria-label="관리 페이지"><a href="cms.html">콘텐츠 관리 ↗</a><a href="admin.html">디자인 기준표 ↗</a><a href="index.html#works" target="_blank" rel="noopener">웹사이트 ↗</a></nav>
   </header>
   <main class="manager-layout">
@@ -24,11 +24,12 @@
         <button type="button" data-template="works" aria-pressed="false"><strong>Works</strong><span>프로젝트 메인</span></button>
         <button type="button" data-template="cv" aria-pressed="false"><strong>CV</strong><span>경력과 프로젝트</span></button>
       </div>
+      <div class="manager-pages" id="manager-pages"><label for="manager-page">미리보기 프로젝트</label><select id="manager-page" aria-label="미리보기 프로젝트"></select></div>
       <div class="manager-device" role="group" aria-label="화면 크기"><button type="button" data-device="desktop" aria-pressed="true">PC</button><button type="button" data-device="mobile" aria-pressed="false">모바일</button></div>
       <p class="manager-scope" id="manager-scope"></p>
       <div class="manager-selection" id="manager-selection" aria-live="polite">
         <div><span class="eyebrow">SELECTED ELEMENT</span><strong id="manager-selection-title">미리보기 요소를 클릭하세요</strong></div>
-        <p id="manager-selection-detail">클릭한 요소의 설정이 여기에 표시됩니다.</p>
+        <p id="manager-selection-detail">사진, 소제목, 요약 등 원하는 요소를 클릭하면 위·아래 간격과 관련 설정이 표시됩니다.</p>
         <button type="button" id="manager-show-all" hidden>전체 설정 보기</button>
       </div>
       <div id="manager-controls"></div>
@@ -36,7 +37,7 @@
       <p class="manager-status" id="manager-status" role="status">값을 조절하면 오른쪽 미리보기에 바로 반영됩니다.</p>
     </aside>
     <section class="manager-preview" aria-label="실시간 미리보기">
-      <div class="preview-toolbar"><div><span class="eyebrow">LIVE PREVIEW</span><strong id="preview-title">PROJECT ECHO / DESKTOP</strong></div><div class="preview-actions"><button type="button" data-position="top" aria-pressed="false">첫 화면</button><button type="button" data-position="body" aria-pressed="true">본문 위치</button><a id="preview-open" href="index.html#project-echo" target="_blank" rel="noopener">새 창 ↗</a></div></div>
+      <div class="preview-toolbar"><div><span class="eyebrow">LIVE PREVIEW</span><strong id="preview-title">PROJECT ECHO / DESKTOP</strong></div><div class="preview-actions"><button type="button" data-position="top" aria-pressed="true">첫 화면</button><button type="button" data-position="body" aria-pressed="false">본문 위치</button><a id="preview-open" href="index.html#project-echo" target="_blank" rel="noopener">새 창 ↗</a></div></div>
       <div class="preview-stage" id="preview-stage"><div class="preview-wrap" id="preview-wrap"><iframe id="preview-frame" title="웹사이트 디자인 미리보기"></iframe></div></div>
     </section>
   </main>
