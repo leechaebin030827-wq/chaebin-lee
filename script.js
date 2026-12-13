@@ -1893,6 +1893,21 @@ document.addEventListener('scroll', () => {
   if (readingProgressViews.has(route)) queueReadingProgress();
   queueGridGuides();
 }, { capture: true, passive: true });
+let aboutTouchY = null;
+document.addEventListener('touchstart', event => {
+  aboutTouchY = document.body.dataset.route === 'about' && innerWidth <= 560
+    && aboutLightbox.hidden && event.touches.length === 1
+    ? event.touches[0].clientY : null;
+}, { passive: true });
+document.addEventListener('touchmove', event => {
+  if (aboutTouchY === null || document.body.dataset.route !== 'about'
+    || innerWidth > 560 || !aboutLightbox.hidden || event.touches.length !== 1) return;
+  const nextY = event.touches[0].clientY;
+  if (nextY > aboutTouchY && event.cancelable) event.preventDefault();
+  aboutTouchY = nextY;
+}, { passive: false });
+document.addEventListener('touchend', () => { aboutTouchY = null; }, { passive: true });
+document.addEventListener('touchcancel', () => { aboutTouchY = null; }, { passive: true });
 document.addEventListener('visibilitychange', syncLieuGalleryVideos);
 document.addEventListener('visibilitychange', syncLieuToolsInlineVideos);
 function interruptEchoMotion() {
