@@ -278,8 +278,8 @@ html:has(body[data-route="physical-ai-lieu"]), html:has(body[data-route="lieu-to
 
 }
 
-/* Desktop typography also applies to narrow laptop windows, never touch-only layouts. */
-@media (min-width: 1201px) and (hover: hover) and (pointer: fine) {
+/* Keep laptop adjustments inside the laptop range so wide desktop proportions survive. */
+@media (min-width: 1201px) and (max-width: 1920px) {
   .detail-v2:is([data-view="on-echo"], [data-view="lieu-website"], [data-view="savy"]) { width: 66.4cqw; max-width: none; padding-inline: 0; }
   .detail-v2 .echo-related { grid-row: 2; margin-top: 0; }
   .echo-view .echo-media { padding-right: clamp(2px, .2cqw, var(--space-1)); }

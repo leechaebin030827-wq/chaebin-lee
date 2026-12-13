@@ -14,9 +14,17 @@ a:focus-visible, button:focus-visible { outline: 1px solid currentColor; outline
 .route-enter { animation: route-rise .56s var(--motion-ease-out) both; animation-delay: var(--enter-delay, 0ms); }
 @keyframes route-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @media (min-width: 561px) and (prefers-reduced-motion: no-preference) {
-  .echo-view.is-project-entering { animation: project-page-enter .46s var(--motion-ease-out) both; }
+  .screen:has(.echo-view.is-project-entering)::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: var(--color-paper);
+    pointer-events: none;
+    animation: project-page-enter .46s var(--motion-ease-out) both;
+  }
 }
-@keyframes project-page-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes project-page-enter { from { opacity: 1; } to { opacity: 0; } }
 
 .screen { position: relative; container-type: inline-size; min-height: 100vh; min-height: 100svh; background: var(--color-paper); }
 body[data-route="about"] .screen { container-type: normal; }

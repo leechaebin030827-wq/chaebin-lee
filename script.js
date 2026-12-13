@@ -852,6 +852,10 @@ function resetProjectEntry() {
   document.querySelectorAll('.echo-view.is-project-entering').forEach(view => view.classList.remove('is-project-entering'));
 }
 
+document.querySelector('.screen').addEventListener('animationend', event => {
+  if (event.animationName === 'project-page-enter' && event.pseudoElement === '::after') resetProjectEntry();
+});
+
 function prepareCvScrollReveal() {
   if (!cvRevealObserver) return;
   cvRevealObserver.disconnect();
