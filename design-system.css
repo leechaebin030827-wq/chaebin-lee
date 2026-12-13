@@ -158,10 +158,10 @@
   :root { --layout-gutter: var(--layout-gutter-phone); --gallery-gap: var(--gallery-gap-phone); }
 }
 
-@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 1201px) and (hover: hover) and (pointer: fine) {
   :root { --space-project-heading-copy: clamp(11.4px, calc(1.125cqw - 3px), 18.6px); }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1200px) {
   :root { --space-project-heading-copy: 14px; }
 }

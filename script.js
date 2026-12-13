@@ -24,7 +24,7 @@ function projectTitleReadingLine(view) {
   const top = parseFloat(getComputedStyle(view).paddingTop) || 0;
   return top + view.querySelector('.echo-title').offsetHeight;
 }
-const mobileLieuWebsiteQuery = window.matchMedia('(max-width: 900px)');
+const mobileLieuWebsiteQuery = window.matchMedia('(max-width: 1200px)');
 const lieuWebsiteLinks = [...document.querySelectorAll('[data-lieu-website-link]')];
 const lieuWebsiteUrl = document.querySelector('.lieu-website-preview__open').href;
 function syncLieuWebsiteLinks() {
@@ -73,7 +73,7 @@ const lieuWebsiteViewport = document.querySelector('.lieu-website-preview__viewp
 const lieuWebsiteFrame = document.querySelector('.lieu-website-preview__frame');
 function syncLieuWebsitePreview(route = document.body.dataset.route) {
   if (!lieuWebsiteFrame) return;
-  if (route === 'lieu-website' && innerWidth > 900) {
+  if (route === 'lieu-website' && innerWidth > 1200) {
     if (!lieuWebsiteFrame.hasAttribute('src')) lieuWebsiteFrame.src = lieuWebsiteFrame.dataset.src;
   } else if (lieuWebsiteFrame.hasAttribute('src')) {
     lieuWebsiteFrame.removeAttribute('src');
@@ -119,7 +119,7 @@ const curiosityMotionPreference = window.matchMedia('(prefers-reduced-motion: re
 const gridGuides = document.getElementById('grid-guides');
 const gridGuideRows = gridGuides.querySelector('.grid-guides__rows');
 const cvScrollPanels = [...document.querySelectorAll('.cv-left-column, .cv-right-column')];
-const mobileCvQuery = window.matchMedia('(max-width: 960px)');
+const mobileCvQuery = window.matchMedia('(max-width: 1200px)');
 const cvRevealObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
   for (const entry of entries) {
     if (!entry.isIntersecting) continue;
@@ -180,7 +180,7 @@ const lieuGalleryItems = [...lieuGallerySection.querySelectorAll('.project-echo-
 const lieuGalleryGrid = lieuGallerySection.querySelector('.project-echo-photo-grid');
 let lieuGalleryColumnCount = 0;
 function layoutLieuGalleryColumns() {
-  const count = innerWidth <= 900 ? 2 : 3;
+  const count = innerWidth <= 1200 ? 2 : 3;
   if (count === lieuGalleryColumnCount) return;
   const columns = Array.from({ length: count }, () => {
     const column = document.createElement('div');
@@ -208,7 +208,7 @@ function lieuProjectDetailsNaturalOffset() {
   return storyBottom - pageTop + detailsGap;
 }
 function syncLieuGalleryVideos() {
-  const galleryActive = innerWidth <= 900 || lieuGalleryMedia.dataset.lieuCurrent === 'gallery';
+  const galleryActive = innerWidth <= 1200 || lieuGalleryMedia.dataset.lieuCurrent === 'gallery';
   for (const video of lieuGalleryVideos) {
     const shouldPlay = document.body.dataset.route === 'physical-ai-lieu' && galleryActive && !document.hidden && lieuGalleryVideosInView.has(video);
     if (shouldPlay && video.paused) video.play().catch(() => {});
@@ -231,9 +231,9 @@ function projectEchoDetailsNaturalOffset() {
   return storyBottom - pageTop + detailsGap;
 }
 function placeProjectEchoGallery() {
-  const host = innerWidth <= 900 ? projectEchoGalleryMobileHost : projectEchoPage;
+  const host = innerWidth <= 1200 ? projectEchoGalleryMobileHost : projectEchoPage;
   if (projectEchoGallerySection.parentElement !== host) host.append(projectEchoGallerySection);
-  if (innerWidth <= 900) {
+  if (innerWidth <= 1200) {
     projectEchoGallerySection.style.top = '';
     projectEchoGallerySection.style.left = '';
     projectEchoGallerySection.style.width = '';
@@ -244,7 +244,7 @@ function placeProjectEchoGallery() {
   }
 }
 function alignProjectEchoGallery() {
-  if (innerWidth <= 900 || projectEchoPage.hidden) return;
+  if (innerWidth <= 1200 || projectEchoPage.hidden) return;
   const pageRect = projectEchoPage.getBoundingClientRect();
   const mediaRect = projectEchoMedia.getBoundingClientRect();
   const screen = projectEchoPage.closest('.screen');
@@ -268,9 +268,9 @@ function alignProjectEchoGallery() {
 }
 function placeLieuGallery() {
   layoutLieuGalleryColumns();
-  const host = innerWidth <= 900 ? lieuGalleryMobileHost : lieuGalleryPage;
+  const host = innerWidth <= 1200 ? lieuGalleryMobileHost : lieuGalleryPage;
   if (lieuGallerySection.parentElement !== host) host.append(lieuGallerySection);
-  if (innerWidth <= 900) {
+  if (innerWidth <= 1200) {
     lieuGallerySection.style.top = '';
     lieuGallerySection.style.left = '';
     lieuGallerySection.style.width = '';
@@ -282,7 +282,7 @@ function placeLieuGallery() {
   }
 }
 function alignLieuGallery() {
-  if (innerWidth <= 900 || lieuGalleryPage.hidden) return;
+  if (innerWidth <= 1200 || lieuGalleryPage.hidden) return;
   const pageRect = lieuGalleryPage.getBoundingClientRect();
   const mediaRect = lieuGalleryPage.querySelector('.lieu-case-media').getBoundingClientRect();
   const screen = lieuGalleryPage.closest('.screen');
@@ -335,7 +335,7 @@ function startProjectEchoSequence(videos) {
 }
 function syncProjectEchoSystemFlow() {
   const activeRoute = document.body.dataset.route === 'project-echo';
-  const mobile = innerWidth <= 900;
+  const mobile = innerWidth <= 1200;
   const rect = projectEchoSystemMobile.getBoundingClientRect();
   projectEchoSystemDesktop.classList.toggle('is-running', activeRoute && !mobile && projectEchoMedia.dataset.visual === 'system');
   projectEchoSystemMobile.classList.toggle('is-running', activeRoute && mobile && rect.top < innerHeight * .9 && rect.bottom > innerHeight * .1);
@@ -358,7 +358,7 @@ function pauseProjectEchoWorldVideos(videos) {
 }
 function syncProjectEchoMobileWorldVideo() {
   const rect = projectEchoWorldSection.getBoundingClientRect();
-  const inView = document.body.dataset.route === 'project-echo' && innerWidth <= 900 &&
+  const inView = document.body.dataset.route === 'project-echo' && innerWidth <= 1200 &&
     rect.top < innerHeight * .85 && rect.bottom > innerHeight * .15;
   if (!inView) {
     if (projectEchoMobileWorldInView) pauseProjectEchoWorldVideos(projectEchoMobileWorldVideos);
@@ -440,9 +440,9 @@ function updateReadingProgress() {
   }, 0);
   const lastMarker = data.markers.at(-1)?.getBoundingClientRect();
   const isPhysicalLieu = document.body.dataset.route === 'physical-ai-lieu';
-  const galleryDone = !isPhysicalLieu || innerWidth <= 900 || data.view.querySelector('.lieu-case-media').dataset.lieuCurrent === 'references';
+  const galleryDone = !isPhysicalLieu || innerWidth <= 1200 || data.view.querySelector('.lieu-case-media').dataset.lieuCurrent === 'references';
   const referenceEnd = data.referenceItems.at(-1)?.getBoundingClientRect().bottom;
-  const bodyEndReached = innerWidth <= 900 || document.body.dataset.route === 'embodied-echo'
+  const bodyEndReached = innerWidth <= 1200 || document.body.dataset.route === 'embodied-echo'
     ? lastMarker?.bottom <= innerHeight - 24
     : data.references ? referenceEnd <= pinTop + 3 : lastMarker?.top <= pinTop + 3;
   const bodyComplete = galleryDone && bodyEndReached;
@@ -551,11 +551,14 @@ function placeCuriosity(entity) {
 
 function curiosityBounds(entity) {
   const inset = innerWidth <= 560 ? 20 : 24;
+  const tabletLabelTop = entity === curiosityLabel && innerWidth > 560 && innerWidth <= 1200
+    ? aboutCenter.getBoundingClientRect().top - entity.height - 24
+    : Infinity;
   return {
     minX: inset,
     maxX: Math.max(inset, innerWidth - entity.width - inset),
     minY: 72,
-    maxY: Math.max(72, innerHeight - entity.height - inset)
+    maxY: Math.max(72, Math.min(innerHeight - entity.height - inset, tabletLabelTop))
   };
 }
 
@@ -846,6 +849,9 @@ function animateRoute(view) {
   } else {
     addLane(view.querySelectorAll('.about-mark, .about-title, .about-bio__intro p'), 0, 75);
   }
+  if (workDetailRoutes.has(view.dataset.view)) {
+    addLane(view.querySelectorAll('.echo-story__section, .savy-intro, .savy-story__chapter, .echo-project-details'), 320, 80);
+  }
   entranceTimer = setTimeout(() => shown.forEach(item => item.classList.remove('route-enter')), 1850);
 }
 
@@ -947,16 +953,16 @@ function updateProjectEchoMedia() {
     return;
   }
   const storySnapTop = parseFloat(getComputedStyle(projectEchoStorySections[0]).scrollMarginTop) || projectTitleReadingLine(projectEchoPage);
-  const focusLine = innerWidth > 900 ? storySnapTop + 12 : projectTitleReadingLine(projectEchoPage) + 24;
+  const focusLine = innerWidth > 1200 ? storySnapTop + 12 : projectTitleReadingLine(projectEchoPage) + 24;
   const detailsSnapTop = parseFloat(getComputedStyle(projectEchoDetails).scrollMarginTop) || 0;
   const detailsNaturalTop = projectEchoPage.getBoundingClientRect().top + projectEchoDetailsNaturalOffset();
   const detailsSnapped = detailsNaturalTop <= detailsSnapTop + 12;
   const firstStoryTop = projectEchoStorySections[0].getBoundingClientRect().top;
   const snapCaptureLine = focusLine + Math.min(200, innerHeight * .2);
   document.documentElement.classList.toggle('project-echo-story-snapping',
-    innerWidth > 900 && scrollY > 0 && firstStoryTop <= snapCaptureLine && !detailsSnapped);
+    innerWidth > 1200 && scrollY > 0 && firstStoryTop <= snapCaptureLine && !detailsSnapped);
   let visual = 'opening';
-  if (innerWidth > 900) {
+  if (innerWidth > 1200) {
     for (const marker of projectEchoStorySections) {
       if (marker.getBoundingClientRect().top <= focusLine) visual = marker.dataset.echoVisual;
     }
@@ -972,7 +978,7 @@ function updateProjectEchoMedia() {
     projectEchoImages.forEach(image => image.classList.toggle('is-active', image.dataset.visualImage === visual));
     if (visual === 'character') startProjectEchoSequence(projectEchoSequenceVideos);
     const worldVideo = projectEchoWorldVideos.find(video => video.dataset.visualImage === visual);
-    if (worldVideo && innerWidth > 900) {
+    if (worldVideo && innerWidth > 1200) {
       worldVideo.currentTime = 0;
       worldVideo.play().catch(() => {});
     }
@@ -995,7 +1001,7 @@ function updateProjectEchoMedia() {
   }
   syncProjectEchoSystemFlow();
   const inlineRect = projectEchoInlineSequenceVideos[0].getBoundingClientRect();
-  const inlineInView = innerWidth <= 900 && inlineRect.top < innerHeight * .85 && inlineRect.bottom > innerHeight * .15;
+  const inlineInView = innerWidth <= 1200 && inlineRect.top < innerHeight * .85 && inlineRect.bottom > innerHeight * .15;
   if (inlineInView !== projectEchoInlineSequenceInView) {
     projectEchoInlineSequenceInView = inlineInView;
     if (inlineInView) startProjectEchoSequence(projectEchoInlineSequenceVideos);
@@ -1022,7 +1028,7 @@ function updateLieuCaseMedia() {
   for (const section of lieuCaseSections.get(route)) {
     if (section.getBoundingClientRect().top <= focusLine) visual = section.dataset.lieuVisual;
   }
-  if (view === lieuGalleryPage && innerWidth > 900) {
+  if (view === lieuGalleryPage && innerWidth > 1200) {
     const detailsPinTop = parseFloat(getComputedStyle(lieuProjectDetails).top) || 0;
     if (lieuProjectDetails.getBoundingClientRect().top <= detailsPinTop + 1) {
       visual = lieuGallerySection.getBoundingClientRect().bottom <= 1 ? 'references' : 'gallery';
@@ -1133,7 +1139,7 @@ function scheduleEchoSnap() {
   clearTimeout(echoSnapTimer);
   echoSnapTimer = setTimeout(() => {
     if (scrollY < 40) return;
-    const offset = innerWidth > 900
+    const offset = innerWidth > 1200
       ? echoMedia.querySelector('.echo-media__rectangle').getBoundingClientRect().top
       : projectTitleReadingLine(document.querySelector('[data-view="embodied-echo"]'))
         + Math.min(48, Math.max(24, innerWidth * .025));
@@ -1388,7 +1394,7 @@ function alignWorkDetailTitle() {
   title.style.maxWidth = '';
   const referenceStyle = getComputedStyle(referenceView);
   let referenceX;
-  if (innerWidth <= 900) {
+  if (innerWidth <= 1200) {
     referenceX = title.getBoundingClientRect().left;
   } else if (route === 'project-echo' || route === 'physical-ai-lieu' || route === 'lieu-tools') {
     // These pages place the title on the right edge of the opening media.
@@ -1400,7 +1406,7 @@ function alignWorkDetailTitle() {
     referenceX = screen.getBoundingClientRect().left + leftPadding
       + (screen.clientWidth - leftPadding - rightPadding - gap) * 1045 / 1848;
   }
-  if (innerWidth > 560 && innerWidth <= 900) {
+  if (innerWidth > 560 && innerWidth <= 1200) {
     const screenRight = screen.getBoundingClientRect().right;
     const rightPadding = parseFloat(getComputedStyle(view).paddingRight) || 0;
     title.style.maxWidth = `${Math.max(0, screenRight - referenceX - rightPadding)}px`;
@@ -1600,7 +1606,7 @@ function projectCursorLabel(trigger) {
 }
 
 function isDesktopCv() {
-  return document.body.dataset.route === 'cv' && window.innerWidth > 960;
+  return document.body.dataset.route === 'cv' && window.innerWidth > 1200;
 }
 
 function isAtScrollEnd(panel) {

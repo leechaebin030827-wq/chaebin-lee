@@ -3,11 +3,11 @@
 .lieu-case-media .echo-media__rectangle:has(.lieu-visual--color-edges.is-active) { border: 0; }
 .lieu-case-view[data-view="physical-ai-lieu"] .echo-media__rectangle { --echo-image-ratio: 4919 / 3369; background: var(--color-lieu-lilac); }
 .lieu-case-view[data-view="physical-ai-lieu"] .echo-media__rectangle:has([data-lieu-panel="opening"].is-active) { --echo-image-ratio: 3848 / 4004; width: 100%; aspect-ratio: 3848 / 4004; }
-@media (min-width: 901px) {
+@media (min-width: 1201px) {
   .lieu-case-view[data-view="physical-ai-lieu"] .lieu-case-media[data-lieu-current="opening"] { height: min(59.2svh, 800px); margin-top: 0; }
   .lieu-case-view[data-view="physical-ai-lieu"] .echo-media__rectangle:has([data-lieu-panel="opening"].is-active) { width: min(100%, 56.896svh, 768.8px); }
 }
-@media (max-width: 900px) {
+@media (max-width: 1200px) {
   .lieu-case-view[data-view="physical-ai-lieu"] .echo-media__rectangle:has([data-lieu-panel="opening"].is-active) { margin-inline: auto; }
 }
 .lieu-case-view[data-view="physical-ai-lieu"] .echo-media__rectangle:has([data-lieu-panel="research"].is-active) { --echo-image-ratio: 3062 / 816; background: var(--color-paper); }
@@ -17,17 +17,17 @@
 .lieu-case-view[data-view="physical-ai-lieu"] .echo-media__rectangle:has([data-lieu-panel="prototype"].is-active) { --echo-image-ratio: 1.440563; aspect-ratio: 1.440563; background: var(--color-paper); }
 .lieu-case-view[data-view="physical-ai-lieu"] .echo-media__rectangle:has([data-lieu-panel="tools"].is-active) { --echo-image-ratio: 3516 / 1062; aspect-ratio: 3516 / 1062; background: var(--color-paper); }
 .lieu-case-view[data-view="physical-ai-lieu"] .echo-media__rectangle:has([data-lieu-panel="exhibition"].is-active) { --echo-image-ratio: 16 / 9; aspect-ratio: 16 / 9; background: var(--color-paper); }
-@media (min-width: 901px) {
+@media (min-width: 1201px) {
   .lieu-case-view[data-view="physical-ai-lieu"] .echo-media__rectangle:has([data-lieu-panel="prototype"].is-active) { width: min(calc(100% - clamp(40px, 5.2cqw, 100px)), 98svh, 980px); }
 }
 .lieu-case-view[data-view="lieu-tools"] .echo-media__rectangle:has([data-lieu-panel="opening"].is-active) { --echo-image-ratio: 3516 / 1062; aspect-ratio: 3516 / 1062; width: 100%; background: var(--color-lieu-dark); }
 .lieu-case-view[data-view="lieu-tools"] .echo-media__rectangle:has([data-lieu-panel="mockup"].is-active) { --echo-image-ratio: 3 / 4; aspect-ratio: 3 / 4; background: var(--color-paper); }
-@media (min-width: 901px) {
+@media (min-width: 1201px) {
   .lieu-case-view[data-view="lieu-tools"] .echo-media__rectangle:has([data-lieu-panel="mockup"].is-active) { width: min(calc(100% - clamp(40px, 5.2cqw, 100px)), 46.5svh, 502px); }
 }
 .lieu-case-view[data-view="lieu-tools"] .echo-media__rectangle:has([data-lieu-panel="controller"].is-active) { --echo-image-ratio: 2.15; aspect-ratio: 2.15; background: var(--color-paper); }
 .lieu-case-view[data-view="lieu-tools"] .echo-media__rectangle:has([data-lieu-panel="refining"].is-active) { --echo-image-ratio: 4384 / 800; aspect-ratio: 4384 / 800; background: var(--color-paper); }
-@media (min-width: 901px) {
+@media (min-width: 1201px) {
   .lieu-case-view[data-view="lieu-tools"] .echo-media__rectangle:has([data-lieu-panel="refining"].is-active) { width: 100%; }
 }
 .lieu-case-view[data-view="lieu-tools"] .lieu-case-media[data-lieu-current="blank"] .echo-media__rectangle { visibility: hidden; }
@@ -112,7 +112,7 @@ html:has(body[data-route="physical-ai-lieu"]), html:has(body[data-route="lieu-to
 .lieu-case-view { scroll-snap-align: start; }
 .lieu-section { scroll-snap-align: start; scroll-margin-top: var(--echo-story-snap-top); }
 
-@media (max-width: 900px) {
+@media (max-width: 1200px) {
   html:has(body[data-route="physical-ai-lieu"]), html:has(body[data-route="lieu-tools"]) { scroll-snap-type: none; }
   .lieu-case-view { padding: 84px clamp(var(--space-5), 4vw, 36px) 72px; }
   .lieu-case-view .echo-title { margin: 0; }
@@ -137,7 +137,7 @@ html:has(body[data-route="physical-ai-lieu"]), html:has(body[data-route="lieu-to
   .lieu-references { margin-top: var(--space-12); }
   .lieu-section { scroll-snap-align: none; scroll-margin-top: 0; }
 }
-@media (min-width: 561px) and (max-width: 900px) {
+@media (min-width: 561px) and (max-width: 1200px) {
   .lieu-case-view[data-view="physical-ai-lieu"] .echo-media__rectangle:has([data-lieu-panel="prototype"].is-active) { width: 100%; margin-left: auto; }
 }
 @media (max-width: 560px) {
@@ -169,7 +169,7 @@ html:has(body[data-route="physical-ai-lieu"]), html:has(body[data-route="lieu-to
   .lieu-tools-map__branches > div { min-height: 150px; gap: var(--space-2); padding: 11px; }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1200px) {
   .echo-view .echo-progress {
     display: block;
     position: fixed;
@@ -186,7 +186,7 @@ html:has(body[data-route="physical-ai-lieu"]), html:has(body[data-route="lieu-to
 }
 
 /* Project ECHO reads as a single, uninterrupted column on smaller screens. */
-@media (max-width: 900px) {
+@media (max-width: 1200px) {
   html.project-echo-story-snapping:has(body[data-route="project-echo"]) { scroll-snap-type: none; }
   .project-echo-page :is(.project-echo-section, .project-echo-details) { scroll-snap-align: none; scroll-snap-stop: normal; }
   .project-echo-page { padding: 84px clamp(var(--space-5), 4vw, 36px) 72px; }
@@ -248,7 +248,7 @@ html:has(body[data-route="physical-ai-lieu"]), html:has(body[data-route="lieu-to
 }
 
 /* Share the Embodied ECHO title baseline on smaller project pages. */
-@media (min-width: 561px) and (max-width: 900px) {
+@media (min-width: 561px) and (max-width: 1200px) {
   .project-echo-page, .lieu-case-view { padding-top: 76px; }
 }
 @media (max-width: 560px) {
@@ -257,7 +257,7 @@ html:has(body[data-route="physical-ai-lieu"]), html:has(body[data-route="lieu-to
 }
 
 /* Scale desktop spacing and type from the 1920px Figma composition. */
-@media (min-width: 1200px) {
+@media (min-width: 1201px) {
   .identity { top: .833333vw; left: 1.25vw; }
   .site-nav { top: 1.041667vw; right: 1.25vw; gap: 1.666667vw; }
   .works-view { right: 1.25vw; left: 1.25vw; --works-bottom: 1.25vw; }
@@ -279,7 +279,7 @@ html:has(body[data-route="physical-ai-lieu"]), html:has(body[data-route="lieu-to
 }
 
 /* Desktop typography also applies to narrow laptop windows, never touch-only layouts. */
-@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 1201px) and (hover: hover) and (pointer: fine) {
   .detail-v2:is([data-view="on-echo"], [data-view="lieu-website"], [data-view="savy"]) { width: 66.4cqw; max-width: none; padding-inline: 0; }
   .detail-v2 .echo-related { grid-row: 2; margin-top: 0; }
   .echo-view .echo-media { padding-right: clamp(2px, .2cqw, var(--space-1)); }

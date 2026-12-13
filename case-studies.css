@@ -64,7 +64,7 @@
 .lieu-references li p + p { margin-top: 6px; }
 .lieu-references a { color: inherit; text-decoration: underline; text-underline-offset: .14em; }
 .lieu-references a:hover, .lieu-references a:focus-visible { color: var(--color-ink); }
-@media (max-width: 900px) {
+@media (max-width: 1200px) {
   .project-echo-page .echo-media { aspect-ratio: 4 / 3; }
   .project-echo-opening { --echo-image-ratio: 4 / 3; }
 }
@@ -74,7 +74,7 @@
 }
 
 /* Let the centered desktop layouts grow into the 1920px composition. */
-@media (min-width: 901px) {
+@media (min-width: 1201px) {
   .about-center { width: min(max(360px, 23.4505vw), calc(100vw - 48px)); }
   .about-mark { width: max(90px, 5.8333vw); height: auto; }
   .about-title { margin-top: max(9px, .625vw); font-size: max(22px, 1.4583vw); }
@@ -201,7 +201,7 @@
 @media (min-width: 1921px) {
   .project-echo-page, .lieu-case-view { --echo-title-bottom: calc(111 * var(--wide-px)); --echo-details-pin-top: calc(135 * var(--wide-px)); --echo-story-snap-top: calc(111 * var(--wide-px)); }
 }
-@media (min-width: 901px) {
+@media (min-width: 1201px) {
   .project-echo-page, .lieu-case-view { padding-left: clamp(70px, 5.4vw, var(--space-25)); }
 }
 .project-echo-page .echo-title, .lieu-case-view .echo-title { margin-left: 0; }
@@ -313,7 +313,7 @@
 .project-echo-photo-item img { display: block; width: 100%; height: auto; }
 .lieu-gallery-section { position: absolute; top: 0; left: 0; z-index: var(--z-gallery-layer); background: var(--color-paper); opacity: 0; visibility: hidden; pointer-events: none; }
 .lieu-case-view[data-view="physical-ai-lieu"]:has(.lieu-case-media[data-lieu-current="gallery"]) > .lieu-gallery-section { opacity: 1; visibility: visible; pointer-events: auto; }
-@media (min-width: 901px) {
+@media (min-width: 1201px) {
   body[data-route="project-echo"]:has(.project-echo-media[data-visual="gallery"]) .screen::before,
   body[data-route="physical-ai-lieu"]:has(.lieu-case-media[data-lieu-current="gallery"]) .screen::before {
     content: '';
@@ -338,7 +338,7 @@
 .lieu-gallery-section .project-echo-photo-item video { background: var(--color-ink); }
 .lieu-case-view[data-view="physical-ai-lieu"] { position: relative; }
 body:is([data-route="project-echo"], [data-route="physical-ai-lieu"]) .site-header { z-index: var(--z-gallery-controls); }
-@media (min-width: 901px) {
+@media (min-width: 1201px) {
   /* The gallery replaces the shared top cover. Give its header a real surface so
      the final story copy cannot show through when Project Details pins. */
   body[data-route="project-echo"]:has(.project-echo-media[data-visual="gallery"]) .screen::before { content: none; }
@@ -378,7 +378,7 @@ body:is([data-route="project-echo"], [data-route="physical-ai-lieu"]) .site-head
 .project-echo-page .project-echo-diagram, .project-echo-page .project-echo-diagram * { mix-blend-mode: normal; }
 .project-echo-page .project-echo-inline { display: none; }
 
-@media (max-width: 900px) {
+@media (max-width: 1200px) {
   .project-echo-page .project-echo-details { position: static; }
   .project-echo-media__world-controls { display: none !important; }
   .project-echo-page .project-echo-media { height: auto; aspect-ratio: auto; }
@@ -442,7 +442,7 @@ html.project-echo-story-snapping:has(body[data-route="project-echo"]) { scroll-s
 }
 
 /* Right-aligned project media fills its column while retaining a left inset. */
-@media (min-width: 901px) {
+@media (min-width: 1201px) {
   .echo-view:not(.detail-v2) .echo-media__rectangle {
     width: calc(100% - clamp(40px, 5.2cqw, 100px));
   }
