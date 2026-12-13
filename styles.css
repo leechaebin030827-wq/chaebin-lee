@@ -688,7 +688,7 @@ html.has-custom-cursor .custom-cursor.is-visible { display: block; }
 
   .works-emblem {
     top: var(--works-emblem-top, 27svh);
-    width: min(30vw, 120px);
+    width: min(33vw, 132px);
     transition: transform .52s var(--motion-ease-out), opacity .52s var(--motion-ease-out);
   }
   .works-emblem.is-wiped { transform: translate(-50%, -18svh); opacity: 0; }
