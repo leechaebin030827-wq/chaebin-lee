@@ -25,6 +25,12 @@
     relatedItemSize: { label: 'RELATED WORKS 목록 크기', min: 8, max: 32, step: 1, unit: 'px', property: 'font-size', target: 'relatedItem' },
     relatedItemGap: { label: 'RELATED WORKS 목록 항목 사이', min: 0, max: 80, step: 1, unit: 'px', property: 'margin-top', target: 'relatedNextItem' },
     detailsGap: { label: 'PROJECT DETAILS ↔ 내용', min: 0, max: 60, step: 1, unit: 'px', property: 'margin-bottom', target: 'details' },
+    detailsHeadingSize: { label: 'PROJECT DETAILS 제목 크기', min: 8, max: 36, step: 1, unit: 'px', property: 'font-size', target: 'details' },
+    detailsItemGap: { label: '상세 정보 항목 사이', min: 0, max: 100, step: 1, unit: 'px', property: 'margin-top', target: 'detailsNextItem' },
+    detailsLabelSize: { label: '항목 이름 크기', min: 8, max: 32, step: 1, unit: 'px', property: 'font-size', target: 'detailsLabel' },
+    detailsValueSize: { label: '항목 값 크기', min: 8, max: 32, step: 1, unit: 'px', property: 'font-size', target: 'detailsValue' },
+    detailsLabelValueGap: { label: '항목 이름 ↔ 값', min: 0, max: 60, step: 1, unit: 'px', property: 'margin-top', target: 'detailsValue' },
+    detailsValueLeading: { label: '항목 값 행간', min: 1, max: 2.5, step: 0.05, unit: '', property: 'line-height', target: 'detailsValue' },
     figureTopGap: { label: '본문 ↔ 사진·영상', min: 0, max: 160, step: 1, unit: 'px', property: 'margin-top', target: 'storyFigure' },
     figureCaptionGap: { label: '사진·영상 ↔ 캡션', min: 0, max: 80, step: 1, unit: 'px', property: 'margin-top', target: 'figureCaption' },
     aboutTitleSize: { label: '로고 제목 크기', min: 14, max: 72, step: 1, unit: 'px', property: 'font-size', target: 'aboutTitle' },
@@ -100,6 +106,9 @@
     if (target === 'relatedItem') return `${base} .echo-related a`;
     if (target === 'relatedNextItem') return `${base} .echo-related a + a`;
     if (target === 'details') return `${base} .echo-project-details h2`;
+    if (target === 'detailsNextItem') return `${base} .echo-project-details dl > div + div`;
+    if (target === 'detailsLabel') return `${base} .echo-project-details dt`;
+    if (target === 'detailsValue') return `${base} .echo-project-details dd`;
     if (template === 'reading') {
       return {
         heading: `${base} .echo-story h2`,
