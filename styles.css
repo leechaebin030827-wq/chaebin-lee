@@ -38,6 +38,11 @@ body[data-route="about"] .screen { container-type: normal; }
 body.is-drawing-trail { user-select: none; -webkit-user-select: none; }
 .site-header { position: absolute; inset: 0 0 auto; z-index: var(--z-header); mix-blend-mode: difference; }
 body[data-route="about"] .site-header, body[data-route="embodied-echo"] .site-header, body[data-route="on-echo"] .site-header, body[data-route="savy"] .site-header, body[data-route="lieu-website"] .site-header, body:has(.project-case-view:not([hidden])) .site-header { position: fixed; }
+@media (min-width: 561px) {
+  body:has(.echo-view:not([hidden])) .site-header { z-index: 7; color: var(--color-ink); mix-blend-mode: normal; }
+  body:has(.echo-view:not([hidden])) .identity__mark { filter: none; }
+  body:has(.echo-view:not([hidden])) .site-nav a:not([aria-current="page"]) { color: var(--color-quiet); }
+}
 .identity { position: absolute; top: var(--space-4); left: var(--layout-gutter); display: flex; align-items: flex-start; gap: .6667em; font-size: var(--type-site-name); }
 .identity__mark { display: block; width: 2.5em; height: auto; margin-top: .2222em; flex: none; filter: invert(1); }
 .identity__name { line-height: var(--line-height-relaxed); letter-spacing: var(--letter-spacing-copy); white-space: nowrap; }
@@ -186,7 +191,7 @@ body[data-route="works"] .works-emblem { display: block; }
   .reading-title-overlay.echo-content {
     position: fixed;
     top: clamp(26px, 2.03125cqw, 39px);
-    z-index: 10;
+    z-index: 6;
     display: block;
     min-width: 0;
     padding: 0;
@@ -306,6 +311,9 @@ body[data-route="works"] .works-emblem { display: block; }
   .echo-story__fusion-pair { grid-template-columns: 1fr; width: 100%; margin: 0; gap: 0; }
   .echo-story__tool-pair { grid-template-columns: 1fr; max-width: 300px; margin-inline: auto; gap: 0; }
   .echo-story__tool-modeling-video { border-left: 1px solid var(--color-line); border-top: 0; }
+}
+@media (max-width: 900px) {
+  .echo-view[data-template="reading"] .echo-story__section > p:not(.story-action) { text-align: justify; text-justify: inter-word; -webkit-hyphens: auto; hyphens: auto; }
 }
 
 .detail-v2 { --grid-columns: minmax(0, 510fr) minmax(0, 268fr); grid-template-rows: auto auto auto auto; gap: 0 var(--layout-project-gap); width: 100%; max-width: var(--layout-detail-width); min-height: 100svh; margin-inline: auto; padding: clamp(26px, 2.03125cqw, 39px) var(--layout-gutter) var(--space-25); }
