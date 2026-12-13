@@ -474,7 +474,6 @@ let projectEntryTimer = 0;
 let gridGuideFrame = 0;
 let gridGuideUntil = 0;
 let echoFadeFrame = 0;
-let echoStoryRevealObserver = null;
 let echoSnapTimer = 0;
 let echoSnapFrame = 0;
 let echoSnapActive = false;
@@ -1123,26 +1122,6 @@ function queueEchoBlockOpacity() {
   });
 }
 
-function prepareEchoStoryReveal() {
-  echoStoryRevealObserver?.disconnect();
-  embodiedEchoStory.classList.remove('is-reveal-ready');
-  echoStorySections.forEach(section => section.classList.remove('is-revealed'));
-  if (document.body.dataset.route !== 'embodied-echo'
-    || curiosityMotionPreference.matches
-    || !('IntersectionObserver' in window)) return;
-
-  embodiedEchoStory.classList.add('is-reveal-ready');
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add('is-revealed');
-      observer.unobserve(entry.target);
-    }
-  }, { threshold: .01 });
-  echoStoryRevealObserver = observer;
-  echoStorySections.forEach(section => observer.observe(section));
-}
-
 function cancelEchoSnap() {
   clearTimeout(echoSnapTimer);
   cancelAnimationFrame(echoSnapFrame);
@@ -1509,7 +1488,6 @@ function showRoute() {
   placeLieuGallery();
   alignWorkDetailTitle();
   syncReadingTitleOverlay();
-  if (routeChanged) prepareEchoStoryReveal();
   aboutCuriosities.hidden = selected !== 'about';
   if (selected === 'about') enterCuriosities();
   cvDownloadFloat.hidden = selected !== 'cv';
@@ -1757,7 +1735,6 @@ document.addEventListener('keydown', event => {
 });
 curiosityMotionPreference.addEventListener('change', () => {
   prepareCvScrollReveal();
-  prepareEchoStoryReveal();
   queueEchoBlockOpacity();
   if (curiosityMotionPreference.matches) {
     stopCuriosityMotion();
