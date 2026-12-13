@@ -204,10 +204,10 @@ function layoutLieuGalleryColumns() {
 }
 const lieuGalleryVideos = [...lieuGallerySection.querySelectorAll('video')];
 const lieuGalleryVideosInView = new Set();
-function lieuProjectDetailsNaturalOffset() {
-  const pageTop = lieuGalleryPage.getBoundingClientRect().top;
-  const storyBottom = lieuGalleryPage.querySelector('.echo-story').getBoundingClientRect().bottom;
-  const detailsGap = parseFloat(getComputedStyle(lieuProjectDetails).marginTop) || 0;
+function readingDetailsNaturalOffset(page, story, details) {
+  const pageTop = page.getBoundingClientRect().top;
+  const storyBottom = story.getBoundingClientRect().bottom;
+  const detailsGap = parseFloat(getComputedStyle(details).marginTop) || 0;
   return storyBottom - pageTop + detailsGap;
 }
 function syncLieuGalleryVideos() {
@@ -227,11 +227,22 @@ function preloadLieuGalleryFirstItems() {
     if (image) image.loading = 'eager';
   }
 }
-function projectEchoDetailsNaturalOffset() {
-  const pageTop = projectEchoPage.getBoundingClientRect().top;
-  const storyBottom = projectEchoPage.querySelector('.project-echo-story').getBoundingClientRect().bottom;
-  const detailsGap = parseFloat(getComputedStyle(projectEchoDetails).marginTop) || 0;
-  return storyBottom - pageTop + detailsGap;
+function alignReadingGallery(page, media, gallery, details, story) {
+  if (innerWidth <= 1200 || page.hidden) return;
+  const pageRect = page.getBoundingClientRect();
+  const mediaRect = media.getBoundingClientRect();
+  const screen = page.closest('.screen');
+  screen.style.setProperty('--gallery-mask-left', `${mediaRect.left}px`);
+  screen.style.setProperty('--gallery-mask-width', `${mediaRect.width}px`);
+  screen.style.setProperty('--gallery-mask-height', getComputedStyle(media).top);
+  const galleryTop = readingDetailsNaturalOffset(page, story, details);
+  gallery.style.top = `${galleryTop}px`;
+  gallery.style.left = `${mediaRect.left - pageRect.left}px`;
+  gallery.style.width = `${mediaRect.width}px`;
+  const content = page.querySelector('.echo-content');
+  const contentTop = content.getBoundingClientRect().top - pageRect.top;
+  content.style.minHeight = `${Math.max(0, galleryTop + gallery.offsetHeight - contentTop)}px`;
+  page.style.paddingBottom = '100svh';
 }
 function placeProjectEchoGallery() {
   const host = innerWidth <= 1200 ? projectEchoGalleryMobileHost : projectEchoPage;
@@ -247,22 +258,8 @@ function placeProjectEchoGallery() {
   }
 }
 function alignProjectEchoGallery() {
-  if (innerWidth <= 1200 || projectEchoPage.hidden) return;
-  const pageRect = projectEchoPage.getBoundingClientRect();
-  const mediaRect = projectEchoMedia.getBoundingClientRect();
-  const screen = projectEchoPage.closest('.screen');
-  screen.style.setProperty('--gallery-mask-left', `${mediaRect.left}px`);
-  screen.style.setProperty('--gallery-mask-width', `${mediaRect.width}px`);
-  screen.style.setProperty('--gallery-mask-height', getComputedStyle(projectEchoMedia).top);
-  const galleryTop = projectEchoDetailsNaturalOffset();
-  projectEchoGallerySection.style.top = `${galleryTop}px`;
-  projectEchoGallerySection.style.left = `${mediaRect.left - pageRect.left}px`;
-  projectEchoGallerySection.style.width = `${mediaRect.width}px`;
-  const content = projectEchoPage.querySelector('.echo-content');
-  const contentTop = content.getBoundingClientRect().top - pageRect.top;
-  // The content must reach the last gallery image without adding a blank final viewport.
-  content.style.minHeight = `${Math.max(0, galleryTop + projectEchoGallerySection.offsetHeight - contentTop)}px`;
-  projectEchoPage.style.paddingBottom = '100svh';
+  alignReadingGallery(projectEchoPage, projectEchoMedia, projectEchoGallerySection,
+    projectEchoDetails, projectEchoPage.querySelector('.project-echo-story'));
 }
 function placeLieuGallery() {
   layoutLieuGalleryColumns();
@@ -281,21 +278,9 @@ function placeLieuGallery() {
 }
 function alignLieuGallery() {
   if (innerWidth <= 1200 || lieuGalleryPage.hidden) return;
-  const pageRect = lieuGalleryPage.getBoundingClientRect();
-  const mediaRect = lieuGalleryPage.querySelector('.lieu-case-media').getBoundingClientRect();
-  const screen = lieuGalleryPage.closest('.screen');
-  screen.style.setProperty('--gallery-mask-left', `${mediaRect.left}px`);
-  screen.style.setProperty('--gallery-mask-width', `${mediaRect.width}px`);
-  screen.style.setProperty('--gallery-mask-height', getComputedStyle(lieuGalleryPage.querySelector('.lieu-case-media')).top);
-  const galleryTop = lieuProjectDetailsNaturalOffset();
-  lieuGallerySection.style.top = `${galleryTop}px`;
-  lieuGallerySection.style.left = `${mediaRect.left - pageRect.left}px`;
-  lieuGallerySection.style.width = `${mediaRect.width}px`;
+  alignReadingGallery(lieuGalleryPage, lieuGalleryMedia, lieuGallerySection,
+    lieuProjectDetails, lieuGalleryPage.querySelector('.echo-story'));
   preloadLieuGalleryFirstItems();
-  const content = lieuGalleryPage.querySelector('.echo-content');
-  const contentTop = content.getBoundingClientRect().top - pageRect.top;
-  content.style.minHeight = `${Math.max(0, galleryTop + lieuGallerySection.offsetHeight - contentTop)}px`;
-  lieuGalleryPage.style.paddingBottom = '100svh';
 }
 const projectEchoSystemDesktop = projectEchoMedia.querySelector('[data-echo-system]');
 const projectEchoSystemMobile = projectEchoSystemDesktop.cloneNode(true);
@@ -828,7 +813,7 @@ function applyCvFilters() {
 function animateRoute(view) {
   clearTimeout(entranceTimer);
   document.querySelectorAll('.route-enter').forEach(item => item.classList.remove('route-enter'));
-  if (innerWidth <= 560 || workDetailRoutes.has(view.dataset.view)
+  if (innerWidth <= 560 || workDetailRoutes.has(view.dataset.view) || view.dataset.view === 'works'
     || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const isVisible = item => {
     if (item.hidden || item.closest('[hidden]')) return false;
@@ -1024,7 +1009,8 @@ function updateProjectEchoMedia() {
   const storySnapTop = parseFloat(getComputedStyle(projectEchoStorySections[0]).scrollMarginTop) || projectTitleReadingLine(projectEchoPage);
   const focusLine = innerWidth > 1200 ? storySnapTop + 12 : projectTitleReadingLine(projectEchoPage) + 24;
   const detailsSnapTop = parseFloat(getComputedStyle(projectEchoDetails).scrollMarginTop) || 0;
-  const detailsNaturalTop = projectEchoPage.getBoundingClientRect().top + projectEchoDetailsNaturalOffset();
+  const detailsNaturalTop = projectEchoPage.getBoundingClientRect().top
+    + readingDetailsNaturalOffset(projectEchoPage, projectEchoPage.querySelector('.project-echo-story'), projectEchoDetails);
   const detailsSnapped = detailsNaturalTop <= detailsSnapTop + 12;
   const firstStoryTop = projectEchoStorySections[0].getBoundingClientRect().top;
   const snapCaptureLine = focusLine + Math.min(200, innerHeight * .2);
@@ -1099,8 +1085,10 @@ function updateLieuCaseMedia() {
   }
   if (view === lieuGalleryPage && innerWidth > 1200) {
     const detailsPinTop = parseFloat(getComputedStyle(lieuProjectDetails).top) || 0;
-    if (lieuProjectDetails.getBoundingClientRect().top <= detailsPinTop + 1) {
-      visual = lieuGallerySection.getBoundingClientRect().bottom <= 1 ? 'references' : 'gallery';
+    const galleryStart = view.getBoundingClientRect().top
+      + readingDetailsNaturalOffset(view, view.querySelector('.echo-story'), lieuProjectDetails);
+    if (galleryStart <= detailsPinTop + 1) {
+      visual = galleryStart + lieuGallerySection.offsetHeight <= 1 ? 'references' : 'gallery';
     }
   }
   if (innerWidth <= 560) visual = 'opening';
@@ -1480,7 +1468,7 @@ function alignWorkDetailTitle() {
 
 function updateReadingTitleOverlayVisibility() {
   const view = views.find(item => item.dataset.view === document.body.dataset.route);
-  if (innerWidth <= 560 || !view || !workDetailRoutes.has(view.dataset.view)) {
+  if (innerWidth <= 560 || !view || view.dataset.template !== 'reading') {
     if (!readingTitleOverlay.hidden) readingTitleOverlay.hidden = true;
     if (document.body.classList.contains('has-reading-title-overlay')) document.body.classList.remove('has-reading-title-overlay');
     return;
@@ -1492,7 +1480,7 @@ function updateReadingTitleOverlayVisibility() {
 
 function syncReadingTitleOverlay() {
   const view = views.find(item => item.dataset.view === document.body.dataset.route);
-  if (innerWidth <= 560 || !view || !workDetailRoutes.has(view.dataset.view)) {
+  if (innerWidth <= 560 || !view || view.dataset.template !== 'reading') {
     updateReadingTitleOverlayVisibility();
     return;
   }
@@ -1505,10 +1493,9 @@ function syncReadingTitleOverlay() {
   readingTitleOverlayHeading.style.lineHeight = headingStyle.lineHeight;
   readingTitleOverlayHeading.style.fontWeight = headingStyle.fontWeight;
   readingTitleOverlayHeading.style.letterSpacing = headingStyle.letterSpacing;
-  if (readingTitleOverlay.dataset.sourceRoute !== view.dataset.view || scrollY <= 1) {
-    readingTitleOverlay.style.top = `${rect.top}px`;
-    readingTitleOverlay.dataset.sourceRoute = view.dataset.view;
-  }
+  const stickyTop = parseFloat(getComputedStyle(source).top);
+  readingTitleOverlay.style.top = `${Number.isFinite(stickyTop) ? stickyTop : rect.top}px`;
+  readingTitleOverlay.dataset.sourceRoute = view.dataset.view;
   readingTitleOverlay.style.left = `${rect.left}px`;
   readingTitleOverlay.style.width = `${rect.width}px`;
   updateReadingTitleOverlayVisibility();
@@ -2193,8 +2180,32 @@ if ('IntersectionObserver' in window) {
   lieuGalleryVideos.forEach(video => lieuGalleryVideosInView.add(video));
 }
 if ('ResizeObserver' in window) {
-  new ResizeObserver(alignProjectEchoGallery).observe(projectEchoGallerySection);
-  new ResizeObserver(alignLieuGallery).observe(lieuGallerySection);
+  const observeReadingLayout = (view, align, update, extra = []) => {
+    let frame = 0;
+    const refresh = () => {
+      if (frame || view.hidden) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        if (view.hidden) return;
+        align?.();
+        syncReadingTitleOverlay();
+        update();
+        queueReadingProgress();
+      });
+    };
+    const observer = new ResizeObserver(refresh);
+    const nodes = [view.querySelector('.echo-title'), view.querySelector('.echo-summary'),
+      view.querySelector('.echo-related'), view.querySelector('.echo-story'),
+      ...view.querySelectorAll('.echo-story__section'), ...extra];
+    nodes.filter(Boolean).forEach(node => observer.observe(node));
+  };
+  observeReadingLayout(projectEchoPage, alignProjectEchoGallery, queueProjectEchoMedia,
+    [projectEchoDetails, projectEchoGallerySection]);
+  observeReadingLayout(lieuGalleryPage, alignLieuGallery, queueLieuCaseMedia,
+    [lieuProjectDetails, lieuGallerySection]);
+  observeReadingLayout(document.querySelector('[data-view="lieu-tools"]'), null, queueLieuCaseMedia);
+  observeReadingLayout(document.querySelector('[data-view="embodied-echo"]'), null, queueEchoBlockOpacity,
+    [echoProjectDetails]);
 }
 document.fonts?.ready.then(alignProjectEchoGallery);
 document.fonts?.ready.then(alignLieuGallery);

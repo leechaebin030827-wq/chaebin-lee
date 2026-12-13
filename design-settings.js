@@ -5,7 +5,8 @@ window.TEMPLATE_DESIGN_SETTINGS = {
       "headingGap": 10,
       "bodyLeading": 1.4,
       "paragraphGap": 10,
-      "sectionGap": 64
+      "sectionGap": 64,
+      "detailsGap": 20
     },
     "mobile": {
       "titleTopGap": 70,

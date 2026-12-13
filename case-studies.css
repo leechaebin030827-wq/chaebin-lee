@@ -359,9 +359,19 @@ body:is([data-route="project-echo"], [data-route="physical-ai-lieu"]) .site-head
   body[data-route="project-echo"]:has(.project-echo-media[data-visual="gallery"]) .identity__mark { filter: none; }
   body[data-route="project-echo"]:has(.project-echo-media[data-visual="gallery"]) .site-nav a:not([aria-current="page"]) { color: var(--color-quiet); }
   body[data-route="project-echo"]:has(.project-echo-media[data-visual="gallery"]) .project-echo-page .echo-title { z-index: calc(var(--z-gallery-controls) + 1); }
+  /* LIEU uses the same pinned gallery layout. Cover the whole header, including
+     the references column, so scrolling details cannot pass behind its links. */
+  body[data-route="physical-ai-lieu"]:has(.lieu-case-media:is([data-lieu-current="gallery"], [data-lieu-current="references"])) .screen::before { content: none; }
+  body[data-route="physical-ai-lieu"]:has(.lieu-case-media:is([data-lieu-current="gallery"], [data-lieu-current="references"])) .site-header {
+    height: clamp(74px, 5.78125cqw, 111px);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    mix-blend-mode: normal;
+  }
 }
 @media (min-width: 1921px) {
-  body[data-route="project-echo"]:has(.project-echo-media[data-visual="gallery"]) .site-header { height: calc(111 * var(--wide-px)); }
+  body[data-route="project-echo"]:has(.project-echo-media[data-visual="gallery"]) .site-header,
+  body[data-route="physical-ai-lieu"]:has(.lieu-case-media:is([data-lieu-current="gallery"], [data-lieu-current="references"])) .site-header { height: calc(111 * var(--wide-px)); }
 }
 .lieu-case-view[data-view="physical-ai-lieu"] .echo-project-details { position: sticky; top: var(--echo-details-pin-top); align-self: start; scroll-snap-align: start; scroll-margin-top: var(--echo-details-pin-top); }
 .lieu-case-view[data-view="physical-ai-lieu"] .lieu-case-media:is([data-lieu-current="gallery"], [data-lieu-current="references"]) { visibility: hidden; }
