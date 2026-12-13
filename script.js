@@ -841,12 +841,40 @@ function animateRoute(view) {
   entranceTimer = setTimeout(() => shown.forEach(item => item.classList.remove('route-enter')), 1850);
 }
 
+let projectEntryVersion = 0;
+
 function resetProjectEntry() {
-  document.querySelectorAll('.echo-view.is-project-entering').forEach(view => view.classList.remove('is-project-entering'));
+  projectEntryVersion++;
+  document.querySelectorAll('.echo-view.is-project-pending, .echo-view.is-project-entering')
+    .forEach(view => view.classList.remove('is-project-pending', 'is-project-entering'));
+}
+
+async function startProjectEntry(view) {
+  const version = projectEntryVersion;
+  const images = [...view.querySelectorAll('img')].filter(image => {
+    const rect = image.getBoundingClientRect();
+    return rect.width > 0 && rect.height > 0 && rect.top < innerHeight && rect.bottom > 0
+      && getComputedStyle(image).visibility !== 'hidden';
+  }).slice(0, 4);
+  images.forEach(image => { image.loading = 'eager'; });
+  let timeoutId;
+  await Promise.race([
+    Promise.allSettled(images.map(image => image.decode())),
+    new Promise(resolve => { timeoutId = setTimeout(resolve, 2500); }),
+  ]);
+  clearTimeout(timeoutId);
+  if (version !== projectEntryVersion || view.hidden) return;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (version !== projectEntryVersion || view.hidden) return;
+    view.classList.remove('is-project-pending');
+    if (!curiosityMotionPreference.matches) view.classList.add('is-project-entering');
+  }));
 }
 
 document.querySelector('.screen').addEventListener('animationend', event => {
-  if (event.animationName === 'route-rise' && event.target.classList?.contains('is-project-entering')) resetProjectEntry();
+  if (event.animationName === 'route-rise' && event.target.classList?.contains('is-project-entering')) {
+    resetProjectEntry();
+  }
 });
 
 function prepareCvScrollReveal() {
@@ -1466,7 +1494,10 @@ function showRoute() {
   updateLieuCaseMedia();
   queueReadingProgress();
   queueGridGuides(1850);
-  if (projectEntering) selectedView.classList.add('is-project-entering');
+  if (projectEntering) {
+    selectedView.classList.add('is-project-pending');
+    void startProjectEntry(selectedView);
+  }
 }
 
 function showProject(index, expanded = false) {

@@ -14,6 +14,7 @@ a:focus-visible, button:focus-visible { outline: 1px solid currentColor; outline
 .route-enter { animation: route-rise .56s var(--motion-ease-out) both; animation-delay: var(--enter-delay, 0ms); }
 @keyframes route-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: no-preference) {
+  .echo-view.is-project-pending { opacity: .001; transform: translateY(12px); }
   .echo-view.is-project-entering { animation: route-rise .56s var(--motion-ease-out) both; }
 }
 
