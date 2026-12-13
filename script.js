@@ -257,14 +257,9 @@ function alignProjectEchoGallery() {
   projectEchoGallerySection.style.width = `${mediaRect.width}px`;
   const content = projectEchoPage.querySelector('.echo-content');
   const contentTop = content.getBoundingClientRect().top - pageRect.top;
-  const pinTop = parseFloat(getComputedStyle(projectEchoDetails).top) || 0;
-  const stickyRoom = projectEchoDetails.offsetHeight + pinTop;
-  // Release the sticky details only once the final gallery row has passed.
-  content.style.minHeight = `${Math.max(0, galleryTop + projectEchoGallerySection.offsetHeight - contentTop + stickyRoom)}px`;
-  // At the document end, the content bottom (and thus the final reference)
-  // must be able to travel above the pin line. Content padding is already
-  // inside its border box, so subtracting it here cuts the scroll short.
-  projectEchoPage.style.paddingBottom = `${Math.max(0, innerHeight - pinTop + 24)}px`;
+  // The content must reach the last gallery image without adding a blank final viewport.
+  content.style.minHeight = `${Math.max(0, galleryTop + projectEchoGallerySection.offsetHeight - contentTop)}px`;
+  projectEchoPage.style.paddingBottom = '0px';
 }
 function placeLieuGallery() {
   layoutLieuGalleryColumns();
@@ -296,10 +291,8 @@ function alignLieuGallery() {
   preloadLieuGalleryFirstItems();
   const content = lieuGalleryPage.querySelector('.echo-content');
   const contentTop = content.getBoundingClientRect().top - pageRect.top;
-  const pinTop = parseFloat(getComputedStyle(lieuProjectDetails).top) || 0;
-  const stickyRoom = lieuProjectDetails.offsetHeight + pinTop;
-  content.style.minHeight = `${Math.max(0, galleryTop + lieuGallerySection.offsetHeight - contentTop + stickyRoom)}px`;
-  lieuGalleryPage.style.paddingBottom = `${Math.max(0, innerHeight - pinTop + 24)}px`;
+  content.style.minHeight = `${Math.max(0, galleryTop + lieuGallerySection.offsetHeight - contentTop)}px`;
+  lieuGalleryPage.style.paddingBottom = '0px';
 }
 const projectEchoSystemDesktop = projectEchoMedia.querySelector('[data-echo-system]');
 const projectEchoSystemMobile = projectEchoSystemDesktop.cloneNode(true);
@@ -1357,7 +1350,7 @@ function alignWorkDetailTitle() {
   let referenceX;
   if (innerWidth <= 1200) {
     referenceX = title.getBoundingClientRect().left;
-  } else if (route === 'project-echo' || route === 'physical-ai-lieu' || route === 'lieu-tools') {
+  } else if (route === 'physical-ai-lieu' || route === 'lieu-tools') {
     // These pages place the title on the right edge of the opening media.
     referenceX = document.querySelector(`[data-view="${route}"] .echo-media`).getBoundingClientRect().right;
   } else {

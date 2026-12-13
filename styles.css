@@ -203,7 +203,7 @@ body[data-route="works"] .works-emblem { display: block; }
   .reading-title-overlay.echo-content {
     position: fixed;
     top: clamp(26px, 2.03125cqw, 39px);
-    z-index: 6;
+    z-index: 8;
     display: block;
     min-width: 0;
     padding: 0;
