@@ -70,14 +70,15 @@ window.CV_KO = {
     title: 'DDP NEXT DESIGN 전시 운영위원',
     description: '공간 배치, 설치, 현장 조율과 전시 운영을 지원했습니다.'
   },
-  'P.eye': {
-    description: '인터랙티브 미디어, 크리에이티브 코딩, 피지컬 컴퓨팅을 공동 연구와 전시로 탐구하는 대학 연합 크리에이티브 테크놀로지 동아리입니다.'
+  'P.eye: Intercollegiate XR Club': {
+    title: 'P.eye: 대학생 XR 연합동아리',
+    description: '인터랙티브 미디어, 크리에이티브 코딩, 피지컬 컴퓨팅을 공동 연구와 전시로 탐구하는 대학생 XR 연합동아리입니다.'
   },
   'Korea WEST Program': {
     title: '한미 대학생 연수 WEST 프로그램',
     description: '정부 지원 해외 교류·인턴십 프로그램 13기 참가자로, 미국에서 문화 교류와 전문 디자인 실무를 경험했습니다.'
   },
-  'Into the Generative': {
+  'AI Into the Generative': {
     description: '생성형 AI 디자인 워크숍의 팀장으로서 미래 시나리오와 AI를 활용한 시각 결과물을 탐구했습니다.'
   },
   'Korea–Japan Summer Design Workshop': {
