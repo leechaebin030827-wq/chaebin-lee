@@ -312,9 +312,6 @@ body[data-route="works"] .works-emblem { display: block; }
   .echo-story__tool-pair { grid-template-columns: 1fr; max-width: 300px; margin-inline: auto; gap: 0; }
   .echo-story__tool-modeling-video { border-left: 1px solid var(--color-line); border-top: 0; }
 }
-@media (max-width: 900px) {
-  .echo-view[data-template="reading"] .echo-story__section > p:not(.story-action) { text-align: justify; text-justify: inter-word; -webkit-hyphens: auto; hyphens: auto; }
-}
 
 .detail-v2 { --grid-columns: minmax(0, 510fr) minmax(0, 268fr); grid-template-rows: auto auto auto auto; gap: 0 var(--layout-project-gap); width: 100%; max-width: var(--layout-detail-width); min-height: 100svh; margin-inline: auto; padding: clamp(26px, 2.03125cqw, 39px) var(--layout-gutter) var(--space-25); }
 .detail-v2 .echo-content { display: contents; }
