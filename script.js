@@ -850,7 +850,10 @@ function resetProjectEntry() {
   document.querySelectorAll('.echo-view.is-project-pending, .echo-view.is-project-entering')
     .forEach(view => view.classList.remove('is-project-pending', 'is-project-entering'));
   document.querySelectorAll('.is-project-entry-piece')
-    .forEach(piece => piece.classList.remove('is-project-entry-piece'));
+    .forEach(piece => {
+      piece.classList.remove('is-project-entry-piece');
+      piece.style.removeProperty('--project-entry-delay');
+    });
 }
 
 async function startProjectEntry(view) {
@@ -861,7 +864,15 @@ async function startProjectEntry(view) {
       return rect.width > 0 && rect.height > 0 && rect.top < innerHeight && rect.bottom > 0
         && getComputedStyle(element).visibility !== 'hidden';
     });
-  pieces.forEach(piece => piece.classList.add('is-project-entry-piece'));
+  pieces.forEach(piece => {
+    const delay = piece.matches('.echo-media') ? 0
+      : piece.matches('.echo-title') ? 90
+      : piece.matches('.echo-summary') ? 170
+      : piece.matches('.echo-related') ? 250
+      : 340;
+    piece.style.setProperty('--project-entry-delay', `${delay}ms`);
+    piece.classList.add('is-project-entry-piece');
+  });
   const images = [...view.querySelectorAll('img')].filter(image => {
     const rect = image.getBoundingClientRect();
     return rect.width > 0 && rect.height > 0 && rect.top < innerHeight && rect.bottom > 0
@@ -879,7 +890,10 @@ async function startProjectEntry(view) {
     if (version !== projectEntryVersion || view.hidden) return;
     view.classList.remove('is-project-pending');
     if (curiosityMotionPreference.matches || !pieces.length) {
-      pieces.forEach(piece => piece.classList.remove('is-project-entry-piece'));
+      pieces.forEach(piece => {
+        piece.classList.remove('is-project-entry-piece');
+        piece.style.removeProperty('--project-entry-delay');
+      });
       return;
     }
     projectEntryRemaining = pieces.length;
