@@ -336,6 +336,8 @@
 .project-echo-photo-row { display: flex; gap: var(--gallery-gap); width: 100%; }
 .project-echo-photo-item { flex: var(--photo-ratio, 1) 1 0; min-width: 0; }
 .project-echo-photo-item img { display: block; width: 100%; height: auto; }
+.project-echo-gallery__blurred { filter: blur(1px); clip-path: inset(0); }
+.about-lightbox__image.project-echo-gallery__blurred { filter: blur(1.5px); }
 .lieu-gallery-section { position: absolute; top: 0; left: 0; z-index: var(--z-gallery-layer); background: var(--color-paper); opacity: 0; visibility: hidden; pointer-events: none; }
 .lieu-case-view[data-view="physical-ai-lieu"]:has(.lieu-case-media[data-lieu-current="gallery"]) > .lieu-gallery-section { opacity: 1; visibility: visible; pointer-events: auto; }
 @media (min-width: 1201px) {

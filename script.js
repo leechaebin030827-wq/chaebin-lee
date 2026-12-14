@@ -29,21 +29,19 @@ function projectTitleReadingLine(view) {
 }
 const mobileLieuWebsiteQuery = window.matchMedia('(max-width: 1200px)');
 const lieuWebsiteLinks = [...document.querySelectorAll('[data-lieu-website-link]')];
-const lieuWebsiteUrl = document.querySelector('.lieu-website-preview__open').href;
+const lieuWebsiteOpen = document.querySelector('.lieu-website-preview__open');
+const lieuWebsiteUrl = lieuWebsiteOpen.href;
 function syncLieuWebsiteLinks() {
   for (const link of lieuWebsiteLinks) {
-    if (mobileLieuWebsiteQuery.matches) {
-      link.href = lieuWebsiteUrl;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      if (link.dataset.mobileLabel) link.textContent = link.dataset.mobileLabel;
-    } else {
-      link.href = '#lieu-website';
-      link.removeAttribute('target');
-      link.removeAttribute('rel');
-      if (link.dataset.mobileLabel) link.textContent = 'Open LIEU Website Project ↗︎';
-    }
+    link.href = '#lieu-website';
+    link.removeAttribute('target');
+    link.removeAttribute('rel');
+    if (link.dataset.mobileLabel) link.textContent = mobileLieuWebsiteQuery.matches ? link.dataset.mobileLabel : 'Open LIEU Website Project ↗︎';
   }
+  lieuWebsiteOpen.href = mobileLieuWebsiteQuery.matches ? '#lieu-website' : lieuWebsiteUrl;
+  lieuWebsiteOpen.setAttribute('aria-label', mobileLieuWebsiteQuery.matches ? 'Play LIEU website video' : 'Open the full LIEU website in a new tab');
+  if (mobileLieuWebsiteQuery.matches) lieuWebsiteOpen.removeAttribute('target');
+  else lieuWebsiteOpen.target = '_blank';
 }
 mobileLieuWebsiteQuery.addEventListener('change', syncLieuWebsiteLinks);
 syncLieuWebsiteLinks();
@@ -74,12 +72,21 @@ projectEchoPoster?.addEventListener('click', () => {
 });
 const lieuWebsiteViewport = document.querySelector('.lieu-website-preview__viewport');
 const lieuWebsiteFrame = document.querySelector('.lieu-website-preview__frame');
+const lieuWebsiteMobileVideo = document.querySelector('.lieu-website-preview__video');
 function syncLieuWebsitePreview(route = document.body.dataset.route) {
   if (!lieuWebsiteFrame) return;
   if (route === 'lieu-website' && innerWidth > 1200) {
     if (!lieuWebsiteFrame.hasAttribute('src')) lieuWebsiteFrame.src = lieuWebsiteFrame.dataset.src;
   } else if (lieuWebsiteFrame.hasAttribute('src')) {
     lieuWebsiteFrame.removeAttribute('src');
+  }
+  if (route === 'lieu-website' && mobileLieuWebsiteQuery.matches) {
+    if (!lieuWebsiteMobileVideo.hasAttribute('src')) lieuWebsiteMobileVideo.src = lieuWebsiteMobileVideo.dataset.src;
+    lieuWebsiteMobileVideo.play().catch(() => {});
+  } else if (lieuWebsiteMobileVideo.hasAttribute('src')) {
+    lieuWebsiteMobileVideo.pause();
+    lieuWebsiteMobileVideo.removeAttribute('src');
+    lieuWebsiteMobileVideo.load();
   }
 }
 if (lieuWebsiteViewport) {
@@ -1398,6 +1405,7 @@ function showAboutPhoto(index) {
   const image = activeGalleryButtons[activePhoto].querySelector('img');
   aboutLightboxImage.src = image.getAttribute('src');
   aboutLightboxImage.alt = image.alt;
+  aboutLightboxImage.classList.toggle('project-echo-gallery__blurred', image.classList.contains('project-echo-gallery__blurred'));
   aboutLightboxCount.textContent = `${String(activePhoto + 1).padStart(2, '0')} / ${String(activeGalleryButtons.length).padStart(2, '0')}`;
   const filename = image.getAttribute('src').split('/').pop();
   const captions = activeGalleryButtons === projectEchoPhotoButtons

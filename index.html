@@ -25,8 +25,8 @@
     <link rel="stylesheet" href="design-system.css?v=20261213-tablet-layout" />
     <link rel="stylesheet" href="layout-system.css?v=20261212-system" />
     <link rel="stylesheet" href="components/ui.css?v=20261212-related-savy" />
-    <link rel="stylesheet" href="styles.css?v=20261214-progress-top" />
-    <link rel="stylesheet" href="case-studies.css?v=20261214-technical-context-flow" />
+    <link rel="stylesheet" href="styles.css?v=20261214-lieu-mobile-video" />
+    <link rel="stylesheet" href="case-studies.css?v=20261214-echo-gallery-soft-blur" />
     <link rel="stylesheet" href="lieu.css?v=20261214-all-page-desktop" />
     <script src="design-settings.js?v=20261213-works-emblem"></script>
     <script src="template-design.js?v=20261213-tablet-proportions"></script>
@@ -35,7 +35,7 @@
     <script src="about-captions.js?v=20261211-cms" defer></script>
     <script src="project-echo-captions.js?v=20261210-ko" defer></script>
     <script src="lieu-gallery-data.js?v=20261211-cms" defer></script>
-    <script src="script.js?v=20261214-technical-delayed-reveal" defer></script>
+    <script src="script.js?v=20261214-echo-gallery-blur" defer></script>
   </head>
   <body data-route="about">
     <main class="screen">
@@ -521,7 +521,7 @@
             <div class="project-echo-photo-row">
               <div class="project-echo-photo-item"><img src="assets/echo/project-echo-gallery/gallery-10.jpg" width="1200" height="1800" alt="Project ECHO exhibition photograph 10 of 12" loading="lazy" decoding="async" /></div>
               <div class="project-echo-photo-item"><img src="assets/echo/project-echo-gallery/gallery-11.jpg" width="1800" height="1200" alt="Project ECHO exhibition photograph 11 of 12" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><img src="assets/echo/project-echo-gallery/gallery-12.jpg" width="1757" height="1800" alt="Contact sheet of visitors at the Project ECHO exhibition" loading="lazy" decoding="async" /></div>
+              <div class="project-echo-photo-item"><img class="project-echo-gallery__blurred" src="assets/echo/project-echo-gallery/gallery-12.jpg" width="1757" height="1800" alt="Blurred contact sheet of visitors at the Project ECHO exhibition" loading="lazy" decoding="async" /></div>
             </div>
           </div>
           <div class="project-echo-gallery-feature"><img src="assets/echo/project-echo-world-montage.jpg" width="3000" height="2666" alt="Montage of Project ECHO scenes from the five virtual worlds" loading="lazy" decoding="async" /></div>
@@ -817,7 +817,7 @@
               <h2><span>What the Exhibition Prototype Could Test</span></h2>
               <p>At ROBOWORLD 2026, visitors could see the physical LIEU and robotaxi display run the designed sequences together.</p>
               <p>This was an exhibition prototype. Testing with passengers in a moving vehicle is still needed to learn whether its approach, timing, and distance feel reassuring.</p>
-              <p class="story-action"><a href="https://www.robotworld.or.kr/" target="_blank" rel="noopener noreferrer">ROBOWORLD 2026 ↗︎</a><br /><a href="#lieu-website" data-lieu-website-link data-mobile-label="Open LIEU Website ↗︎">Open LIEU Website Project ↗︎</a></p>
+              <p class="story-action"><a href="https://www.robotworld.or.kr/" target="_blank" rel="noopener noreferrer">ROBOWORLD 2026 ↗︎</a><br /><a href="#lieu-website" data-lieu-website-link data-mobile-label="Watch LIEU Website Video →">Open LIEU Website Project ↗︎</a></p>
               <figure class="lieu-evidence lieu-evidence--installation lieu-evidence--mobile"><video class="lieu-inline-video" src="assets/lieu/lieu-roboworld-exhibition-video.mp4" poster="assets/lieu/lieu-roboworld-video-poster.jpg" width="1280" height="720" playsinline controls preload="none" aria-label="Visitors interacting with the LIEU installation at ROBOWORLD 2026"></video><figcaption>LIEU / ROBOWORLD 2026</figcaption></figure>
             </section>
           </div>
@@ -919,6 +919,7 @@
                 <img src="assets/lieu-website/site/assets/video/lieu-promotion-1102.jpg" width="1920" height="1080" alt="LIEU companion on the website landing screen" loading="eager" decoding="async" />
               </picture>
               <iframe class="lieu-website-preview__frame" data-src="assets/lieu-website/site/index.html" title="LIEU website preview" aria-hidden="true" tabindex="-1" loading="lazy"></iframe>
+              <video class="lieu-website-preview__video" data-src="assets/lieu/lieu-site-showcase.mp4" poster="assets/lieu/lieu-website-mobile-preview.jpg" width="1920" height="1080" muted playsinline autoplay controls preload="none" aria-label="LIEU website showcase video"></video>
             </div>
             <a class="lieu-website-preview__open" href="https://lieu-phi.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open the full LIEU website in a new tab"></a>
           </figure>
