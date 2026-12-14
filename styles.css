@@ -237,7 +237,7 @@ body[data-route="works"] .works-emblem { display: block; }
 }
 @media (min-width: 1513px) {
   body:has(.echo-view[data-template="reading"]:not([hidden])) .screen::before { height: calc(clamp(26px, 2.03125cqw, 39px) + 56.7px); }
-  .echo-view[data-template="reading"] :is(.echo-media, .echo-progress) { top: calc(clamp(26px, 2.03125cqw, 39px) + 56.7px); }
+  .echo-view[data-template="reading"] :is(.echo-media, .echo-progress) { top: calc(clamp(26px, 2.03125cqw, 39px) + 56.7px); margin-top: 121px; }
 }
 .echo-content h1 { color: var(--color-ink); mix-blend-mode: normal; font-size: clamp(23px, 2.08333cqw, 40px); line-height: var(--line-height-relaxed); font-weight: var(--font-weight-regular); }
 .echo-summary { max-width: 802px; font-size: clamp(11px, .83333cqw, 16px); line-height: var(--line-height-body); font-weight: var(--font-weight-light); }
