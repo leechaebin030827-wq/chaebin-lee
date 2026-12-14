@@ -3,7 +3,7 @@ window.CV_KO = {
   'Hongik University, Design Convergence': { title: '홍익대학교 디자인컨버전스학부' },
   'Undergraduate Researcher at HIDE Lab, Hongik University': { title: '홍익대학교 HIDE Lab 학부 연구원' },
   'Graphic & Web Design Intern at Techdesigno': { title: 'Techdesigno 그래픽·웹 디자인 인턴' },
-  'Freelance Graphic Designer at Skin&Lab': { title: 'Skin&Lab 프리랜서 그래픽 디자이너' },
+  'Freelance Graphic & 3D Motion Graphics Designer at Skin&Lab': { title: 'Skin&Lab 프리랜서 그래픽·3D 모션그래픽 디자이너' },
   'DDP NEXT DESIGN': {
     description: '동대문디자인플라자에서 열린 디자인 대학 졸업작품 전시에 Project ECHO를 선보였습니다.'
   },
