@@ -292,11 +292,26 @@ const projectEchoImages = [...projectEchoMedia.querySelectorAll('[data-visual-im
 const projectEchoSequenceVideos = [...projectEchoMedia.querySelectorAll('[data-visual-image="character"] video')];
 const projectEchoInlineSequenceVideos = [...projectEchoPage.querySelectorAll('.project-echo-inline--portrait-video video')];
 const activeProjectEchoSequences = new WeakSet();
+let projectEchoPanelManuallyControlled = false;
 [projectEchoSequenceVideos, projectEchoInlineSequenceVideos].forEach(videos => {
   const [entryVideo, worldVideo] = videos;
+  if (videos === projectEchoSequenceVideos) {
+    videos.forEach(video => video.addEventListener('seeking', () => {
+      projectEchoPanelManuallyControlled = true;
+      activeProjectEchoSequences.delete(entryVideo);
+      videos.forEach(item => item.pause());
+    }));
+    worldVideo.addEventListener('play', () => {
+      if (!entryVideo.ended && activeProjectEchoSequences.has(entryVideo)) {
+        projectEchoPanelManuallyControlled = true;
+        activeProjectEchoSequences.delete(entryVideo);
+        entryVideo.pause();
+      }
+    });
+  }
   entryVideo.addEventListener('ended', () => {
     if (!activeProjectEchoSequences.has(entryVideo)) return;
-    worldVideo.currentTime = 0;
+    if (videos !== projectEchoSequenceVideos) worldVideo.currentTime = 0;
     worldVideo.play().catch(() => {});
   });
 });
@@ -306,7 +321,14 @@ function pauseProjectEchoSequence(videos) {
   videos.forEach(video => video.pause());
 }
 function startProjectEchoSequence(videos) {
-  const [entryVideo] = videos;
+  const [entryVideo, worldVideo] = videos;
+  if (videos === projectEchoSequenceVideos) {
+    if (projectEchoPanelManuallyControlled) return;
+    activeProjectEchoSequences.add(entryVideo);
+    if (entryVideo.ended) worldVideo.play().catch(() => {});
+    else entryVideo.play().catch(() => {});
+    return;
+  }
   activeProjectEchoSequences.add(entryVideo);
   videos.forEach(video => {
     video.pause();
@@ -322,21 +344,63 @@ function syncProjectEchoSystemFlow() {
   projectEchoSystemMobile.classList.toggle('is-running', activeRoute && mobile && rect.top < innerHeight * .9 && rect.bottom > innerHeight * .1);
 }
 const projectEchoStorySections = [...projectEchoPage.querySelectorAll('.echo-story__section')];
+const projectEchoContextHeading = projectEchoPage.querySelector('#project-echo-overview');
+const projectEchoInfrastructureMarker = projectEchoPage.querySelector('.project-echo-problem-stage');
+let projectEchoContextRevealed = false;
+let projectEchoChapterWheelLocked = false;
+let projectEchoChapterWheelTimer = 0;
+function holdProjectEchoChapterWheel(duration = 180) {
+  projectEchoChapterWheelLocked = true;
+  clearTimeout(projectEchoChapterWheelTimer);
+  projectEchoChapterWheelTimer = setTimeout(() => { projectEchoChapterWheelLocked = false; }, duration);
+}
+const projectEchoVisualMarkers = [...projectEchoPage.querySelectorAll('.project-echo-story [data-echo-visual]')];
 const projectEchoWorldSection = projectEchoPage.querySelector('[data-echo-visual="worlds"]');
-const projectEchoWorldVideos = [...projectEchoMedia.querySelectorAll('.project-echo-media__world-video')];
+const projectEchoWorldPreviewButtons = [...projectEchoMedia.querySelectorAll('[data-world-preview]')];
+const projectEchoWorldPreviewVideos = projectEchoWorldPreviewButtons.map(button => button.querySelector('video'));
+const projectEchoWorldDialog = projectEchoPage.querySelector('.project-echo-world-dialog');
+const projectEchoWorldDialogVideo = projectEchoWorldDialog.querySelector('video');
 const projectEchoMobileWorldVideos = [...projectEchoWorldSection.querySelectorAll('[data-world-video]')];
 const projectEchoWorldCarousel = projectEchoPage.querySelector('.project-echo-route__worlds');
 const projectEchoWorldSlides = [...projectEchoWorldCarousel.querySelectorAll('[data-world-visual]')];
 const projectEchoWorldPrev = projectEchoPage.querySelector('[data-world-prev]');
 const projectEchoWorldNext = projectEchoPage.querySelector('[data-world-next]');
-const projectEchoMediaWorldPrev = projectEchoMedia.querySelector('[data-media-world-prev]');
-const projectEchoMediaWorldNext = projectEchoMedia.querySelector('[data-media-world-next]');
 let projectEchoWorldIndex = 0;
 let projectEchoMobileWorldInView = false;
 let projectEchoMobileWorldVisual = 'nevada';
 function pauseProjectEchoWorldVideos(videos) {
   videos.forEach(video => video.pause());
 }
+function syncProjectEchoWorldPreviews() {
+  const play = document.body.dataset.route === 'project-echo' && innerWidth > 1200
+    && projectEchoMedia.dataset.visual === 'worlds' && !projectEchoWorldDialog.open
+    && document.visibilityState === 'visible';
+  projectEchoWorldPreviewVideos.forEach(video => {
+    if (play) {
+      if (video.paused) video.play().catch(() => {});
+    } else video.pause();
+  });
+}
+projectEchoWorldPreviewButtons.forEach(button => button.addEventListener('click', () => {
+  const preview = button.querySelector('video');
+  projectEchoWorldDialogVideo.src = preview.getAttribute('src');
+  projectEchoWorldDialogVideo.poster = preview.poster;
+  projectEchoWorldDialog.setAttribute('aria-label', `${button.querySelector('span').textContent} world video`);
+  projectEchoWorldDialog.showModal();
+  syncProjectEchoWorldPreviews();
+  projectEchoWorldDialogVideo.play().catch(() => {});
+}));
+projectEchoWorldDialog.querySelector('.project-echo-world-dialog__close').addEventListener('click', () => projectEchoWorldDialog.close());
+projectEchoWorldDialog.addEventListener('click', event => {
+  if (event.target === projectEchoWorldDialog) projectEchoWorldDialog.close();
+});
+projectEchoWorldDialog.addEventListener('close', () => {
+  projectEchoWorldDialogVideo.pause();
+  projectEchoWorldDialogVideo.removeAttribute('src');
+  projectEchoWorldDialogVideo.load();
+  syncProjectEchoWorldPreviews();
+});
+document.addEventListener('visibilitychange', syncProjectEchoWorldPreviews);
 function syncProjectEchoMobileWorldVideo() {
   const rect = projectEchoWorldSection.getBoundingClientRect();
   const inView = document.body.dataset.route === 'project-echo' && innerWidth <= 1200 &&
@@ -367,8 +431,6 @@ function showProjectEchoWorld(index, scrollToSlide = true) {
   });
   projectEchoWorldPrev.disabled = projectEchoWorldIndex === 0;
   projectEchoWorldNext.disabled = projectEchoWorldIndex === projectEchoWorldSlides.length - 1;
-  projectEchoMediaWorldPrev.disabled = projectEchoWorldPrev.disabled;
-  projectEchoMediaWorldNext.disabled = projectEchoWorldNext.disabled;
   if (scrollToSlide) projectEchoWorldCarousel.scrollTo({
     left: projectEchoWorldSlides[projectEchoWorldIndex].offsetLeft,
     behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
@@ -377,8 +439,6 @@ function showProjectEchoWorld(index, scrollToSlide = true) {
 }
 projectEchoWorldPrev.addEventListener('click', () => showProjectEchoWorld(projectEchoWorldIndex - 1));
 projectEchoWorldNext.addEventListener('click', () => showProjectEchoWorld(projectEchoWorldIndex + 1));
-projectEchoMediaWorldPrev.addEventListener('click', () => showProjectEchoWorld(projectEchoWorldIndex - 1));
-projectEchoMediaWorldNext.addEventListener('click', () => showProjectEchoWorld(projectEchoWorldIndex + 1));
 projectEchoWorldSlides.forEach((slide, i) => slide.addEventListener('click', () => showProjectEchoWorld(i)));
 let projectEchoWorldScrollTimer;
 projectEchoWorldCarousel.addEventListener('scroll', () => {
@@ -1005,10 +1065,14 @@ function updateEchoImage() {
 
 function updateProjectEchoMedia() {
   if (document.body.dataset.route !== 'project-echo') {
+    projectEchoContextRevealed = false;
+    projectEchoChapterWheelLocked = false;
+    clearTimeout(projectEchoChapterWheelTimer);
+    if (projectEchoWorldDialog.open) projectEchoWorldDialog.close();
+    syncProjectEchoWorldPreviews();
     syncProjectEchoSystemFlow();
     pauseProjectEchoSequence(projectEchoSequenceVideos);
     pauseProjectEchoSequence(projectEchoInlineSequenceVideos);
-    pauseProjectEchoWorldVideos(projectEchoWorldVideos);
     pauseProjectEchoWorldVideos(projectEchoMobileWorldVideos);
     projectEchoMobileWorldInView = false;
     projectEchoInlineSequenceInView = false;
@@ -1020,41 +1084,34 @@ function updateProjectEchoMedia() {
   const detailsNaturalTop = projectEchoPage.getBoundingClientRect().top
     + readingDetailsNaturalOffset(projectEchoPage, projectEchoPage.querySelector('.project-echo-story'), projectEchoDetails);
   const detailsSnapped = detailsNaturalTop <= detailsSnapTop + 12;
-  const firstStoryTop = projectEchoStorySections[0].getBoundingClientRect().top;
-  const snapCaptureLine = focusLine + Math.min(200, innerHeight * .2);
-  document.documentElement.classList.toggle('project-echo-story-snapping',
-    innerWidth > 1200 && scrollY > 0 && firstStoryTop <= snapCaptureLine && !detailsSnapped);
   let visual = 'opening';
   if (innerWidth > 1200) {
-    for (const marker of projectEchoStorySections) {
+    for (const marker of projectEchoVisualMarkers) {
       if (marker.getBoundingClientRect().top <= focusLine) visual = marker.dataset.echoVisual;
     }
-    if (visual === 'worlds') visual = projectEchoWorldSlides[projectEchoWorldIndex].dataset.worldVisual;
+    if (projectEchoInfrastructureMarker.getBoundingClientRect().top <= focusLine) projectEchoContextRevealed = false;
+    else if (projectEchoContextRevealed && visual === 'witnessing') visual = 'infrastructure';
     if (detailsSnapped) visual = 'gallery';
   }
   if (visual === 'gallery' && projectEchoMedia.dataset.visual !== 'gallery') alignProjectEchoGallery();
   if (projectEchoMedia.dataset.visual !== visual) {
+    projectEchoMedia.classList.remove('is-visual-rising');
     if (projectEchoMedia.dataset.visual === 'exhibition') resetProjectEchoVideo();
     if (projectEchoMedia.dataset.visual === 'character') pauseProjectEchoSequence(projectEchoSequenceVideos);
-    pauseProjectEchoWorldVideos(projectEchoWorldVideos);
     projectEchoMedia.dataset.visual = visual;
     projectEchoImages.forEach(image => image.classList.toggle('is-active', image.dataset.visualImage === visual));
-    if (visual === 'character') startProjectEchoSequence(projectEchoSequenceVideos);
-    const worldVideo = projectEchoWorldVideos.find(video => video.dataset.visualImage === visual);
-    if (worldVideo && innerWidth > 1200) {
-      worldVideo.currentTime = 0;
-      worldVideo.play().catch(() => {});
+    if (innerWidth > 1200 && !curiosityMotionPreference.matches && !['opening', 'blank', 'gallery'].includes(visual)) {
+      void projectEchoMedia.querySelector('.project-echo-opening').offsetWidth;
+      projectEchoMedia.classList.add('is-visual-rising');
     }
+    if (visual === 'character') startProjectEchoSequence(projectEchoSequenceVideos);
     const captions = {
       opening: 'PROJECT ECHO',
       witnessing: 'ICLOUD ACCESS ERROR',
       infrastructure: 'CLOUD INFRASTRUCTURE',
-      nevada: 'NEVADA, USA',
-      hamina: 'HAMINA, FINLAND',
-      pacific: 'PACIFIC OCEAN',
-      kobe: 'KOBE, JAPAN',
+      idea: '',
+      worlds: '',
       character: '',
-      'cape-town': 'CAPE TOWN, SOUTH AFRICA',
       physical: 'PHYSICAL ECHO / EXHIBITION',
       system: 'SYSTEM FLOW',
       exhibition: 'EXHIBITION VIDEO',
@@ -1062,6 +1119,7 @@ function updateProjectEchoMedia() {
     };
     projectEchoMediaCaption.textContent = captions[visual] || '';
   }
+  syncProjectEchoWorldPreviews();
   syncProjectEchoSystemFlow();
   const inlineRect = projectEchoInlineSequenceVideos[0].getBoundingClientRect();
   const inlineInView = innerWidth <= 1200 && inlineRect.top < innerHeight * .85 && inlineRect.bottom > innerHeight * .15;
@@ -1072,6 +1130,7 @@ function updateProjectEchoMedia() {
   }
   syncProjectEchoMobileWorldVideo();
 }
+
 let projectEchoMediaFrame = 0;
 function queueProjectEchoMedia() {
   if (projectEchoMediaFrame || document.body.dataset.route !== 'project-echo') return;
@@ -1884,7 +1943,7 @@ document.fonts?.ready.then(() => {
   queueReadingProgress();
   queueGridGuides();
 });
-document.addEventListener('scroll', () => {
+document.addEventListener('scroll', event => {
   updateReadingTitleOverlayVisibility();
   const route = document.body.dataset.route;
   if (!echoSnapActive && scrollY !== echoLastScrollY) {
@@ -1896,11 +1955,44 @@ document.addEventListener('scroll', () => {
     queueEchoBlockOpacity();
     scheduleEchoSnap();
   }
-  if (route === 'project-echo') queueProjectEchoMedia();
+  if (route === 'project-echo') {
+    queueProjectEchoMedia();
+  }
   if (lieuCaseViews.has(route)) queueLieuCaseMedia();
   if (readingProgressViews.has(route)) queueReadingProgress();
   queueGridGuides();
 }, { capture: true, passive: true });
+document.addEventListener('wheel', event => {
+  if (document.body.dataset.route !== 'project-echo' || innerWidth <= 1200 || projectEchoWorldDialog.open) return;
+  if (projectEchoChapterWheelLocked) {
+    event.preventDefault();
+    return;
+  }
+  const line = parseFloat(getComputedStyle(projectEchoStorySections[0]).scrollMarginTop) || 0;
+  const offset = projectEchoContextHeading.getBoundingClientRect().top - line;
+  const wheelDistance = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
+  if (wheelDistance > 0 && !projectEchoContextRevealed && projectEchoMedia.dataset.visual === 'witnessing' && Math.abs(offset) <= 32) {
+    event.preventDefault();
+    if (Math.abs(offset) > 1) window.scrollTo(0, scrollY + offset);
+    projectEchoContextRevealed = true;
+    holdProjectEchoChapterWheel(120);
+    updateProjectEchoMedia();
+    return;
+  }
+  const headingOffsets = projectEchoStorySections.map(section => ({
+    heading: section.querySelector('h2'),
+    offset: section.querySelector('h2').getBoundingClientRect().top - line
+  }));
+  const crossed = wheelDistance > 0
+    ? headingOffsets.find(item => item.offset > 1 && item.offset - wheelDistance <= 32)
+    : headingOffsets.reverse().find(item => item.offset < -1 && item.offset - wheelDistance >= -32);
+  if (!crossed) return;
+  event.preventDefault();
+  window.scrollTo({ top: scrollY + crossed.offset, behavior: curiosityMotionPreference.matches ? 'auto' : 'smooth' });
+  if (crossed.heading === projectEchoContextHeading) projectEchoContextRevealed = false;
+  holdProjectEchoChapterWheel(curiosityMotionPreference.matches ? 120 : 420);
+  updateProjectEchoMedia();
+}, { passive: false });
 let aboutTouchY = null;
 document.addEventListener('touchstart', event => {
   aboutTouchY = document.body.dataset.route === 'about' && innerWidth <= 560
@@ -1995,7 +2087,7 @@ document.addEventListener('keydown', event => {
   }
 
   function beginDragTrail(event, pointerId) {
-    if (event.target.closest('input, textarea, select, [contenteditable]')) return;
+    if (event.target.closest('input, textarea, select, video, audio, [contenteditable]')) return;
     clearTimeout(trailClearTimer);
     dragTrail.replaceChildren();
     dragTrail.classList.remove('is-fading');

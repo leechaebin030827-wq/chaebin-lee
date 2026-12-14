@@ -1,6 +1,15 @@
 /* Project ECHO keeps the portfolio's two-column project layout. */
+@media (min-width: 1201px) {
+  .project-echo-page .project-echo-section:not(:first-child) > h2 {
+    scroll-margin-top: var(--echo-story-snap-top);
+  }
+}
 .project-echo-page .echo-story { color: var(--color-ink); }
 .project-echo-page .echo-story h2, .project-echo-page .echo-story p { color: var(--color-ink); mix-blend-mode: normal; }
+@media (min-width: 1201px) {
+  .project-echo-problem-content .project-echo-problem-stage + p { margin-top: clamp(var(--space-2), .625cqw, var(--space-3)); }
+}
+.project-echo-problem-stage { display: block; height: 0; }
 .project-echo-page .echo-media { aspect-ratio: 4 / 3; }
 .project-echo-opening { --echo-image-ratio: 4 / 3; overflow: hidden; background: var(--color-black); }
 .project-echo-opening__video { display: block; width: 100%; height: 100%; border: 0; }
@@ -221,6 +230,9 @@
 .project-echo-page .project-echo-media[data-visual="gallery"] { visibility: hidden; }
 .project-echo-page .echo-content { padding-bottom: max(300px, 45svh); }
 .project-echo-page .project-echo-opening { width: 100%; aspect-ratio: auto; overflow: visible; border: 0; background: transparent; }
+@media (min-width: 1201px) and (prefers-reduced-motion: no-preference) {
+  .project-echo-media.is-visual-rising .project-echo-opening { animation: project-route-rise .62s var(--motion-ease-out) both; }
+}
 .project-echo-media[data-visual="opening"] .project-echo-opening { display: flex; align-items: flex-start; }
 .project-echo-page .project-echo-media[data-visual="blank"] .project-echo-opening { visibility: hidden; }
 .project-echo-page .project-echo-media[data-visual]:not([data-visual="opening"]) .project-echo-opening {
@@ -245,11 +257,11 @@
   aspect-ratio: 8 / 5;
   background: transparent;
 }
+.project-echo-page .project-echo-media[data-visual="idea"]:not([data-visual="opening"]) .project-echo-opening { width: min(100%, 800px); aspect-ratio: 1920 / 1265; background: transparent; }
 .project-echo-page .project-echo-media[data-visual="character"] { height: min(82svh, 900px); }
 .project-echo-page .project-echo-media[data-visual="character"]:not([data-visual="opening"]) .project-echo-opening { aspect-ratio: 1.09; background: transparent; }
 .project-echo-page .project-echo-media[data-visual="physical"]:not([data-visual="opening"]) .project-echo-opening { width: min(100%, 800px); aspect-ratio: 2048 / 1365; background: transparent; }
 .project-echo-page .project-echo-media[data-visual="system"]:not([data-visual="opening"]) .project-echo-opening { width: min(100%, 74.8svh, 715px); aspect-ratio: 1.02; background: var(--color-paper); }
-.project-echo-page .project-echo-media[data-visual]:not([data-visual="opening"]):has(.project-echo-media__world-video.is-active) .project-echo-opening { aspect-ratio: 9 / 16; background: var(--color-ink); }
 .project-echo-page .project-echo-media .project-echo-opening picture { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
 .project-echo-media__hero { position: absolute; top: 0; left: 0; display: block; width: 33.333333%; height: 100%; object-fit: cover; }
 .project-echo-media__hero--visitors { left: 33.333333%; width: 66.666667%; }
@@ -268,14 +280,17 @@
 .project-echo-media__still { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; visibility: hidden; transition: none; }
 .project-echo-media__infrastructure { object-fit: contain; }
 .project-echo-media__witnessing { object-fit: contain; }
+.project-echo-media__idea { object-fit: contain; }
 .project-echo-media__physical { object-fit: contain; }
-.project-echo-media__world-video { object-fit: contain; }
-.project-echo-media__world-controls { position: absolute; top: 50%; left: -46px; right: -46px; z-index: var(--z-gallery-controls); display: none; align-items: center; justify-content: space-between; transform: translateY(-50%); pointer-events: none; }
-.project-echo-media:is([data-visual="nevada"], [data-visual="pacific"], [data-visual="hamina"], [data-visual="kobe"], [data-visual="cape-town"]) .project-echo-media__world-controls { display: flex; }
-.project-echo-media__world-controls button { display: grid; place-items: center; width: 24px; height: 36px; padding: 0; border: 0; background: transparent; color: var(--color-ink); font: inherit; font-size: var(--type-heading); font-weight: var(--font-weight-light); line-height: var(--line-height-single); cursor: pointer; pointer-events: auto; }
-.project-echo-media__world-controls button:hover { opacity: .5; }
-.project-echo-media__world-controls button:disabled { opacity: .2; cursor: default; }
-.project-echo-media__world-controls button:focus-visible { outline: 0; text-decoration: underline; text-underline-offset: 3px; }
+.project-echo-media__worlds { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-content: start; justify-content: end; gap: clamp(6px, .7cqw, 13px); background: var(--color-paper); }
+.project-echo-media__worlds button { display: flex; flex-direction: column; gap: 7px; min-width: 0; padding: 0; border: 0; background: transparent; color: var(--color-ink); font: inherit; cursor: pointer; }
+.project-echo-media__worlds video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; background: var(--color-ink); pointer-events: none; }
+.project-echo-media__worlds span { overflow: hidden; width: 100%; color: var(--color-quiet); font-size: var(--type-micro); line-height: var(--line-height-caption); text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+.project-echo-media__worlds button:hover video, .project-echo-media__worlds button:focus-visible video { outline: 1px solid var(--color-ink); outline-offset: 2px; }
+.project-echo-world-dialog { position: fixed; width: fit-content; max-width: 90vw; max-height: 88svh; padding: 0; overflow: visible; border: 0; background: transparent; color: var(--color-paper); box-shadow: none; }
+.project-echo-world-dialog::backdrop { background: rgb(0 0 0 / 75%); }
+.project-echo-world-dialog video { display: block; width: min(90vw, 49.5svh); height: auto; aspect-ratio: 9 / 16; object-fit: cover; background: transparent; }
+.project-echo-world-dialog__close { position: absolute; top: 8px; right: 8px; z-index: 1; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: rgb(0 0 0 / 62%); color: var(--color-paper); font: inherit; font-size: 25px; cursor: pointer; }
 .project-echo-media__sequence-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-content: center; background: var(--color-paper); }
 .project-echo-sequence-clip { display: flex; flex-direction: column; min-width: 0; gap: 6px; }
 .project-echo-sequence-clip video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: contain; background: var(--color-ink); }
@@ -393,12 +408,14 @@ body:is([data-route="project-echo"], [data-route="physical-ai-lieu"]) .site-head
 .project-echo-page .project-echo-details { position: sticky; top: var(--echo-details-pin-top); z-index: var(--z-sticky); align-self: start; background: var(--color-paper); }
 .project-echo-page .project-echo-story { color: var(--color-paper); }
 .project-echo-page .project-echo-story h2, .project-echo-page .project-echo-story p { color: var(--color-paper); mix-blend-mode: difference; }
+@media (min-width: 1201px) {
+  .project-echo-page .project-echo-problem-content :is(h2, p) { color: var(--color-ink); mix-blend-mode: normal; }
+}
 .project-echo-page .project-echo-diagram, .project-echo-page .project-echo-diagram * { mix-blend-mode: normal; }
 .project-echo-page .project-echo-inline { display: none; }
 
 @media (max-width: 1200px) {
   .project-echo-page .project-echo-details { position: static; }
-  .project-echo-media__world-controls { display: none !important; }
   .project-echo-page .project-echo-media { height: auto; aspect-ratio: auto; }
   .project-echo-page .project-echo-media[data-visual="gallery"] { visibility: visible; }
   .project-echo-page .project-echo-opening { width: 100%; aspect-ratio: auto; }
@@ -411,6 +428,8 @@ body:is([data-route="project-echo"], [data-route="physical-ai-lieu"]) .site-head
   .project-echo-page .project-echo-inline img { width: 100%; max-height: 480px; object-fit: cover; }
   .project-echo-page .project-echo-inline--infrastructure img { height: auto; max-height: none; object-fit: contain; }
   .project-echo-page .project-echo-inline--witnessing img { height: auto; max-height: none; object-fit: contain; }
+  .project-echo-page .project-echo-inline--idea { width: min(100%, 520px); }
+  .project-echo-page .project-echo-inline--idea img { height: auto; max-height: none; object-fit: contain; }
   .project-echo-page .project-echo-inline--physical { width: min(100%, 520px); }
   .project-echo-page .project-echo-inline--physical img { height: auto; max-height: none; object-fit: contain; }
   .project-echo-route__mobile-media { display: block; width: min(62%, 260px); margin: var(--space-4) auto 0; aspect-ratio: 9 / 16; background: var(--color-ink); }
@@ -430,13 +449,12 @@ body:is([data-route="project-echo"], [data-route="physical-ai-lieu"]) .site-head
   .lieu-case-view[data-view="physical-ai-lieu"] .lieu-references { scroll-snap-align: none; scroll-margin-top: 0; }
   .lieu-gallery-mobile-host { margin: var(--space-6) 0 38px; }
 }
-html.project-echo-story-snapping:has(body[data-route="project-echo"]) { scroll-snap-type: y proximity; }
-.project-echo-page :is(.project-echo-section, .project-echo-details) { scroll-snap-align: start; }
 .project-echo-page .project-echo-section { scroll-margin-top: var(--echo-story-snap-top); }
 .project-echo-page .project-echo-details { scroll-margin-top: var(--echo-details-pin-top); }
 @media (max-width: 560px) {
   .project-echo-page .project-echo-opening, .project-echo-page .project-echo-media[data-visual]:not([data-visual="opening"]) .project-echo-opening { width: 100%; }
   .project-echo-page .project-echo-inline { width: min(78%, 300px); }
+  .project-echo-page .project-echo-inline--idea { width: 100%; }
   .project-echo-page .project-echo-inline--video { width: 100%; }
   .project-echo-page .project-echo-story h2, .project-echo-page .project-echo-story p { color: var(--color-ink); mix-blend-mode: normal; }
   .project-echo-system--mobile { height: 570px; }
@@ -464,14 +482,19 @@ html.project-echo-story-snapping:has(body[data-route="project-echo"]) { scroll-s
   .echo-view:not(.detail-v2) .echo-media__rectangle {
     width: calc(100% - clamp(40px, 5.2cqw, 100px));
   }
+  .project-echo-page .project-echo-media[data-visual="worlds"] { padding-left: 0; }
   .project-echo-page .project-echo-media[data-visual="opening"] .project-echo-opening {
     width: 100%;
   }
   .project-echo-page .project-echo-media[data-visual]:not([data-visual="opening"]) .project-echo-opening {
     width: min(calc(100% - clamp(40px, 5.2cqw, 100px)), 35svh);
   }
-  .project-echo-page .project-echo-media:is([data-visual="nevada"], [data-visual="pacific"], [data-visual="hamina"], [data-visual="kobe"], [data-visual="cape-town"]) .project-echo-opening {
-    margin-right: clamp(52px, 5.2cqw, 90px);
+  .project-echo-page .project-echo-media[data-visual="worlds"]:not([data-visual="opening"]) .project-echo-opening {
+    width: min(100%, calc(87.5svh + 8px));
+    height: 100%;
+    aspect-ratio: auto;
+    margin-left: auto;
+    background: var(--color-paper);
   }
   .project-echo-page .project-echo-media[data-visual="witnessing"]:not([data-visual="opening"]) .project-echo-opening {
     width: 100%;
@@ -480,6 +503,9 @@ html.project-echo-story-snapping:has(body[data-route="project-echo"]) { scroll-s
   }
   .project-echo-page .project-echo-media[data-visual="infrastructure"]:not([data-visual="opening"]) .project-echo-opening {
     width: min(70%, 500px);
+  }
+  .project-echo-page .project-echo-media[data-visual="idea"]:not([data-visual="opening"]) .project-echo-opening {
+    width: min(calc(100% - clamp(40px, 5.2cqw, 100px)), 800px);
   }
   .project-echo-page .project-echo-media[data-visual="exhibition"]:not([data-visual="opening"]) .project-echo-opening {
     width: min(calc(100% - clamp(40px, 5.2cqw, 100px)), 82svh, 800px);
