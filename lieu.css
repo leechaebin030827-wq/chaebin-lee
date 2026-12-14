@@ -106,7 +106,7 @@
 .lieu-tools-map__branches span { margin-top: auto; color: var(--color-quiet); font-size: .88em; }
 .project-case-view.lieu-case-view .echo-related { width: min(100%, 268px); margin-top: clamp(var(--space-6), 2.08333cqw, var(--space-10)); }
 @media (min-width: 1921px) {
-  .project-case-view.lieu-case-view .echo-related { width: min(100%, calc(268 * var(--wide-px))); }
+  .project-case-view.lieu-case-view .echo-related { width: min(100%, calc(268 * var(--wide-width-px))); }
 }
 html:has(body[data-route="physical-ai-lieu"]), html:has(body[data-route="lieu-tools"]) { scroll-snap-type: y proximity; }
 .lieu-case-view { scroll-snap-align: start; }
@@ -268,7 +268,7 @@ html:has(body[data-route="physical-ai-lieu"]), html:has(body[data-route="lieu-to
   .about-bio { margin-top: 2.083333vw; font-size: min(.9375vw, 15px); }
   .about-bio p + p { margin-top: 1.25vw; }
   .about-links { margin-top: 1.458333vw; font-size: min(.625vw, 11px); }
-  .detail-v2 { max-width: min(44.270833vw, 850px); }
+  .detail-v2 { max-width: 44.270833vw; }
 
   .echo-view[data-view="embodied-echo"] { column-gap: 1.25cqw; padding-inline: 1.25cqw; }
   .echo-view[data-view="embodied-echo"] .echo-title { margin-left: -1.25cqw; }
@@ -278,8 +278,8 @@ html:has(body[data-route="physical-ai-lieu"]), html:has(body[data-route="lieu-to
 
 }
 
-/* Keep laptop adjustments inside the laptop range so wide desktop proportions survive. */
-@media (min-width: 1201px) and (max-width: 1920px) {
+/* Carry the laptop reading layout through wider desktop widths. */
+@media (min-width: 1201px) {
   .detail-v2:is([data-view="on-echo"], [data-view="lieu-website"], [data-view="savy"]) { width: 66.4cqw; max-width: none; padding-inline: 0; }
   .detail-v2 .echo-related { grid-row: 2; margin-top: 0; }
   .echo-view .echo-media { padding-right: clamp(2px, .2cqw, var(--space-1)); }
@@ -312,8 +312,23 @@ html:has(body[data-route="physical-ai-lieu"]), html:has(body[data-route="lieu-to
 }
 
 @media (min-width: 1513px) {
-  body[data-route="about"] .identity { font-size: 14px; }
-  body[data-route="about"] .site-nav { font-size: 12px; }
+  .identity { font-size: 14px; }
+  .site-nav { font-size: 12px; }
+  .project-trigger { font-size: 22px; }
+  .detail-row { font-size: 16px; }
+  .echo-view .echo-content h1 { font-size: 31.5px; }
+  .echo-view .echo-summary { font-size: var(--type-ui-large); }
+  .echo-view .echo-story h2, .savy-view .savy-intro h2, .savy-story h2 { font-size: var(--type-small-heading); }
+  .echo-view .echo-story p, .savy-view .savy-intro p, .savy-story p { font-size: var(--type-ui-large); }
+  .echo-view .echo-related, .echo-view .echo-project-details { font-size: var(--type-small); }
+  .cv-title, .cv-intro h2 { font-size: 20px; }
+  .cv-disciplines li, .cv-group h2, .cv-date, .cv-entry p, .cv-project__meta, .cv-project p { font-size: var(--type-ui-large); }
+  .cv-entry h3, .cv-project h3 { font-size: var(--type-body); }
+  .project-echo-page, .lieu-case-view {
+    --echo-title-bottom: calc(clamp(26px, 2.03125cqw, 39px) + 56.7px);
+    --echo-details-pin-top: calc(var(--echo-title-bottom) + 24px);
+    --echo-story-snap-top: var(--echo-title-bottom);
+  }
 }
 
 /* Let every project finish scrolling past its pinned title. */
