@@ -1962,6 +1962,7 @@ document.addEventListener('scroll', event => {
   if (readingProgressViews.has(route)) queueReadingProgress();
   queueGridGuides();
 }, { capture: true, passive: true });
+const projectEchoWheelScale = 0.85;
 document.addEventListener('wheel', event => {
   if (document.body.dataset.route !== 'project-echo' || innerWidth <= 1200 || projectEchoWorldDialog.open) return;
   if (projectEchoChapterWheelLocked) {
@@ -1970,7 +1971,7 @@ document.addEventListener('wheel', event => {
   }
   const line = parseFloat(getComputedStyle(projectEchoStorySections[0]).scrollMarginTop) || 0;
   const offset = projectEchoContextHeading.getBoundingClientRect().top - line;
-  const wheelDistance = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
+  const wheelDistance = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1) * projectEchoWheelScale;
   if (wheelDistance > 0 && !projectEchoContextRevealed && projectEchoMedia.dataset.visual === 'witnessing' && Math.abs(offset) <= 32) {
     event.preventDefault();
     if (Math.abs(offset) > 1) window.scrollTo(0, scrollY + offset);
