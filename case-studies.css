@@ -93,9 +93,9 @@
   .detail-v2 { max-width: max(680px, 44.2708vw); }
 }
 
-/* Keep the 1920px composition proportional on larger desktop displays. */
+/* Hold the 1920px composition together on wider displays so type and offsets stay aligned. */
 @media (min-width: 1921px) {
-  .screen { --wide-px: .052083333vw; --wide-type-px: 1px; }
+  .screen { --wide-px: 1px; --wide-type-px: var(--wide-px); }
 
   .identity { top: calc(16 * var(--wide-px)); left: calc(24 * var(--wide-px)); font-size: calc(18 * var(--wide-type-px)); }
   .site-nav { top: calc(20 * var(--wide-px)); right: calc(24 * var(--wide-px)); gap: calc(32 * var(--wide-px)); font-size: calc(15 * var(--wide-type-px)); }

@@ -256,19 +256,19 @@ html:has(body[data-route="physical-ai-lieu"]), html:has(body[data-route="lieu-to
   .project-echo-page { padding-inline: var(--space-5); }
 }
 
-/* Scale desktop spacing and type from the 1920px Figma composition. */
+/* Scale toward the 1920px composition, then hold its measurements on wider displays. */
 @media (min-width: 1201px) {
-  .identity { top: .833333vw; left: 1.25vw; }
-  .site-nav { top: 1.041667vw; right: 1.25vw; gap: 1.666667vw; }
-  .works-view { right: 1.25vw; left: 1.25vw; --works-bottom: 1.25vw; }
+  .identity { top: min(.833333vw, 16px); left: min(1.25vw, 24px); }
+  .site-nav { top: min(1.041667vw, 20px); right: min(1.25vw, 24px); gap: min(1.666667vw, 32px); }
+  .works-view { right: min(1.25vw, 24px); left: min(1.25vw, 24px); --works-bottom: min(1.25vw, 24px); }
 
-  .about-center { width: min(23.4505vw, calc(100vw - 2.5vw)); }
-  .about-mark { width: 5.833333vw; }
-  .about-title { margin-top: .625vw; font-size: 1.458333vw; }
-  .about-bio { margin-top: 2.083333vw; font-size: .9375vw; }
-  .about-bio p + p { margin-top: 1.25vw; }
-  .about-links { margin-top: 1.458333vw; font-size: .625vw; }
-  .detail-v2 { max-width: 44.270833vw; }
+  .about-center { width: min(23.4505vw, 450.25px, calc(100vw - 2.5vw)); }
+  .about-mark { width: min(5.833333vw, 112px); }
+  .about-title { margin-top: min(.625vw, 12px); font-size: min(1.458333vw, 28px); }
+  .about-bio { margin-top: min(2.083333vw, 40px); font-size: min(.9375vw, 18px); }
+  .about-bio p + p { margin-top: min(1.25vw, 24px); }
+  .about-links { margin-top: min(1.458333vw, 28px); font-size: min(.625vw, 12px); }
+  .detail-v2 { max-width: min(44.270833vw, 850px); }
 
   .echo-view[data-view="embodied-echo"] { column-gap: 1.25cqw; padding-inline: 1.25cqw; }
   .echo-view[data-view="embodied-echo"] .echo-title { margin-left: -1.25cqw; }

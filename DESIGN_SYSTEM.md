@@ -33,7 +33,7 @@ Legacy `--color-paper`, `--color-ink`, `--color-quiet`, `--color-line` and relat
 
 The main composition has five equal guide columns inside a 24px desktop inset and a 20px phone inset. Project reading pages use a 1045:803 media/text grid, a 24px gap and a 535px reading column. The detail opening uses a 510:268 grid with an 850px maximum width. The CMS has a 1500px maximum width and a fluid 20–64px gutter. These measurements are exposed as role tokens and component custom properties; the original aspect ratios and viewport calculations stay with the page that owns them.
 
-The shared breakpoints are phone `max-width: 560px` and stacked project pages `max-width: 900px`. CV has a deliberate `960px` layout change, desktop typography changes at `1200px`, and the 1920px reference design scales proportionally above `1920px`. The CMS also has 700px and 420px content-specific changes. CSS custom properties cannot be used inside native media queries, so breakpoint values remain in those queries. Do not change a breakpoint without checking all its companion rules.
+The shared breakpoints are phone `max-width: 560px` and stacked project pages `max-width: 900px`. CV has a deliberate `960px` layout change, desktop typography changes at `1200px`, and the 1920px reference measurements stay fixed above `1920px` so headings, summaries, and their top offsets remain aligned. The CMS also has 700px and 420px content-specific changes. CSS custom properties cannot be used inside native media queries, so breakpoint values remain in those queries. Do not change a breakpoint without checking all its companion rules.
 
 ### Layout primitives
 
