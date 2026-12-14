@@ -345,8 +345,13 @@ function syncProjectEchoSystemFlow() {
 }
 const projectEchoStorySections = [...projectEchoPage.querySelectorAll('.echo-story__section')];
 const projectEchoContextHeading = projectEchoPage.querySelector('#project-echo-overview');
+const projectEchoTechnicalHeading = projectEchoPage.querySelector('#project-echo-realization');
+const projectEchoChapterStops = projectEchoStorySections.map(section => section.querySelector('h2'));
 const projectEchoInfrastructureMarker = projectEchoPage.querySelector('.project-echo-problem-stage');
+const projectEchoTechnicalMarker = projectEchoPage.querySelector('.project-echo-visual-stage');
 let projectEchoContextRevealed = false;
+let projectEchoTechnicalRevealed = false;
+let projectEchoTechnicalWheelProgress = 0;
 let projectEchoChapterWheelLocked = false;
 let projectEchoChapterWheelTimer = 0;
 function holdProjectEchoChapterWheel(duration = 180) {
@@ -1066,6 +1071,8 @@ function updateEchoImage() {
 function updateProjectEchoMedia() {
   if (document.body.dataset.route !== 'project-echo') {
     projectEchoContextRevealed = false;
+    projectEchoTechnicalRevealed = false;
+    projectEchoTechnicalWheelProgress = 0;
     projectEchoChapterWheelLocked = false;
     clearTimeout(projectEchoChapterWheelTimer);
     if (projectEchoWorldDialog.open) projectEchoWorldDialog.close();
@@ -1091,6 +1098,8 @@ function updateProjectEchoMedia() {
     }
     if (projectEchoInfrastructureMarker.getBoundingClientRect().top <= focusLine) projectEchoContextRevealed = false;
     else if (projectEchoContextRevealed && visual === 'witnessing') visual = 'infrastructure';
+    if (projectEchoTechnicalMarker.getBoundingClientRect().top <= focusLine) projectEchoTechnicalRevealed = false;
+    else if (projectEchoTechnicalRevealed && visual === 'technical-process') visual = 'system';
     if (detailsSnapped) visual = 'gallery';
   }
   if (visual === 'gallery' && projectEchoMedia.dataset.visual !== 'gallery') alignProjectEchoGallery();
@@ -1112,6 +1121,7 @@ function updateProjectEchoMedia() {
       idea: '',
       worlds: '',
       character: '',
+      'technical-process': 'FACE MAPPING / TECHNICAL PROCESS',
       physical: 'PHYSICAL ECHO / EXHIBITION',
       system: 'SYSTEM FLOW',
       exhibition: 'EXHIBITION VIDEO',
@@ -1971,6 +1981,7 @@ document.addEventListener('wheel', event => {
   }
   const line = parseFloat(getComputedStyle(projectEchoStorySections[0]).scrollMarginTop) || 0;
   const offset = projectEchoContextHeading.getBoundingClientRect().top - line;
+  const technicalOffset = projectEchoTechnicalHeading.getBoundingClientRect().top - line;
   const wheelDistance = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1) * projectEchoWheelScale;
   if (wheelDistance > 0 && !projectEchoContextRevealed && projectEchoMedia.dataset.visual === 'witnessing' && Math.abs(offset) <= 32) {
     event.preventDefault();
@@ -1980,17 +1991,37 @@ document.addEventListener('wheel', event => {
     updateProjectEchoMedia();
     return;
   }
-  const headingOffsets = projectEchoStorySections.map(section => ({
-    heading: section.querySelector('h2'),
-    offset: section.querySelector('h2').getBoundingClientRect().top - line
+  const atTechnicalReveal = !projectEchoTechnicalRevealed
+    && projectEchoMedia.dataset.visual === 'technical-process'
+    && Math.abs(technicalOffset) <= 32;
+  if (wheelDistance > 0 && atTechnicalReveal) {
+    event.preventDefault();
+    if (Math.abs(technicalOffset) > 1) window.scrollTo(0, scrollY + technicalOffset);
+    projectEchoTechnicalWheelProgress += Math.min(wheelDistance, 140);
+    if (projectEchoTechnicalWheelProgress >= Math.max(420, innerHeight * .6)) {
+      projectEchoTechnicalWheelProgress = 0;
+      projectEchoTechnicalRevealed = true;
+      holdProjectEchoChapterWheel(260);
+      updateProjectEchoMedia();
+    }
+    return;
+  }
+  projectEchoTechnicalWheelProgress = 0;
+  const stopOffsets = projectEchoChapterStops.map(element => ({
+    element,
+    offset: element.getBoundingClientRect().top - line
   }));
   const crossed = wheelDistance > 0
-    ? headingOffsets.find(item => item.offset > 1 && item.offset - wheelDistance <= 32)
-    : headingOffsets.reverse().find(item => item.offset < -1 && item.offset - wheelDistance >= -32);
+    ? stopOffsets.find(item => item.offset > 1 && item.offset - wheelDistance <= 32)
+    : stopOffsets.reverse().find(item => item.offset < -1 && item.offset - wheelDistance >= -32);
   if (!crossed) return;
   event.preventDefault();
   window.scrollTo({ top: scrollY + crossed.offset, behavior: curiosityMotionPreference.matches ? 'auto' : 'smooth' });
-  if (crossed.heading === projectEchoContextHeading) projectEchoContextRevealed = false;
+  if (crossed.element === projectEchoContextHeading) projectEchoContextRevealed = false;
+  if (crossed.element === projectEchoTechnicalHeading) {
+    projectEchoTechnicalRevealed = false;
+    projectEchoTechnicalWheelProgress = 0;
+  }
   holdProjectEchoChapterWheel(curiosityMotionPreference.matches ? 120 : 420);
   updateProjectEchoMedia();
 }, { passive: false });

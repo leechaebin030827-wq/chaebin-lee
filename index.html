@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="layout-system.css?v=20261212-system" />
     <link rel="stylesheet" href="components/ui.css?v=20261212-related-savy" />
     <link rel="stylesheet" href="styles.css?v=20261214-progress-top" />
-    <link rel="stylesheet" href="case-studies.css?v=20261214-all-page-desktop" />
+    <link rel="stylesheet" href="case-studies.css?v=20261214-technical-context-flow" />
     <link rel="stylesheet" href="lieu.css?v=20261214-all-page-desktop" />
     <script src="design-settings.js?v=20261213-works-emblem"></script>
     <script src="template-design.js?v=20261213-tablet-proportions"></script>
@@ -35,7 +35,7 @@
     <script src="about-captions.js?v=20261211-cms" defer></script>
     <script src="project-echo-captions.js?v=20261210-ko" defer></script>
     <script src="lieu-gallery-data.js?v=20261211-cms" defer></script>
-    <script src="script.js?v=20261213-stable-about-columns" defer></script>
+    <script src="script.js?v=20261214-technical-delayed-reveal" defer></script>
   </head>
   <body data-route="about">
     <main class="screen">
@@ -474,6 +474,7 @@
               <div class="project-echo-sequence-clip"><video src="assets/echo/project-echo-nevada-interactions-web.mp4" poster="assets/echo/project-echo-nevada-interactions-poster.jpg" width="540" height="960" muted playsinline controls preload="metadata" aria-label="Project ECHO Nevada character interactions"></video><span>NEVADA / FIRST WORLD</span></div>
             </div>
             <img class="project-echo-media__still project-echo-media__physical" data-visual-image="physical" src="assets/echo/project-echo-physical-echo.jpg" width="2048" height="1365" alt="Metallic ECHO object beside the vertical Project ECHO display as visitors watch" loading="lazy" decoding="async" />
+            <img class="project-echo-media__still project-echo-media__technical-process" data-visual-image="technical-process" src="assets/echo/project-echo-technical-face-mapping.png" width="6400" height="3600" alt="Face mapping process from portrait confirmation and facial landmarks through UV warping, texture blending, and character application" loading="lazy" decoding="async" />
             <figure class="project-echo-media__still project-echo-system" data-visual-image="system" data-echo-system aria-label="Project ECHO technical workflow from visitor portrait to the live exhibition screen">
               <div class="project-echo-system__source"><span>INPUT</span><strong>Confirmed visitor portrait</strong><small>Webcam capture →︎ portrait confirmation</small></div>
               <div class="project-echo-system__split" aria-hidden="true"></div>
@@ -605,14 +606,16 @@
               <p>Visitors can click objects in each world to uncover clues about the infrastructure behind it. Some scenes also reinterpret documented events, connecting the imagined journey to real conditions without presenting these places as exact reconstructions.</p>
             </section>
 
-            <section class="echo-story__section project-echo-section" data-echo-visual="system" aria-labelledby="project-echo-realization">
+            <section class="echo-story__section project-echo-section" data-echo-visual="technical-process" aria-labelledby="project-echo-realization">
               <h2 id="project-echo-realization"><span>Technical Implementation: One Face Across Worlds</span></h2>
               <p>I built the real-time installation in Three.js for a vertical display. After a visitor confirms a webcam portrait, an experience controller manages scene loading, camera movement, character focus, object interactions, audio, captions, and transitions across the five worlds.</p>
               <p>MediaPipe locates facial landmarks in the portrait. Piecewise UV mapping places the image on prepared face textures and blends it with each character's skin. Where the capture and mesh allow, facial measurements guide a small mesh adjustment. The result is a recognizable image on a designed character, not a 3D scan.</p>
+              <figure class="echo-story__inline-figure project-echo-inline project-echo-inline--technical-process"><img class="echo-story__inline-image" src="assets/echo/project-echo-technical-face-mapping.png" width="6400" height="3600" alt="Face mapping process from portrait confirmation through UV warping and character application" loading="lazy" decoding="async" /><figcaption>FACE MAPPING / TECHNICAL PROCESS</figcaption></figure>
+              <span class="project-echo-visual-stage" data-echo-visual="system" aria-hidden="true"></span>
               <p>Animated characters, world models, textures, sound, and captions remain separate assets. This lets one portrait map to prepared faces across worlds while each scene keeps its own movement and pace. The controller sets when visitors can approach a character or enter the next world.</p>
-              <figure class="echo-story__inline-figure project-echo-inline"><img class="echo-story__inline-image" src="assets/echo/project-echo-worlds/character.jpg" width="405" height="698" alt="Character asset in the running Nevada scene" loading="lazy" /><figcaption>CHARACTER</figcaption></figure>
-              <div class="project-echo-system-host" data-echo-system-mobile></div>
               <p>The main technical task was to keep the portrait recognizable across different character assets without disrupting each world's movement or pace. Camera, sound, and interaction then had to make each appearance clear to the visitor.</p>
+              <div class="project-echo-system-host" data-echo-system-mobile></div>
+              <figure class="echo-story__inline-figure project-echo-inline"><img class="echo-story__inline-image" src="assets/echo/project-echo-worlds/character.jpg" width="405" height="698" alt="Character asset in the running Nevada scene" loading="lazy" /><figcaption>CHARACTER</figcaption></figure>
             </section>
 
             <section class="echo-story__section project-echo-section" data-echo-visual="physical" aria-labelledby="project-echo-physical">

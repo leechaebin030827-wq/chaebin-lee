@@ -9,7 +9,7 @@
 @media (min-width: 1201px) {
   .project-echo-problem-content .project-echo-problem-stage + p { margin-top: clamp(var(--space-2), .625cqw, var(--space-3)); }
 }
-.project-echo-problem-stage { display: block; height: 0; }
+.project-echo-problem-stage, .project-echo-visual-stage { display: block; height: 0; }
 .project-echo-page .echo-media { aspect-ratio: 4 / 3; }
 .project-echo-opening { --echo-image-ratio: 4 / 3; overflow: hidden; background: var(--color-black); }
 .project-echo-opening__video { display: block; width: 100%; height: 100%; border: 0; }
@@ -261,6 +261,7 @@
 .project-echo-page .project-echo-media[data-visual="character"] { height: min(82svh, 900px); }
 .project-echo-page .project-echo-media[data-visual="character"]:not([data-visual="opening"]) .project-echo-opening { aspect-ratio: 1.09; background: transparent; }
 .project-echo-page .project-echo-media[data-visual="physical"]:not([data-visual="opening"]) .project-echo-opening { width: min(100%, 800px); aspect-ratio: 2048 / 1365; background: transparent; }
+.project-echo-page .project-echo-media[data-visual="technical-process"]:not([data-visual="opening"]) .project-echo-opening { width: min(100%, 110svh); aspect-ratio: 16 / 9; background: var(--color-paper); }
 .project-echo-page .project-echo-media[data-visual="system"]:not([data-visual="opening"]) .project-echo-opening { width: min(100%, 74.8svh, 715px); aspect-ratio: 1.02; background: var(--color-paper); }
 .project-echo-page .project-echo-media .project-echo-opening picture { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
 .project-echo-media__hero { position: absolute; top: 0; left: 0; display: block; width: 33.333333%; height: 100%; object-fit: cover; }
@@ -282,6 +283,7 @@
 .project-echo-media__witnessing { object-fit: contain; }
 .project-echo-media__idea { object-fit: contain; }
 .project-echo-media__physical { object-fit: contain; }
+.project-echo-media__technical-process { object-fit: contain; }
 .project-echo-media__worlds { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-content: start; justify-content: end; gap: clamp(6px, .7cqw, 13px); background: var(--color-paper); }
 .project-echo-media__worlds button { display: flex; flex-direction: column; gap: 7px; min-width: 0; padding: 0; border: 0; background: transparent; color: var(--color-ink); font: inherit; cursor: pointer; }
 .project-echo-media__worlds video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; background: var(--color-ink); pointer-events: none; }
@@ -459,6 +461,8 @@ body:is([data-route="project-echo"], [data-route="physical-ai-lieu"]) .site-head
   .project-echo-page .project-echo-story h2, .project-echo-page .project-echo-story p { color: var(--color-ink); mix-blend-mode: normal; }
   .project-echo-system--mobile { height: 570px; }
 }
+.project-echo-page .project-echo-inline--technical-process { width: 100%; margin: 16px 0 12px; }
+.project-echo-page .project-echo-inline--technical-process img { height: auto; max-height: none; object-fit: contain; }
 .project-echo-page .project-echo-inline--portrait-video { width: min(100%, 560px); margin-top: var(--space-4); }
 .project-echo-inline--portrait-video .project-echo-media__sequence-pair { position: static; width: 100%; height: auto; opacity: 1; visibility: visible; }
 @media (prefers-reduced-motion: reduce) {
@@ -515,6 +519,9 @@ body:is([data-route="project-echo"], [data-route="physical-ai-lieu"]) .site-head
   }
   .project-echo-page .project-echo-media[data-visual="physical"]:not([data-visual="opening"]) .project-echo-opening {
     width: min(calc(100% - clamp(40px, 5.2cqw, 100px)), 76svh, 800px);
+  }
+  .project-echo-page .project-echo-media[data-visual="technical-process"]:not([data-visual="opening"]) .project-echo-opening {
+    width: min(100%, 110svh);
   }
   .project-echo-page .project-echo-media[data-visual="system"]:not([data-visual="opening"]) .project-echo-opening {
     width: min(100%, 74.8svh, 715px);
