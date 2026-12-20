@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="design-system.css?v=20261213-tablet-layout" />
     <link rel="stylesheet" href="layout-system.css?v=20261212-system" />
     <link rel="stylesheet" href="components/ui.css?v=20261212-related-savy" />
-    <link rel="stylesheet" href="styles.css?v=20261214-lieu-mobile-video" />
+    <link rel="stylesheet" href="styles.css?v=20261220-ko-justify" />
     <link rel="stylesheet" href="case-studies.css?v=20261214-echo-gallery-soft-blur" />
     <link rel="stylesheet" href="lieu.css?v=20261214-all-page-desktop" />
     <script src="design-settings.js?v=20261213-works-emblem"></script>
@@ -35,7 +35,7 @@
     <script src="about-captions.js?v=20261211-cms" defer></script>
     <script src="project-echo-captions.js?v=20261210-ko" defer></script>
     <script src="lieu-gallery-data.js?v=20261211-cms" defer></script>
-    <script src="script.js?v=20261214-echo-gallery-blur" defer></script>
+    <script src="script.js?v=20261220-project-copy" defer></script>
   </head>
   <body data-route="about">
     <main class="screen">
@@ -48,6 +48,7 @@
           <a href="#about" data-nav="about" aria-current="page">ABOUT</a>
           <a href="#works" data-nav="works">WORKS</a>
           <a href="#cv" data-nav="cv">CV</a>
+          <button class="project-language" type="button" value="en" aria-label="EN — Switch to Korean">EN</button>
         </nav>
       </header>
       <div class="reading-title-overlay echo-content" aria-hidden="true" hidden><div class="echo-title"><h1></h1></div></div>
@@ -198,7 +199,7 @@
         </div>
         <div class="echo-content">
           <div class="echo-title"><h1 id="echo-page-title">PHYSICAL ECHO</h1></div>
-          <p class="echo-summary">A moving physical counterpart to ECHO, the cloud-shaped guide in Project ECHO.</p>
+          <p class="echo-summary" data-ko="Project ECHO의 구름 모양 안내자 ECHO를 실제로 움직이는 오브제로 만들었습니다.">A moving physical counterpart to ECHO, the cloud-shaped guide in Project ECHO.</p>
           <nav class="echo-related" aria-label="Related works">
             <h2>RELATED WORKS</h2>
             <a href="#project-echo" data-cursor-label="MAIN PROJECT"><span>Project ECHO</span><span>.Interactive Media Art Installation</span></a>
@@ -207,8 +208,8 @@
           <div class="echo-story l-stack">
             <section class="echo-story__section">
               <h2><span>Why Give the Cloud a Body?</span></h2>
-              <p>Cloud services rely on data centers, communication networks, and energy. Yet the interfaces we use rarely show that infrastructure.</p>
-              <p>I wanted something in the room to interrupt the idea that the cloud exists only on a screen.</p>
+              <p data-ko="클라우드 서비스는 데이터 센터와 통신망, 에너지에 의존합니다. 하지만 우리가 매일 보는 화면에서는 이 기반 시설이 거의 드러나지 않습니다.">Cloud services rely on data centers, communication networks, and energy. Yet the interfaces we use rarely show that infrastructure.</p>
+              <p data-ko="구름이 화면 속에만 존재한다는 생각에 제동을 걸 무언가를 전시장에 두고 싶었습니다.">I wanted something in the room to interrupt the idea that the cloud exists only on a screen.</p>
               <figure class="echo-story__inline-figure">
                 <picture>
                   <source media="(prefers-reduced-motion: reduce)" srcset="assets/echo/cloud-infrastructure-poster.jpg" />
@@ -219,8 +220,8 @@
             </section>
             <section class="echo-story__section">
               <h2><span>Bringing ECHO into the Room</span></h2>
-              <p>In the digital experience, ECHO guides visitors through imagined places connected to cloud infrastructure. I made a physical version to place that guide in the exhibition room.</p>
-              <p>The cloud-like outline keeps the familiar symbol. A metallic surface points to the machinery and materials behind it.</p>
+              <p data-ko="화면 속 ECHO는 클라우드 기반 시설에서 영감을 얻은 상상의 장소들로 관람객을 안내합니다. 이 안내자가 전시장에도 함께 있도록 실물로 제작했습니다.">In the digital experience, ECHO guides visitors through imagined places connected to cloud infrastructure. I made a physical version to place that guide in the exhibition room.</p>
+              <p data-ko="익숙한 구름의 윤곽은 그대로 두고, 표면은 금속 질감으로 마감해 그 이면의 기계와 재료를 떠올리게 했습니다.">The cloud-like outline keeps the familiar symbol. A metallic surface points to the machinery and materials behind it.</p>
               <figure class="echo-story__inline-figure">
                 <img class="echo-story__inline-image" src="assets/echo/embodied-echo-digital-nevada.jpg" width="2000" height="1200" alt="Digital ECHO floating in the Nevada world, with a visitor's face on a billboard behind it" loading="lazy" />
                 <figcaption>DIGITAL ECHO / NEVADA WORLD</figcaption>
@@ -234,8 +235,8 @@
                 </video>
                 <figcaption>FOUR-BAR LINKAGE MOTION STUDY</figcaption>
               </figure>
-              <p>The motion goal was a slow swim through the air. I studied a four-bar linkage to translate each motor's rotation into that limb movement.</p>
-              <p>The mechanism let the object move fluidly while keeping its construction visible.</p>
+              <p data-ko="공중을 천천히 헤엄치는 모습을 구현하고 싶었습니다. 각 모터의 회전을 다리의 움직임으로 바꾸기 위해 4절 링크를 연구했습니다.">The motion goal was a slow swim through the air. I studied a four-bar linkage to translate each motor's rotation into that limb movement.</p>
+              <p data-ko="이 구조 덕분에 작동 원리가 겉으로 드러나면서도 오브제가 유연하게 움직일 수 있었습니다.">The mechanism let the object move fluidly while keeping its construction visible.</p>
             </section>
             <section class="echo-story__section">
               <h2><span>Prototype Test: When the Print Failed</span></h2>
@@ -243,9 +244,9 @@
                 <img class="echo-story__inline-image" src="assets/echo/ai-generated-servo-holder-limitations.png" width="1294" height="502" alt="Fusion 360 view of fragmented generated STEP parts beside a 3D-printed servo holder prototype" loading="lazy" decoding="async" />
                 <figcaption>AI-GENERATED STEP MODEL AND PRINTED SERVO HOLDER</figcaption>
               </figure>
-              <p>I first asked ChatGPT to generate the linkage and mounting parts. The servo holder looked workable on screen, but the printed part was too fragile. Three revisions did not resolve the problem.</p>
-              <p>The generated STEP file was also difficult to edit in Fusion 360. Its fragmented faces made it hard to select surfaces, change dimensions, or repair the holder.</p>
-              <p>The failed prints changed the workflow. I used AI to help build a motion simulator, then modeled the final parts as editable geometry in Fusion 360.</p>
+              <p data-ko="처음에는 ChatGPT로 링크와 고정 부품을 생성했습니다. 화면에서는 쓸 만해 보였던 서보 홀더가 출력해 보니 너무 약했습니다. 세 번이나 설계를 고쳤지만 문제는 여전했습니다.">I first asked ChatGPT to generate the linkage and mounting parts. The servo holder looked workable on screen, but the printed part was too fragile. Three revisions did not resolve the problem.</p>
+              <p data-ko="생성된 STEP 파일은 Fusion 360에서 수정하기도 어려웠습니다. 면이 잘게 나뉘어 있어 원하는 면을 선택하거나 치수를 바꾸고 홀더를 보수하기가 까다로웠습니다.">The generated STEP file was also difficult to edit in Fusion 360. Its fragmented faces made it hard to select surfaces, change dimensions, or repair the holder.</p>
+              <p data-ko="출력 실패를 계기로 작업 방식을 바꿨습니다. AI의 도움으로 모션 시뮬레이터를 만들고, 최종 부품은 Fusion 360에서 직접 수정할 수 있게 모델링했습니다.">The failed prints changed the workflow. I used AI to help build a motion simulator, then modeled the final parts as editable geometry in Fusion 360.</p>
               <figure class="echo-process" aria-label="AI-generated parts failed in physical strength and editability, so the process changed to simulation followed by parametric modeling">
                 <div class="echo-process__source">AI-GENERATED PARTS</div>
                 <div class="echo-process__branches" aria-hidden="true"></div>
@@ -293,14 +294,14 @@
                 </div>
                 <figcaption>SIMULATE MOVEMENT &amp; MEASURE LINKS / MODEL THE PARTS IN FUSION 360</figcaption>
               </figure>
-              <p>With ChatGPT's help, I built a web-based 3D simulator to test the linkage before fabrication.</p>
+              <p data-ko="제작 전에 링크의 움직임을 확인할 수 있도록 ChatGPT의 도움을 받아 웹 기반 3D 시뮬레이터를 만들었습니다.">With ChatGPT's help, I built a web-based 3D simulator to test the linkage before fabrication.</p>
               <figure class="echo-tool-flow" aria-label="How the movement simulator informed physical modeling">
                 <div class="echo-tool-flow__step"><span>01 PURPOSE</span><strong>Test swimming-like leg motion before committing to fabrication.</strong></div>
                 <div class="echo-tool-flow__step"><span>02 MVP</span><strong>Change servo angle; view one or four legs; orbit, zoom, and inspect link lengths.</strong></div>
                 <div class="echo-tool-flow__step"><span>03 OUTPUT</span><strong>Turn those dimensions into editable Fusion 360 sketches and parts.</strong></div>
                 <figcaption>QUESTION →︎ SIMULATE &amp; MEASURE →︎ MODEL BY HAND</figcaption>
               </figure>
-              <p>I adjusted the servo angle, inspected one or four legs, and measured link lengths. Those dimensions became the starting point for the Fusion 360 model.</p>
+              <p data-ko="서보 각도를 조절하며 다리를 하나씩 또는 네 개씩 살펴보고 링크 길이를 측정했습니다. 이 치수가 Fusion 360 모델의 출발점이 됐습니다.">I adjusted the servo angle, inspected one or four legs, and measured link lengths. Those dimensions became the starting point for the Fusion 360 model.</p>
             </section>
             <section class="echo-story__section">
               <h2><span>From Motion Study to Editable Parts</span></h2>
@@ -319,8 +320,8 @@
                 </div>
                 <figcaption>FULL ASSEMBLY / ELECTRONICS · WIRING PLAN · CLOUD SHELL</figcaption>
               </figure>
-              <p>I used the simulator's dimensions to draw parametric sketches and model the parts in Fusion 360.</p>
-              <p>Four servo motors drive four linkages. A mounting plate holds the mechanisms together and supports the cloud-shaped body. I adjusted the model around the motors, wiring, and assembly space.</p>
+              <p data-ko="시뮬레이터로 얻은 치수를 이용해 Fusion 360에서 파라메트릭 스케치를 그리고 부품을 모델링했습니다.">I used the simulator's dimensions to draw parametric sketches and model the parts in Fusion 360.</p>
+              <p data-ko="서보 모터 네 개가 각각 하나의 링크 장치를 구동합니다. 고정판은 장치들을 한데 묶고 구름 모양 몸체를 받칩니다. 모터와 배선, 조립에 필요한 공간을 고려해 모델을 조정했습니다.">Four servo motors drive four linkages. A mounting plate holds the mechanisms together and supports the cloud-shaped body. I adjusted the model around the motors, wiring, and assembly space.</p>
             </section>
             <section class="echo-story__section">
               <h2><span>Making the Movement Physical</span></h2>
@@ -336,8 +337,8 @@
                 </div>
                 <figcaption>3D PRINTING / SERVO HOLDER ITERATIONS / ELECTRONICS / SURFACE FINISHING</figcaption>
               </figure>
-              <p>I 3D-printed and assembled the parts, then controlled the four servos with Arduino. Physical tests helped me adjust each limb's range and speed.</p>
-              <p>I finished the shell in metallic paint so its material matched the mechanical structure beneath it.</p>
+              <p data-ko="부품을 3D 프린터로 출력해 조립하고 아두이노로 서보 모터 네 개를 제어했습니다. 실물 테스트를 거치며 각 다리의 가동 범위와 속도를 조절했습니다.">I 3D-printed and assembled the parts, then controlled the four servos with Arduino. Physical tests helped me adjust each limb's range and speed.</p>
+              <p data-ko="내부 기계 구조와 어울리도록 외피는 금속 느낌의 페인트로 마감했습니다.">I finished the shell in metallic paint so its material matched the mechanical structure beneath it.</p>
             </section>
             <section class="echo-story__section">
               <h2><span>One Guide, On Screen and in the Room</span></h2>
@@ -345,8 +346,8 @@
                 <img class="echo-story__inline-image" src="assets/echo/echo-exhibition.jpg" width="540" height="360" alt="Chaebin holding the completed ECHO robotic object at the exhibition" loading="lazy" />
                 <figcaption>PHYSICAL ECHO / EXHIBITION</figcaption>
               </figure>
-              <p>Physical ECHO was shown beside the interactive installation. Visitors could see the guide on screen and the mechanism that moved its counterpart in the room.</p>
-              <p>The object made the project's central idea concrete: even an apparently weightless cloud has a material structure behind it.</p>
+              <p data-ko="인터랙티브 설치 작품 옆에 Physical ECHO를 전시했습니다. 관람객은 화면 속 안내자와 그 안내자를 전시장에서 움직이는 장치를 함께 볼 수 있었습니다.">Physical ECHO was shown beside the interactive installation. Visitors could see the guide on screen and the mechanism that moved its counterpart in the room.</p>
+              <p data-ko="무게가 전혀 없을 것 같은 구름에도 그것을 지탱하는 물리적 구조가 있다는 생각을 오브제로 표현했습니다.">The object made the project's central idea concrete: even an apparently weightless cloud has a material structure behind it.</p>
               <p class="story-action"><a href="#project-echo" data-cursor-label="MAIN PROJECT">Return to Project ECHO</a></p>
             </section>
           </div>
@@ -374,7 +375,7 @@
         </div>
         <div class="echo-content">
           <div class="echo-title"><h1 id="on-echo-title">ECHO STORY</h1></div>
-          <p class="echo-summary">An exhibition pamphlet that introduces Project ECHO's concept, visitor journey, and the physical infrastructure behind cloud storage.</p>
+          <p class="echo-summary" data-ko="Project ECHO의 기획 의도와 관람 동선, 클라우드 저장소를 지탱하는 물리적 기반 시설을 소개하는 전시 팸플릿입니다.">An exhibition pamphlet that introduces Project ECHO's concept, visitor journey, and the physical infrastructure behind cloud storage.</p>
           <nav class="echo-related" aria-label="Related works">
             <h2>RELATED WORKS</h2>
             <a href="#project-echo" data-cursor-label="MAIN PROJECT"><span>Project ECHO</span><span>.Interactive Media Art Installation</span></a>
@@ -401,7 +402,7 @@
         </div>
         <div class="echo-content">
           <div class="echo-title"><h1 id="savy-title">SAVY</h1></div>
-          <p class="echo-summary">A physical savings companion that receives cash and responds with movement and sound.</p>
+          <p class="echo-summary" data-ko="현금을 받아들이고 움직임과 소리로 반응하는 저축 동반 로봇입니다.">A physical savings companion that receives cash and responds with movement and sound.</p>
           <nav class="echo-related" aria-label="Related works">
             <h2>RELATED WORKS</h2>
             <a href="#physical-ai-lieu"><span>Physical AI LIEU</span><span>.Human–Robot Interaction</span></a>
@@ -409,25 +410,25 @@
           </nav>
           <div class="savy-intro">
             <h2>Why Does Saving Feel So Distant?</h2>
-            <p>Digital tools show how much we have saved, yet the goal can still feel far away. We asked whether a physical deposit and an immediate response could make each small act of saving feel more deliberate.</p>
-            <p>We designed a response pattern that encourages deposits and questions an early withdrawal through sound and movement.</p>
+            <p data-ko="화면으로 모은 금액을 확인해도 목표는 여전히 멀게 느껴집니다. 직접 돈을 넣고 즉각적인 반응을 받으면 적은 돈을 모으는 순간에도 좀 더 마음을 기울이게 될까요?">Digital tools show how much we have saved, yet the goal can still feel far away. We asked whether a physical deposit and an immediate response could make each small act of saving feel more deliberate.</p>
+            <p data-ko="돈을 넣을 때는 응원하고, 목표를 이루기 전에 꺼내려 할 때는 한 번 더 생각해 보도록 소리와 움직임을 설계했습니다.">We designed a response pattern that encourages deposits and questions an early withdrawal through sound and movement.</p>
             <figure><img src="assets/savy/savy-background-problem.png" width="1920" height="1080" alt="SAVY project board 01 Background and 02 Problem, showing the shift from cash to digital payments and the emotional distance of digital saving" loading="lazy" decoding="async" /><figcaption>BACKGROUND &amp; PROBLEM / THE MISSING FEELING IN DIGITAL SAVING</figcaption></figure>
           </div>
           <div class="savy-story">
             <section class="savy-story__chapter">
-              <div class="savy-story__copy"><h2>User Scenario: Give a Goal a Ritual</h2><p>A user wakes SAVY and sets a goal by voice, then feeds it a banknote. SAVY responds to the deposit and reacts if the user tries to withdraw money early. The scenario turns a number on a screen into an action the user can repeat.</p></div>
+              <div class="savy-story__copy"><h2>User Scenario: Give a Goal a Ritual</h2><p data-ko="사용자는 SAVY를 깨워 목소리로 목표를 정하고 지폐를 먹이듯 넣습니다. SAVY는 돈을 넣을 때도, 일찍 꺼내려 할 때도 반응합니다. 화면 속 숫자가 매일 반복할 수 있는 행동으로 바뀝니다.">A user wakes SAVY and sets a goal by voice, then feeds it a banknote. SAVY responds to the deposit and reacts if the user tries to withdraw money early. The scenario turns a number on a screen into an action the user can repeat.</p></div>
               <figure><img src="assets/savy/savy-concept.jpg" width="1920" height="1080" alt="SAVY concept board showing goal setting, feeding cash, celebrating progress, emotional connection and resisting impulsive withdrawals" loading="lazy" decoding="async" /><figcaption>CONCEPT / SAVING AS A PHYSICAL AND EMOTIONAL INTERACTION</figcaption></figure>
             </section>
             <section class="savy-story__chapter">
-              <div class="savy-story__copy"><h2>How SAVY Sees, Takes, and Responds</h2><p>A camera identifies banknotes before motor-driven rollers draw them into the ceramic body. An IMU senses movement. Three micro servos bend flexible spines beneath the fur, letting SAVY lean, sway, and droop. Sound gives each gesture another cue.</p></div>
+              <div class="savy-story__copy"><h2>How SAVY Sees, Takes, and Responds</h2><p data-ko="카메라가 지폐를 인식하면 모터로 움직이는 롤러가 지폐를 도자기 몸체 안으로 끌어들입니다. 관성 측정 장치(IMU)는 움직임을 감지합니다. 마이크로 서보 모터 세 개가 털 아래의 유연한 뼈대를 구부려 몸을 기울이고 흔들거나 축 늘어뜨립니다. 소리는 각 몸짓의 의미를 더해 줍니다.">A camera identifies banknotes before motor-driven rollers draw them into the ceramic body. An IMU senses movement. Three micro servos bend flexible spines beneath the fur, letting SAVY lean, sway, and droop. Sound gives each gesture another cue.</p></div>
               <figure><img src="assets/savy/savy-mechanism.jpg" width="1920" height="1080" alt="Exploded SAVY diagram showing the ceramic shell, cash intake, sensing electronics and three flexible motion spines" loading="lazy" decoding="async" /><figcaption>MECHANISM / CASH INTAKE, SENSING AND EXPRESSIVE MOTION</figcaption></figure>
             </section>
             <section class="savy-story__chapter">
-              <div class="savy-story__copy"><h2>When the Ceramic Shell Changed Shape</h2><p>Firing changed the ceramic shell's dimensions, so the planned mechanism no longer fit. We revised the internal layout and cash path through mockups and physical tests until the moving parts worked inside the fired shell.</p></div>
+              <div class="savy-story__copy"><h2>When the Ceramic Shell Changed Shape</h2><p data-ko="도자기를 굽는 과정에서 치수가 달라져 설계한 장치가 들어맞지 않았습니다. 구워낸 몸체 안에서 부품이 원활하게 움직일 때까지 모형을 만들고 실험하며 내부 배치와 지폐 경로를 수정했습니다.">Firing changed the ceramic shell's dimensions, so the planned mechanism no longer fit. We revised the internal layout and cash path through mockups and physical tests until the moving parts worked inside the fired shell.</p></div>
               <figure><img src="assets/savy/savy-process.jpg" width="1920" height="1080" alt="SAVY development collage with ceramic finishing, flexible spine testing, electronics and the working prototype" loading="lazy" decoding="async" /><figcaption>PROCESS / CERAMICS, MOTION TESTS AND ASSEMBLY</figcaption></figure>
             </section>
             <section class="savy-story__chapter savy-story__chapter--film">
-              <div class="savy-story__copy"><h2>The Saving Interaction in Motion</h2><p>The film shows a deposit and SAVY's movement in the working prototype.</p></div>
+              <div class="savy-story__copy"><h2>The Saving Interaction in Motion</h2><p data-ko="작동하는 시제품에 돈을 넣었을 때 SAVY가 어떻게 움직이는지 담았습니다.">The film shows a deposit and SAVY's movement in the working prototype.</p></div>
               <iframe src="https://player.vimeo.com/video/1210208810?title=0&amp;byline=0&amp;portrait=0" title="SAVY project film" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
             </section>
           </div>
@@ -534,7 +535,7 @@
         <div class="echo-progress project-echo-progress" role="progressbar" aria-label="Project ECHO reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="echo-progress__fill"></span></div>
         <div class="echo-content">
           <div class="echo-title"><h1 id="project-echo-title">PROJECT ECHO</h1></div>
-          <p class="echo-summary">Project ECHO places a visitor's portrait in five imagined worlds informed by cloud infrastructure. The same face appears in unfamiliar places, asking what it means to call an image ours when the systems storing it remain out of sight.</p>
+          <p class="echo-summary" data-ko="Project ECHO에서는 클라우드 기반 시설에서 영감을 얻은 다섯 개의 가상 세계에 관람객의 얼굴이 등장합니다. 낯선 곳에서 같은 얼굴과 거듭 마주치며 묻습니다. 사진이 어디에 어떻게 저장되는지 보이지 않을 때, 그 사진을 내 것이라고 부르는 건 어떤 의미일까요?">Project ECHO places a visitor's portrait in five imagined worlds informed by cloud infrastructure. The same face appears in unfamiliar places, asking what it means to call an image ours when the systems storing it remain out of sight.</p>
           <nav class="echo-related" aria-label="Related works">
             <h2>RELATED WORKS</h2>
             <a href="#embodied-echo"><span>Physical ECHO</span><span>.Design &amp; Fabrication</span></a>
@@ -545,11 +546,11 @@
               <div class="project-echo-problem-sequence">
                 <div class="project-echo-problem-content">
                   <h2 id="project-echo-overview"><span>Context: What Holds Our Images?</span></h2>
-                  <p>I watched someone cry after losing access to their cloud storage. They could no longer reach photos and conversations they had trusted to the service. That moment made me question how much control we have over the digital records we call ours.</p>
+                  <p data-ko="클라우드 저장소에 접속할 수 없게 된 누군가가 우는 모습을 봤습니다. 믿고 맡겨 둔 사진과 대화를 더는 열어 볼 수 없었기 때문입니다. 우리가 내 것이라 부르는 디지털 기록을 실제로 얼마나 통제할 수 있는지 궁금해졌습니다.">I watched someone cry after losing access to their cloud storage. They could no longer reach photos and conversations they had trusted to the service. That moment made me question how much control we have over the digital records we call ours.</p>
                   <figure class="echo-story__inline-figure project-echo-inline project-echo-inline--witnessing"><img class="echo-story__inline-image" src="assets/echo/icloud-access-unavailable.svg" width="1200" height="750" alt="Illustration of an iCloud access error saying photos and files are temporarily unavailable" loading="lazy" /><figcaption>ORIGINAL ILLUSTRATION · NOT AN APPLE SCREENSHOT · <a href="https://support.apple.com/en-us/118446" target="_blank" rel="noopener noreferrer">SUPPORT ↗︎</a></figcaption></figure>
                   <span class="project-echo-problem-stage" data-echo-visual="infrastructure" aria-hidden="true"></span>
-                  <p>A photograph appears immediately on screen, while storing and moving it takes data centers, networks, electricity, and cooling. The interface shows the image but hides the places that keep it available. That distance between what we see and what supports it became the project's starting point.</p>
-                  <p>I first considered diagrams and photographs. They could show the parts of the system, but the visitor would still be looking in from outside. I instead designed a journey through fictional spaces informed by real infrastructure. Moving through distance and place became a way to encounter the system, rather than only read about it. The journey does not trace anyone's actual files.</p>
+                  <p data-ko="사진 한 장은 순식간에 화면에 뜨지만, 그 사진을 보관하고 전송하려면 데이터 센터와 통신망, 전력과 냉각 설비가 필요합니다. 화면에는 사진만 보일 뿐 언제든 사진을 볼 수 있게 해 주는 장소들은 보이지 않습니다. 이 간극에서 프로젝트가 시작됐습니다.">A photograph appears immediately on screen, while storing and moving it takes data centers, networks, electricity, and cooling. The interface shows the image but hides the places that keep it available. That distance between what we see and what supports it became the project's starting point.</p>
+                  <p data-ko="처음에는 도표와 사진을 떠올렸습니다. 시스템의 구성은 보여 줄 수 있어도 관람객은 여전히 바깥에서 바라보게 됩니다. 그래서 실제 기반 시설을 바탕으로 가상의 공간을 만들고 그 안을 여행하도록 설계했습니다. 직접 거리를 이동하며 시스템을 경험하는 여정입니다. 실제 파일의 이동 경로를 추적하지는 않습니다.">I first considered diagrams and photographs. They could show the parts of the system, but the visitor would still be looking in from outside. I instead designed a journey through fictional spaces informed by real infrastructure. Moving through distance and place became a way to encounter the system, rather than only read about it. The journey does not trace anyone's actual files.</p>
                   <figure class="echo-story__inline-figure project-echo-inline project-echo-inline--infrastructure"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/echo/cloud-infrastructure-poster.jpg" /><img class="echo-story__inline-image" src="assets/echo/cloud-infrastructure.gif" width="1044" height="434" alt="Black-and-white sequence of a Nevada data center area, a Hamina data center, a Johannesburg data center, and submarine cables on the Orkney shore" loading="lazy" /></picture><figcaption>CLOUD INFRASTRUCTURE<span class="project-echo-inline__sources">SOURCES: <a href="https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer" target="_blank" rel="noopener noreferrer">USGS</a> · <a href="https://commons.wikimedia.org/wiki/File:Googlen_palvelinkeskus_Hamina_1.jpg" target="_blank" rel="noopener noreferrer">IA</a> · <a href="https://commons.wikimedia.org/wiki/File:Isando_data_centre.jpg" target="_blank" rel="noopener noreferrer">OSSEWA</a> · <a href="https://commons.wikimedia.org/wiki/File:Submarine_Telephone_Cables_PICT8182_1.JPG" target="_blank" rel="noopener noreferrer">JMB</a> / <a href="image-credits.html#cloud-infrastructure" target="_blank" rel="noopener noreferrer">LICENSES ↗︎</a></span></figcaption></figure>
                   <figure class="echo-process project-echo-diagram project-echo-contrast" aria-label="The perceived cloud contrasted with its physical infrastructure">
                 <table class="project-echo-contrast__table">
@@ -567,20 +568,20 @@
 
             <section class="echo-story__section project-echo-section" data-echo-visual="idea" aria-labelledby="project-echo-concept">
               <h2 id="project-echo-concept"><span>Idea: Meeting Ourselves Elsewhere</span></h2>
-              <p>Research into digital possession and the cloud's physical infrastructure shaped the idea: let visitors encounter their own face in imagined places drawn from real data centers and networks. Its reappearance could make the distance between feeling an image is ours and controlling where it goes more tangible.</p>
+              <p data-ko="디지털 소유와 클라우드의 물리적 기반을 조사하다가 실제 데이터 센터와 통신망을 닮은 상상의 장소에서 관람객이 자기 얼굴과 마주치는 장면을 떠올렸습니다. 내 사진이라는 감각과 그 사진이 어디로 가는지 통제하는 일 사이의 거리를 반복되는 만남으로 느낄 수 있기를 바랐습니다.">Research into digital possession and the cloud's physical infrastructure shaped the idea: let visitors encounter their own face in imagined places drawn from real data centers and networks. Its reappearance could make the distance between feeling an image is ours and controlling where it goes more tangible.</p>
               <figure class="echo-story__inline-figure project-echo-inline project-echo-inline--idea"><img class="echo-story__inline-image" src="assets/echo/project-echo-idea-sketch.png?v=2" width="1920" height="1265" alt="Hand-drawn Project ECHO concept and five-step visitor journey from portrait capture to imagined cloud infrastructure worlds" loading="lazy" decoding="async" /></figure>
             </section>
 
             <section class="echo-story__section project-echo-section" data-echo-visual="character" aria-labelledby="project-echo-entry">
               <h2 id="project-echo-entry"><span>Following ECHO Toward the Infrastructure Behind the Cloud</span></h2>
-              <p>Visitors confirm a webcam portrait and follow ECHO into the first world. Their face appears on one character, then returns on others as they move through the installation, connecting otherwise unrelated scenes.</p>
-              <p>This repetition is the interaction's thread. ECHO guides visitors onward while their familiar face appears in places they cannot directly see or control. I wanted recognition and unease to coexist.</p>
+              <p data-ko="관람객은 웹캠으로 찍은 사진을 확인하고 ECHO를 따라 첫 번째 세계에 들어섭니다. 한 캐릭터에 나타난 자신의 얼굴이 다른 캐릭터에도 거듭 등장하며 서로 무관했던 장면들을 잇습니다.">Visitors confirm a webcam portrait and follow ECHO into the first world. Their face appears on one character, then returns on others as they move through the installation, connecting otherwise unrelated scenes.</p>
+              <p data-ko="이 반복이 체험을 관통하는 실마리입니다. ECHO의 안내를 따라가다 보면 직접 들여다보거나 통제할 수 없는 곳에 익숙한 얼굴이 나타납니다. 그 순간 반가움과 불안이 공존하기를 바랐습니다.">This repetition is the interaction's thread. ECHO guides visitors onward while their familiar face appears in places they cannot directly see or control. I wanted recognition and unease to coexist.</p>
               <figure class="echo-story__inline-figure project-echo-inline project-echo-inline--portrait-video"><div class="project-echo-media__sequence-pair"><div class="project-echo-sequence-clip"><video src="assets/echo/project-echo-post-capture-entry.mp4" poster="assets/echo/project-echo-post-capture-entry-poster.jpg" width="720" height="1280" muted playsinline controls preload="none" aria-label="Project ECHO portrait entry after webcam capture"></video><span>PORTRAIT / WORLD ENTRY</span></div><div class="project-echo-sequence-clip"><video src="assets/echo/project-echo-nevada-interactions-web.mp4" poster="assets/echo/project-echo-nevada-interactions-poster.jpg" width="540" height="960" muted playsinline controls preload="none" aria-label="Project ECHO Nevada character interactions"></video><span>NEVADA / FIRST WORLD</span></div></div></figure>
             </section>
 
             <section class="echo-story__section project-echo-section" data-echo-visual="worlds" aria-labelledby="project-echo-experience">
               <h2 id="project-echo-experience"><span>Visitor Journey: One Face, Five Worlds</span></h2>
-              <p>ECHO leads visitors through five worlds in a changing order. They look around, approach characters, and find their portrait again. Each setting points toward a different part of the infrastructure behind a digital image.</p>
+              <p data-ko="ECHO는 매번 다른 순서로 다섯 세계를 안내합니다. 관람객은 주위를 살피고 캐릭터에게 다가가 자신의 얼굴을 다시 발견합니다. 각 장소는 디지털 이미지를 지탱하는 서로 다른 시설을 암시합니다.">ECHO leads visitors through five worlds in a changing order. They look around, approach characters, and find their portrait again. Each setting points toward a different part of the infrastructure behind a digital image.</p>
               <figure class="project-echo-diagram project-echo-route" aria-label="Five worlds encountered in a different order on each journey">
                 <div class="project-echo-route__heading"><span>FIVE WORLDS</span><div class="project-echo-route__controls"><button class="project-echo-route__arrow" type="button" data-world-prev aria-label="Previous world" disabled>←︎</button><button class="project-echo-route__arrow" type="button" data-world-next aria-label="Next world">→︎</button></div></div>
                 <div class="project-echo-route__worlds" role="region" aria-roledescription="carousel" aria-label="Project ECHO worlds">
@@ -598,36 +599,36 @@
                   <video data-world-video="cape-town" src="assets/echo/project-echo-worlds/cape-town-highlight.mp4" poster="assets/echo/project-echo-worlds/cape-town-highlight-poster.jpg" width="450" height="800" muted playsinline controls preload="none" aria-label="Cape Town, South Africa world highlight"></video>
                 </div>
               </figure>
-              <p>These worlds are imagined, not reconstructions of the named places. Their architecture, characters, sound, and transitions turn the abstract cloud icon into locations visitors can move through. Each world draws on a different part of the infrastructure without claiming to show where a visitor's files are stored.</p>
+              <p data-ko="다섯 세계는 실제 지명에서 출발해 상상으로 만든 공간입니다. 건축물과 캐릭터, 소리와 장면 전환을 통해 추상적인 구름 아이콘을 직접 돌아다닐 수 있는 장소로 바꿨습니다. 각 세계는 서로 다른 기반 시설을 참조하며 관람객의 실제 파일 저장 위치와는 무관합니다.">These worlds are imagined, not reconstructions of the named places. Their architecture, characters, sound, and transitions turn the abstract cloud icon into locations visitors can move through. Each world draws on a different part of the infrastructure without claiming to show where a visitor's files are stored.</p>
             </section>
 
             <section class="echo-story__section project-echo-section" data-echo-visual="worlds" aria-labelledby="project-echo-objects">
               <h2 id="project-echo-objects"><span>Interactive Objects as Infrastructure Clues</span></h2>
-              <p>Visitors can click objects in each world to uncover clues about the infrastructure behind it. Some scenes also reinterpret documented events, connecting the imagined journey to real conditions without presenting these places as exact reconstructions.</p>
+              <p data-ko="관람객은 각 세계의 사물을 클릭해 그 배경이 되는 시설의 단서를 찾을 수 있습니다. 일부 장면에서는 기록으로 남은 사건을 재해석해 상상의 여정을 현실의 조건과 연결했습니다.">Visitors can click objects in each world to uncover clues about the infrastructure behind it. Some scenes also reinterpret documented events, connecting the imagined journey to real conditions without presenting these places as exact reconstructions.</p>
             </section>
 
             <section class="echo-story__section project-echo-section" data-echo-visual="technical-process" aria-labelledby="project-echo-realization">
               <h2 id="project-echo-realization"><span>Technical Implementation: One Face Across Worlds</span></h2>
-              <p>I built the real-time installation in Three.js for a vertical display. After a visitor confirms a webcam portrait, an experience controller manages scene loading, camera movement, character focus, object interactions, audio, captions, and transitions across the five worlds.</p>
-              <p>MediaPipe locates facial landmarks in the portrait. Piecewise UV mapping places the image on prepared face textures and blends it with each character's skin. Where the capture and mesh allow, facial measurements guide a small mesh adjustment. The result is a recognizable image on a designed character, not a 3D scan.</p>
+              <p data-ko="세로형 디스플레이에 맞춰 Three.js로 실시간 설치 작품을 구현했습니다. 관람객이 웹캠 사진을 확인하면 컨트롤러가 다섯 세계의 장면 로딩과 전환, 카메라 이동, 캐릭터 초점, 사물과의 상호작용, 음향과 자막을 관리합니다.">I built the real-time installation in Three.js for a vertical display. After a visitor confirms a webcam portrait, an experience controller manages scene loading, camera movement, character focus, object interactions, audio, captions, and transitions across the five worlds.</p>
+              <p data-ko="MediaPipe로 얼굴 특징점을 찾고 영역별 UV 매핑으로 사진을 미리 만든 얼굴 텍스처에 입혀 캐릭터의 피부와 자연스럽게 섞습니다. 사진과 메시 상태에 따라 얼굴 치수에 맞춰 메시도 조금 조정합니다. 3D 스캔 없이 디자인한 캐릭터 위에서 자기 얼굴을 알아볼 수 있게 했습니다.">MediaPipe locates facial landmarks in the portrait. Piecewise UV mapping places the image on prepared face textures and blends it with each character's skin. Where the capture and mesh allow, facial measurements guide a small mesh adjustment. The result is a recognizable image on a designed character, not a 3D scan.</p>
               <figure class="echo-story__inline-figure project-echo-inline project-echo-inline--technical-process"><img class="echo-story__inline-image" src="assets/echo/project-echo-technical-face-mapping.png" width="6400" height="3600" alt="Face mapping process from portrait confirmation through UV warping and character application" loading="lazy" decoding="async" /><figcaption>FACE MAPPING / TECHNICAL PROCESS</figcaption></figure>
               <span class="project-echo-visual-stage" data-echo-visual="system" aria-hidden="true"></span>
-              <p>Animated characters, world models, textures, sound, and captions remain separate assets. This lets one portrait map to prepared faces across worlds while each scene keeps its own movement and pace. The controller sets when visitors can approach a character or enter the next world.</p>
-              <p>The main technical task was to keep the portrait recognizable across different character assets without disrupting each world's movement or pace. Camera, sound, and interaction then had to make each appearance clear to the visitor.</p>
+              <p data-ko="애니메이션 캐릭터와 배경 모델, 텍스처, 소리, 자막을 각각 분리했습니다. 덕분에 한 장의 사진을 여러 세계의 얼굴에 적용하면서도 장면마다 고유한 움직임과 속도를 유지할 수 있습니다. 캐릭터에게 다가가거나 다음 세계로 넘어갈 수 있는 시점은 컨트롤러가 정합니다.">Animated characters, world models, textures, sound, and captions remain separate assets. This lets one portrait map to prepared faces across worlds while each scene keeps its own movement and pace. The controller sets when visitors can approach a character or enter the next world.</p>
+              <p data-ko="가장 큰 기술적 과제는 각 세계의 움직임과 호흡을 유지하면서도 서로 다른 캐릭터에서 같은 얼굴을 알아볼 수 있게 하는 일이었습니다. 얼굴이 등장하는 순간을 놓치지 않도록 카메라와 소리, 상호작용을 조율했습니다.">The main technical task was to keep the portrait recognizable across different character assets without disrupting each world's movement or pace. Camera, sound, and interaction then had to make each appearance clear to the visitor.</p>
               <div class="project-echo-system-host" data-echo-system-mobile></div>
             </section>
 
             <section class="echo-story__section project-echo-section" data-echo-visual="physical" aria-labelledby="project-echo-physical">
               <h2 id="project-echo-physical"><span>Bringing ECHO into the Exhibition Space</span></h2>
-              <p>A moving, cloud-shaped ECHO hangs beside the vertical display. It gives the digital guide a physical counterpart in the room, connecting the on-screen journey to an object visitors can see. Its design and construction are documented in Physical ECHO.</p>
+              <p data-ko="세로형 화면 옆에는 구름 모양의 ECHO가 매달려 움직입니다. 디지털 안내자가 전시장에도 모습을 드러내며 화면 속 여정과 실제 공간을 잇습니다. 설계와 제작 과정은 Physical ECHO에 담았습니다.">A moving, cloud-shaped ECHO hangs beside the vertical display. It gives the digital guide a physical counterpart in the room, connecting the on-screen journey to an object visitors can see. Its design and construction are documented in Physical ECHO.</p>
               <p class="story-action"><a href="#embodied-echo">Open Physical ECHO ↗︎</a></p>
               <figure class="echo-story__inline-figure project-echo-inline project-echo-inline--physical"><img class="echo-story__inline-image" src="assets/echo/project-echo-physical-echo.jpg" width="2048" height="1365" alt="Physical ECHO object beside the Project ECHO display and visitors" loading="lazy" /><figcaption>PHYSICAL ECHO / EXHIBITION</figcaption></figure>
             </section>
 
             <section class="echo-story__section project-echo-section" data-echo-visual="exhibition" aria-labelledby="project-echo-exhibition">
               <h2 id="project-echo-exhibition"><span>What the Exhibition Can Show</span></h2>
-              <p>The exhibition installation combines a vertical display, webcam, sound, and physical ECHO. Visitors see their portrait recur across the worlds while the guide also moves in the room beside them, linking the on-screen journey to the exhibition space.</p>
-              <p>Project ECHO does not reveal where anyone's data is stored. It uses an imagined journey to ask how a personal image depends on infrastructure that usually remains out of view.</p>
+              <p data-ko="세로형 화면과 웹캠, 음향, 실물 ECHO로 전시를 구성했습니다. 화면 속 여러 세계에서 관람객의 얼굴이 반복해 나타나는 동안 곁에서는 안내자가 함께 움직이며 화면과 전시장을 연결합니다.">The exhibition installation combines a vertical display, webcam, sound, and physical ECHO. Visitors see their portrait recur across the worlds while the guide also moves in the room beside them, linking the on-screen journey to the exhibition space.</p>
+              <p data-ko="Project ECHO는 개인 데이터의 실제 저장 위치를 보여 주지 않습니다. 상상의 여행을 통해 사적인 사진 한 장이 평소 눈에 띄지 않는 기반 시설에 어떻게 의존하는지 묻습니다.">Project ECHO does not reveal where anyone's data is stored. It uses an imagined journey to ask how a personal image depends on infrastructure that usually remains out of view.</p>
               <figure class="echo-story__inline-figure project-echo-inline project-echo-inline--video"><video src="assets/echo/project-echo-exhibition.mp4" poster="assets/echo/project-echo-exhibition-poster.jpg" controls playsinline preload="none" aria-label="Project ECHO exhibition documentation"></video><figcaption>EXHIBITION VIDEO</figcaption></figure>
               <p class="story-action"><a href="https://youtu.be/wrmAnoNnmqk" target="_blank" rel="noopener noreferrer">Open YouTube video ↗︎</a></p>
               <div class="project-echo-exhibitions" aria-label="Exhibition history">
@@ -766,7 +767,7 @@
         <div class="echo-progress" role="progressbar" aria-label="Physical AI LIEU reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="echo-progress__fill"></span></div>
         <div class="echo-content">
           <div class="echo-title"><h1 id="physical-ai-lieu-title">PHYSICAL AI LIEU</h1></div>
-          <p class="echo-summary">A ceiling-mounted companion prototype designed to approach passengers and offer information during an autonomous ride.</p>
+          <p class="echo-summary" data-ko="자율주행 중 승객에게 다가가 필요한 정보를 건네도록 설계한 천장형 컴패니언 로봇 시제품입니다.">A ceiling-mounted companion prototype designed to approach passengers and offer information during an autonomous ride.</p>
           <nav class="echo-related" aria-label="Related works">
             <h2>RELATED WORKS</h2>
             <a href="#lieu-tools"><span>Tools for LIEU</span><span>.Creative Coding &amp; Prototyping</span></a>
@@ -775,14 +776,14 @@
           <div class="echo-story l-stack lieu-story">
             <section class="echo-story__section lieu-section" data-lieu-visual="research">
               <h2><span>Problem Framing: Who Helps When the Driver Is Gone?</span></h2>
-              <p>Drivers do more than steer. They welcome passengers, explain unexpected stops, and respond when someone needs help. In a driverless ride, those interactions need another form.</p>
-              <p>I reviewed robotaxi cabin interfaces and ride footage. Screens, voice prompts, and remote support can give information, but passengers often have to look for it. I began with a different question: could the help come to them?</p>
+              <p data-ko="운전자는 승객을 맞이하고, 갑자기 차를 멈춘 이유를 설명하고, 도움이 필요한 사람에게 응답합니다. 운전자가 없는 차에서는 누가 어떻게 이 역할을 맡을 수 있을까요?">Drivers do more than steer. They welcome passengers, explain unexpected stops, and respond when someone needs help. In a driverless ride, those interactions need another form.</p>
+              <p data-ko="로보택시의 실내 인터페이스와 탑승 영상을 살펴봤습니다. 화면과 음성 안내, 원격 지원으로 정보를 얻을 수 있지만 승객이 직접 찾아야 할 때가 많았습니다. 도움이 먼저 승객에게 다가갈 수 있을까 하는 질문에서 시작했습니다.">I reviewed robotaxi cabin interfaces and ride footage. Screens, voice prompts, and remote support can give information, but passengers often have to look for it. I began with a different question: could the help come to them?</p>
               <figure class="lieu-evidence lieu-evidence--research lieu-evidence--mobile"><div class="lieu-evidence__grid"><img src="assets/lieu/research-cabin-screen.png" alt="Passenger adjusting an existing robotaxi cabin screen" loading="lazy" /><img src="assets/lieu/research-autonomous-vehicle.png" alt="Autonomous vehicle with passengers in the reference research" loading="lazy" /></div><figcaption>REFERENCE STUDY / CABIN INTERFACE AND VEHICLE</figcaption></figure>
             </section>
             <section class="echo-story__section lieu-section" data-lieu-visual="interaction">
               <h2><span>Interaction Hypothesis: Let Help Come Closer</span></h2>
-              <p>LIEU tests that idea physically: it moves toward the passenger who needs information, faces them, gives a cue, then moves away when the exchange ends.</p>
-              <p>We hypothesized that this visible response could help passengers feel more reassured. The prototype explores that possibility; it does not establish that outcome.</p>
+              <p data-ko="LIEU는 이 아이디어를 움직임으로 실험합니다. 정보가 필요한 승객에게 다가가 그쪽으로 몸을 돌리고 신호를 보낸 뒤, 안내가 끝나면 물러납니다.">LIEU tests that idea physically: it moves toward the passenger who needs information, faces them, gives a cue, then moves away when the exchange ends.</p>
+              <p data-ko="눈에 보이는 이런 반응이 승객에게 안도감을 줄 수 있다고 가정했습니다. 시제품은 그 가능성을 탐색하는 단계로, 실제 효과는 아직 검증하지 않았습니다.">We hypothesized that this visible response could help passengers feel more reassured. The prototype explores that possibility; it does not establish that outcome.</p>
               <figure class="lieu-evidence lieu-evidence--mobile lieu-interaction-map lieu-interaction-map--inline" role="img" aria-label="Today passengers seek information on a screen or through remote support. LIEU proposes that information come to the passenger through a physical presence they can respond to.">
                 <div class="lieu-interaction-map__source"><small>THE ROLE LEFT BEHIND</small><strong>Driving can be automated. Human attention still matters.</strong><span>Welcome · explanation · care</span></div>
                 <div class="lieu-interaction-map__split" aria-hidden="true"></div>
@@ -796,27 +797,27 @@
             </section>
             <section class="echo-story__section lieu-section" data-lieu-visual="scenarios">
               <h2><span>Three User Scenarios, Three Reasons to Approach</span></h2>
-              <p>I developed three user scenarios to ask who LIEU should approach, what it should say, and when it should move back.</p>
-              <p>At boarding, it welcomes a new passenger. During an unexpected stop, it explains the pause. For a seatbelt reminder, it addresses one person instead of announcing it to the whole cabin.</p>
-              <p>Each sequence follows the same structure: approach, communicate, then return to a neutral position.</p>
+              <p data-ko="LIEU가 누구에게 다가가 무엇을 말하고 언제 물러나야 할지 살펴보기 위해 세 가지 사용 시나리오를 만들었습니다.">I developed three user scenarios to ask who LIEU should approach, what it should say, and when it should move back.</p>
+              <p data-ko="승차할 때는 새로 탄 승객을 맞이하고, 차가 갑자기 멈추면 이유를 설명합니다. 안전벨트 착용 안내는 차 안에 일괄 방송하는 대신 해당 승객에게만 건넵니다.">At boarding, it welcomes a new passenger. During an unexpected stop, it explains the pause. For a seatbelt reminder, it addresses one person instead of announcing it to the whole cabin.</p>
+              <p data-ko="세 시나리오 모두 승객에게 다가가고, 소통하고, 제자리로 돌아오는 순서로 진행됩니다.">Each sequence follows the same structure: approach, communicate, then return to a neutral position.</p>
               <figure class="lieu-evidence lieu-evidence--storyboards lieu-evidence--mobile"><div class="lieu-evidence__grid"><div><div class="lieu-evidence__scenario-label"><strong>01 Hospitality |</strong><span>Welcoming passengers and guiding them to their seats</span></div><img src="assets/lieu/lieu-scenario-hospitality.png" width="1600" height="991" alt="Line illustration of LIEU welcoming a passenger as they enter the robotaxi" loading="lazy" /></div><div><div class="lieu-evidence__scenario-label"><strong>02 Reassurance |</strong><span>Guidance and reassurance during unexpected events</span></div><img src="assets/lieu/lieu-scenario-reassurance.png" width="1600" height="991" alt="Line illustration of LIEU explaining an unexpected road situation to passengers" loading="lazy" /></div><div><div class="lieu-evidence__scenario-label"><strong>03 Social Care |</strong><span>Personalized safety alerts for each passenger</span></div><img src="assets/lieu/lieu-scenario-social-care.png" width="1600" height="991" alt="Line illustration of LIEU giving one passenger a personalized seatbelt reminder" loading="lazy" /></div></div><figcaption>LIEU / SERVICE SCENARIOS</figcaption></figure>
             </section>
             <section class="echo-story__section lieu-section" data-lieu-visual="prototype">
               <h2><span>A Physical Presence Without Taking a Seat</span></h2>
-              <p>Engineer Seonghyeok Shin built the physical prototype. We chose a fabric exterior and mounted LIEU on the ceiling, where it could turn toward a passenger without occupying a seat or floor space.</p>
-              <p>We paired its motion, eyes, and light with a robotaxi display to review the timing and spatial behavior of each cabin interaction.</p>
+              <p data-ko="엔지니어 Seonghyeok Shin이 실물 시제품을 제작했습니다. 외장은 패브릭으로 감싸고 천장에 설치해 좌석이나 바닥 공간을 차지하지 않고도 승객 쪽으로 몸을 돌릴 수 있게 했습니다.">Engineer Seonghyeok Shin built the physical prototype. We chose a fabric exterior and mounted LIEU on the ceiling, where it could turn toward a passenger without occupying a seat or floor space.</p>
+              <p data-ko="로봇의 움직임과 눈동자, 조명을 로보택시 디스플레이와 연동해 차 안에서 언제 어디로 움직이는지 장면별로 검토했습니다.">We paired its motion, eyes, and light with a robotaxi display to review the timing and spatial behavior of each cabin interaction.</p>
               <figure class="lieu-evidence lieu-evidence--prototype lieu-evidence--mobile"><div class="lieu-prototype-pair"><video src="assets/lieu/lieu-prototyping-motion.mp4" poster="assets/lieu/lieu-prototyping-video-poster.jpg" width="720" height="1280" muted loop playsinline controls preload="none" data-lieu-prototype-inline-video aria-label="LIEU physical prototype moving and illuminating during a working test"></video><img src="assets/lieu/lieu-prototyping-process.jpg" width="3161" height="3600" alt="Four photographs documenting the LIEU prototype, its electronics, motion rig and illuminated eyes" loading="lazy" /></div><figcaption>LIEU PROTOTYPE / ENGINEERING BY SEONGHYEOK SHIN</figcaption></figure>
             </section>
             <section class="echo-story__section lieu-section" data-lieu-visual="tools">
               <h2><span>When Motion, Eyes, and Information Meet</span></h2>
-              <p>For ROBOWORLD, we ran the designed scenarios on the prototype. The Robot Eye Motion Editor defined eye expressions; the LIEU Sequence Editor synchronized motion, light, screen content, projection, and sound.</p>
+              <p data-ko="로보월드 전시를 위해 시제품에서 각 시나리오를 실행했습니다. Robot Eye Motion Editor로 눈의 표정을 만들고 LIEU Sequence Editor로 움직임과 조명, 화면, 프로젝션, 소리의 타이밍을 맞췄습니다.">For ROBOWORLD, we ran the designed scenarios on the prototype. The Robot Eye Motion Editor defined eye expressions; the LIEU Sequence Editor synchronized motion, light, screen content, projection, and sound.</p>
               <p class="story-action"><a href="#lieu-tools">Open Tools for LIEU ↗︎</a></p>
               <figure class="lieu-evidence lieu-evidence--mobile"><img src="assets/lieu/lieu-tools-overview-wide.png" alt="LIEU Sequence Editor and Robot Eye Motion Editor" loading="lazy" /><figcaption>LIEU / DESIGN TOOLS</figcaption></figure>
             </section>
             <section class="echo-story__section lieu-section" data-lieu-visual="exhibition">
               <h2><span>What the Exhibition Prototype Could Test</span></h2>
-              <p>At ROBOWORLD 2026, visitors could see the physical LIEU and robotaxi display run the designed sequences together.</p>
-              <p>This was an exhibition prototype. Testing with passengers in a moving vehicle is still needed to learn whether its approach, timing, and distance feel reassuring.</p>
+              <p data-ko="ROBOWORLD 2026에서 관람객은 실물 LIEU와 로보택시 디스플레이가 시나리오에 맞춰 함께 작동하는 모습을 볼 수 있었습니다.">At ROBOWORLD 2026, visitors could see the physical LIEU and robotaxi display run the designed sequences together.</p>
+              <p data-ko="이번 시제품은 전시용으로 제작했습니다. 로봇이 다가오는 방식과 시점, 거리가 승객에게 안도감을 주는지 확인하려면 주행 중인 차에서 실제 승객과 함께 테스트해야 합니다.">This was an exhibition prototype. Testing with passengers in a moving vehicle is still needed to learn whether its approach, timing, and distance feel reassuring.</p>
               <p class="story-action"><a href="https://www.robotworld.or.kr/" target="_blank" rel="noopener noreferrer">ROBOWORLD 2026 ↗︎</a><br /><a href="#lieu-website" data-lieu-website-link data-mobile-label="Watch LIEU Website Video →">Open LIEU Website Project ↗︎</a></p>
               <figure class="lieu-evidence lieu-evidence--installation lieu-evidence--mobile"><video class="lieu-inline-video" src="assets/lieu/lieu-roboworld-exhibition-video.mp4" poster="assets/lieu/lieu-roboworld-video-poster.jpg" width="1280" height="720" playsinline controls preload="none" aria-label="Visitors interacting with the LIEU installation at ROBOWORLD 2026"></video><figcaption>LIEU / ROBOWORLD 2026</figcaption></figure>
             </section>
@@ -860,7 +861,7 @@
         <div class="echo-progress" role="progressbar" aria-label="Tools for LIEU reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="echo-progress__fill"></span></div>
         <div class="echo-content">
           <div class="echo-title"><h1 id="lieu-tools-title">TOOLS FOR LIEU</h1></div>
-          <p class="echo-summary">Two browser-based editors for designing LIEU's eye expressions and coordinating its motion, light, and media.</p>
+          <p class="echo-summary" data-ko="LIEU의 눈 표정을 디자인하고 움직임과 조명, 미디어의 타이밍을 맞추기 위해 만든 두 가지 웹 편집기입니다.">Two browser-based editors for designing LIEU's eye expressions and coordinating its motion, light, and media.</p>
           <nav class="echo-related" aria-label="Related works">
             <h2>RELATED WORKS</h2>
             <a href="#physical-ai-lieu"><span>Physical AI LIEU</span><span>.Physical AI &amp; HRI Research</span></a>
@@ -869,8 +870,8 @@
           <div class="echo-story l-stack lieu-story">
             <section class="echo-story__section lieu-section" data-lieu-visual="mockup">
               <h2><span>A Still Image Cannot Show the Timing</span></h2>
-              <p>A still image showed LIEU's form, but left the important questions open: when should it turn, where should it look, and should light or speech come first? I needed a way to see the interaction unfold.</p>
-              <p>I built one editor for eye expressions and another for the full interaction sequence.</p>
+              <p data-ko="정지 이미지로는 LIEU의 형태를 볼 수 있지만, 언제 몸을 돌리고 어디를 바라봐야 할지, 불을 먼저 켤지 말을 먼저 걸지는 알기 어려웠습니다. 상호작용이 시간에 따라 펼쳐지는 모습을 볼 방법이 필요했습니다.">A still image showed LIEU's form, but left the important questions open: when should it turn, where should it look, and should light or speech come first? I needed a way to see the interaction unfold.</p>
+              <p data-ko="그래서 눈의 표정을 만드는 편집기와 전체 상호작용의 순서를 짜는 편집기를 각각 만들었습니다.">I built one editor for eye expressions and another for the full interaction sequence.</p>
               <figure class="lieu-evidence lieu-evidence--mobile lieu-evidence--mockup"><img src="assets/lieu/lieu-tools-physical-prototype.png" alt="Early physical LIEU prototype and wiring on a worktable" loading="lazy" /><figcaption>EARLY PHYSICAL PROTOTYPE / FORM STUDY</figcaption></figure>
               <div class="lieu-story-diagram lieu-tools-map" role="img" aria-label="A static render cannot test behavior; the eye motion editor isolates expression, while the sequence editor rehearses a complete service encounter">
                 <div class="lieu-tools-map__source">STATIC RENDER<br /><small>Form is visible; timing and attention are not.</small></div>
@@ -880,22 +881,22 @@
             </section>
             <section class="echo-story__section lieu-section" data-lieu-visual="eyes">
               <h2><span>Expression Study: What Can the Eyes Say?</span></h2>
-              <p>The Robot Eye Motion Editor lets me compare eye styles, set gaze direction, and sequence expressions on a timeline. I can adjust spacing, glow, and transitions before export.</p>
-              <p>It isolates one design question: which eye movements clearly signal that LIEU has noticed or is addressing someone? The video shows an export from the working editor.</p>
+              <p data-ko="Robot Eye Motion Editor에서는 여러 눈 모양을 비교하고 시선 방향을 정한 뒤 타임라인에 표정을 배치합니다. 내보내기 전에 눈 사이 간격과 빛 번짐, 표정 전환도 조절할 수 있습니다.">The Robot Eye Motion Editor lets me compare eye styles, set gaze direction, and sequence expressions on a timeline. I can adjust spacing, glow, and transitions before export.</p>
+              <p data-ko="어떤 눈동자 움직임이 상대를 알아보거나 말을 건다는 뜻을 분명하게 전할까요? 이 질문에 집중할 수 있도록 만들었습니다. 영상은 실제 편집기에서 내보낸 결과물입니다.">It isolates one design question: which eye movements clearly signal that LIEU has noticed or is addressing someone? The video shows an export from the working editor.</p>
               <figure class="echo-story__inline-figure lieu-inline"><video class="lieu-inline-video" src="assets/lieu/lieu-eye-editor-output-v2.mp4?v=20261212-clean" poster="assets/lieu/lieu-eye-editor-output-v2-poster.jpg" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="LIEU eye expression sequence"></video><figcaption>EXPRESSION SEQUENCE / EDITOR OUTPUT</figcaption></figure>
               <p class="story-action"><a href="https://robot-eye-extractor.vercel.app/" target="_blank" rel="noopener noreferrer">Open Robot Eye Motion Editor ↗︎</a></p>
             </section>
             <section class="echo-story__section lieu-section" data-lieu-visual="controller">
               <h2><span>Sequence Study: Rehearsing the Whole Encounter</span></h2>
-              <p>The LIEU Sequence Editor pairs a 3D preview with timelines for rail movement, body rotation, yaw, tilt, eye states, the LED ring, screen footage, projection, sound, and events.</p>
-              <p>I can preview an approach, change its pace, check the passenger's view, and hear when an explanation begins.</p>
+              <p data-ko="LIEU Sequence Editor에서는 3D 미리보기와 타임라인을 함께 볼 수 있습니다. 레일 이동, 몸체 회전, 좌우 방향과 기울기, 눈의 상태, LED 링, 화면 영상, 프로젝션, 소리와 이벤트를 각각 조절합니다.">The LIEU Sequence Editor pairs a 3D preview with timelines for rail movement, body rotation, yaw, tilt, eye states, the LED ring, screen footage, projection, sound, and events.</p>
+              <p data-ko="LIEU가 다가오는 모습을 미리 보며 속도를 바꾸고, 승객의 시점에서 보이는 모습을 확인하고, 설명이 언제 시작되는지 들어 볼 수 있습니다.">I can preview an approach, change its pace, check the passenger's view, and hear when an explanation begins.</p>
               <figure class="echo-story__inline-figure lieu-inline"><video class="lieu-inline-video" src="assets/lieu/lieu-sequence-editor-screen.mp4" poster="assets/lieu/lieu-sequence-editor-poster.jpg" width="1222" height="776" muted loop playsinline preload="metadata" aria-label="LIEU Sequence Editor screen recording"></video><figcaption>LIEU SEQUENCE EDITOR / MOTION AND MEDIA TIMELINE</figcaption></figure>
               <p class="story-action"><a href="https://lieu-simulator.vercel.app/" target="_blank" rel="noopener noreferrer">Open LIEU Sequence Editor ↗︎</a></p>
             </section>
             <section class="echo-story__section lieu-section" data-lieu-visual="refining">
               <h2><span>Finding the Right Moment for Each Cue</span></h2>
-              <p>I used the timeline to check which passenger LIEU addresses, what moves first, when its eyes and light respond, and when it returns to neutral.</p>
-              <p>The editor gave the team a shared timing model to review before calibrating the physical prototype.</p>
+              <p data-ko="타임라인을 보며 LIEU가 어느 승객에게 말을 거는지, 어느 부분이 먼저 움직이는지, 눈과 조명이 언제 반응하고 언제 제자리로 돌아오는지 확인했습니다.">I used the timeline to check which passenger LIEU addresses, what moves first, when its eyes and light respond, and when it returns to neutral.</p>
+              <p data-ko="실물 시제품을 조정하기 전에 팀원들이 같은 타임라인을 보며 동작마다 적절한 시점을 논의할 수 있었습니다.">The editor gave the team a shared timing model to review before calibrating the physical prototype.</p>
               <p class="story-action"><a href="#physical-ai-lieu">Open Physical AI LIEU ↗︎</a></p>
             </section>
             <div class="lieu-story__media-end" data-lieu-visual="blank" aria-hidden="true"></div>
@@ -926,7 +927,7 @@
         </div>
         <div class="echo-content">
           <div class="echo-title"><h1 id="lieu-website-title">LIEU WEBSITE</h1></div>
-          <p class="echo-summary">Art direction and web development for the LIEU project site, presenting the companion, its interaction scenarios, and prototype.</p>
+          <p class="echo-summary" data-ko="LIEU와 상호작용 시나리오, 시제품을 소개하는 프로젝트 웹사이트의 아트 디렉션과 개발을 맡았습니다.">Art direction and web development for the LIEU project site, presenting the companion, its interaction scenarios, and prototype.</p>
           <nav class="echo-related" aria-label="Related works">
             <h2>RELATED WORKS</h2>
             <a href="#physical-ai-lieu"><span>Physical AI LIEU</span><span>.Physical AI &amp; HRI Research</span></a>
