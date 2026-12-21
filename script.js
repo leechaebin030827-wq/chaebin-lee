@@ -23,44 +23,6 @@ window.addEventListener('pageshow', event => {
 
 const workDetailRoutes = new Set(['embodied-echo', 'on-echo', 'savy', 'project-echo', 'physical-ai-lieu', 'lieu-tools', 'lieu-website']);
 const routes = new Set(['about', 'works', 'cv', ...workDetailRoutes]);
-const projectLanguage = document.querySelector('.project-language');
-const projectCopy = [...document.querySelectorAll('.echo-view p[data-ko]')].map(
-  paragraph => ({ paragraph, english: paragraph.textContent })
-);
-
-function setProjectLanguage(language) {
-  const korean = language === 'ko';
-  for (const { paragraph, english } of projectCopy) {
-    paragraph.lang = language;
-    paragraph.textContent = korean ? paragraph.dataset.ko : english;
-  }
-  projectLanguage.value = language;
-  projectLanguage.textContent = korean ? 'KOR' : 'EN';
-  projectLanguage.setAttribute('aria-label', korean ? 'KOR — Switch to English' : 'EN — Switch to Korean');
-}
-
-try {
-  if (localStorage.getItem('projectLanguage') === 'ko') setProjectLanguage('ko');
-} catch { /* Storage is optional. */ }
-
-projectLanguage.addEventListener('click', () => {
-  const language = projectLanguage.value === 'en' ? 'ko' : 'en';
-  cancelEchoSnap();
-  const anchor = [...document.querySelectorAll('.echo-view:not([hidden]) p[data-ko]')]
-    .find(p => p.getBoundingClientRect().bottom > innerHeight * .25);
-  const top = anchor?.getBoundingClientRect().top;
-  setProjectLanguage(language);
-  if (anchor && top < innerHeight && scrollY > 0) {
-    window.scrollBy(0, anchor.getBoundingClientRect().top - top);
-  }
-  queueEchoBlockOpacity();
-  queueProjectEchoMedia();
-  queueLieuCaseMedia();
-  queueReadingProgress();
-  try {
-    localStorage.setItem('projectLanguage', language);
-  } catch { /* Keep the choice for the current page. */ }
-});
 function projectTitleReadingLine(view) {
   const top = parseFloat(getComputedStyle(view).paddingTop) || 0;
   return top + view.querySelector('.echo-title').offsetHeight;
