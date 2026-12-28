@@ -467,6 +467,10 @@ const lieuCaseViews = new Map(['physical-ai-lieu', 'lieu-tools'].map(route => [r
 const lieuCaseSections = new Map([...lieuCaseViews].map(([route, view]) => [route, [...view.querySelectorAll('[data-lieu-visual]')]]));
 const lieuCasePanels = new Map([...lieuCaseViews].map(([route, view]) => [route, [...view.querySelectorAll('[data-lieu-panel]')]]));
 const lieuDesktopVideoQuery = matchMedia('(min-width: 561px)');
+const lieuExhibitionDesktopQuery = matchMedia('(min-width: 1201px) and (min-height: 541px)');
+const lieuExhibitionPanel = lieuCaseViews.get('physical-ai-lieu').querySelector('[data-lieu-panel="exhibition"]');
+const lieuExhibitionInline = lieuCaseViews.get('physical-ai-lieu').querySelector('.lieu-exhibition-embed');
+const lieuExhibitionPlayer = lieuExhibitionInline.querySelector('iframe');
 const readingProgressViews = new Map(['embodied-echo', 'project-echo', 'physical-ai-lieu', 'lieu-tools'].map(route => {
   const view = document.querySelector(`[data-view="${route}"]`);
   const details = view.querySelector('.echo-project-details');
@@ -1159,6 +1163,7 @@ function queueProjectEchoMedia() {
 
 function updateLieuCaseMedia() {
   const route = document.body.dataset.route;
+  if (route !== 'physical-ai-lieu') lieuExhibitionPlayer.remove();
   const view = lieuCaseViews.get(route);
   if (!view) return;
   const media = view.querySelector('.lieu-case-media');
@@ -1183,7 +1188,8 @@ function updateLieuCaseMedia() {
       panel.classList.toggle('is-active', active);
       const video = panel.querySelector('video');
       if (video) {
-        if (active && lieuDesktopVideoQuery.matches) video.play().catch(() => {});
+        const canPlay = panel === lieuExhibitionPanel ? lieuExhibitionDesktopQuery.matches : lieuDesktopVideoQuery.matches;
+        if (active && canPlay) video.play().catch(() => {});
         else video.pause();
       }
     });
@@ -1204,7 +1210,13 @@ function updateLieuCaseMedia() {
     };
     media.querySelector('[data-lieu-caption]').textContent = captions[visual] || '';
   }
-  if (view === lieuGalleryPage) syncLieuGalleryVideos();
+  if (view === lieuGalleryPage) {
+    const playerHost = !lieuExhibitionDesktopQuery.matches ? lieuExhibitionInline
+      : visual === 'exhibition' ? lieuExhibitionPanel : null;
+    if (!playerHost) lieuExhibitionPlayer.remove();
+    else if (lieuExhibitionPlayer.parentElement !== playerHost) playerHost.append(lieuExhibitionPlayer);
+    syncLieuGalleryVideos();
+  }
 }
 let lieuCaseMediaFrame = 0;
 function queueLieuCaseMedia() {

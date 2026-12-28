@@ -50,6 +50,20 @@
 .lieu-visual > video, .lieu-inline-video { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--color-lieu-video); }
 .lieu-visual.lieu-visual--prototype-pair > :is(img, video) { object-fit: cover; }
 .lieu-inline-video { height: auto; aspect-ratio: auto; }
+.lieu-exhibition-embed { margin-top: var(--space-3); }
+.lieu-exhibition-youtube { display: block; width: 100%; min-height: 200px; aspect-ratio: 16 / 9; border: 0; background: var(--color-lieu-video); }
+@media (min-width: 1201px) and (min-height: 541px) {
+  .lieu-story .lieu-evidence--installation, .lieu-exhibition-embed { display: none; }
+  .lieu-case-view[data-view="physical-ai-lieu"] .echo-media__rectangle:has([data-lieu-panel="exhibition"].is-active) {
+    width: min(calc(100% - clamp(40px, 5.2cqw, 100px)), calc((100svh - var(--echo-story-snap-top) - 64px) * 8 / 9));
+    aspect-ratio: auto;
+  }
+  .lieu-visual[data-lieu-panel="exhibition"].is-active { position: relative; display: grid; gap: var(--space-3); }
+  .lieu-visual[data-lieu-panel="exhibition"] > video { height: auto; aspect-ratio: 16 / 9; }
+}
+@media (min-width: 1201px) and (max-height: 540px) {
+  .lieu-case-media[data-lieu-current="exhibition"] { visibility: hidden; }
+}
 .lieu-evidence { display: block; width: 100%; margin: clamp(28px, 2.4cqw, 46px) 0 0; }
 .lieu-evidence img { display: block; width: 100%; height: auto; }
 .lieu-evidence figcaption { margin-top: var(--space-2); color: var(--color-quiet); font-size: var(--type-case-caption); line-height: var(--line-height-ui); font-weight: var(--font-weight-light); text-align: center; }
