@@ -2,6 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      if (location.hash.toLowerCase() === '#scarcity-scanner') {
+        document.write('<meta name="robots" content="noindex,nofollow">');
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="" />
     <meta name="description" content="CHAEP.ZIP — the portfolio of Chaebin Lee, a designer based in Seoul, Korea." />
@@ -688,6 +693,17 @@
         <div class="echo-content">
         </div>
       </section>
+
+      <script>
+        // Register the unlisted detail before the deferred project and gallery scripts run.
+        const isReviewLink = () => location.hash.toLowerCase() === '#scarcity-scanner';
+        if (isReviewLink()) {
+          document.write('<script src="unlisted.js"><\/script>');
+        }
+        addEventListener('hashchange', () => {
+          if (isReviewLink() !== Boolean(PORTFOLIO.projects['scarcity-scanner'])) location.reload();
+        });
+      </script>
 
       <section class="about-view" data-view="about" aria-label="About Chaebin Lee">
         <div class="about-center">
