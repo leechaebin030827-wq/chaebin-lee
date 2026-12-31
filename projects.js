@@ -353,10 +353,6 @@ window.PORTFOLIO = {
           "2026"
         ],
         [
-          "Brief",
-          "What Deserves Attention"
-        ],
-        [
           "Role",
           "Research, Interaction Design, Hardware Prototyping, Software Development"
         ],
