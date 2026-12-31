@@ -9,7 +9,7 @@
 
 .l-grid {
   display: grid;
-  grid-template-columns: var(--grid-columns, minmax(0, 1fr));
+  grid-template-columns: var(--grid-columns, var(--grid-fluid));
   gap: var(--grid-gap, 0);
 }
 
@@ -17,6 +17,6 @@
 
 .l-section { margin-block-end: var(--section-space, var(--space-12)); }
 
-@media (max-width: 560px) {
+@media (max-width: 560px) /* bp:phone */ {
   .l-container { --container-gutter: var(--layout-gutter-phone); }
 }

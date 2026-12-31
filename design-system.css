@@ -21,6 +21,18 @@
   --color-editor-surface-active: #e9e9e9;
   --color-editor-surface-selected: #f5f5f5;
   --color-editor-border-selected: #888;
+  --color-control-border: #ccc;
+  --color-panel-border: #d8d8d8;
+  --color-control-muted: #777;
+  --color-control-hover: #444;
+  --color-manager-bg: #f5f5f3;
+  --color-monitor-border: #bbb;
+  --color-monitor-bg: #f0f0f0;
+  --color-timeline: #f3f3f3;
+  --color-control-divider: #e7e7e7;
+  --color-dialog-scrim: rgb(0 0 0 / 75%);
+  --color-dialog-control: rgb(0 0 0 / 62%);
+  --shadow-preview: 0 5px 25px #0002;
   --color-accent: #e82120;
   --color-accent-hover: #ff0000;
   --color-grid-guide: rgba(255, 72, 60, .72);
@@ -41,12 +53,12 @@
   --color-tool-rule: #e2e9ed;
   --color-tool-readout: #5d6f7b;
   --color-tool-placeholder: #8a9ba5;
-  --color-lieu-surface: #f4f5f5;
-  --color-lieu-lilac: #dfe6fb;
-  --color-lieu-dark: #101114;
-  --color-lieu-video: #0b0b0b;
-  --color-lieu-diagram: #f0f0f0;
-  --color-lieu-connector: #c8c8c8;
+  --color-media-surface: #f4f5f5;
+  --color-media-lilac: #dfe6fb;
+  --color-media-dark: #101114;
+  --color-media-video: #0b0b0b;
+  --color-media-diagram: #f0f0f0;
+  --color-media-connector: #c8c8c8;
 
   /* Existing names remain as aliases for route-specific styles. */
   --color-paper: var(--color-bg-primary);
@@ -62,6 +74,8 @@
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
   --line-height-tight: 1.2;
   --line-height-body: 1.3;
   --line-height-relaxed: 1.8;
@@ -78,6 +92,11 @@
   --letter-spacing-display: -.04em;
   --letter-spacing-label: .02em;
   --letter-spacing-eyebrow: .06em;
+  --type-admin-display: 120px;
+  --type-admin-display-phone: 70px;
+  --type-admin-heading: 40px;
+  --type-manager-title: 29px;
+  --type-wide-title: 31.5px;
   --type-micro: 9px;
   --type-tiny: 8px;
   --type-caption: 10px;
@@ -123,14 +142,37 @@
   --space-reading-mobile-summary-media: var(--space-6);
   --space-reading-mobile-media-related: 28px;
   --space-reading-mobile-story-details: var(--space-16);
-  --layout-gutter: var(--space-6);
+  --layout-guide-count: 5;
+  --layout-guide-grid: repeat(var(--layout-guide-count), minmax(0, 1fr));
+  --layout-gutter-desktop: var(--space-6);
+  --layout-gutter: var(--layout-gutter-desktop);
+  --layout-floating-inset: var(--layout-gutter-desktop);
+  --layout-floating-top: 72px;
+  --layout-cv-spread: 112px;
+  --layout-cv-offset: 30px;
+  --layout-trail-step: 14px;
+  --layout-progress-pin: 90px;
+  --layout-progress-entry: var(--space-20);
+  --layout-preview-frame-width: 1920px;
+  --layout-preview-frame-height: 1080px;
+  --layout-about-columns: 5;
+  --layout-gallery-columns: 3;
+  --layout-gallery-end: 100svh;
+  --motion-filter: 160ms;
+  --motion-media-switch: 210ms;
+  --color-print-ink: #303030;
+  --font-print: "Helvetica Neue", "Apple SD Gothic Neo", Arial, sans-serif;
   --layout-gutter-phone: var(--space-5);
   --layout-project-gap: var(--space-6);
+  --layout-reading-copy-fraction: calc(803 / 1848);
+  --layout-reading-columns: minmax(0, 1045fr) minmax(0, 803fr);
+  --layout-feature-columns: minmax(0, 510fr) minmax(0, 268fr);
   --layout-reading-width: 535px;
   --layout-detail-width: 850px;
   --layout-cms-width: 1500px;
   --layout-cms-gutter: clamp(20px, 4vw, 64px);
-  --gallery-gap: var(--space-2);
+  --gallery-gap-desktop: var(--space-2);
+  --gallery-gap: var(--gallery-gap-desktop);
   --gallery-gap-phone: 6px;
 
   --radius-none: 0;
@@ -154,14 +196,21 @@
   --motion-ease-out: cubic-bezier(.22, 1, .36, 1);
 }
 
-@media (max-width: 560px) {
-  :root { --layout-gutter: var(--layout-gutter-phone); --gallery-gap: var(--gallery-gap-phone); }
+@media (max-width: 560px) /* bp:phone */ {
+  :root { --layout-cv-spread: 72px; --layout-gutter: var(--layout-gutter-phone); --layout-floating-inset: var(--layout-gutter-phone); --gallery-gap: var(--gallery-gap-phone); }
 }
 
-@media (min-width: 1201px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 1201px) /* bp:stacked */ and (hover: hover) and (pointer: fine) {
   :root { --space-project-heading-copy: clamp(11.4px, calc(1.125cqw - 3px), 18.6px); }
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1200px) /* bp:stacked */ {
   :root { --space-project-heading-copy: 14px; }
+}
+
+@media (max-width: 1200px) /* bp:stacked */ {
+  :root { --layout-about-columns: 3; --layout-gallery-columns: 2; }
+}
+@media (max-width: 560px) /* bp:phone */ {
+  :root { --layout-about-columns: 2; }
 }

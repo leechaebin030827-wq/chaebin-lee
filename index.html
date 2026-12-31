@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="" />
     <meta name="description" content="CHAEP.ZIP — the portfolio of Chaebin Lee, a designer based in Seoul, Korea." />
     <link rel="canonical" href="https://www.chaebinlee.com/" />
     <meta property="og:type" content="website" />
@@ -22,20 +22,30 @@
     <meta name="twitter:image" content="https://www.chaebinlee.com/assets/social-preview-v2.png" />
     <title>ABOUT — Chaebin Lee</title>
     <link rel="icon" type="image/png" sizes="80x80" href="assets/favicon.png" />
-    <link rel="stylesheet" href="design-system.css?v=20261213-tablet-layout" />
-    <link rel="stylesheet" href="layout-system.css?v=20261212-system" />
-    <link rel="stylesheet" href="components/ui.css?v=20261212-related-savy" />
+    <link rel="stylesheet" href="foundations.css" />
     <link rel="stylesheet" href="styles.css?v=20261214-lieu-mobile-video" />
+    <link rel="stylesheet" href="components/wide.css" />
     <link rel="stylesheet" href="case-studies.css?v=20261214-echo-gallery-soft-blur" />
     <link rel="stylesheet" href="lieu.css?v=roboworld-player" />
+    <link rel="stylesheet" href="components/responsive.css" />
+    <link rel="stylesheet" href="components/projects.css?v=chapter-media" />
+    <script src="design/runtime.js"></script>
+    <script src="components/metrics.js" defer></script>
+    <script src="components/cursor.js" defer></script>
+    <script src="projects.js"></script>
+    <script src="components/catalog.js"></script>
+    <script src="design-fields.js"></script>
     <script src="design-settings.js?v=20261213-works-emblem"></script>
     <script src="template-design.js?v=20261213-tablet-proportions"></script>
+    <script src="archive.js?v=chapter-media"></script>
+    <script src="components/archive.js?v=chapter-media" defer></script>
     <script src="cv-tags.js" defer></script>
     <script src="about-order.js" defer></script>
     <script src="about-captions.js?v=20261211-cms" defer></script>
     <script src="project-echo-captions.js?v=20261210-ko" defer></script>
     <script src="lieu-gallery-data.js?v=20261211-cms" defer></script>
-    <script src="script.js?v=roboworld-player" defer></script>
+    <script src="components/projects.js?v=chapter-media" defer></script>
+    <script src="script.js?v=chapter-media" defer></script>
   </head>
   <body data-route="about">
     <main class="screen">
@@ -86,62 +96,12 @@
               <img src="assets/figma-arrow-a.svg" width="20" height="20" alt="" />
             </button>
           </div>
-          <ol class="projects" id="projects-list">
-            <li class="project-item is-active" data-project="0">
-              <button class="project-trigger" type="button" aria-expanded="false" aria-controls="echo-details">
-                <span>PROJECT ECHO: MANIFESTATIONS OF OUR DISPERSED SELVES (2026)</span>
-                <span class="project-ext">.ZIP</span>
-              </button>
-              <div class="project-details" id="echo-details" aria-hidden="true">
-                <div class="project-details__inner">
-                  <a class="detail-row" href="#project-echo"><span>Project ECHO</span><span>.Interactive Media Art</span></a>
-                  <a class="detail-row" href="#embodied-echo"><span>Physical ECHO</span><span>.Kinetic Design &amp; Fabrication</span></a>
-                  <a class="detail-row" href="#on-echo"><span>ECHO Story</span><span>.Editorial &amp; Graphic Design</span></a>
-                </div>
-              </div>
-            </li>
-            <li class="project-item" data-project="1">
-              <button class="project-trigger" type="button" aria-expanded="false" aria-controls="lieu-details">
-                <span>LIEU: A PHYSICAL AI COMPANION FOR ROBOTAXIS (2026)</span>
-                <span class="project-ext">.ZIP</span>
-              </button>
-              <div class="project-details" id="lieu-details" aria-hidden="true">
-                <div class="project-details__inner">
-                  <a class="detail-row" href="#physical-ai-lieu"><span>Physical AI LIEU</span><span>.Physical AI &amp; HRI Design</span></a>
-                  <a class="detail-row" href="#lieu-tools"><span>Tools for LIEU</span><span>.Creative Coding &amp; Tool Development</span></a>
-                  <a class="detail-row" href="#lieu-website" data-lieu-website-link><span>LIEU Website</span><span>.Art Direction &amp; Web Development</span></a>
-                </div>
-              </div>
-            </li>
-            <li class="project-item" data-project="2">
-              <button class="project-trigger" type="button" aria-pressed="false">
-                <span>P.EYE: HUMAN CODE 0.5 (2026)</span>
-                <span class="project-ext">.ZIP</span>
-              </button>
-            </li>
-            <li class="project-item" data-project="3">
-              <button class="project-trigger" type="button" aria-expanded="false" aria-controls="savy-details">
-                <span>SAVY: MAKING SAVING FEEL REAL (2026)</span>
-                <span class="project-ext">.ZIP</span>
-              </button>
-              <div class="project-details" id="savy-details" aria-hidden="true">
-                <div class="project-details__inner">
-                  <a class="detail-row" href="#savy"><span>SAVY</span><span>.HRI &amp; UX Design</span></a>
-                </div>
-              </div>
-            </li>
-            <li class="project-item" data-project="4" hidden>
-              <button class="project-trigger" type="button" aria-pressed="false">
-                <span>INTERACTIVE HERITAGE EXPERIENCE FOR THE IM NANSU GINKGO TREE (2026)</span>
-                <span class="project-ext">.ZIP</span>
-              </button>
-            </li>
-          </ol>
+          <ol class="projects" id="projects-list"></ol>
         </div>
       </section>
 
-      <section class="echo-view l-grid" data-view="embodied-echo" data-template="reading" hidden aria-labelledby="echo-page-title">
-        <div class="echo-media" data-image-slot="0">
+      <section data-view="embodied-echo" hidden>
+        <div class="echo-media" data-image-slot="opening">
           <figure class="echo-media__rectangle">
             <video class="echo-media__opening-video" muted loop playsinline preload="none" poster="assets/echo/echo-exhibition-opening-poster.jpg" aria-label="The completed ECHO object moving while suspended at the exhibition">
               <source src="assets/echo/echo-exhibition-opening.mp4" type="video/mp4" />
@@ -193,19 +153,9 @@
             <a class="echo-media__credit" href="image-credits.html" target="_blank" rel="noopener">IMAGE CREDITS</a>
           </figure>
         </div>
-        <div class="echo-progress" role="progressbar" aria-label="Physical ECHO reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <span class="echo-progress__fill"></span>
-        </div>
         <div class="echo-content">
-          <div class="echo-title"><h1 id="echo-page-title">PHYSICAL ECHO</h1></div>
-          <p class="echo-summary">A moving physical counterpart to ECHO, the cloud-shaped guide in Project ECHO.</p>
-          <nav class="echo-related" aria-label="Related works">
-            <h2>RELATED WORKS</h2>
-            <a href="#project-echo" data-cursor-label="MAIN PROJECT"><span>Project ECHO</span><span>.Interactive Media Art Installation</span></a>
-            <a href="#on-echo" data-cursor-label="EDITORIAL WORK FOR PROJECT ECHO"><span>ECHO Story</span><span>.Exhibition Pamphlet Design</span></a>
-          </nav>
           <div class="echo-story l-stack">
-            <section class="echo-story__section">
+            <section class="echo-story__section" data-chapter-media="sequence" data-caption="PHYSICAL INFRASTRUCTURE / IMAGE SEQUENCE">
               <h2><span>Why Give the Cloud a Body?</span></h2>
               <p>Cloud services rely on data centers, communication networks, and energy. Yet the interfaces we use rarely show that infrastructure.</p>
               <p>I wanted something in the room to interrupt the idea that the cloud exists only on a screen.</p>
@@ -217,7 +167,7 @@
                 <figcaption>THE PHYSICAL INFRASTRUCTURE OF THE CLOUD</figcaption>
               </figure>
             </section>
-            <section class="echo-story__section">
+            <section class="echo-story__section" data-chapter-media="still" data-caption="DIGITAL ECHO / NEVADA WORLD">
               <h2><span>Bringing ECHO into the Room</span></h2>
               <p>In the digital experience, ECHO guides visitors through imagined places connected to cloud infrastructure. I made a physical version to place that guide in the exhibition room.</p>
               <p>The cloud-like outline keeps the familiar symbol. A metallic surface points to the machinery and materials behind it.</p>
@@ -226,7 +176,7 @@
                 <figcaption>DIGITAL ECHO / NEVADA WORLD</figcaption>
               </figure>
             </section>
-            <section class="echo-story__section">
+            <section class="echo-story__section" data-chapter-media="film" data-caption="FOUR-BAR LINKAGE / MOTION STUDY">
               <h2><span>Motion Study: How Might a Cloud Swim?</span></h2>
               <figure class="echo-story__inline-figure">
                 <video class="echo-story__inline-video" muted loop playsinline preload="none" poster="assets/echo/four-bar-to-robot-leg-poster.jpg" aria-label="Animation showing a four-bar linkage becoming a robot leg">
@@ -237,7 +187,7 @@
               <p>The motion goal was a slow swim through the air. I studied a four-bar linkage to translate each motor's rotation into that limb movement.</p>
               <p>The mechanism let the object move fluidly while keeping its construction visible.</p>
             </section>
-            <section class="echo-story__section">
+            <section class="echo-story__section" data-chapter-media="drawing" data-caption="AI-GENERATED STEP MODEL / SERVO HOLDER PROTOTYPE">
               <h2><span>Prototype Test: When the Print Failed</span></h2>
               <figure class="echo-story__inline-figure">
                 <img class="echo-story__inline-image" src="assets/echo/ai-generated-servo-holder-limitations.png" width="1294" height="502" alt="Fusion 360 view of fragmented generated STEP parts beside a 3D-printed servo holder prototype" loading="lazy" decoding="async" />
@@ -270,7 +220,7 @@
                 <figcaption>AI helped build the motion tool; I modeled the final parts in Fusion 360.</figcaption>
               </figure>
             </section>
-            <section class="echo-story__section">
+            <section class="echo-story__section" data-chapter-media="pair" data-caption="WEB SIMULATOR / FOUR LEGS →︎ SINGLE LEG →︎ LINK DIMENSIONS · FUSION 360 / MODELING">
               <h2><span>Testing the Movement Before Building It</span></h2>
               <figure class="echo-story__inline-figure echo-story__tool-figure">
                 <div class="echo-story__tool-pair">
@@ -302,7 +252,7 @@
               </figure>
               <p>I adjusted the servo angle, inspected one or four legs, and measured link lengths. Those dimensions became the starting point for the Fusion 360 model.</p>
             </section>
-            <section class="echo-story__section">
+            <section class="echo-story__section" data-chapter-media="stack" data-caption="FUSION 360 / JOINT MOTION · FULL ASSEMBLY">
               <h2><span>From Motion Study to Editable Parts</span></h2>
               <figure class="echo-story__inline-figure echo-story__fusion-figure" aria-label="Fusion 360 joint motion and assembly studies">
                 <div class="echo-story__fusion-pair">
@@ -322,7 +272,7 @@
               <p>I used the simulator's dimensions to draw parametric sketches and model the parts in Fusion 360.</p>
               <p>Four servo motors drive four linkages. A mounting plate holds the mechanisms together and supports the cloud-shaped body. I adjusted the model around the motors, wiring, and assembly space.</p>
             </section>
-            <section class="echo-story__section">
+            <section class="echo-story__section" data-chapter-media="tiles" data-caption="FABRICATION / PRINTING · ELECTRONICS · SURFACE FINISHING">
               <h2><span>Making the Movement Physical</span></h2>
               <figure class="echo-story__inline-figure echo-story__fabrication-figure">
                 <div class="echo-story__fabrication-grid" aria-label="Fabrication process collage">
@@ -339,7 +289,7 @@
               <p>I 3D-printed and assembled the parts, then controlled the four servos with Arduino. Physical tests helped me adjust each limb's range and speed.</p>
               <p>I finished the shell in metallic paint so its material matched the mechanical structure beneath it.</p>
             </section>
-            <section class="echo-story__section">
+            <section class="echo-story__section" data-chapter-media="photo" data-caption="PHYSICAL ECHO / EXHIBITION">
               <h2><span>One Guide, On Screen and in the Room</span></h2>
               <figure class="echo-story__inline-figure echo-story__final-figure">
                 <img class="echo-story__inline-image" src="assets/echo/echo-exhibition.jpg" width="540" height="360" alt="Chaebin holding the completed ECHO robotic object at the exhibition" loading="lazy" />
@@ -350,209 +300,135 @@
               <p class="story-action"><a href="#project-echo" data-cursor-label="MAIN PROJECT">Return to Project ECHO</a></p>
             </section>
           </div>
-          <section class="echo-project-details" aria-label="Project details">
-            <h2>PROJECT DETAILS</h2>
-            <dl>
-              <div><dt>Type</dt><dd>Individual / Graduation Project</dd></div>
-              <div><dt>Duration</dt><dd>Nov 2026 (2 Weeks)</dd></div>
-              <div><dt>Discipline</dt><dd>Creative Technology, Kinetic Art</dd></div>
-              <div><dt>Role</dt><dd>Concept, Design, Development &amp; Fabrication</dd></div>
-              <div><dt>Tools</dt><dd>Blender, Fusion 360, ChatGPT, Arduino</dd></div>
-              <div><dt>Techniques</dt><dd>Physical Computing, 3D Printing, Mechanical Design</dd></div>
-              <div><dt>Exhibition</dt><dd>Hongik University Graduation Exhibition</dd></div>
-            </dl>
-          </section>
         </div>
       </section>
 
-      <section class="echo-view l-grid on-echo-view detail-v2" data-view="on-echo" data-template="feature" hidden aria-labelledby="on-echo-title">
-        <div class="echo-media on-echo-media">
-          <figure class="echo-media__rectangle on-echo-media__rectangle">
+      <section data-view="on-echo" hidden>
+        <div class="echo-media">
+          <figure class="echo-media__rectangle">
             <img src="assets/echo/on-echo-pamphlet.png" width="1886" height="1198" alt="ECHO Story exhibition pamphlet with a four-column Korean editorial layout about Project ECHO" loading="lazy" decoding="async" />
             <figcaption class="echo-media__caption">ECHO STORY / EXHIBITION PAMPHLET DESIGN</figcaption>
           </figure>
         </div>
         <div class="echo-content">
-          <div class="echo-title"><h1 id="on-echo-title">ECHO STORY</h1></div>
-          <p class="echo-summary">An exhibition pamphlet that introduces Project ECHO's concept, visitor journey, and the physical infrastructure behind cloud storage.</p>
-          <nav class="echo-related" aria-label="Related works">
-            <h2>RELATED WORKS</h2>
-            <a href="#project-echo" data-cursor-label="MAIN PROJECT"><span>Project ECHO</span><span>.Interactive Media Art Installation</span></a>
-            <a href="#embodied-echo" data-cursor-label="KINETIC ROBOTIC OBJECT"><span>Physical ECHO</span><span>.Design &amp; Fabrication</span></a>
-          </nav>
-          <section class="echo-project-details" aria-label="Project details">
-            <h2>PROJECT DETAILS</h2>
-            <dl>
-              <div><dt>Type</dt><dd>Exhibition Pamphlet</dd></div>
-              <div><dt>Project</dt><dd>Project ECHO</dd></div>
-              <div><dt>Discipline</dt><dd>Editorial Design</dd></div>
-              <div><dt>Role</dt><dd>Design</dd></div>
-            </dl>
-          </section>
         </div>
       </section>
 
-      <section class="echo-view l-grid on-echo-view detail-v2 savy-view" data-view="savy" data-template="feature" hidden aria-labelledby="savy-title">
-        <div class="echo-media savy-media">
-          <figure class="echo-media__rectangle savy-media__rectangle">
+      <section data-view="savy" hidden>
+        <div class="echo-media">
+          <figure class="echo-media__rectangle">
             <img src="assets/savy/savy-hero.jpg" width="1920" height="1080" alt="SAVY, a red ceramic savings companion with soft blue fur, sitting on a stack of books" loading="eager" decoding="async" fetchpriority="high" />
             <figcaption class="echo-media__caption">SAVY / AN EMOTIONAL COMPANION FOR SAVING</figcaption>
           </figure>
         </div>
         <div class="echo-content">
-          <div class="echo-title"><h1 id="savy-title">SAVY</h1></div>
-          <p class="echo-summary">A physical savings companion that receives cash and responds with movement and sound.</p>
-          <nav class="echo-related" aria-label="Related works">
-            <h2>RELATED WORKS</h2>
-            <a href="#physical-ai-lieu"><span>Physical AI LIEU</span><span>.Human–Robot Interaction</span></a>
-            <a href="#works"><span>All projects</span><span>.Selected Works</span></a>
-          </nav>
-          <div class="savy-intro">
+          <div class="echo-story l-stack">
+            <section class="echo-story__section">
             <h2>Why Does Saving Feel So Distant?</h2>
             <p>Digital tools show how much we have saved, yet the goal can still feel far away. We asked whether a physical deposit and an immediate response could make each small act of saving feel more deliberate.</p>
             <p>We designed a response pattern that encourages deposits and questions an early withdrawal through sound and movement.</p>
-            <figure><img src="assets/savy/savy-background-problem.png" width="1920" height="1080" alt="SAVY project board 01 Background and 02 Problem, showing the shift from cash to digital payments and the emotional distance of digital saving" loading="lazy" decoding="async" /><figcaption>BACKGROUND &amp; PROBLEM / THE MISSING FEELING IN DIGITAL SAVING</figcaption></figure>
+            <figure class="chapter-figure"><img src="assets/savy/savy-background-problem.png" width="1920" height="1080" alt="SAVY project board 01 Background and 02 Problem, showing the shift from cash to digital payments and the emotional distance of digital saving" loading="lazy" decoding="async" /><figcaption>BACKGROUND &amp; PROBLEM / THE MISSING FEELING IN DIGITAL SAVING</figcaption></figure>
+            </section>
+            <section class="echo-story__section">
+              <h2>User Scenario: Give a Goal a Ritual</h2><p>A user wakes SAVY and sets a goal by voice, then feeds it a banknote. SAVY responds to the deposit and reacts if the user tries to withdraw money early. The scenario turns a number on a screen into an action the user can repeat.</p>
+              <figure class="chapter-figure"><img src="assets/savy/savy-concept.jpg" width="1920" height="1080" alt="SAVY concept board showing goal setting, feeding cash, celebrating progress, emotional connection and resisting impulsive withdrawals" loading="lazy" decoding="async" /><figcaption>CONCEPT / SAVING AS A PHYSICAL AND EMOTIONAL INTERACTION</figcaption></figure>
+            </section>
+            <section class="echo-story__section">
+              <h2>How SAVY Sees, Takes, and Responds</h2><p>A camera identifies banknotes before motor-driven rollers draw them into the ceramic body. An IMU senses movement. Three micro servos bend flexible spines beneath the fur, letting SAVY lean, sway, and droop. Sound gives each gesture another cue.</p>
+              <figure class="chapter-figure"><img src="assets/savy/savy-mechanism.jpg" width="1920" height="1080" alt="Exploded SAVY diagram showing the ceramic shell, cash intake, sensing electronics and three flexible motion spines" loading="lazy" decoding="async" /><figcaption>MECHANISM / CASH INTAKE, SENSING AND EXPRESSIVE MOTION</figcaption></figure>
+            </section>
+            <section class="echo-story__section">
+              <h2>When the Ceramic Shell Changed Shape</h2><p>Firing changed the ceramic shell's dimensions, so the planned mechanism no longer fit. We revised the internal layout and cash path through mockups and physical tests until the moving parts worked inside the fired shell.</p>
+              <figure class="chapter-figure"><img src="assets/savy/savy-process.jpg" width="1920" height="1080" alt="SAVY development collage with ceramic finishing, flexible spine testing, electronics and the working prototype" loading="lazy" decoding="async" /><figcaption>PROCESS / CERAMICS, MOTION TESTS AND ASSEMBLY</figcaption></figure>
+            </section>
+            <section class="echo-story__section">
+              <h2>The Saving Interaction in Motion</h2><p>The film shows a deposit and SAVY's movement in the working prototype.</p>
+              <iframe class="chapter-film" src="https://player.vimeo.com/video/1210208810?title=0&amp;byline=0&amp;portrait=0" title="SAVY project film" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+            </section>
           </div>
-          <div class="savy-story">
-            <section class="savy-story__chapter">
-              <div class="savy-story__copy"><h2>User Scenario: Give a Goal a Ritual</h2><p>A user wakes SAVY and sets a goal by voice, then feeds it a banknote. SAVY responds to the deposit and reacts if the user tries to withdraw money early. The scenario turns a number on a screen into an action the user can repeat.</p></div>
-              <figure><img src="assets/savy/savy-concept.jpg" width="1920" height="1080" alt="SAVY concept board showing goal setting, feeding cash, celebrating progress, emotional connection and resisting impulsive withdrawals" loading="lazy" decoding="async" /><figcaption>CONCEPT / SAVING AS A PHYSICAL AND EMOTIONAL INTERACTION</figcaption></figure>
-            </section>
-            <section class="savy-story__chapter">
-              <div class="savy-story__copy"><h2>How SAVY Sees, Takes, and Responds</h2><p>A camera identifies banknotes before motor-driven rollers draw them into the ceramic body. An IMU senses movement. Three micro servos bend flexible spines beneath the fur, letting SAVY lean, sway, and droop. Sound gives each gesture another cue.</p></div>
-              <figure><img src="assets/savy/savy-mechanism.jpg" width="1920" height="1080" alt="Exploded SAVY diagram showing the ceramic shell, cash intake, sensing electronics and three flexible motion spines" loading="lazy" decoding="async" /><figcaption>MECHANISM / CASH INTAKE, SENSING AND EXPRESSIVE MOTION</figcaption></figure>
-            </section>
-            <section class="savy-story__chapter">
-              <div class="savy-story__copy"><h2>When the Ceramic Shell Changed Shape</h2><p>Firing changed the ceramic shell's dimensions, so the planned mechanism no longer fit. We revised the internal layout and cash path through mockups and physical tests until the moving parts worked inside the fired shell.</p></div>
-              <figure><img src="assets/savy/savy-process.jpg" width="1920" height="1080" alt="SAVY development collage with ceramic finishing, flexible spine testing, electronics and the working prototype" loading="lazy" decoding="async" /><figcaption>PROCESS / CERAMICS, MOTION TESTS AND ASSEMBLY</figcaption></figure>
-            </section>
-            <section class="savy-story__chapter savy-story__chapter--film">
-              <div class="savy-story__copy"><h2>The Saving Interaction in Motion</h2><p>The film shows a deposit and SAVY's movement in the working prototype.</p></div>
-              <iframe src="https://player.vimeo.com/video/1210208810?title=0&amp;byline=0&amp;portrait=0" title="SAVY project film" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-            </section>
-          </div>
-          <section class="echo-project-details" aria-label="Project details">
-            <h2>PROJECT DETAILS</h2>
-            <dl>
-              <div><dt>Type</dt><dd>Team Project / Robotic Savings Companion</dd></div>
-              <div><dt>Year</dt><dd>2026</dd></div>
-              <div><dt>Fields</dt><dd>Human–Robot Interaction, Product Design, Physical Computing</dd></div>
-              <div><dt>Team</dt><dd>Chaimae El Jyidi, Felicitas Ferch, Chaebin Lee</dd></div>
-              <div><dt>Institution</dt><dd>Hongik University</dd></div>
-              <div><dt>More</dt><dd><a href="https://www.jamesdysonaward.org/2026/project/savy" target="_blank" rel="noopener noreferrer">James Dyson Award project page</a></dd></div>
-            </dl>
-          </section>
         </div>
       </section>
 
-      <section class="echo-view l-grid project-case-view project-echo-page" data-view="project-echo" data-template="reading" hidden aria-labelledby="project-echo-title">
-        <div class="echo-media project-case-media project-echo-media" data-visual="opening">
-          <figure class="echo-media__rectangle project-case-media__rectangle project-echo-opening">
-            <img class="project-echo-media__hero" src="assets/echo/project-echo-exhibition-hero.png" width="1418" height="1890" alt="Project ECHO installation with the suspended ECHO object, vertical display, and visitor interaction stand" loading="lazy" decoding="async" />
-            <img class="project-echo-media__hero project-echo-media__hero--visitors" src="assets/echo/project-echo-exhibition-visitors.jpg" width="3000" height="2000" alt="Visitors gathered around the Project ECHO screen and suspended physical ECHO at the exhibition" loading="lazy" decoding="async" />
-            <button class="project-echo-opening__poster" type="button" aria-label="Play Project ECHO exhibition video">
+      <section data-view="project-echo" hidden>
+        <div class="echo-media project-case-media sequence-player" data-visual="opening">
+          <figure class="echo-media__rectangle project-case-media__rectangle sequence-frame">
+            <img class="sequence-player__hero" src="assets/echo/project-echo-exhibition-hero.png" width="1418" height="1890" alt="Project ECHO installation with the suspended ECHO object, vertical display, and visitor interaction stand" loading="lazy" decoding="async" />
+            <img class="sequence-player__hero sequence-player__hero--visitors" src="assets/echo/project-echo-exhibition-visitors.jpg" width="3000" height="2000" alt="Visitors gathered around the Project ECHO screen and suspended physical ECHO at the exhibition" loading="lazy" decoding="async" />
+            <button class="sequence-frame__poster" type="button" aria-label="Play Project ECHO exhibition video">
               <img src="assets/echo/project-echo-youtube-thumbnail.jpg" width="1280" height="720" alt="Project ECHO exhibition video thumbnail" loading="lazy" decoding="async" />
-              <span class="project-echo-opening__play" aria-hidden="true">▶</span>
+              <span class="sequence-frame__play" aria-hidden="true">▶</span>
             </button>
-            <iframe class="project-echo-opening__video" data-src="https://www.youtube.com/embed/wrmAnoNnmqk?rel=0" title="Project ECHO exhibition documentation" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen hidden></iframe>
-            <video class="project-echo-opening__video" data-src="assets/echo/project-echo-exhibition.mp4" poster="assets/echo/project-echo-exhibition-poster.jpg" controls playsinline preload="none" hidden aria-label="Project ECHO exhibition documentation"></video>
-            <img class="project-echo-media__still project-echo-media__witnessing" data-visual-image="witnessing" src="assets/echo/icloud-access-unavailable.svg" width="1200" height="750" alt="Illustration of an iCloud access error saying photos and files are temporarily unavailable" loading="lazy" decoding="async" />
+            <iframe class="sequence-frame__video" data-src="https://www.youtube.com/embed/wrmAnoNnmqk?rel=0" title="Project ECHO exhibition documentation" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen hidden></iframe>
+            <video class="sequence-frame__video" data-src="assets/echo/project-echo-exhibition.mp4" poster="assets/echo/project-echo-exhibition-poster.jpg" controls playsinline preload="none" hidden aria-label="Project ECHO exhibition documentation"></video>
+            <img class="sequence-player__still sequence-player__witnessing" data-visual-image="witnessing" src="assets/echo/icloud-access-unavailable.svg" width="1200" height="750" alt="Illustration of an iCloud access error saying photos and files are temporarily unavailable" loading="lazy" decoding="async" />
             <picture>
               <source media="(prefers-reduced-motion: reduce)" srcset="assets/echo/cloud-infrastructure-poster.jpg" />
-              <img class="project-echo-media__still project-echo-media__infrastructure" data-visual-image="infrastructure" src="assets/echo/cloud-infrastructure.gif" width="1044" height="434" alt="Black-and-white sequence of a Nevada data center area, a Hamina data center, a Johannesburg data center, and submarine cables on the Orkney shore" loading="lazy" decoding="async" />
+              <img class="sequence-player__still sequence-player__infrastructure" data-visual-image="infrastructure" src="assets/echo/cloud-infrastructure.gif" width="1044" height="434" alt="Black-and-white sequence of a Nevada data center area, a Hamina data center, a Johannesburg data center, and submarine cables on the Orkney shore" loading="lazy" decoding="async" />
             </picture>
-            <img class="project-echo-media__still project-echo-media__idea" data-visual-image="idea" src="assets/echo/project-echo-idea-sketch.png?v=2" width="1920" height="1265" alt="Hand-drawn Project ECHO concept and five-step visitor journey from portrait capture to imagined cloud infrastructure worlds" loading="lazy" decoding="async" />
-            <div class="project-echo-media__still project-echo-media__worlds" data-visual-image="worlds" aria-label="Five Project ECHO worlds">
+            <img class="sequence-player__still sequence-player__idea" data-visual-image="idea" src="assets/echo/project-echo-idea-sketch.png?v=2" width="1920" height="1265" alt="Hand-drawn Project ECHO concept and five-step visitor journey from portrait capture to imagined cloud infrastructure worlds" loading="lazy" decoding="async" />
+            <div class="sequence-player__still sequence-player__worlds" data-visual-image="worlds" aria-label="Five Project ECHO worlds">
               <button type="button" data-world-preview="nevada" aria-label="Watch Nevada world video"><video src="assets/echo/project-echo-worlds/nevada-highlight.mp4" poster="assets/echo/project-echo-worlds/nevada-highlight-poster.jpg" width="450" height="800" muted loop playsinline preload="none"></video><span>NEVADA</span></button>
               <button type="button" data-world-preview="pacific" aria-label="Watch Pacific Ocean world video"><video src="assets/echo/project-echo-worlds/pacific-highlight.mp4" poster="assets/echo/project-echo-worlds/pacific-highlight-poster.jpg" width="450" height="800" muted loop playsinline preload="none"></video><span>PACIFIC</span></button>
               <button type="button" data-world-preview="hamina" aria-label="Watch Hamina world video"><video src="assets/echo/project-echo-worlds/hamina-highlight.mp4" poster="assets/echo/project-echo-worlds/hamina-highlight-poster.jpg" width="450" height="800" muted loop playsinline preload="none"></video><span>HAMINA</span></button>
               <button type="button" data-world-preview="kobe" aria-label="Watch Kobe world video"><video src="assets/echo/project-echo-worlds/kobe-highlight.mp4" poster="assets/echo/project-echo-worlds/kobe-highlight-poster.jpg" width="450" height="800" muted loop playsinline preload="none"></video><span>KOBE</span></button>
               <button type="button" data-world-preview="cape-town" aria-label="Watch Cape Town world video"><video src="assets/echo/project-echo-worlds/cape-town-highlight.mp4" poster="assets/echo/project-echo-worlds/cape-town-highlight-poster.jpg" width="450" height="800" muted loop playsinline preload="none"></video><span>CAPE TOWN</span></button>
             </div>
-            <div class="project-echo-media__still project-echo-media__sequence-pair" data-visual-image="character">
-              <div class="project-echo-sequence-clip"><video src="assets/echo/project-echo-post-capture-entry.mp4" poster="assets/echo/project-echo-post-capture-entry-poster.jpg" width="720" height="1280" muted playsinline controls preload="metadata" aria-label="Project ECHO portrait entry after webcam capture"></video><span>PORTRAIT / WORLD ENTRY</span></div>
-              <div class="project-echo-sequence-clip"><video src="assets/echo/project-echo-nevada-interactions-web.mp4" poster="assets/echo/project-echo-nevada-interactions-poster.jpg" width="540" height="960" muted playsinline controls preload="metadata" aria-label="Project ECHO Nevada character interactions"></video><span>NEVADA / FIRST WORLD</span></div>
+            <div class="sequence-player__still sequence-player__sequence-pair" data-visual-image="character">
+              <div class="sequence-clip"><video src="assets/echo/project-echo-post-capture-entry.mp4" poster="assets/echo/project-echo-post-capture-entry-poster.jpg" width="720" height="1280" muted playsinline controls preload="metadata" aria-label="Project ECHO portrait entry after webcam capture"></video><span>PORTRAIT / WORLD ENTRY</span></div>
+              <div class="sequence-clip"><video src="assets/echo/project-echo-nevada-interactions-web.mp4" poster="assets/echo/project-echo-nevada-interactions-poster.jpg" width="540" height="960" muted playsinline controls preload="metadata" aria-label="Project ECHO Nevada character interactions"></video><span>NEVADA / FIRST WORLD</span></div>
             </div>
-            <img class="project-echo-media__still project-echo-media__physical" data-visual-image="physical" src="assets/echo/project-echo-physical-echo.jpg" width="2048" height="1365" alt="Metallic ECHO object beside the vertical Project ECHO display as visitors watch" loading="lazy" decoding="async" />
-            <img class="project-echo-media__still project-echo-media__technical-process" data-visual-image="technical-process" src="assets/echo/project-echo-technical-face-mapping.png" width="6400" height="3600" alt="Face mapping process from portrait confirmation and facial landmarks through UV warping, texture blending, and character application" loading="lazy" decoding="async" />
-            <figure class="project-echo-media__still project-echo-system" data-visual-image="system" data-echo-system aria-label="Project ECHO technical workflow from visitor portrait to the live exhibition screen">
-              <div class="project-echo-system__source"><span>INPUT</span><strong>Confirmed visitor portrait</strong><small>Webcam capture →︎ portrait confirmation</small></div>
-              <div class="project-echo-system__split" aria-hidden="true"></div>
-              <div class="project-echo-system__inputs">
+            <img class="sequence-player__still sequence-player__physical" data-visual-image="physical" src="assets/echo/project-echo-physical-echo.jpg" width="2048" height="1365" alt="Metallic ECHO object beside the vertical Project ECHO display as visitors watch" loading="lazy" decoding="async" />
+            <img class="sequence-player__still sequence-player__technical-process" data-visual-image="technical-process" src="assets/echo/project-echo-technical-face-mapping.png" width="6400" height="3600" alt="Face mapping process from portrait confirmation and facial landmarks through UV warping, texture blending, and character application" loading="lazy" decoding="async" />
+            <figure class="sequence-player__still system-diagram" data-visual-image="system" data-system-diagram aria-label="Project ECHO technical workflow from visitor portrait to the live exhibition screen">
+              <div class="system-diagram__source"><span>INPUT</span><strong>Confirmed visitor portrait</strong><small>Webcam capture →︎ portrait confirmation</small></div>
+              <div class="system-diagram__split" aria-hidden="true"></div>
+              <div class="system-diagram__inputs">
                 <div><span>FACE ANALYSIS</span><strong>MediaPipe facial landmarks</strong><small>Feature coordinates · facial proportions</small></div>
                 <div><span>PREPARED ASSETS</span><strong>UV-mapped face meshes</strong><small>Base skin textures · animated GLB cast</small></div>
               </div>
-              <div class="project-echo-system__join" aria-hidden="true"></div>
-              <div class="project-echo-system__mapping"><span>IMAGE-TO-CHARACTER MAPPING</span><strong>Landmark alignment →︎ piecewise UV warp</strong><small>Texture compositing · optional mesh adjustment</small></div>
-              <div class="project-echo-system__pivot">RUNTIME EXPERIENCE</div>
-              <div class="project-echo-system__controller"><span>EXPERIENCE CONTROLLER</span><strong>Scene state, camera &amp; transitions</strong><small>One portrait maps onto the prepared cast across worlds</small></div>
-              <div class="project-echo-system__split project-echo-system__split--three" aria-hidden="true"></div>
-              <div class="project-echo-system__outputs">
+              <div class="system-diagram__join" aria-hidden="true"></div>
+              <div class="system-diagram__mapping"><span>IMAGE-TO-CHARACTER MAPPING</span><strong>Landmark alignment →︎ piecewise UV warp</strong><small>Texture compositing · optional mesh adjustment</small></div>
+              <div class="system-diagram__pivot">RUNTIME EXPERIENCE</div>
+              <div class="system-diagram__controller"><span>EXPERIENCE CONTROLLER</span><strong>Scene state, camera &amp; transitions</strong><small>One portrait maps onto the prepared cast across worlds</small></div>
+              <div class="system-diagram__split system-diagram__split--three" aria-hidden="true"></div>
+              <div class="system-diagram__outputs">
                 <div><span>WORLD</span><strong>Five 3D scenes</strong><small>GLB assets · textures</small></div>
                 <div><span>INTERACTION</span><strong>Camera &amp; character focus</strong><small>Pointer · scene objects</small></div>
                 <div><span>NARRATIVE</span><strong>Audio &amp; captions</strong><small>Scene-specific cues</small></div>
               </div>
-              <div class="project-echo-system__join project-echo-system__join--three" aria-hidden="true"></div>
-              <div class="project-echo-system__screen"><span>LIVE OUTPUT</span><strong>Three.js rendering / WebGL →︎ vertical display</strong></div>
+              <div class="system-diagram__join system-diagram__join--three" aria-hidden="true"></div>
+              <div class="system-diagram__screen"><span>LIVE OUTPUT</span><strong>Three.js rendering / WebGL →︎ vertical display</strong></div>
               <figcaption>The visitor's image moves through authored worlds; it is not a 3D scan.</figcaption>
             </figure>
             <figcaption class="echo-media__caption">PROJECT ECHO</figcaption>
-            <p class="project-echo-media__sources">SOURCES: <a href="https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer" target="_blank" rel="noopener noreferrer">USGS</a> · <a href="https://commons.wikimedia.org/wiki/File:Googlen_palvelinkeskus_Hamina_1.jpg" target="_blank" rel="noopener noreferrer">IA</a> · <a href="https://commons.wikimedia.org/wiki/File:Isando_data_centre.jpg" target="_blank" rel="noopener noreferrer">OSSEWA</a> · <a href="https://commons.wikimedia.org/wiki/File:Submarine_Telephone_Cables_PICT8182_1.JPG" target="_blank" rel="noopener noreferrer">JMB</a> / <a href="image-credits.html#cloud-infrastructure" target="_blank" rel="noopener noreferrer">LICENSES ↗︎</a></p>
-            <p class="project-echo-media__witnessing-credit">ORIGINAL ILLUSTRATION · NOT AN APPLE SCREENSHOT · <a href="https://support.apple.com/en-us/118446" target="_blank" rel="noopener noreferrer">SUPPORT ↗︎</a></p>
-            <a class="project-echo-opening__youtube" href="https://youtu.be/wrmAnoNnmqk" target="_blank" rel="noopener">Open YouTube video ↗︎</a>
+            <p class="sequence-player__sources">SOURCES: <a href="https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer" target="_blank" rel="noopener noreferrer">USGS</a> · <a href="https://commons.wikimedia.org/wiki/File:Googlen_palvelinkeskus_Hamina_1.jpg" target="_blank" rel="noopener noreferrer">IA</a> · <a href="https://commons.wikimedia.org/wiki/File:Isando_data_centre.jpg" target="_blank" rel="noopener noreferrer">OSSEWA</a> · <a href="https://commons.wikimedia.org/wiki/File:Submarine_Telephone_Cables_PICT8182_1.JPG" target="_blank" rel="noopener noreferrer">JMB</a> / <a href="image-credits.html#cloud-infrastructure" target="_blank" rel="noopener noreferrer">LICENSES ↗︎</a></p>
+            <p class="sequence-player__witnessing-credit">ORIGINAL ILLUSTRATION · NOT AN APPLE SCREENSHOT · <a href="https://support.apple.com/en-us/118446" target="_blank" rel="noopener noreferrer">SUPPORT ↗︎</a></p>
+            <a class="sequence-frame__youtube" href="https://youtu.be/wrmAnoNnmqk" target="_blank" rel="noopener">Open YouTube video ↗︎</a>
           </figure>
-        <section class="project-echo-gallery-section" aria-label="Project ECHO exhibition gallery">
-          <div class="project-echo-photo-grid" role="group" aria-label="Project ECHO exhibition photographs">
-            <div class="project-echo-photo-row">
-              <div class="project-echo-photo-item"><img src="assets/echo/project-echo-gallery/gallery-01.jpg" width="1800" height="1193" alt="Project ECHO exhibition photograph 1 of 12" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><img src="assets/echo/project-echo-gallery/gallery-02.jpg" width="1800" height="1350" alt="Project ECHO exhibition photograph 2 of 12" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><img src="assets/echo/project-echo-gallery/gallery-03.jpg" width="1800" height="1200" alt="Project ECHO exhibition photograph 3 of 12" loading="lazy" decoding="async" /></div>
-            </div>
-            <div class="project-echo-photo-row">
-              <div class="project-echo-photo-item"><img src="assets/echo/project-echo-gallery/gallery-04.jpg" width="1013" height="1800" alt="Project ECHO exhibition photograph 4 of 12" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><img src="assets/echo/project-echo-gallery/gallery-05.jpg" width="1350" height="1800" alt="Project ECHO exhibition photograph 5 of 12" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><img src="assets/echo/project-echo-gallery/gallery-06.jpg" width="1800" height="1350" alt="Project ECHO exhibition photograph 6 of 12" loading="lazy" decoding="async" /></div>
-            </div>
-            <div class="project-echo-photo-row">
-              <div class="project-echo-photo-item"><img src="assets/echo/project-echo-gallery/gallery-07.jpg" width="1350" height="1800" alt="Project ECHO exhibition photograph 7 of 12" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><img src="assets/echo/project-echo-gallery/gallery-08.jpg" width="1455" height="1800" alt="Project ECHO exhibition photograph 8 of 12" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><img src="assets/echo/project-echo-gallery/gallery-09.jpg" width="1350" height="1800" alt="Project ECHO exhibition photograph 9 of 12" loading="lazy" decoding="async" /></div>
-            </div>
-            <div class="project-echo-photo-row">
-              <div class="project-echo-photo-item"><img src="assets/echo/project-echo-gallery/gallery-10.jpg" width="1200" height="1800" alt="Project ECHO exhibition photograph 10 of 12" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><img src="assets/echo/project-echo-gallery/gallery-11.jpg" width="1800" height="1200" alt="Project ECHO exhibition photograph 11 of 12" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><img class="project-echo-gallery__blurred" src="assets/echo/project-echo-gallery/gallery-12.jpg" width="1757" height="1800" alt="Blurred contact sheet of visitors at the Project ECHO exhibition" loading="lazy" decoding="async" /></div>
-            </div>
+        <section class="project-gallery" aria-label="Project ECHO exhibition gallery">
+          <div class="project-photo-grid" role="group" aria-label="Project ECHO exhibition photographs" data-gallery="echo">
           </div>
-          <div class="project-echo-gallery-feature"><img src="assets/echo/project-echo-world-montage.jpg" width="3000" height="2666" alt="Montage of Project ECHO scenes from the five virtual worlds" loading="lazy" decoding="async" /></div>
+          <div class="project-gallery-feature"><img src="assets/echo/project-echo-world-montage.jpg" width="3000" height="2666" alt="Montage of Project ECHO scenes from the five virtual worlds" loading="lazy" decoding="async" /></div>
         </section>
         </div>
-        <dialog class="project-echo-world-dialog" aria-label="Project ECHO world video">
-          <button class="project-echo-world-dialog__close" type="button" aria-label="Close world video">×</button>
+        <dialog class="clip-dialog" aria-label="Project ECHO world video">
+          <button class="clip-dialog__close" type="button" aria-label="Close world video">×</button>
           <video controls playsinline muted preload="none" width="450" height="800"></video>
         </dialog>
-        <div class="echo-progress project-echo-progress" role="progressbar" aria-label="Project ECHO reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="echo-progress__fill"></span></div>
         <div class="echo-content">
-          <div class="echo-title"><h1 id="project-echo-title">PROJECT ECHO</h1></div>
-          <p class="echo-summary">Project ECHO places a visitor's portrait in five imagined worlds informed by cloud infrastructure. The same face appears in unfamiliar places, asking what it means to call an image ours when the systems storing it remain out of sight.</p>
-          <nav class="echo-related" aria-label="Related works">
-            <h2>RELATED WORKS</h2>
-            <a href="#embodied-echo"><span>Physical ECHO</span><span>.Design &amp; Fabrication</span></a>
-            <a href="#on-echo"><span>ECHO Story</span><span>.Exhibition Pamphlet Design</span></a>
-          </nav>
-          <div class="echo-story l-stack project-echo-story">
-            <section class="echo-story__section project-echo-section" data-echo-visual="witnessing" aria-labelledby="project-echo-overview">
-              <div class="project-echo-problem-sequence">
-                <div class="project-echo-problem-content">
+          <div class="echo-story l-stack">
+            <section class="echo-story__section" data-chapter-media="witnessing" data-caption="ICLOUD ACCESS ERROR" aria-labelledby="project-echo-overview">
+              <div>
+                <div class="chapter-copy">
                   <h2 id="project-echo-overview"><span>Context: What Holds Our Images?</span></h2>
                   <p>I watched someone cry after losing access to their cloud storage. They could no longer reach photos and conversations they had trusted to the service. That moment made me question how much control we have over the digital records we call ours.</p>
-                  <figure class="echo-story__inline-figure project-echo-inline project-echo-inline--witnessing"><img class="echo-story__inline-image" src="assets/echo/icloud-access-unavailable.svg" width="1200" height="750" alt="Illustration of an iCloud access error saying photos and files are temporarily unavailable" loading="lazy" /><figcaption>ORIGINAL ILLUSTRATION · NOT AN APPLE SCREENSHOT · <a href="https://support.apple.com/en-us/118446" target="_blank" rel="noopener noreferrer">SUPPORT ↗︎</a></figcaption></figure>
-                  <span class="project-echo-problem-stage" data-echo-visual="infrastructure" aria-hidden="true"></span>
+                  <figure class="echo-story__inline-figure chapter-illustration chapter-illustration--witnessing"><img class="echo-story__inline-image" src="assets/echo/icloud-access-unavailable.svg" width="1200" height="750" alt="Illustration of an iCloud access error saying photos and files are temporarily unavailable" loading="lazy" /><figcaption>ORIGINAL ILLUSTRATION · NOT AN APPLE SCREENSHOT · <a href="https://support.apple.com/en-us/118446" target="_blank" rel="noopener noreferrer">SUPPORT ↗︎</a></figcaption></figure>
+                  <span class="chapter-marker" data-chapter-media="infrastructure" data-caption="CLOUD INFRASTRUCTURE" aria-hidden="true"></span>
                   <p>A photograph appears immediately on screen, while storing and moving it takes data centers, networks, electricity, and cooling. The interface shows the image but hides the places that keep it available. That distance between what we see and what supports it became the project's starting point.</p>
                   <p>I first considered diagrams and photographs. They could show the parts of the system, but the visitor would still be looking in from outside. I instead designed a journey through fictional spaces informed by real infrastructure. Moving through distance and place became a way to encounter the system, rather than only read about it. The journey does not trace anyone's actual files.</p>
-                  <figure class="echo-story__inline-figure project-echo-inline project-echo-inline--infrastructure"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/echo/cloud-infrastructure-poster.jpg" /><img class="echo-story__inline-image" src="assets/echo/cloud-infrastructure.gif" width="1044" height="434" alt="Black-and-white sequence of a Nevada data center area, a Hamina data center, a Johannesburg data center, and submarine cables on the Orkney shore" loading="lazy" /></picture><figcaption>CLOUD INFRASTRUCTURE<span class="project-echo-inline__sources">SOURCES: <a href="https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer" target="_blank" rel="noopener noreferrer">USGS</a> · <a href="https://commons.wikimedia.org/wiki/File:Googlen_palvelinkeskus_Hamina_1.jpg" target="_blank" rel="noopener noreferrer">IA</a> · <a href="https://commons.wikimedia.org/wiki/File:Isando_data_centre.jpg" target="_blank" rel="noopener noreferrer">OSSEWA</a> · <a href="https://commons.wikimedia.org/wiki/File:Submarine_Telephone_Cables_PICT8182_1.JPG" target="_blank" rel="noopener noreferrer">JMB</a> / <a href="image-credits.html#cloud-infrastructure" target="_blank" rel="noopener noreferrer">LICENSES ↗︎</a></span></figcaption></figure>
-                  <figure class="echo-process project-echo-diagram project-echo-contrast" aria-label="The perceived cloud contrasted with its physical infrastructure">
-                <table class="project-echo-contrast__table">
+                  <figure class="echo-story__inline-figure chapter-illustration chapter-illustration--infrastructure"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/echo/cloud-infrastructure-poster.jpg" /><img class="echo-story__inline-image" src="assets/echo/cloud-infrastructure.gif" width="1044" height="434" alt="Black-and-white sequence of a Nevada data center area, a Hamina data center, a Johannesburg data center, and submarine cables on the Orkney shore" loading="lazy" /></picture><figcaption>CLOUD INFRASTRUCTURE<span class="chapter-illustration__sources">SOURCES: <a href="https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer" target="_blank" rel="noopener noreferrer">USGS</a> · <a href="https://commons.wikimedia.org/wiki/File:Googlen_palvelinkeskus_Hamina_1.jpg" target="_blank" rel="noopener noreferrer">IA</a> · <a href="https://commons.wikimedia.org/wiki/File:Isando_data_centre.jpg" target="_blank" rel="noopener noreferrer">OSSEWA</a> · <a href="https://commons.wikimedia.org/wiki/File:Submarine_Telephone_Cables_PICT8182_1.JPG" target="_blank" rel="noopener noreferrer">JMB</a> / <a href="image-credits.html#cloud-infrastructure" target="_blank" rel="noopener noreferrer">LICENSES ↗︎</a></span></figcaption></figure>
+                  <figure class="echo-process process-diagram comparison" aria-label="The perceived cloud contrasted with its physical infrastructure">
+                <table class="comparison__table">
                   <thead><tr><th scope="col">THE CLOUD WE EXPERIENCE</th><th scope="col">THE INFRASTRUCTURE BEHIND IT</th></tr></thead>
                   <tbody>
                     <tr><td>Personal</td><td>Physical places</td></tr>
@@ -565,32 +441,32 @@
               </div>
             </section>
 
-            <section class="echo-story__section project-echo-section" data-echo-visual="idea" aria-labelledby="project-echo-concept">
+            <section class="echo-story__section" data-chapter-media="idea" aria-labelledby="project-echo-concept">
               <h2 id="project-echo-concept"><span>Idea: Meeting Ourselves Elsewhere</span></h2>
               <p>Research into digital possession and the cloud's physical infrastructure shaped the idea: let visitors encounter their own face in imagined places drawn from real data centers and networks. Its reappearance could make the distance between feeling an image is ours and controlling where it goes more tangible.</p>
-              <figure class="echo-story__inline-figure project-echo-inline project-echo-inline--idea"><img class="echo-story__inline-image" src="assets/echo/project-echo-idea-sketch.png?v=2" width="1920" height="1265" alt="Hand-drawn Project ECHO concept and five-step visitor journey from portrait capture to imagined cloud infrastructure worlds" loading="lazy" decoding="async" /></figure>
+              <figure class="echo-story__inline-figure chapter-illustration chapter-illustration--idea"><img class="echo-story__inline-image" src="assets/echo/project-echo-idea-sketch.png?v=2" width="1920" height="1265" alt="Hand-drawn Project ECHO concept and five-step visitor journey from portrait capture to imagined cloud infrastructure worlds" loading="lazy" decoding="async" /></figure>
             </section>
 
-            <section class="echo-story__section project-echo-section" data-echo-visual="character" aria-labelledby="project-echo-entry">
+            <section class="echo-story__section" data-chapter-media="character" aria-labelledby="project-echo-entry">
               <h2 id="project-echo-entry"><span>Following ECHO Toward the Infrastructure Behind the Cloud</span></h2>
               <p>Visitors confirm a webcam portrait and follow ECHO into the first world. Their face appears on one character, then returns on others as they move through the installation, connecting otherwise unrelated scenes.</p>
               <p>This repetition is the interaction's thread. ECHO guides visitors onward while their familiar face appears in places they cannot directly see or control. I wanted recognition and unease to coexist.</p>
-              <figure class="echo-story__inline-figure project-echo-inline project-echo-inline--portrait-video"><div class="project-echo-media__sequence-pair"><div class="project-echo-sequence-clip"><video src="assets/echo/project-echo-post-capture-entry.mp4" poster="assets/echo/project-echo-post-capture-entry-poster.jpg" width="720" height="1280" muted playsinline controls preload="none" aria-label="Project ECHO portrait entry after webcam capture"></video><span>PORTRAIT / WORLD ENTRY</span></div><div class="project-echo-sequence-clip"><video src="assets/echo/project-echo-nevada-interactions-web.mp4" poster="assets/echo/project-echo-nevada-interactions-poster.jpg" width="540" height="960" muted playsinline controls preload="none" aria-label="Project ECHO Nevada character interactions"></video><span>NEVADA / FIRST WORLD</span></div></div></figure>
+              <figure class="echo-story__inline-figure chapter-illustration chapter-illustration--portrait-video"><div class="sequence-player__sequence-pair"><div class="sequence-clip"><video src="assets/echo/project-echo-post-capture-entry.mp4" poster="assets/echo/project-echo-post-capture-entry-poster.jpg" width="720" height="1280" muted playsinline controls preload="none" aria-label="Project ECHO portrait entry after webcam capture"></video><span>PORTRAIT / WORLD ENTRY</span></div><div class="sequence-clip"><video src="assets/echo/project-echo-nevada-interactions-web.mp4" poster="assets/echo/project-echo-nevada-interactions-poster.jpg" width="540" height="960" muted playsinline controls preload="none" aria-label="Project ECHO Nevada character interactions"></video><span>NEVADA / FIRST WORLD</span></div></div></figure>
             </section>
 
-            <section class="echo-story__section project-echo-section" data-echo-visual="worlds" aria-labelledby="project-echo-experience">
+            <section class="echo-story__section" data-chapter-media="worlds" aria-labelledby="project-echo-experience">
               <h2 id="project-echo-experience"><span>Visitor Journey: One Face, Five Worlds</span></h2>
               <p>ECHO leads visitors through five worlds in a changing order. They look around, approach characters, and find their portrait again. Each setting points toward a different part of the infrastructure behind a digital image.</p>
-              <figure class="project-echo-diagram project-echo-route" aria-label="Five worlds encountered in a different order on each journey">
-                <div class="project-echo-route__heading"><span>FIVE WORLDS</span><div class="project-echo-route__controls"><button class="project-echo-route__arrow" type="button" data-world-prev aria-label="Previous world" disabled>←︎</button><button class="project-echo-route__arrow" type="button" data-world-next aria-label="Next world">→︎</button></div></div>
-                <div class="project-echo-route__worlds" role="region" aria-roledescription="carousel" aria-label="Project ECHO worlds">
+              <figure class="process-diagram clip-carousel" aria-label="Five worlds encountered in a different order on each journey">
+                <div class="clip-carousel__heading"><span>FIVE WORLDS</span><div class="clip-carousel__controls"><button class="clip-carousel__arrow" type="button" data-world-prev aria-label="Previous world" disabled>←︎</button><button class="clip-carousel__arrow" type="button" data-world-next aria-label="Next world">→︎</button></div></div>
+                <div class="clip-carousel__worlds" role="region" aria-roledescription="carousel" aria-label="Project ECHO worlds">
                   <button type="button" data-world-visual="nevada" aria-current="true"><strong>NEVADA, USA</strong><span>DATA CENTER</span></button>
                   <button type="button" data-world-visual="pacific"><strong>PACIFIC OCEAN</strong><span>SUBMARINE CABLE</span></button>
                   <button type="button" data-world-visual="hamina"><strong>HAMINA, FINLAND</strong><span>DATA CENTER</span></button>
                   <button type="button" data-world-visual="kobe"><strong>KOBE, JAPAN</strong><span>TUNNEL TO BECOME A DATA CENTER</span></button>
                   <button type="button" data-world-visual="cape-town"><strong>CAPE TOWN, SOUTH AFRICA</strong><span>DATA CENTER</span></button>
                 </div>
-                <div class="project-echo-route__mobile-media" aria-label="Selected Project ECHO world video">
+                <div class="clip-carousel__mobile-media" aria-label="Selected Project ECHO world video">
                   <video class="is-active" data-world-video="nevada" src="assets/echo/project-echo-worlds/nevada-highlight.mp4" poster="assets/echo/project-echo-worlds/nevada-highlight-poster.jpg" width="450" height="800" muted playsinline controls preload="none" aria-label="Nevada, USA world highlight"></video>
                   <video data-world-video="pacific" src="assets/echo/project-echo-worlds/pacific-highlight.mp4" poster="assets/echo/project-echo-worlds/pacific-highlight-poster.jpg" width="450" height="800" muted playsinline controls preload="none" aria-label="Pacific Ocean world highlight"></video>
                   <video data-world-video="hamina" src="assets/echo/project-echo-worlds/hamina-highlight.mp4" poster="assets/echo/project-echo-worlds/hamina-highlight-poster.jpg" width="450" height="800" muted playsinline controls preload="none" aria-label="Hamina, Finland world highlight"></video>
@@ -601,237 +477,136 @@
               <p>These worlds are imagined, not reconstructions of the named places. Their architecture, characters, sound, and transitions turn the abstract cloud icon into locations visitors can move through. Each world draws on a different part of the infrastructure without claiming to show where a visitor's files are stored.</p>
             </section>
 
-            <section class="echo-story__section project-echo-section" data-echo-visual="worlds" aria-labelledby="project-echo-objects">
+            <section class="echo-story__section" data-chapter-media="worlds" aria-labelledby="project-echo-objects">
               <h2 id="project-echo-objects"><span>Interactive Objects as Infrastructure Clues</span></h2>
               <p>Visitors can click objects in each world to uncover clues about the infrastructure behind it. Some scenes also reinterpret documented events, connecting the imagined journey to real conditions without presenting these places as exact reconstructions.</p>
             </section>
 
-            <section class="echo-story__section project-echo-section" data-echo-visual="technical-process" aria-labelledby="project-echo-realization">
+            <section class="echo-story__section" data-chapter-media="technical-process" data-caption="FACE MAPPING / TECHNICAL PROCESS" aria-labelledby="project-echo-realization">
               <h2 id="project-echo-realization"><span>Technical Implementation: One Face Across Worlds</span></h2>
               <p>I built the real-time installation in Three.js for a vertical display. After a visitor confirms a webcam portrait, an experience controller manages scene loading, camera movement, character focus, object interactions, audio, captions, and transitions across the five worlds.</p>
               <p>MediaPipe locates facial landmarks in the portrait. Piecewise UV mapping places the image on prepared face textures and blends it with each character's skin. Where the capture and mesh allow, facial measurements guide a small mesh adjustment. The result is a recognizable image on a designed character, not a 3D scan.</p>
-              <figure class="echo-story__inline-figure project-echo-inline project-echo-inline--technical-process"><img class="echo-story__inline-image" src="assets/echo/project-echo-technical-face-mapping.png" width="6400" height="3600" alt="Face mapping process from portrait confirmation through UV warping and character application" loading="lazy" decoding="async" /><figcaption>FACE MAPPING / TECHNICAL PROCESS</figcaption></figure>
-              <span class="project-echo-visual-stage" data-echo-visual="system" aria-hidden="true"></span>
+              <figure class="echo-story__inline-figure chapter-illustration chapter-illustration--technical-process"><img class="echo-story__inline-image" src="assets/echo/project-echo-technical-face-mapping.png" width="6400" height="3600" alt="Face mapping process from portrait confirmation through UV warping and character application" loading="lazy" decoding="async" /><figcaption>FACE MAPPING / TECHNICAL PROCESS</figcaption></figure>
+              <span class="media-marker" data-chapter-media="system" data-caption="SYSTEM FLOW" aria-hidden="true"></span>
               <p>Animated characters, world models, textures, sound, and captions remain separate assets. This lets one portrait map to prepared faces across worlds while each scene keeps its own movement and pace. The controller sets when visitors can approach a character or enter the next world.</p>
               <p>The main technical task was to keep the portrait recognizable across different character assets without disrupting each world's movement or pace. Camera, sound, and interaction then had to make each appearance clear to the visitor.</p>
-              <div class="project-echo-system-host" data-echo-system-mobile></div>
+              <div class="system-diagram-host" data-system-diagram-mobile></div>
             </section>
 
-            <section class="echo-story__section project-echo-section" data-echo-visual="physical" aria-labelledby="project-echo-physical">
+            <section class="echo-story__section" data-chapter-media="physical" data-caption="PHYSICAL ECHO / EXHIBITION" aria-labelledby="project-echo-physical">
               <h2 id="project-echo-physical"><span>Bringing ECHO into the Exhibition Space</span></h2>
               <p>A moving, cloud-shaped ECHO hangs beside the vertical display. It gives the digital guide a physical counterpart in the room, connecting the on-screen journey to an object visitors can see. Its design and construction are documented in Physical ECHO.</p>
               <p class="story-action"><a href="#embodied-echo">Open Physical ECHO ↗︎</a></p>
-              <figure class="echo-story__inline-figure project-echo-inline project-echo-inline--physical"><img class="echo-story__inline-image" src="assets/echo/project-echo-physical-echo.jpg" width="2048" height="1365" alt="Physical ECHO object beside the Project ECHO display and visitors" loading="lazy" /><figcaption>PHYSICAL ECHO / EXHIBITION</figcaption></figure>
+              <figure class="echo-story__inline-figure chapter-illustration chapter-illustration--physical"><img class="echo-story__inline-image" src="assets/echo/project-echo-physical-echo.jpg" width="2048" height="1365" alt="Physical ECHO object beside the Project ECHO display and visitors" loading="lazy" /><figcaption>PHYSICAL ECHO / EXHIBITION</figcaption></figure>
             </section>
 
-            <section class="echo-story__section project-echo-section" data-echo-visual="exhibition" aria-labelledby="project-echo-exhibition">
+            <section class="echo-story__section" data-chapter-media="exhibition" data-caption="EXHIBITION VIDEO" aria-labelledby="project-echo-exhibition">
               <h2 id="project-echo-exhibition"><span>What the Exhibition Can Show</span></h2>
               <p>The exhibition installation combines a vertical display, webcam, sound, and physical ECHO. Visitors see their portrait recur across the worlds while the guide also moves in the room beside them, linking the on-screen journey to the exhibition space.</p>
               <p>Project ECHO does not reveal where anyone's data is stored. It uses an imagined journey to ask how a personal image depends on infrastructure that usually remains out of view.</p>
-              <figure class="echo-story__inline-figure project-echo-inline project-echo-inline--video"><video src="assets/echo/project-echo-exhibition.mp4" poster="assets/echo/project-echo-exhibition-poster.jpg" controls playsinline preload="none" aria-label="Project ECHO exhibition documentation"></video><figcaption>EXHIBITION VIDEO</figcaption></figure>
+              <figure class="echo-story__inline-figure chapter-illustration chapter-illustration--video"><video src="assets/echo/project-echo-exhibition.mp4" poster="assets/echo/project-echo-exhibition-poster.jpg" controls playsinline preload="none" aria-label="Project ECHO exhibition documentation"></video><figcaption>EXHIBITION VIDEO</figcaption></figure>
               <p class="story-action"><a href="https://youtu.be/wrmAnoNnmqk" target="_blank" rel="noopener noreferrer">Open YouTube video ↗︎</a></p>
-              <div class="project-echo-exhibitions" aria-label="Exhibition history">
+              <div class="exhibition-list" aria-label="Exhibition history">
                 <div><strong>Hongik University Graduation Exhibition</strong><span>Seongsu, Seoul · November 2026</span></div>
                 <div><strong>DDP NEXT DESIGN 2026</strong><span>Dongdaemun Design Plaza, Seoul · December 2026</span></div>
               </div>
             </section>
 
           </div>
-          <section class="echo-project-details project-echo-details" aria-label="Project details">
-            <h2>PROJECT DETAILS</h2>
-            <dl>
-              <div><dt>Artist</dt><dd>Chaebin Lee</dd></div>
-              <div><dt>Year / Type</dt><dd>2026 · Independent Graduation Project</dd></div>
-              <div><dt>Medium</dt><dd>Interactive Installation, Real-time 3D Environment, Kinetic Object</dd></div>
-              <div><dt>Fields</dt><dd>Critical Design, Interaction Design, Creative Technology</dd></div>
-              <div><dt>Role</dt><dd>Research, Narrative Design, Art Direction, Interaction Design, 3D World Building, Creative Coding, Exhibition</dd></div>
-              <div><dt>Tools &amp; Technologies</dt><dd>Three.js, WebGL, JavaScript, MediaPipe, Blender</dd></div>
-              <div><dt>AI Coding Tool</dt><dd>Codex</dd></div>
-            </dl>
-            <div class="project-echo-references">
+          <section class="echo-project-details">
+            <div class="project-references">
               <h3>SELECTED REFERENCES</h3>
               <p>Hu, Tung-Hui. <cite>A Prehistory of the Cloud.</cite> 2015.</p>
               <p>Odom, W., Sellen, A., Harper, R., &amp; Thereska, E. “Lost in Translation: Understanding the Possession of Digital Things in the Cloud.” CHI 2012.</p>
             </div>
-            <div class="project-echo-gallery-mobile-host" data-echo-gallery-mobile></div>
+            <div class="project-gallery-host"></div>
           </section>
         </div>
       </section>
 
-      <section class="echo-view l-grid project-case-view lieu-case-view" data-view="physical-ai-lieu" data-template="reading" hidden aria-labelledby="physical-ai-lieu-title">
-        <div class="echo-media project-case-media lieu-case-media" data-lieu-current="opening">
+      <section data-view="physical-ai-lieu" hidden>
+        <div class="echo-media project-case-media panel-player" data-current-panel="opening">
           <figure class="echo-media__rectangle project-case-media__rectangle">
-            <div class="lieu-visual lieu-visual--color-edges is-active" data-lieu-panel="opening"><img src="assets/lieu/lieu-cover-closeup-web.jpg" width="2306" height="2400" alt="Close-up of the blue LIEU physical AI companion with its illuminated eyes and wordmark" loading="lazy" decoding="async" /></div>
-            <div class="lieu-visual lieu-visual--research" data-lieu-panel="research" aria-label="Reference study of a robotaxi cabin interface and autonomous vehicle"><img src="assets/lieu/research-cabin-screen.png" alt="Passenger adjusting an existing robotaxi cabin screen" loading="lazy" decoding="async" /><img src="assets/lieu/research-autonomous-vehicle.png" alt="Autonomous vehicle with passengers in the reference research" loading="lazy" decoding="async" /></div>
-            <div class="lieu-visual lieu-interaction-map" data-lieu-panel="interaction" role="img" aria-label="Driving can be automated, but human attention still matters. Today passengers seek information on a screen or through remote support. LIEU proposes that information come toward the passenger through a physical presence they can respond to. The hypothesis is that this may feel more reassuring.">
-              <div class="lieu-interaction-map__source"><small>THE ROLE LEFT BEHIND</small><strong>Driving can be automated. Human attention still matters.</strong><span>Welcome · explanation · care</span></div>
-              <div class="lieu-interaction-map__split" aria-hidden="true"></div>
-              <div class="lieu-interaction-map__branches">
-                <div class="lieu-interaction-map__branch"><small>CURRENT SERVICE</small><strong>Passenger seeks information</strong><span>Screen · voice prompt · remote support</span></div>
-                <div class="lieu-interaction-map__branch"><small>WITH LIEU</small><strong>Information comes to the passenger</strong><span>LIEU approaches and invites a response</span></div>
+            <div class="media-panel media-panel--color-edges is-active" data-media-panel="opening"><img src="assets/lieu/lieu-cover-closeup-web.jpg" width="2306" height="2400" alt="Close-up of the blue LIEU physical AI companion with its illuminated eyes and wordmark" loading="lazy" decoding="async" /></div>
+            <div class="media-panel media-panel--research" data-media-panel="research" aria-label="Reference study of a robotaxi cabin interface and autonomous vehicle"><img src="assets/lieu/research-cabin-screen.png" alt="Passenger adjusting an existing robotaxi cabin screen" loading="lazy" decoding="async" /><img src="assets/lieu/research-autonomous-vehicle.png" alt="Autonomous vehicle with passengers in the reference research" loading="lazy" decoding="async" /></div>
+            <div class="media-panel interaction-map" data-media-panel="interaction" role="img" aria-label="Driving can be automated, but human attention still matters. Today passengers seek information on a screen or through remote support. LIEU proposes that information come toward the passenger through a physical presence they can respond to. The hypothesis is that this may feel more reassuring.">
+              <div class="interaction-map__source"><small>THE ROLE LEFT BEHIND</small><strong>Driving can be automated. Human attention still matters.</strong><span>Welcome · explanation · care</span></div>
+              <div class="interaction-map__split" aria-hidden="true"></div>
+              <div class="interaction-map__branches">
+                <div class="interaction-map__branch"><small>CURRENT SERVICE</small><strong>Passenger seeks information</strong><span>Screen · voice prompt · remote support</span></div>
+                <div class="interaction-map__branch"><small>WITH LIEU</small><strong>Information comes to the passenger</strong><span>LIEU approaches and invites a response</span></div>
               </div>
-              <div class="lieu-interaction-map__join" aria-hidden="true"></div>
-              <div class="lieu-interaction-map__outcome"><small>DESIGN HYPOTHESIS</small><strong>Could a physical, interactive presence make the ride feel more reassuring?</strong></div>
+              <div class="interaction-map__join" aria-hidden="true"></div>
+              <div class="interaction-map__outcome"><small>DESIGN HYPOTHESIS</small><strong>Could a physical, interactive presence make the ride feel more reassuring?</strong></div>
             </div>
-            <div class="lieu-visual lieu-visual--storyboards" data-lieu-panel="scenarios" aria-label="LIEU interaction scenarios: hospitality, reassurance, and social care">
+            <div class="media-panel media-panel--storyboards" data-media-panel="scenarios" aria-label="LIEU interaction scenarios: hospitality, reassurance, and social care">
               <figure><figcaption><strong>01 Hospitality |</strong><span>Welcoming passengers and guiding them to their seats</span></figcaption><img src="assets/lieu/lieu-scenario-hospitality.png" width="1600" height="991" alt="Line illustration of LIEU welcoming a passenger as they enter the robotaxi" loading="lazy" decoding="async" /></figure>
               <figure><figcaption><strong>02 Reassurance |</strong><span>Guidance and reassurance during unexpected events</span></figcaption><img src="assets/lieu/lieu-scenario-reassurance.png" width="1600" height="991" alt="Line illustration of LIEU explaining an unexpected road situation to passengers" loading="lazy" decoding="async" /></figure>
               <figure><figcaption><strong>03 Social Care |</strong><span>Personalized safety alerts for each passenger</span></figcaption><img src="assets/lieu/lieu-scenario-social-care.png" width="1600" height="991" alt="Line illustration of LIEU giving one passenger a personalized seatbelt reminder" loading="lazy" decoding="async" /></figure>
             </div>
-            <div class="lieu-visual lieu-visual--prototype-pair" data-lieu-panel="prototype"><video src="assets/lieu/lieu-prototyping-motion.mp4" poster="assets/lieu/lieu-prototyping-video-poster.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-label="LIEU physical prototype moving and illuminating during a working test"></video><img src="assets/lieu/lieu-prototyping-process.jpg" width="3161" height="3600" alt="Four photographs documenting the LIEU prototype, its electronics, motion rig and illuminated eyes" loading="lazy" decoding="async" /></div>
-            <div class="lieu-visual lieu-visual--color-edges" data-lieu-panel="tools"><img src="assets/lieu/lieu-tools-overview-wide.png" alt="LIEU Sequence Editor and Robot Eye Motion Editor used to choreograph working interactions" loading="lazy" decoding="async" /></div>
-            <div class="lieu-visual lieu-visual--color-edges" data-lieu-panel="exhibition"><video src="assets/lieu/lieu-roboworld-exhibition-video.mp4" poster="assets/lieu/lieu-roboworld-video-poster.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Visitors interacting with the LIEU installation at ROBOWORLD 2026"></video></div>
-            <figcaption class="echo-media__caption" data-lieu-caption>LIEU / ROBOTAXI PHYSICAL AI COMPANION</figcaption>
+            <div class="media-panel media-panel--prototype-pair" data-media-panel="prototype"><video src="assets/lieu/lieu-prototyping-motion.mp4" poster="assets/lieu/lieu-prototyping-video-poster.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-label="LIEU physical prototype moving and illuminating during a working test"></video><img src="assets/lieu/lieu-prototyping-process.jpg" width="3161" height="3600" alt="Four photographs documenting the LIEU prototype, its electronics, motion rig and illuminated eyes" loading="lazy" decoding="async" /></div>
+            <div class="media-panel media-panel--color-edges" data-media-panel="tools"><img src="assets/lieu/lieu-tools-overview-wide.png" width="3516" height="1062" alt="LIEU Sequence Editor and Robot Eye Motion Editor used to choreograph working interactions" loading="lazy" decoding="async" /></div>
+            <div class="media-panel media-panel--color-edges" data-media-panel="exhibition"><video src="assets/lieu/lieu-roboworld-exhibition-video.mp4" poster="assets/lieu/lieu-roboworld-video-poster.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Visitors interacting with the LIEU installation at ROBOWORLD 2026"></video></div>
+            <figcaption class="echo-media__caption" data-panel-caption>LIEU / ROBOTAXI PHYSICAL AI COMPANION</figcaption>
           </figure>
         </div>
-        <section class="lieu-gallery-section" aria-label="Physical AI LIEU process and exhibition gallery">
-          <div class="project-echo-photo-grid" role="group" aria-label="Physical AI LIEU photographs and videos">
-            <div class="project-echo-photo-row">
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_9606.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_9606.jpg 1000w, assets/lieu/process-gallery/IMG_9606.jpg 1800w" sizes="(max-width: 1200px) 46vw, 17vw" width="1800" height="1350" alt="LIEU process and exhibition photograph 1 of 41" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_9421.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_9421.jpg 1000w, assets/lieu/process-gallery/IMG_9421.jpg 1350w" sizes="(max-width: 1200px) 46vw, 17vw" width="1350" height="1800" alt="LIEU process and exhibition photograph 2 of 41" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_8747.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_8747.jpg 1000w, assets/lieu/process-gallery/IMG_8747.jpg 1350w" sizes="(max-width: 1200px) 46vw, 17vw" width="1350" height="1800" alt="LIEU process and exhibition photograph 3 of 41" loading="lazy" decoding="async" /></div>
-            </div>
-            <div class="project-echo-photo-row">
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_8743.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_8743.jpg 1000w, assets/lieu/process-gallery/IMG_8743.jpg 1350w" sizes="(max-width: 1200px) 46vw, 17vw" width="1350" height="1800" alt="LIEU process and exhibition photograph 4 of 41" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_8738.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_8738.jpg 1000w, assets/lieu/process-gallery/IMG_8738.jpg 1800w" sizes="(max-width: 1200px) 46vw, 17vw" width="1800" height="1350" alt="LIEU process and exhibition photograph 5 of 41" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><video src="assets/lieu/process-gallery/IMG_8750.mp4" poster="assets/lieu/process-gallery/IMG_8750-poster.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="LIEU process and exhibition video 1 of 4"></video></div>
-            </div>
-            <div class="project-echo-photo-row">
-              <div class="project-echo-photo-item"><video src="assets/lieu/process-gallery/IMG_3472.mp4" poster="assets/lieu/process-gallery/IMG_3472-poster.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="LIEU process and exhibition video 2 of 4"></video></div>
-              <div class="project-echo-photo-item"><video src="assets/lieu/process-gallery/IMG_3121.mp4" poster="assets/lieu/process-gallery/IMG_3121-poster.jpg" width="1280" height="2276" muted loop playsinline preload="none" aria-label="LIEU process and exhibition video 3 of 4"></video></div>
-              <div class="project-echo-photo-item"><video src="assets/lieu/process-gallery/IMG_2675.mp4" poster="assets/lieu/process-gallery/IMG_2675-poster.jpg" width="1280" height="2276" muted loop playsinline preload="none" aria-label="LIEU process and exhibition video 4 of 4"></video></div>
-            </div>
-            <div class="project-echo-photo-row">
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_8897.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_8897.jpg 1000w, assets/lieu/process-gallery/IMG_8897.jpg 1350w" sizes="(max-width: 1200px) 46vw, 17vw" width="1350" height="1800" alt="LIEU process and exhibition photograph 6 of 41" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_8896.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_8896.jpg 750w, assets/lieu/process-gallery/IMG_8896.jpg 1350w" sizes="(max-width: 1200px) 46vw, 17vw" width="1350" height="1800" alt="LIEU process and exhibition photograph 7 of 41" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_8895.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_8895.jpg 750w, assets/lieu/process-gallery/IMG_8895.jpg 1350w" sizes="(max-width: 1200px) 46vw, 17vw" width="1350" height="1800" alt="LIEU process and exhibition photograph 8 of 41" loading="lazy" decoding="async" /></div>
-            </div>
-            <div class="project-echo-photo-row">
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_8893.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_8893.jpg 563w, assets/lieu/process-gallery/IMG_8893.jpg 1013w" sizes="(max-width: 1200px) 46vw, 17vw" width="1013" height="1800" alt="LIEU process and exhibition photograph 9 of 41" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_8771.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_8771.jpg 1000w, assets/lieu/process-gallery/IMG_8771.jpg 1800w" sizes="(max-width: 1200px) 46vw, 17vw" width="1800" height="1350" alt="LIEU process and exhibition photograph 10 of 41" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_3460.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_3460.jpg 1000w, assets/lieu/process-gallery/IMG_3460.jpg 1800w" sizes="(max-width: 1200px) 46vw, 17vw" width="1800" height="1350" alt="LIEU process and exhibition photograph 11 of 41" loading="lazy" decoding="async" /></div>
-            </div>
-            <div class="project-echo-photo-row">
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_3406.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_3406.jpg 563w, assets/lieu/process-gallery/IMG_3406.jpg 1013w" sizes="(max-width: 1200px) 46vw, 17vw" width="1013" height="1800" alt="LIEU process and exhibition photograph 12 of 41" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_3297.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_3297.jpg 563w, assets/lieu/process-gallery/IMG_3297.jpg 1013w" sizes="(max-width: 1200px) 46vw, 17vw" width="1013" height="1800" alt="LIEU process and exhibition photograph 13 of 41" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_3285.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_3285.jpg 750w, assets/lieu/process-gallery/IMG_3285.jpg 1350w" sizes="(max-width: 1200px) 46vw, 17vw" width="1350" height="1800" alt="LIEU process and exhibition photograph 14 of 41" loading="lazy" decoding="async" /></div>
-            </div>
-            <div class="project-echo-photo-row">
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_3229.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_3229.jpg 1000w, assets/lieu/process-gallery/IMG_3229.jpg 1800w" sizes="(max-width: 1200px) 46vw, 17vw" width="1800" height="1350" alt="LIEU process and exhibition photograph 15 of 41" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_3194.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_3194.jpg 563w, assets/lieu/process-gallery/IMG_3194.jpg 1013w" sizes="(max-width: 1200px) 46vw, 17vw" width="1013" height="1800" alt="LIEU process and exhibition photograph 16 of 41" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_3192.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_3192.jpg 1000w, assets/lieu/process-gallery/IMG_3192.jpg 1800w" sizes="(max-width: 1200px) 46vw, 17vw" width="1800" height="1350" alt="LIEU process and exhibition photograph 17 of 41" loading="lazy" decoding="async" /></div>
-            </div>
-            <div class="project-echo-photo-row">
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_3181.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_3181.jpg 750w, assets/lieu/process-gallery/IMG_3181.jpg 1350w" sizes="(max-width: 1200px) 46vw, 17vw" width="1350" height="1800" alt="LIEU process and exhibition photograph 18 of 41" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_3179.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_3179.jpg 1000w, assets/lieu/process-gallery/IMG_3179.jpg 1800w" sizes="(max-width: 1200px) 46vw, 17vw" width="1800" height="1350" alt="LIEU process and exhibition photograph 19 of 41" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_3152.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_3152.jpg 1000w, assets/lieu/process-gallery/IMG_3152.jpg 1800w" sizes="(max-width: 1200px) 46vw, 17vw" width="1800" height="1350" alt="LIEU process and exhibition photograph 20 of 41" loading="lazy" decoding="async" /></div>
-            </div>
-            <div class="project-echo-photo-row">
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_3046.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_3046.jpg 750w, assets/lieu/process-gallery/IMG_3046.jpg 1350w" sizes="(max-width: 1200px) 46vw, 17vw" width="1350" height="1800" alt="LIEU process and exhibition photograph 21 of 41" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_3028.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_3028.jpg 750w, assets/lieu/process-gallery/IMG_3028.jpg 1350w" sizes="(max-width: 1200px) 46vw, 17vw" width="1350" height="1800" alt="LIEU process and exhibition photograph 22 of 41" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_3020.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_3020.jpg 563w, assets/lieu/process-gallery/IMG_3020.jpg 1013w" sizes="(max-width: 1200px) 46vw, 17vw" width="1013" height="1800" alt="LIEU process and exhibition photograph 23 of 41" loading="lazy" decoding="async" /></div>
-            </div>
-            <div class="project-echo-photo-row">
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_2999.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_2999.jpg 563w, assets/lieu/process-gallery/IMG_2999.jpg 1013w" sizes="(max-width: 1200px) 46vw, 17vw" width="1013" height="1800" alt="LIEU process and exhibition photograph 24 of 41" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_2994.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_2994.jpg 1000w, assets/lieu/process-gallery/IMG_2994.jpg 1800w" sizes="(max-width: 1200px) 46vw, 17vw" width="1800" height="1350" alt="LIEU process and exhibition photograph 25 of 41" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_2984.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_2984.jpg 1000w, assets/lieu/process-gallery/IMG_2984.jpg 1800w" sizes="(max-width: 1200px) 46vw, 17vw" width="1800" height="1013" alt="LIEU process and exhibition photograph 26 of 41" loading="lazy" decoding="async" /></div>
-            </div>
-            <div class="project-echo-photo-row">
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_2679.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_2679.jpg 750w, assets/lieu/process-gallery/IMG_2679.jpg 1350w" sizes="(max-width: 1200px) 46vw, 17vw" width="1350" height="1800" alt="LIEU process and exhibition photograph 27 of 41" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_2647.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_2647.jpg 563w, assets/lieu/process-gallery/IMG_2647.jpg 1013w" sizes="(max-width: 1200px) 46vw, 17vw" width="1013" height="1800" alt="LIEU process and exhibition photograph 28 of 41" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_9613.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_9613.jpg 1000w, assets/lieu/process-gallery/IMG_9613.jpg 1800w" sizes="(max-width: 1200px) 46vw, 17vw" width="1800" height="2400" alt="LIEU process and exhibition photograph 29 of 41" loading="lazy" decoding="async" /></div>
-            </div>
-            <div class="project-echo-photo-row">
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_9941.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_9941.jpg 1000w, assets/lieu/process-gallery/IMG_9941.jpg 1350w" sizes="(max-width: 1200px) 46vw, 17vw" width="1350" height="1800" alt="LIEU process and exhibition photograph 30 of 41" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_3455.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_3455.jpg 1000w, assets/lieu/process-gallery/IMG_3455.jpg 1800w" sizes="(max-width: 1200px) 46vw, 17vw" width="1800" height="1350" alt="LIEU process and exhibition photograph 31 of 41" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_3320.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_3320.jpg 750w, assets/lieu/process-gallery/IMG_3320.jpg 1350w" sizes="(max-width: 1200px) 46vw, 17vw" width="1350" height="1800" alt="LIEU process and exhibition photograph 32 of 41" loading="lazy" decoding="async" /></div>
-            </div>
-            <div class="project-echo-photo-row">
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_3347.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_3347.jpg 1000w, assets/lieu/process-gallery/IMG_3347.jpg 1800w" sizes="(max-width: 1200px) 46vw, 17vw" width="1800" height="1350" alt="LIEU process and exhibition photograph 33 of 41" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_3291.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_3291.jpg 1000w, assets/lieu/process-gallery/IMG_3291.jpg 1800w" sizes="(max-width: 1200px) 46vw, 17vw" width="1800" height="1350" alt="LIEU process and exhibition photograph 34 of 41" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_3253.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_3253.jpg 1000w, assets/lieu/process-gallery/IMG_3253.jpg 1800w" sizes="(max-width: 1200px) 46vw, 17vw" width="1800" height="1350" alt="LIEU process and exhibition photograph 35 of 41" loading="lazy" decoding="async" /></div>
-            </div>
-            <div class="project-echo-photo-row">
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_3207.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_3207.jpg 1000w, assets/lieu/process-gallery/IMG_3207.jpg 1800w" sizes="(max-width: 1200px) 46vw, 17vw" width="1800" height="1350" alt="LIEU process and exhibition photograph 36 of 41" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_3124.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_3124.jpg 1000w, assets/lieu/process-gallery/IMG_3124.jpg 1800w" sizes="(max-width: 1200px) 46vw, 17vw" width="1800" height="1350" alt="LIEU process and exhibition photograph 37 of 41" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_2980.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_2980.jpg 1000w, assets/lieu/process-gallery/IMG_2980.jpg 1800w" sizes="(max-width: 1200px) 46vw, 17vw" width="1800" height="1350" alt="LIEU process and exhibition photograph 38 of 41" loading="lazy" decoding="async" /></div>
-            </div>
-            <div class="project-echo-photo-row">
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_2684.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_2684.jpg 1000w, assets/lieu/process-gallery/IMG_2684.jpg 1800w" sizes="(max-width: 1200px) 46vw, 17vw" width="1800" height="1350" alt="LIEU process and exhibition photograph 39 of 41" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_2187.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_2187.jpg 1000w, assets/lieu/process-gallery/IMG_2187.jpg 1800w" sizes="(max-width: 1200px) 46vw, 17vw" width="1800" height="1350" alt="LIEU process and exhibition photograph 40 of 41" loading="lazy" decoding="async" /></div>
-              <div class="project-echo-photo-item"><img src="assets/lieu/process-gallery/IMG_2185.jpg" srcset="assets/lieu/process-gallery/thumbs/IMG_2185.jpg 1000w, assets/lieu/process-gallery/IMG_2185.jpg 1800w" sizes="(max-width: 1200px) 46vw, 17vw" width="1800" height="1350" alt="LIEU process and exhibition photograph 41 of 41" loading="lazy" decoding="async" /></div>
-            </div>
+        <section class="project-gallery" aria-label="Physical AI LIEU process and exhibition gallery">
+          <div class="project-photo-grid" role="group" aria-label="Physical AI LIEU photographs and videos" data-gallery="lieu">
           </div>
         </section>
-        <div class="echo-progress" role="progressbar" aria-label="Physical AI LIEU reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="echo-progress__fill"></span></div>
         <div class="echo-content">
-          <div class="echo-title"><h1 id="physical-ai-lieu-title">PHYSICAL AI LIEU</h1></div>
-          <p class="echo-summary">A ceiling-mounted companion prototype designed to approach passengers and offer information during an autonomous ride.</p>
-          <nav class="echo-related" aria-label="Related works">
-            <h2>RELATED WORKS</h2>
-            <a href="#lieu-tools"><span>Tools for LIEU</span><span>.Creative Coding &amp; Prototyping</span></a>
-            <a href="#lieu-website" data-lieu-website-link><span>LIEU Website</span><span>.Art Direction &amp; Web Development</span></a>
-          </nav>
-          <div class="echo-story l-stack lieu-story">
-            <section class="echo-story__section lieu-section" data-lieu-visual="research">
+          <div class="echo-story l-stack">
+            <section class="echo-story__section" data-chapter-media="research" data-caption="REFERENCE STUDY / CABIN INTERFACE AND VEHICLE">
               <h2><span>Problem Framing: Who Helps When the Driver Is Gone?</span></h2>
               <p>Drivers do more than steer. They welcome passengers, explain unexpected stops, and respond when someone needs help. In a driverless ride, those interactions need another form.</p>
               <p>I reviewed robotaxi cabin interfaces and ride footage. Screens, voice prompts, and remote support can give information, but passengers often have to look for it. I began with a different question: could the help come to them?</p>
-              <figure class="lieu-evidence lieu-evidence--research lieu-evidence--mobile"><div class="lieu-evidence__grid"><img src="assets/lieu/research-cabin-screen.png" alt="Passenger adjusting an existing robotaxi cabin screen" loading="lazy" /><img src="assets/lieu/research-autonomous-vehicle.png" alt="Autonomous vehicle with passengers in the reference research" loading="lazy" /></div><figcaption>REFERENCE STUDY / CABIN INTERFACE AND VEHICLE</figcaption></figure>
+              <figure class="evidence-grid evidence-grid--research evidence-grid--mobile"><div class="evidence-grid__grid"><img src="assets/lieu/research-cabin-screen.png" alt="Passenger adjusting an existing robotaxi cabin screen" loading="lazy" /><img src="assets/lieu/research-autonomous-vehicle.png" alt="Autonomous vehicle with passengers in the reference research" loading="lazy" /></div><figcaption>REFERENCE STUDY / CABIN INTERFACE AND VEHICLE</figcaption></figure>
             </section>
-            <section class="echo-story__section lieu-section" data-lieu-visual="interaction">
+            <section class="echo-story__section" data-chapter-media="interaction">
               <h2><span>Interaction Hypothesis: Let Help Come Closer</span></h2>
               <p>LIEU tests that idea physically: it moves toward the passenger who needs information, faces them, gives a cue, then moves away when the exchange ends.</p>
               <p>We hypothesized that this visible response could help passengers feel more reassured. The prototype explores that possibility; it does not establish that outcome.</p>
-              <figure class="lieu-evidence lieu-evidence--mobile lieu-interaction-map lieu-interaction-map--inline" role="img" aria-label="Today passengers seek information on a screen or through remote support. LIEU proposes that information come to the passenger through a physical presence they can respond to.">
-                <div class="lieu-interaction-map__source"><small>THE ROLE LEFT BEHIND</small><strong>Driving can be automated. Human attention still matters.</strong><span>Welcome · explanation · care</span></div>
-                <div class="lieu-interaction-map__split" aria-hidden="true"></div>
-                <div class="lieu-interaction-map__branches">
-                  <div class="lieu-interaction-map__branch"><small>CURRENT SERVICE</small><strong>Passenger seeks information</strong><span>Screen · voice prompt · remote support</span></div>
-                  <div class="lieu-interaction-map__branch"><small>WITH LIEU</small><strong>Information comes to the passenger</strong><span>LIEU approaches and invites a response</span></div>
+              <figure class="evidence-grid evidence-grid--mobile interaction-map interaction-map--inline" role="img" aria-label="Today passengers seek information on a screen or through remote support. LIEU proposes that information come to the passenger through a physical presence they can respond to.">
+                <div class="interaction-map__source"><small>THE ROLE LEFT BEHIND</small><strong>Driving can be automated. Human attention still matters.</strong><span>Welcome · explanation · care</span></div>
+                <div class="interaction-map__split" aria-hidden="true"></div>
+                <div class="interaction-map__branches">
+                  <div class="interaction-map__branch"><small>CURRENT SERVICE</small><strong>Passenger seeks information</strong><span>Screen · voice prompt · remote support</span></div>
+                  <div class="interaction-map__branch"><small>WITH LIEU</small><strong>Information comes to the passenger</strong><span>LIEU approaches and invites a response</span></div>
                 </div>
-                <div class="lieu-interaction-map__join" aria-hidden="true"></div>
-                <div class="lieu-interaction-map__outcome"><small>DESIGN HYPOTHESIS</small><strong>Could a physical, interactive presence make the ride feel more reassuring?</strong></div>
+                <div class="interaction-map__join" aria-hidden="true"></div>
+                <div class="interaction-map__outcome"><small>DESIGN HYPOTHESIS</small><strong>Could a physical, interactive presence make the ride feel more reassuring?</strong></div>
               </figure>
             </section>
-            <section class="echo-story__section lieu-section" data-lieu-visual="scenarios">
+            <section class="echo-story__section" data-chapter-media="scenarios" data-caption="LIEU / SERVICE SCENARIOS">
               <h2><span>Three User Scenarios, Three Reasons to Approach</span></h2>
               <p>I developed three user scenarios to ask who LIEU should approach, what it should say, and when it should move back.</p>
               <p>At boarding, it welcomes a new passenger. During an unexpected stop, it explains the pause. For a seatbelt reminder, it addresses one person instead of announcing it to the whole cabin.</p>
               <p>Each sequence follows the same structure: approach, communicate, then return to a neutral position.</p>
-              <figure class="lieu-evidence lieu-evidence--storyboards lieu-evidence--mobile"><div class="lieu-evidence__grid"><div><div class="lieu-evidence__scenario-label"><strong>01 Hospitality |</strong><span>Welcoming passengers and guiding them to their seats</span></div><img src="assets/lieu/lieu-scenario-hospitality.png" width="1600" height="991" alt="Line illustration of LIEU welcoming a passenger as they enter the robotaxi" loading="lazy" /></div><div><div class="lieu-evidence__scenario-label"><strong>02 Reassurance |</strong><span>Guidance and reassurance during unexpected events</span></div><img src="assets/lieu/lieu-scenario-reassurance.png" width="1600" height="991" alt="Line illustration of LIEU explaining an unexpected road situation to passengers" loading="lazy" /></div><div><div class="lieu-evidence__scenario-label"><strong>03 Social Care |</strong><span>Personalized safety alerts for each passenger</span></div><img src="assets/lieu/lieu-scenario-social-care.png" width="1600" height="991" alt="Line illustration of LIEU giving one passenger a personalized seatbelt reminder" loading="lazy" /></div></div><figcaption>LIEU / SERVICE SCENARIOS</figcaption></figure>
+              <figure class="evidence-grid evidence-grid--storyboards evidence-grid--mobile"><div class="evidence-grid__grid"><div><div class="evidence-grid__scenario-label"><strong>01 Hospitality |</strong><span>Welcoming passengers and guiding them to their seats</span></div><img src="assets/lieu/lieu-scenario-hospitality.png" width="1600" height="991" alt="Line illustration of LIEU welcoming a passenger as they enter the robotaxi" loading="lazy" /></div><div><div class="evidence-grid__scenario-label"><strong>02 Reassurance |</strong><span>Guidance and reassurance during unexpected events</span></div><img src="assets/lieu/lieu-scenario-reassurance.png" width="1600" height="991" alt="Line illustration of LIEU explaining an unexpected road situation to passengers" loading="lazy" /></div><div><div class="evidence-grid__scenario-label"><strong>03 Social Care |</strong><span>Personalized safety alerts for each passenger</span></div><img src="assets/lieu/lieu-scenario-social-care.png" width="1600" height="991" alt="Line illustration of LIEU giving one passenger a personalized seatbelt reminder" loading="lazy" /></div></div><figcaption>LIEU / SERVICE SCENARIOS</figcaption></figure>
             </section>
-            <section class="echo-story__section lieu-section" data-lieu-visual="prototype">
+            <section class="echo-story__section" data-chapter-media="prototype" data-caption="LIEU PROTOTYPE / ENGINEERING BY SEONGHYEOK SHIN">
               <h2><span>A Physical Presence Without Taking a Seat</span></h2>
               <p>Engineer Seonghyeok Shin built the physical prototype. We chose a fabric exterior and mounted LIEU on the ceiling, where it could turn toward a passenger without occupying a seat or floor space.</p>
               <p>We paired its motion, eyes, and light with a robotaxi display to review the timing and spatial behavior of each cabin interaction.</p>
-              <figure class="lieu-evidence lieu-evidence--prototype lieu-evidence--mobile"><div class="lieu-prototype-pair"><video src="assets/lieu/lieu-prototyping-motion.mp4" poster="assets/lieu/lieu-prototyping-video-poster.jpg" width="720" height="1280" muted loop playsinline controls preload="none" data-lieu-prototype-inline-video aria-label="LIEU physical prototype moving and illuminating during a working test"></video><img src="assets/lieu/lieu-prototyping-process.jpg" width="3161" height="3600" alt="Four photographs documenting the LIEU prototype, its electronics, motion rig and illuminated eyes" loading="lazy" /></div><figcaption>LIEU PROTOTYPE / ENGINEERING BY SEONGHYEOK SHIN</figcaption></figure>
+              <figure class="evidence-grid evidence-grid--prototype evidence-grid--mobile"><div class="prototype-pair"><video src="assets/lieu/lieu-prototyping-motion.mp4" poster="assets/lieu/lieu-prototyping-video-poster.jpg" width="720" height="1280" muted loop playsinline controls preload="none" data-inline-playback aria-label="LIEU physical prototype moving and illuminating during a working test"></video><img src="assets/lieu/lieu-prototyping-process.jpg" width="3161" height="3600" alt="Four photographs documenting the LIEU prototype, its electronics, motion rig and illuminated eyes" loading="lazy" /></div><figcaption>LIEU PROTOTYPE / ENGINEERING BY SEONGHYEOK SHIN</figcaption></figure>
             </section>
-            <section class="echo-story__section lieu-section" data-lieu-visual="tools">
+            <section class="echo-story__section" data-chapter-media="tools" data-caption="LIEU / DESIGN TOOLS">
               <h2><span>When Motion, Eyes, and Information Meet</span></h2>
               <p>For ROBOWORLD, we ran the designed scenarios on the prototype. The Robot Eye Motion Editor defined eye expressions; the LIEU Sequence Editor synchronized motion, light, screen content, projection, and sound.</p>
               <p class="story-action"><a href="#lieu-tools">Open Tools for LIEU ↗︎</a></p>
-              <figure class="lieu-evidence lieu-evidence--mobile"><img src="assets/lieu/lieu-tools-overview-wide.png" alt="LIEU Sequence Editor and Robot Eye Motion Editor" loading="lazy" /><figcaption>LIEU / DESIGN TOOLS</figcaption></figure>
+              <figure class="evidence-grid evidence-grid--mobile"><img src="assets/lieu/lieu-tools-overview-wide.png" width="3516" height="1062" alt="LIEU Sequence Editor and Robot Eye Motion Editor" loading="lazy" /><figcaption>LIEU / DESIGN TOOLS</figcaption></figure>
             </section>
-            <section class="echo-story__section lieu-section" data-lieu-visual="exhibition">
+            <section class="echo-story__section" data-chapter-media="exhibition" data-caption="LIEU / ROBOWORLD 2026">
               <h2><span>What the Exhibition Prototype Could Test</span></h2>
               <p>At ROBOWORLD 2026, visitors could see the physical LIEU and robotaxi display run the designed sequences together.</p>
               <p>This was an exhibition prototype. Testing with passengers in a moving vehicle is still needed to learn whether its approach, timing, and distance feel reassuring.</p>
-              <p class="story-action"><a href="https://www.robotworld.or.kr/" target="_blank" rel="noopener noreferrer">ROBOWORLD 2026 ↗︎</a><br /><a href="#lieu-website" data-lieu-website-link data-mobile-label="Watch LIEU Website Video →">Open LIEU Website Project ↗︎</a></p>
-              <figure class="lieu-evidence lieu-evidence--installation"><video class="lieu-inline-video" src="assets/lieu/lieu-roboworld-exhibition-video.mp4" poster="assets/lieu/lieu-roboworld-video-poster.jpg" width="1280" height="720" playsinline controls preload="none" aria-label="Visitors interacting with the LIEU installation at ROBOWORLD 2026"></video><figcaption>LIEU / ROBOWORLD 2026</figcaption></figure>
-              <div class="lieu-exhibition-embed"><iframe class="lieu-exhibition-youtube" src="https://www.youtube.com/embed/LbbfVuwA1rw?playsinline=1" title="LIEU ROBOWORLD 2026 YouTube video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+              <p class="story-action"><a href="https://www.robotworld.or.kr/" target="_blank" rel="noopener noreferrer">ROBOWORLD 2026 ↗︎</a><br /><a href="#lieu-website" data-website-link data-mobile-label="Watch LIEU Website Video →">Open LIEU Website Project ↗︎</a></p>
+              <figure class="evidence-grid evidence-grid--installation"><video class="chapter-video" src="assets/lieu/lieu-roboworld-exhibition-video.mp4" poster="assets/lieu/lieu-roboworld-video-poster.jpg" width="1280" height="720" playsinline controls preload="none" aria-label="Visitors interacting with the LIEU installation at ROBOWORLD 2026"></video><figcaption>LIEU / ROBOWORLD 2026</figcaption></figure>
+              <div class="video-embed"><iframe class="video-link" src="https://www.youtube.com/embed/LbbfVuwA1rw?playsinline=1" title="LIEU ROBOWORLD 2026 YouTube video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
             </section>
           </div>
-          <section class="echo-project-details" aria-label="Project details">
-            <h2>PROJECT DETAILS</h2><dl>
-              <div><dt>Type</dt><dd>Research Lab Team Project / Exhibition Prototype</dd></div>
-              <div><dt>Year</dt><dd>2026</dd></div>
-              <div><dt>Fields</dt><dd>Human–Robot Interaction, Mobility UX, Service Design</dd></div>
-              <div><dt>Exhibition</dt><dd>ROBOWORLD 2026, KINTEX</dd></div>
-              <div><dt>Role</dt><dd>UX/UI Design, Creative Technology</dd></div>
-              <div><dt>AI Coding Tool</dt><dd>Claude Code</dd></div>
-            </dl>
-            <div class="project-echo-references lieu-references">
+          <section class="echo-project-details">
+            <div class="project-references">
               <h3>SELECTED REFERENCES</h3>
               <ol>
                 <li><h4>01 — Autonomous Mobility UX</h4><p>Ham, J., &amp; Lee, K. (2026). “An Analysis of User Experience Based on the Customer Journey in On-Demand Autonomous Driving Services.” <cite>Journal of the Korea Institute of Spatial Design, 21</cite>(1), 655–668. <a href="https://doi.org/10.35216/kisd.2026.21.1.655" target="_blank" rel="noopener noreferrer">DOI ↗︎</a></p></li>
@@ -842,107 +617,140 @@
                 <li><h4>06 — Robot Intent Communication</h4><p>Pascher, M., et al. (2023). “How to Communicate Robot Motion Intent: A Scoping Review.” <cite>CHI ’23.</cite> <a href="https://doi.org/10.1145/3544548.3580857" target="_blank" rel="noopener noreferrer">DOI ↗︎</a></p></li>
               </ol>
             </div>
-            <div class="lieu-gallery-mobile-host" data-lieu-gallery-mobile></div>
+            <div class="project-gallery-host"></div>
           </section>
         </div>
       </section>
 
-      <section class="echo-view l-grid project-case-view lieu-case-view" data-view="lieu-tools" data-template="reading" hidden aria-labelledby="lieu-tools-title">
-        <div class="echo-media project-case-media lieu-case-media" data-lieu-current="opening">
+      <section data-view="lieu-tools" hidden>
+        <div class="echo-media project-case-media panel-player" data-current-panel="opening">
           <figure class="echo-media__rectangle project-case-media__rectangle">
-            <div class="lieu-visual lieu-visual--color-edges is-active" data-lieu-panel="opening"><img src="assets/lieu/lieu-tools-overview-wide.png" alt="LIEU Sequence Editor beside the Robot Eye Motion Editor" loading="lazy" decoding="async" /></div>
-            <div class="lieu-visual lieu-visual--color-edges" data-lieu-panel="mockup"><img src="assets/lieu/lieu-tools-physical-prototype.png" alt="Early physical LIEU prototype and wiring on a worktable" loading="lazy" decoding="async" /></div>
-            <div class="lieu-visual lieu-visual--color-edges" data-lieu-panel="eyes"><video src="assets/lieu/lieu-eye-editor-output-v2.mp4?v=20261212-clean" poster="assets/lieu/lieu-eye-editor-output-v2-poster.jpg" muted loop playsinline preload="none" aria-label="Eye animation exported from the working Robot Eye Motion Editor"></video></div>
-            <div class="lieu-visual lieu-visual--color-edges lieu-visual--controller" data-lieu-panel="controller"><img src="assets/lieu/lieu-tools-installed-prototype.png" alt="LIEU prototype suspended above a robotaxi display" loading="lazy" decoding="async" /><video src="assets/lieu/lieu-sequence-editor-screen.mp4" poster="assets/lieu/lieu-sequence-editor-poster.jpg" muted loop playsinline controls preload="none" aria-label="LIEU Sequence Editor screen recording"></video></div>
-            <div class="lieu-visual lieu-visual--color-edges" data-lieu-panel="refining"><img src="assets/lieu/lieu-refining-controls.png" alt="LIEU Sequence Editor controls for motion, LED ring, and robot eyes shown side by side" loading="lazy" decoding="async" /></div>
-            <figcaption class="echo-media__caption" data-lieu-caption>LIEU / DESIGN TOOLS</figcaption>
+            <div class="media-panel media-panel--color-edges is-active" data-media-panel="opening"><img src="assets/lieu/lieu-tools-overview-wide.png" width="3516" height="1062" alt="LIEU Sequence Editor beside the Robot Eye Motion Editor" loading="lazy" decoding="async" /></div>
+            <div class="media-panel media-panel--color-edges" data-media-panel="mockup"><img src="assets/lieu/lieu-tools-physical-prototype.png" alt="Early physical LIEU prototype and wiring on a worktable" loading="lazy" decoding="async" /></div>
+            <div class="media-panel media-panel--color-edges" data-media-panel="eyes"><video src="assets/lieu/lieu-eye-editor-output-v2.mp4?v=20261212-clean" poster="assets/lieu/lieu-eye-editor-output-v2-poster.jpg" muted loop playsinline preload="none" aria-label="Eye animation exported from the working Robot Eye Motion Editor"></video></div>
+            <div class="media-panel media-panel--color-edges media-panel--controller" data-media-panel="controller"><img src="assets/lieu/lieu-tools-installed-prototype.png" alt="LIEU prototype suspended above a robotaxi display" loading="lazy" decoding="async" /><video src="assets/lieu/lieu-sequence-editor-screen.mp4" poster="assets/lieu/lieu-sequence-editor-poster.jpg" muted loop playsinline controls preload="none" aria-label="LIEU Sequence Editor screen recording"></video></div>
+            <div class="media-panel media-panel--color-edges" data-media-panel="refining"><img src="assets/lieu/lieu-refining-controls.png" alt="LIEU Sequence Editor controls for motion, LED ring, and robot eyes shown side by side" loading="lazy" decoding="async" /></div>
+            <figcaption class="echo-media__caption" data-panel-caption>LIEU / DESIGN TOOLS</figcaption>
           </figure>
         </div>
-        <div class="echo-progress" role="progressbar" aria-label="Tools for LIEU reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="echo-progress__fill"></span></div>
         <div class="echo-content">
-          <div class="echo-title"><h1 id="lieu-tools-title">TOOLS FOR LIEU</h1></div>
-          <p class="echo-summary">Two browser-based editors for designing LIEU's eye expressions and coordinating its motion, light, and media.</p>
-          <nav class="echo-related" aria-label="Related works">
-            <h2>RELATED WORKS</h2>
-            <a href="#physical-ai-lieu"><span>Physical AI LIEU</span><span>.Physical AI &amp; HRI Research</span></a>
-            <a href="#lieu-website" data-lieu-website-link><span>LIEU Website</span><span>.Art Direction &amp; Web Development</span></a>
-          </nav>
-          <div class="echo-story l-stack lieu-story">
-            <section class="echo-story__section lieu-section" data-lieu-visual="mockup">
+          <div class="echo-story l-stack">
+            <section class="echo-story__section" data-chapter-media="mockup" data-caption="EARLY PHYSICAL PROTOTYPE / FORM STUDY">
               <h2><span>A Still Image Cannot Show the Timing</span></h2>
               <p>A still image showed LIEU's form, but left the important questions open: when should it turn, where should it look, and should light or speech come first? I needed a way to see the interaction unfold.</p>
               <p>I built one editor for eye expressions and another for the full interaction sequence.</p>
-              <figure class="lieu-evidence lieu-evidence--mobile lieu-evidence--mockup"><img src="assets/lieu/lieu-tools-physical-prototype.png" alt="Early physical LIEU prototype and wiring on a worktable" loading="lazy" /><figcaption>EARLY PHYSICAL PROTOTYPE / FORM STUDY</figcaption></figure>
-              <div class="lieu-story-diagram lieu-tools-map" role="img" aria-label="A static render cannot test behavior; the eye motion editor isolates expression, while the sequence editor rehearses a complete service encounter">
-                <div class="lieu-tools-map__source">STATIC RENDER<br /><small>Form is visible; timing and attention are not.</small></div>
-                <div class="lieu-tools-map__branches"><div><small>EXPRESSION STUDY</small><strong>Robot Eye Motion Editor</strong><span>How does LIEU look and respond?</span></div><div><small>ENCOUNTER STUDY</small><strong>LIEU Sequence Editor</strong><span>How do motion, light and media arrive together?</span></div></div>
-                <span class="lieu-story-diagram__footer">ISOLATE A GESTURE →︎ REHEARSE THE WHOLE ENCOUNTER</span>
+              <figure class="evidence-grid evidence-grid--mobile evidence-grid--mockup"><img src="assets/lieu/lieu-tools-physical-prototype.png" alt="Early physical LIEU prototype and wiring on a worktable" loading="lazy" /><figcaption>EARLY PHYSICAL PROTOTYPE / FORM STUDY</figcaption></figure>
+              <div class="story-diagram tools-map" role="img" aria-label="A static render cannot test behavior; the eye motion editor isolates expression, while the sequence editor rehearses a complete service encounter">
+                <div class="tools-map__source">STATIC RENDER<br /><small>Form is visible; timing and attention are not.</small></div>
+                <div class="tools-map__branches"><div><small>EXPRESSION STUDY</small><strong>Robot Eye Motion Editor</strong><span>How does LIEU look and respond?</span></div><div><small>ENCOUNTER STUDY</small><strong>LIEU Sequence Editor</strong><span>How do motion, light and media arrive together?</span></div></div>
+                <span class="story-diagram__footer">ISOLATE A GESTURE →︎ REHEARSE THE WHOLE ENCOUNTER</span>
               </div>
             </section>
-            <section class="echo-story__section lieu-section" data-lieu-visual="eyes">
+            <section class="echo-story__section" data-chapter-media="eyes" data-caption="ROBOT EYE MOTION EDITOR / EXPORTED ANIMATION">
               <h2><span>Expression Study: What Can the Eyes Say?</span></h2>
               <p>The Robot Eye Motion Editor lets me compare eye styles, set gaze direction, and sequence expressions on a timeline. I can adjust spacing, glow, and transitions before export.</p>
               <p>It isolates one design question: which eye movements clearly signal that LIEU has noticed or is addressing someone? The video shows an export from the working editor.</p>
-              <figure class="echo-story__inline-figure lieu-inline"><video class="lieu-inline-video" src="assets/lieu/lieu-eye-editor-output-v2.mp4?v=20261212-clean" poster="assets/lieu/lieu-eye-editor-output-v2-poster.jpg" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="LIEU eye expression sequence"></video><figcaption>EXPRESSION SEQUENCE / EDITOR OUTPUT</figcaption></figure>
+              <figure class="echo-story__inline-figure"><video class="chapter-video" src="assets/lieu/lieu-eye-editor-output-v2.mp4?v=20261212-clean" poster="assets/lieu/lieu-eye-editor-output-v2-poster.jpg" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="LIEU eye expression sequence"></video><figcaption>EXPRESSION SEQUENCE / EDITOR OUTPUT</figcaption></figure>
               <p class="story-action"><a href="https://robot-eye-extractor.vercel.app/" target="_blank" rel="noopener noreferrer">Open Robot Eye Motion Editor ↗︎</a></p>
             </section>
-            <section class="echo-story__section lieu-section" data-lieu-visual="controller">
+            <section class="echo-story__section" data-chapter-media="controller" data-caption="PROTOTYPE INSTALLATION / LIEU SEQUENCE EDITOR">
               <h2><span>Sequence Study: Rehearsing the Whole Encounter</span></h2>
               <p>The LIEU Sequence Editor pairs a 3D preview with timelines for rail movement, body rotation, yaw, tilt, eye states, the LED ring, screen footage, projection, sound, and events.</p>
               <p>I can preview an approach, change its pace, check the passenger's view, and hear when an explanation begins.</p>
-              <figure class="echo-story__inline-figure lieu-inline"><video class="lieu-inline-video" src="assets/lieu/lieu-sequence-editor-screen.mp4" poster="assets/lieu/lieu-sequence-editor-poster.jpg" width="1222" height="776" muted loop playsinline preload="metadata" aria-label="LIEU Sequence Editor screen recording"></video><figcaption>LIEU SEQUENCE EDITOR / MOTION AND MEDIA TIMELINE</figcaption></figure>
+              <figure class="echo-story__inline-figure"><video class="chapter-video" src="assets/lieu/lieu-sequence-editor-screen.mp4" poster="assets/lieu/lieu-sequence-editor-poster.jpg" width="1222" height="776" muted loop playsinline preload="metadata" aria-label="LIEU Sequence Editor screen recording"></video><figcaption>LIEU SEQUENCE EDITOR / MOTION AND MEDIA TIMELINE</figcaption></figure>
               <p class="story-action"><a href="https://lieu-simulator.vercel.app/" target="_blank" rel="noopener noreferrer">Open LIEU Sequence Editor ↗︎</a></p>
             </section>
-            <section class="echo-story__section lieu-section" data-lieu-visual="refining">
+            <section class="echo-story__section" data-chapter-media="refining" data-caption="LIEU SEQUENCE EDITOR / MOTION, LIGHT AND EYES">
               <h2><span>Finding the Right Moment for Each Cue</span></h2>
               <p>I used the timeline to check which passenger LIEU addresses, what moves first, when its eyes and light respond, and when it returns to neutral.</p>
               <p>The editor gave the team a shared timing model to review before calibrating the physical prototype.</p>
               <p class="story-action"><a href="#physical-ai-lieu">Open Physical AI LIEU ↗︎</a></p>
             </section>
-            <div class="lieu-story__media-end" data-lieu-visual="blank" aria-hidden="true"></div>
+            <div data-chapter-media="blank" aria-hidden="true"></div>
           </div>
-          <section class="echo-project-details" aria-label="Project details"><h2>PROJECT DETAILS</h2><dl>
-            <div><dt>Type</dt><dd>Custom Design Tools for LIEU</dd></div>
-            <div><dt>Year</dt><dd>2026</dd></div>
-            <div><dt>Focus</dt><dd>Expression Design, Simulation, Exhibition Control</dd></div>
-            <div><dt>Tools &amp; Technologies</dt><dd>HTML, CSS, JavaScript, Three.js, Arduino, Serial Communication</dd></div>
-            <div><dt>AI Coding Tool</dt><dd>Claude Code</dd></div>
-          </dl></section>
         </div>
       </section>
 
-      <section class="echo-view l-grid detail-v2" data-view="lieu-website" data-template="feature" hidden aria-labelledby="lieu-website-title">
-        <div class="echo-media project-case-media lieu-website-media">
-          <figure class="echo-media__rectangle project-case-media__rectangle lieu-website-preview">
-            <div class="lieu-website-preview__viewport">
-              <picture class="lieu-website-preview__poster">
-                <source media="(max-width: 1200px)" srcset="assets/lieu/lieu-website-mobile-preview.jpg" />
+      <section data-view="lieu-website" hidden>
+        <div class="echo-media project-case-media website-media">
+          <figure class="echo-media__rectangle project-case-media__rectangle website-preview">
+            <div class="website-preview__viewport">
+              <picture class="website-preview__poster">
+                <source data-breakpoint="stacked" media="(max-width: 1200px)" srcset="assets/lieu/lieu-website-mobile-preview.jpg" />
                 <img src="assets/lieu-website/site/assets/video/lieu-promotion-1102.jpg" width="1920" height="1080" alt="LIEU companion on the website landing screen" loading="eager" decoding="async" />
               </picture>
-              <iframe class="lieu-website-preview__frame" data-src="assets/lieu-website/site/index.html" title="LIEU website preview" aria-hidden="true" tabindex="-1" loading="lazy"></iframe>
-              <video class="lieu-website-preview__video" data-src="assets/lieu/lieu-site-showcase.mp4" poster="assets/lieu/lieu-website-mobile-preview.jpg" width="1920" height="1080" muted playsinline autoplay controls preload="none" aria-label="LIEU website showcase video"></video>
+              <iframe class="website-preview__frame" data-src="assets/lieu-website/site/index.html" title="LIEU website preview" aria-hidden="true" tabindex="-1" loading="lazy"></iframe>
+              <video class="website-preview__video" data-src="assets/lieu/lieu-site-showcase.mp4" poster="assets/lieu/lieu-website-mobile-preview.jpg" width="1920" height="1080" muted playsinline autoplay controls preload="none" aria-label="LIEU website showcase video"></video>
             </div>
-            <a class="lieu-website-preview__open" href="https://lieu-phi.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open the full LIEU website in a new tab"></a>
+            <a class="website-preview__open" href="https://lieu-phi.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open the full LIEU website in a new tab"></a>
           </figure>
         </div>
         <div class="echo-content">
-          <div class="echo-title"><h1 id="lieu-website-title">LIEU WEBSITE</h1></div>
-          <p class="echo-summary">Art direction and web development for the LIEU project site, presenting the companion, its interaction scenarios, and prototype.</p>
-          <nav class="echo-related" aria-label="Related works">
-            <h2>RELATED WORKS</h2>
-            <a href="#physical-ai-lieu"><span>Physical AI LIEU</span><span>.Physical AI &amp; HRI Research</span></a>
-            <a href="#lieu-tools"><span>Tools for LIEU</span><span>.Creative Coding &amp; Prototyping</span></a>
-          </nav>
-          <section class="echo-project-details" aria-label="Project details">
-            <h2>PROJECT DETAILS</h2>
-            <dl>
-              <div><dt>Type</dt><dd>LIEU Project Website</dd></div>
-              <div><dt>Year</dt><dd>2026</dd></div>
-              <div><dt>Discipline</dt><dd>Art Direction, Web Design &amp; Development</dd></div>
-              <div><dt>Role</dt><dd>Design &amp; Development</dd></div>
-              <div><dt>Tools</dt><dd>HTML, CSS, JavaScript, Three.js</dd></div>
-              <div><dt>AI Coding Tool</dt><dd>Claude Code</dd></div>
-            </dl>
+        </div>
+      </section>
+
+      <section data-view="scarcity-scanner" hidden>
+        <div class="echo-media project-case-media panel-player" data-inline-panels data-current-panel="opening">
+          <figure class="echo-media__rectangle project-case-media__rectangle">
+            <div class="media-panel is-active" data-media-panel="opening"><img src="assets/scarcity-scanner/cover.jpg" width="2048" height="1152" alt="A glowing handheld scanner beside a trail of printed scenarios" loading="lazy" decoding="async" /></div>
+            <div class="media-panel" data-media-panel="bag"><img src="assets/scarcity-scanner/bag-timeline.png" width="3840" height="1672" alt="Timeline showing how shipping disruptions and uncertainty over naphtha supplies made Seoul waste bags scarce between February and March 2026" loading="lazy" decoding="async" /></div>
+            <div class="media-panel" data-media-panel="model"><img src="assets/scarcity-scanner/model-development.png" width="3840" height="3784" alt="Six Korean shortage cases and a flowchart showing how fifteen variables inform a twelve-week supply and demand simulation" loading="lazy" decoding="async" /></div>
+            <div class="media-panel" data-media-panel="banana"><img src="assets/scarcity-scanner/banana-scenario.png" width="1984" height="1790" alt="Diagram tracing a banana through the prediction model to a scenario where shipments overwhelm Korean ripening facilities" loading="lazy" decoding="async" /></div>
+            <div class="media-panel" data-media-panel="sketch"><img src="assets/scarcity-scanner/sketch.webp" width="1280" height="960" alt="Sketch of the trigger gesture, shoulder strap, and path of the printed receipt" loading="lazy" decoding="async" /></div>
+            <div class="media-panel" data-media-panel="interface"><div class="photo-pair photo-pair--interface"><img src="assets/scarcity-scanner/interface.webp" width="1920" height="477" alt="Workbench, interface sketches and the sequence of orange-on-black screens" loading="lazy" decoding="async" /><img src="assets/scarcity-scanner/interface.webp" width="1920" height="477" alt="" loading="lazy" decoding="async" /></div></div>
+            <div class="media-panel" data-media-panel="guide"><video src="assets/scarcity-scanner/guide.mp4" poster="assets/scarcity-scanner/guide.jpg" width="1620" height="1002" controls muted playsinline loop preload="none" aria-label="Claude 3D Builds walkthrough from print layout to final assembly"></video></div>
+            <div class="media-panel" data-media-panel="assembly"><div class="photo-pair photo-pair--assembly"><img src="assets/scarcity-scanner/assembly.webp" width="1920" height="477" alt="CAD model, print bed, wiring inside the shell and a test receipt" loading="lazy" decoding="async" /><img src="assets/scarcity-scanner/assembly.webp" width="1920" height="477" alt="" loading="lazy" decoding="async" /></div></div>
+            <div class="media-panel" data-media-panel="scan"><img src="assets/scarcity-scanner/scan.webp" width="1388" height="782" alt="The scanner displaying orange text above a phone on the table" loading="lazy" decoding="async" /></div>
+            <div class="media-panel" data-media-panel="receipt"><img src="assets/scarcity-scanner/receipt.webp" width="1704" height="1278" alt="A hand collecting a printed scenario from the crossbody printer" loading="lazy" decoding="async" /></div>
+            <div class="media-panel" data-media-panel="gwansang"><img src="assets/scarcity-scanner/gwansang.webp" width="1200" height="1600" alt="The same translucent scanner running a colourful Korean fortune-telling interface" loading="lazy" decoding="async" /></div>
+            <figcaption class="echo-media__caption" data-panel-caption aria-live="polite">SCARCITY SCANNER / OBJECT FOUND</figcaption>
+          </figure>
+        </div>
+        <section class="project-gallery" aria-label="Scarcity Scanner process gallery">
+          <div class="project-photo-grid" role="group" aria-label="Prototyping and field tests" data-gallery="scanner"></div>
+        </section>
+        <div class="echo-content">
+          <div class="echo-story l-stack">
+            <section class="echo-story__section" data-chapter-media="bag" data-caption="FEBRUARY TO MARCH 2026 / SEOUL">
+              <h2><span>What Changed in a Month?</span></h2>
+              <p>In February 2026, a municipal trash bag in Seoul was an everyday consumable. By March, the same bag had become a scarce necessity. What made it so valuable in just one month?</p>
+              <p>I traced the shift through disruptions to shipping in the Strait of Hormuz and uncertainty over the supply of naphtha, a raw material for plastics. I wanted to show how much of everyday life depends on conditions we rarely notice.</p>
+            </section>
+            <section class="echo-story__section" data-chapter-media="model" data-caption="SIX CASES / FIVE CATEGORIES / FIFTEEN VARIABLES">
+              <h2><span>Developing the AI Model</span></h2>
+              <p>I used ChatGPT to compare six shortages in Korea. For each one, I traced how an initial event affected supply and demand, drawing on news reports, industry data, policy changes and consumer responses.</p>
+              <p>The comparison yielded fifteen variables in five groups. They describe how an object is made, how it reaches buyers, why people need it, what prompts them to buy it and how a shortage develops or eases.</p>
+              <p>The model checks domestic production and import routes against events from the past 45 days. It considers how companies, governments and consumers might respond, then simulates supply and demand over twelve weeks.</p>
+              <p data-chapter-media="banana" data-caption="MODEL TEST / BANANAS">With a banana as input, the model generated a scenario in which extreme weather reduces Philippine exports. Korean importers secure fruit from Ecuador and other suppliers. The new shipping schedules bring several shipments into port at once, exceeding the capacity of Korea’s ripening facilities.</p>
+              <p>To evaluate a scenario, the model checks the evidence behind it and asks how plausible the outcome is. Could another supplier fill the gap? Would removing the bottleneck shorten the shortage? How far would the effects spread across Korea?</p>
+            </section>
+            <section class="echo-story__section" data-chapter-media="sketch" data-caption="CONCEPT SKETCH / SCAN AND PRINT">
+              <h2><span>From a Price Check to a Future Scenario</span></h2>
+              <p>I sketched tools for looking at an object, touching it and scanning it by hand. I chose the familiar gesture of a barcode scanner. Pulling the trigger would reveal how the object might become scarce in the future instead of displaying its current price.</p>
+              <p>I used a paper mockup to check the grip, trigger and screen positions. I also tested the camera, LCD and button with a Raspberry Pi 4B.</p>
+              <p data-chapter-media="interface" data-caption="INTERFACE / CAPTURE TO RESULTS">I designed the screens around the trigger press. The scanner shows the object it recognises, visualises the analysis and presents three scenarios ranging from plausible disruptions to unexpected ones.</p>
+            </section>
+            <section class="echo-story__section" data-chapter-media="guide" data-caption="CLAUDE 3D BUILDS / ASSEMBLY GUIDE">
+              <h2><span>Building the Scanner with Claude 3D Builds</span></h2>
+              <p>I brought sketches and STEP files for the electronic components into Claude 3D Builds. I used them to model the housing, position the parts and plan the screw mounts and cable routes.</p>
+              <p>In the Build it tab, I checked the printer model and the layout of the parts on the print bed. I downloaded a 3MF file with settings for transparent PETG and printed the housing.</p>
+              <p data-chapter-media="assembly" data-caption="FABRICATION / MODEL TO PRINTED RECEIPT">I followed the 3D assembly guide to secure the electronics inside the printed shell and wire the camera, display and trigger to the Raspberry Pi.</p>
+            </section>
+            <section class="echo-story__section" data-chapter-media="scan" data-caption="SCANNING A SMARTPHONE">
+              <h2><span>Scanning a Smartphone</span></h2>
+              <p>With the printer worn across the body, the user points the scanner at a smartphone and presses the trigger. The screen shows the phone, then three possible futures in which it becomes scarce.</p>
+              <p data-chapter-media="receipt" data-caption="OUTPUT / PRINTED SCENARIOS">The printer produces a receipt with the scenarios. The phone is still there in front of you. I wanted people to ask whether the things we take for granted today will still be there tomorrow.</p>
+              <p class="story-action"><a href="https://youtu.be/awBKDyFqvas?si=p6hO4pcrFwQwb0lB" target="_blank" rel="noopener noreferrer">Watch the scanner in use on YouTube ↗</a></p>
+            </section>
+            <section class="echo-story__section" data-chapter-media="gwansang" data-caption="SPIN-OFF / GWANSANG SCANNER">
+              <h2><span>Bonus — The Gwansang Scanner</span></h2>
+              <p>I kept the hardware and rewrote the software for a playful take on gwansang (관상), the Korean practice of face reading. The user chooses a topic, faces the camera and receives a printed fortune.</p>
+              <p>OpenCV YuNet detects five points on the face. The software uses the spacing of the eyes, the position of the nose and the width of the mouth to select one of 36 fictional fortunes for the chosen topic. It runs offline on the Raspberry Pi and displays the result on the LCD before printing it.</p>
+              <p>The Instagram Reel showing the Gwansang Scanner reached 570,000 views in one day.</p>
+            </section>
+          </div>
+          <section class="echo-project-details">
+            <div class="project-gallery-host"></div>
           </section>
         </div>
       </section>
@@ -969,81 +777,7 @@
             </nav>
           </div>
         </div>
-        <ol class="about-gallery" aria-label="Photographs from Chaebin Lee's archive">
-          <li><img src="assets/about/photo-001.jpg" width="1000" height="750" alt="Archive photograph 1 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-002.jpg" width="750" height="1000" alt="Archive photograph 2 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-003.jpg" width="1000" height="750" alt="Archive photograph 3 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-004.jpg" width="750" height="1000" alt="Archive photograph 4 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-005.jpg" width="1000" height="750" alt="Archive photograph 5 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-006.jpg" width="1000" height="750" alt="Archive photograph 6 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-007.jpg" width="1000" height="750" alt="Archive photograph 7 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-008.jpg" width="1000" height="563" alt="Archive photograph 8 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-009.jpg" width="1000" height="754" alt="Archive photograph 9 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-010.jpg" width="750" height="1000" alt="Archive photograph 10 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-011.jpg" width="750" height="1000" alt="Archive photograph 11 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-012.jpg" width="563" height="1000" alt="Archive photograph 12 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-013.jpg" width="1000" height="750" alt="Archive photograph 13 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-014.jpg" width="1000" height="563" alt="Archive photograph 14 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-015.jpg" width="750" height="1000" alt="Archive photograph 15 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-016.jpg" width="750" height="1000" alt="Archive photograph 16 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-017.jpg" width="750" height="1000" alt="Archive photograph 17 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-018.jpg" width="750" height="1000" alt="Archive photograph 18 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-019.jpg" width="1000" height="750" alt="Archive photograph 19 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-020.jpg" width="1000" height="750" alt="Archive photograph 20 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-021.jpg" width="1000" height="750" alt="Archive photograph 21 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-022.jpg" width="750" height="1000" alt="Archive photograph 22 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-023.jpg" width="1000" height="750" alt="Archive photograph 23 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-024.jpg" width="750" height="1000" alt="Archive photograph 24 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-025.jpg" width="750" height="1000" alt="Archive photograph 25 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-026.jpg" width="750" height="1000" alt="Archive photograph 26 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-027.jpg" width="563" height="1000" alt="Archive photograph 27 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-028.jpg" width="563" height="1000" alt="Archive photograph 28 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-029.jpg" width="1000" height="750" alt="Archive photograph 29 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-030.jpg" width="750" height="1000" alt="Archive photograph 30 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-031.jpg" width="750" height="1000" alt="Archive photograph 31 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-032.jpg" width="1000" height="750" alt="Archive photograph 32 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-033.jpg" width="750" height="1000" alt="Archive photograph 33 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-034.jpg" width="1000" height="563" alt="Archive photograph 34 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-036.jpg" width="1000" height="750" alt="Archive photograph 36 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-037.jpg" width="1000" height="750" alt="Archive photograph 37 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-038.jpg" width="750" height="1000" alt="Archive photograph 38 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-039.jpg" width="1000" height="750" alt="Archive photograph 39 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-040.jpg" width="750" height="1000" alt="Archive photograph 40 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-041.jpg" width="750" height="1000" alt="Archive photograph 41 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-042.jpg" width="1000" height="750" alt="Archive photograph 42 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-043.jpg" width="750" height="1000" alt="Archive photograph 43 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-044.jpg" width="750" height="1000" alt="Archive photograph 44 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-045.jpg" width="750" height="1000" alt="Archive photograph 45 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-046.jpg" width="563" height="1000" alt="Archive photograph 46 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-047.jpg" width="750" height="1000" alt="Archive photograph 47 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-048.jpg" width="1000" height="563" alt="Archive photograph 48 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-049.jpg" width="563" height="1000" alt="Archive photograph 49 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-050.jpg" width="1000" height="750" alt="Archive photograph 50 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-051.jpg" width="1000" height="750" alt="Archive photograph 51 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-052.jpg" width="1000" height="750" alt="Archive photograph 52 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-053.jpg" width="750" height="1000" alt="Archive photograph 53 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-054.jpg" width="1000" height="750" alt="Archive photograph 54 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-055.jpg" width="1000" height="625" alt="Archive photograph 55 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-056.jpg" width="1000" height="625" alt="Archive photograph 56 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-057.jpg" width="750" height="1000" alt="Archive photograph 57 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-058.jpg" width="750" height="1000" alt="Archive photograph 58 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-059.jpg" width="1000" height="750" alt="Archive photograph 59 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-060.jpg" width="1000" height="750" alt="Archive photograph 60 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-061.jpg" width="750" height="1000" alt="Archive photograph 61 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-062.jpg" width="1000" height="750" alt="Archive photograph 62 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-063.jpg" width="1000" height="750" alt="Archive photograph 63 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-064.jpg" width="1000" height="750" alt="Archive photograph 64 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-065.jpg" width="1000" height="750" alt="Archive photograph 65 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-066.jpg" width="1000" height="563" alt="Archive photograph 66 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-067.jpg" width="563" height="1000" alt="Archive photograph 67 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-069.jpg" width="1000" height="750" alt="Archive photograph 69 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-070.jpg" width="750" height="1000" alt="Archive photograph 70 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-071.jpg" width="1000" height="750" alt="Archive photograph 71 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-072.jpg" width="1000" height="750" alt="Archive photograph 72 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-073.jpg" width="1000" height="750" alt="Archive photograph 73 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-074.jpg" width="1000" height="750" alt="Archive photograph 74 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-075.jpg" width="750" height="1000" alt="Archive photograph 75 of 76" loading="lazy" decoding="async" /></li>
-          <li><img src="assets/about/photo-076.jpg" width="1000" height="750" alt="Archive photograph 76 of 76" loading="lazy" decoding="async" /></li>
+        <ol class="about-gallery" aria-label="Photographs from Chaebin Lee's archive" data-gallery="about">
         </ol>
         <p class="about-gallery__follow"><a href="https://www.instagram.com/jjjiinnchaep/" target="_blank" rel="noopener noreferrer">FOLLOW FOR MORE PHOTOS</a></p>
       </section>
@@ -1052,205 +786,27 @@
 
         <div class="cv-intro">
           <h2>IF YOU’RE LOOKING FOR SOMEONE IN...</h2>
-          <ul class="cv-disciplines" aria-label="Areas of practice">
-            <li><button type="button" data-cv-filter="ux-design" aria-pressed="true">[-] UX Design</button></li>
-            <li><button type="button" data-cv-filter="creative-technology" aria-pressed="true">[-] Creative Technology</button></li>
-            <li><button type="button" data-cv-filter="physical-ai" aria-pressed="true">[-] Physical AI</button></li>
-            <li><button type="button" data-cv-filter="web-development" aria-pressed="true">[-] Web Development</button></li>
-            <li><button type="button" data-cv-filter="research" aria-pressed="true">[-] Research</button></li>
-          </ul>
-          <div class="cv-mobile-download" aria-label="Download CV as PDF">
-            <a href="assets/cv/Chaebin_Lee_CV.pdf?v=20261211-new" download="Chaebin_Lee_CV.pdf" data-cv-pdf="en" aria-label="Download English CV as PDF">EN .PDF</a>
-            <a href="assets/cv/Chaebin_Lee_CV_KR.pdf?v=20261214-cv" download="Chaebin_Lee_CV_KR.pdf" data-cv-pdf="ko" aria-label="Download Korean CV as PDF">KR .PDF</a>
-          </div>
+          <ul class="cv-disciplines" aria-label="Areas of practice"></ul>
+          <div class="cv-mobile-download" aria-label="Download CV as PDF"></div>
         </div>
         <div class="cv-columns">
           <div class="cv-left-column" role="region" aria-label="Education, experience and exhibitions" tabindex="0">
-            <section class="cv-group cv-education" aria-labelledby="cv-education-title">
-              <h2 id="cv-education-title"><span>EDUCATION</span></h2>
-              <div class="cv-group__body">
-                <div class="cv-entry">
-                  <span class="cv-date">2022.03 - Present</span>
-                  <h3>Hongik University, Design Convergence</h3>
-                  <p>Sejong, Korea</p>
-                </div>
-              </div>
-            </section>
+            <section class="cv-group cv-education" data-cv-group="education" aria-labelledby="cv-education-title"></section>
 
-            <section class="cv-group cv-experience" aria-labelledby="cv-experience-title">
-              <h2 id="cv-experience-title"><span>EXPERIENCE</span></h2>
-              <div class="cv-group__body">
-                <div class="cv-entry">
-                  <a class="cv-experience__link" href="http://www.hidelab.co.kr/" target="_blank" rel="noopener noreferrer" data-cursor-label="VISIT WEBSITE" aria-label="Visit HIDE Lab website (opens in a new tab)">
-                    <span class="cv-date">2026.07 - Present</span>
-                    <h3>Undergraduate Researcher at HIDE Lab, Hongik University</h3>
-                    <p>Seoul, Korea</p>
-                  </a>
-                </div>
-                <div class="cv-entry">
-                  <a class="cv-experience__link" href="https://techdesigno.com/" target="_blank" rel="noopener noreferrer" data-cursor-label="VISIT WEBSITE" aria-label="Visit Techdesigno official website (opens in a new tab)">
-                    <span class="cv-date">2025.10 - 2026.01</span>
-                    <h3>Graphic &amp; Web Design Intern at Techdesigno</h3>
-                    <p>West Orange, NJ, USA</p>
-                  </a>
-                </div>
-                <div class="cv-entry">
-                  <span class="cv-date">2024.02 – 2025.03</span>
-                  <h3>Freelance Graphic &amp; 3D Motion Graphics Designer at Skin&amp;Lab</h3>
-                  <p>Seoul, Korea</p>
-                </div>
-              </div>
-            </section>
+            <section class="cv-group cv-experience" data-cv-group="experience" aria-labelledby="cv-experience-title"></section>
 
-            <section class="cv-group cv-exhibitions" aria-labelledby="cv-exhibitions-title">
-              <h2 id="cv-exhibitions-title"><span>EXHIBITIONS</span></h2>
-              <div class="cv-group__body">
-                <div class="cv-entry">
-                  <span class="cv-date">2026.12</span>
-                  <h3>DDP NEXT DESIGN</h3>
-                  <p>Seoul, Korea</p>
-                </div>
-                <div class="cv-entry">
-                  <span class="cv-date">2026.11</span>
-                  <h3>Hongik University Design Convergence Graduation Exhibition</h3>
-                  <p>Seongsu, Seoul, Korea</p>
-                </div>
-                <div class="cv-entry">
-                  <span class="cv-date">2026.11</span>
-                  <h3>ROBOWORLD 2026</h3>
-                  <p>KINTEX, Goyang, Korea</p>
-                </div>
-                <div class="cv-entry">
-                  <span class="cv-date">2026.08</span>
-                  <h3>P.eye Group Exhibition</h3>
-                  <p>Seongsu, Seoul, Korea</p>
-                </div>
-              </div>
-            </section>
+            <section class="cv-group cv-exhibitions" data-cv-group="exhibitions" aria-labelledby="cv-exhibitions-title"></section>
             <span class="cv-scroll-end" aria-hidden="true"></span>
           </div>
 
           <div class="cv-right-column" role="region" aria-label="Projects, activities, research and skills" tabindex="0">
-            <section class="cv-group cv-projects" aria-labelledby="cv-projects-title">
-              <h2 id="cv-projects-title"><span>PROJECTS</span></h2>
-              <div class="cv-group__body">
-                <article class="cv-project">
-                  <div class="cv-project__meta"><span>2026.03 - Present</span><span>Online</span></div>
-                  <h3>Independent Creative Technology Experiments</h3>
-                  <p>Self-directed explorations across creative coding, AI-assisted workflows, robotic motion, physical computing, and digital fabrication.</p>
-                </article>
-                <article class="cv-project">
-                  <div class="cv-project__meta"><span>2026.03 - 2026.12</span><span>Sejong &amp; Seoul, Korea</span></div>
-                  <h3>Project ECHO: Manifestation of Our Distributed Selves</h3>
-                  <p>Built an interactive installation that places a visitor's portrait in imagined worlds informed by cloud infrastructure, alongside a moving physical guide.</p>
-                </article>
-                <article class="cv-project">
-                  <div class="cv-project__meta"><span>2026.09 - 2026.11</span><span>Seoul, Korea</span></div>
-                  <h3>LIEU: A Physical AI Companion for Autonomous Vehicles</h3>
-                  <p>Designed passenger interactions for a ceiling-mounted robotaxi companion and developed tools to sequence its movement, expressions, light, and media.</p>
-                </article>
-                <article class="cv-project">
-                  <div class="cv-project__meta"><span>2026.03 - 2026.08</span><span>Seoul, Korea</span></div>
-                  <h3>Physical AI Interaction Design &amp; PoC Development</h3>
-                  <p>Collaborated with HIDE Lab and Samsung Electronics' UX Innovation Group on interaction scenarios and design proofs of concept for Physical AI products.</p>
-                </article>
-                <article class="cv-project">
-                  <div class="cv-project__meta"><span>2026.03 - 2026.08</span><span>Seoul, Korea</span></div>
-                  <h3>P.eye: Button-Operated Interactive Installation</h3>
-                  <p>Built an interactive installation that uses a USB button, webcam hand tracking, and real-time visuals to question how AI classifies human expression.</p>
-                </article>
-                <article class="cv-project">
-                  <div class="cv-project__meta"><span>2026.05 - 2026.06</span><span>Seoul, Korea</span></div>
-                  <h3>SAVY: Savings Companion Robot</h3>
-                  <p>Developed a savings companion that receives cash and responds with sound and movement, exploring whether a physical ritual can make saving more deliberate.</p>
-                </article>
-                <article class="cv-project">
-                  <div class="cv-project__meta"><span>2026.05 - 2026.06</span><span>Sejong, Korea</span></div>
-                  <h3>Mind Garden: Im Nansu Ginkgo Tree</h3>
-                  <p>Developed a Unity-based interactive experience around a local ginkgo tree, inviting visitors to contribute to its story.</p>
-                </article>
-                <article class="cv-project">
-                  <div class="cv-project__meta"><span>2025.10 - 2026.01</span><span>West Orange, NJ, USA</span></div>
-                  <h3>Techdesigno: Corporate Website Redesign</h3>
-                  <p>Led the agency’s website redesign as Project Manager and Web Designer, overseeing information architecture, content strategy, visual design, and WordPress development from planning to launch.</p>
-                </article>
-                <article class="cv-project">
-                  <div class="cv-project__meta"><span>2024.10 - 2024.12</span><span>Sejong, Korea</span></div>
-                  <h3>H!UP: Mobile Exhibition Service for Small Schools</h3>
-                  <p>Designed a mobile exhibition service and digital interfaces to support collaborative creative activities in small schools.</p>
-                </article>
-              </div>
-            </section>
+            <section class="cv-group cv-projects" data-cv-group="projects" aria-labelledby="cv-projects-title"></section>
 
-            <section class="cv-group cv-activities" aria-labelledby="cv-activities-title">
-              <h2 id="cv-activities-title"><span>ACTIVITIES</span></h2>
-              <div class="cv-group__body">
-                <article class="cv-project">
-                  <div class="cv-project__meta"><span>2026.12</span><span>Seoul, Korea</span></div>
-                  <h3>Physical AI Hackathon Korea (Agora × Rokid)</h3>
-                  <p>Prototyped a personalized AI companion for Rokid smart glasses during a one-day hackathon, exploring character-based visual interactions and conversational voice interfaces using Rokid and Agora developer tools.</p>
-                </article>
-                <article class="cv-project">
-                  <div class="cv-project__meta"><span>2026.11 - 2026.12</span><span>Seoul, Korea</span></div>
-                  <h3>DDP NEXT DESIGN Exhibition Committee</h3>
-                  <p>Exhibition committee member supporting spatial arrangement, installation, coordination, and on-site exhibition operations.</p>
-                </article>
-                <article class="cv-project">
-                  <div class="cv-project__meta"><span>2026.03 - 2026.08</span><span>Seoul, Korea</span></div>
-                  <h3>P.eye: Intercollegiate XR Club</h3>
-                  <p>Intercollegiate XR club exploring interactive media, creative coding, and physical computing through collaborative studies and exhibitions.</p>
-                </article>
-                <article class="cv-project">
-                  <div class="cv-project__meta"><span>2025.08 - 2026.01</span><span>Los Angeles &amp; New Jersey, USA</span></div>
-                  <h3>Korea WEST Program</h3>
-                  <p>13th Cohort participant in a government-sponsored international exchange and internship program, combining cross-cultural experiences with professional design practice in the United States.</p>
-                </article>
-                <article class="cv-project">
-                  <div class="cv-project__meta"><span>2025.05</span><span>Sejong, Korea</span></div>
-                  <h3>AI Workshop: Into the Generative</h3>
-                  <p>Team Leader in a generative AI design workshop exploring speculative scenarios and AI-assisted visual production.</p>
-                </article>
-                <article class="cv-project">
-                  <div class="cv-project__meta"><span>2024.08</span><span>Hakodate, Japan</span></div>
-                  <h3>Korea–Japan Summer Design Workshop</h3>
-                  <p>International collaborative design workshop at Future University Hakodate, exploring spatial regeneration and community-centered design.</p>
-                </article>
-                <article class="cv-project">
-                  <div class="cv-project__meta"><span>2024.03 - 2024.08</span><span>Seoul, Korea</span></div>
-                  <h3>University MakeUs Challenge</h3>
-                  <p>UX/UI Designer in an intercollegiate app development program, collaborating with product managers and developers on digital product design and implementation.</p>
-                </article>
-              </div>
-            </section>
+            <section class="cv-group cv-activities" data-cv-group="activities" aria-labelledby="cv-activities-title"></section>
 
-            <section class="cv-group cv-research" aria-labelledby="cv-research-title">
-              <h2 id="cv-research-title"><span>RESEARCH</span></h2>
-              <div class="cv-group__body">
-                <article class="cv-project">
-                  <div class="cv-project__meta"><span>2026.11</span><span>Incheon, Korea</span></div>
-                  <h3>2026 KSDS Fall International Conference</h3>
-                  <p>Research paper co-author. “Designing a Behavior Grammar for a Lamp-Type AI Companion and Implementing a Scenario-Based Behavior Sequence Generation Prototype” formalizes companion behaviors and explores how interaction scenarios can generate behavior sequences.</p>
-                </article>
-              </div>
-            </section>
+            <section class="cv-group cv-research" data-cv-group="research" aria-labelledby="cv-research-title"></section>
 
-            <section class="cv-group cv-skills" aria-labelledby="cv-skills-title">
-              <h2 id="cv-skills-title"><span>SKILLS</span></h2>
-              <div class="cv-group__body">
-                <div class="cv-entry">
-                  <h3>Languages</h3>
-                  <p>Korean Native, English (IELTS 8.0 / TOEIC 970 / OPIc AL)</p>
-                </div>
-                <div class="cv-entry">
-                  <h3>Technical Skills</h3>
-                  <p>JavaScript, HTML/CSS, Three.js, p5.js, MediaPipe, Vite, Vercel, Unity, TouchDesigner, Arduino, ESP32, Figma, Maze, Blender, Fusion 360, WordPress</p>
-                </div>
-                <div class="cv-entry">
-                  <h3>AI &amp; Generative Tools</h3>
-                  <p>Claude Code, OpenAI Codex, Google Antigravity, ChatGPT, Midjourney, Meshy AI, Magnific AI</p>
-                </div>
-              </div>
-            </section>
+            <section class="cv-group cv-skills" data-cv-group="skills" aria-labelledby="cv-skills-title"></section>
             <span class="cv-scroll-end" aria-hidden="true"></span>
           </div>
         </div>
@@ -1285,17 +841,11 @@
       </div>
     </div>
     <div class="grid-guides" id="grid-guides" aria-hidden="true" hidden>
-      <div class="grid-guides__columns"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="grid-guides__columns"></div>
       <div class="grid-guides__rows"></div>
     </div>
     <div class="drag-trail" aria-hidden="true"></div>
     <div class="custom-cursor" aria-hidden="true">
-      <svg class="custom-cursor__arrow" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M-1.83102e-05 -0.000469971L19.4738 7.33959L11.1121 11.1116L7.34007 19.4734L-1.83102e-05 -0.000469971Z" fill="currentColor" />
-      </svg>
-      <svg class="custom-cursor__square" width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="15" height="15" fill="currentColor" />
-      </svg>
       <span class="custom-cursor__label"></span>
     </div>
   </body>

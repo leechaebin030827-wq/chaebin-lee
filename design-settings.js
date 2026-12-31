@@ -6,7 +6,8 @@ window.TEMPLATE_DESIGN_SETTINGS = {
       "bodyLeading": 1.4,
       "paragraphGap": 10,
       "sectionGap": 64,
-      "detailsGap": 20
+      "detailsGap": 20,
+      "figureTopGap": 24
     },
     "mobile": {
       "titleTopGap": 70,
@@ -24,44 +25,14 @@ window.TEMPLATE_DESIGN_SETTINGS = {
       "detailsItemGap": 24,
       "detailsLabelValueGap": 0,
       "detailsValueLeading": 1.4,
-      "figureTopGap": 24,
-      "elementSpacing": [
-        {
-          "route": "project-echo",
-          "path": [
-            3,
-            3
-          ],
-          "bottom": 0
-        }
-      ]
+      "figureTopGap": 24
     }
   },
   "feature": {
     "desktop": {
-      "headingGap": 10,
-      "bodyLeading": 1.4,
-      "paragraphGap": 10,
-      "figureTopGap": 24
+      "bodyLeading": 1.4
     },
-    "mobile": {
-      "titleTopGap": 70,
-      "titleSize": 32,
-      "summarySize": 14,
-      "summaryLeading": 1.4,
-      "storyTopGap": 64,
-      "headingSize": 21,
-      "headingGap": 16,
-      "bodyAlign": "justify",
-      "bodyLeading": 1.4,
-      "relatedItemSize": 12,
-      "relatedItemGap": 4,
-      "detailsGap": 20,
-      "detailsItemGap": 24,
-      "detailsLabelValueGap": 0,
-      "detailsValueLeading": 1.4,
-      "figureTopGap": 24
-    }
+    "mobile": {}
   },
   "about": {
     "desktop": {},

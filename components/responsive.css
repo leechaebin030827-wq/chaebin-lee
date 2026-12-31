@@ -1,0 +1,66 @@
+@media (min-width: 1201px) /* bp:stacked */ {
+  .identity { top: var(--identity-top-desktop); left: var(--layout-desktop-edge); }
+  .site-nav { top: var(--site-nav-top-desktop); right: var(--layout-desktop-edge); gap: var(--site-nav-gap-desktop); }
+  .works-view { right: var(--layout-desktop-edge); left: var(--layout-desktop-edge); --works-bottom: var(--layout-desktop-edge); }
+
+  .about-center { width: var(--about-center-width-desktop); }
+  .about-mark { width: var(--about-mark-width-desktop); height: auto; }
+  .about-title { margin-top: var(--about-title-margin-top-desktop); font-size: var(--about-title-font-size-desktop); }
+  .about-bio { margin-top: var(--about-bio-margin-top-desktop); font-size: var(--type-body-small); }
+  .about-bio p + p { margin-top: var(--about-bio-p-p-margin-top-desktop); }
+  .about-links { margin-top: var(--about-links-margin-top-desktop); font-size: var(--type-small); }
+
+}
+
+/* Carry the laptop reading layout through wider desktop widths. */
+@media (min-width: 1201px) /* bp:stacked */ {
+  .echo-view[data-template="feature"] { width: var(--feature-echo-view-width-desktop); max-width: none; padding-inline: 0; }
+  [data-template="feature"] .echo-related { grid-row: 2; margin-top: 0; }
+  .echo-view .echo-media { padding-right: var(--project-media-padding-right-desktop); }
+  .echo-view[data-template="reading"] { column-gap: var(--layout-desktop-gap); padding-inline: var(--layout-desktop-gap); }
+  .echo-view[data-template="reading"] .echo-story { width: var(--project-story-width-desktop); max-width: none; }
+  .echo-view[data-template="reading"] .echo-story h2 { font-size: var(--type-small-heading); }
+  .echo-view[data-template="reading"] .echo-story p { font-size: var(--type-ui-large); }
+  .echo-view[data-template="reading"] .echo-related,
+  .echo-view[data-template="reading"] .echo-project-details { font-size: var(--type-small); }
+
+  /* Keep the reading hierarchy legible at laptop widths across every page. */
+  .identity { font-size: var(--identity-font-size-desktop); }
+  .site-nav { font-size: var(--site-nav-font-size-desktop); }
+  .detail-row { font-size: var(--detail-row-font-size-desktop); }
+  .cv-disciplines li { font-size: var(--type-ui-large); }
+  .cv-date, .cv-entry p, .cv-project__meta, .cv-project p { font-size: var(--type-ui-large); }
+  .cv-entry h3, .cv-project h3 { font-size: var(--type-body); }
+
+  .echo-view .echo-summary { font-size: var(--type-ui-large); }
+  .echo-view .echo-story h2 { font-size: var(--type-small-heading); }
+  .echo-view .echo-story p { font-size: var(--type-ui-large); }
+  .echo-view .echo-related,
+  .echo-view .echo-project-details { font-size: var(--type-small); }
+  .echo-view .echo-project-details h2 { font-size: inherit; }
+}
+
+@media (min-width: 1513px) /* bp:laptop */ {
+  .identity { font-size: var(--type-ui-large); }
+  .site-nav { font-size: var(--type-label); }
+  .project-trigger { font-size: var(--type-mobile-heading); }
+  .detail-row { font-size: var(--type-body); }
+  .echo-view .echo-content h1 { font-size: var(--type-wide-title); }
+  .echo-view .echo-summary { font-size: var(--type-ui-large); }
+  .echo-view .echo-story h2 { font-size: var(--type-small-heading); }
+  .echo-view .echo-story p { font-size: var(--type-ui-large); }
+  .echo-view .echo-related, .echo-view .echo-project-details { font-size: var(--type-small); }
+  .cv-title, .cv-intro h2 { font-size: var(--type-section-heading); }
+  .cv-disciplines li, .cv-group h2, .cv-date, .cv-entry p, .cv-project__meta, .cv-project p { font-size: var(--type-ui-large); }
+  .cv-entry h3, .cv-project h3 { font-size: var(--type-body); }
+  .echo-view {
+    --echo-title-bottom: var(--layout-large-pin-top);
+    --echo-details-pin-top: calc(var(--echo-title-bottom) + var(--size-step-24));
+    --echo-story-snap-top: var(--echo-title-bottom);
+  }
+}
+
+/* Let every project finish scrolling past its pinned title. */
+@media (min-width: 561px) /* bp:phone */ {
+  .echo-view { padding-bottom: var(--layout-gallery-end); }
+}

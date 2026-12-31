@@ -1,0 +1,10 @@
+/* Shared cascade for every portfolio and management page. */
+@import "design-system.css";
+@import "design/roles.css";
+@import "layout-system.css";
+@import "components/ui.css";
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+button, input, select, textarea { font: inherit; }
