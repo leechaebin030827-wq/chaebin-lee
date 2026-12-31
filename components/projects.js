@@ -87,7 +87,7 @@
       .map(panel => [panel.dataset.mediaPanel, panel]));
     for (const marker of view.querySelectorAll('.echo-story [data-chapter-media]')) {
       const panel = panels.get(marker.dataset.chapterMedia);
-      if (!panel) continue;
+      if (!panel?.firstElementChild) continue; // Embeds move between the story and an empty panel.
       const figure = element('figure', 'evidence-grid evidence-grid--mobile');
       const artwork = panel.firstElementChild.cloneNode(true);
       if (artwork.matches('video')) artwork.classList.add('chapter-video');

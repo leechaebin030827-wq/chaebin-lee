@@ -99,7 +99,7 @@
 @media (min-width: 1201px) /* bp:stacked */ and (prefers-reduced-motion: no-preference) {
   html:has(.echo-view:not([hidden]) .echo-story__section) { scroll-snap-type: y proximity; }
   .echo-view, .echo-view .echo-story__section, .echo-view .echo-project-details { scroll-snap-align: start; }
-  .echo-story__section > p[data-chapter-media] {
+  .echo-story__section > :is(p, .story-film)[data-chapter-media] {
     scroll-snap-align: start;
     scroll-margin-top: var(--echo-story-snap-top);
   }
@@ -134,4 +134,14 @@
 .project-photo-item img[data-crop], .about-lightbox__image[data-crop] {
   aspect-ratio: var(--crop-ratio, auto);
   object-fit: cover;
+}
+
+.story-film { margin-top: var(--echo-story-p-p-margin-top); }
+.story-film .video-link, .media-panel > .video-link:only-child { min-height: 0; }
+.echo-view .panel-player[data-current-panel="walkthrough"] .echo-media__rectangle {
+  width: min(var(--project-media-rectangle-width-desktop-2), calc(var(--layout-case-media-height) * 16 / 9));
+  aspect-ratio: var(--ratio-16-9);
+}
+@media (min-width: 1201px) /* bp:stacked */ and (max-height: 540px) /* bp:shortHeight */ {
+  .panel-player[data-current-panel="walkthrough"] { visibility: hidden; }
 }
