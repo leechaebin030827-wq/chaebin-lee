@@ -10,7 +10,6 @@ window.PORTFOLIO = {
     }
   },
   "groups": [
-    "SCARCITY SCANNER: WHAT IF EVERYDAY OBJECTS BECAME SCARCE? (2026)",
     "PROJECT ECHO: MANIFESTATIONS OF OUR DISPERSED SELVES (2026)",
     "LIEU: A PHYSICAL AI COMPANION FOR ROBOTAXIS (2026)",
     "SAVY: MAKING SAVING FEEL REAL (2026)",
@@ -18,7 +17,7 @@ window.PORTFOLIO = {
   ],
   "projects": {
     "project-echo": {
-      "group": 1,
+      "group": 0,
       "title": "Project ECHO",
       "discipline": "Interactive Media Art",
       "template": "reading",
@@ -66,7 +65,7 @@ window.PORTFOLIO = {
       ]
     },
     "embodied-echo": {
-      "group": 1,
+      "group": 0,
       "title": "Physical ECHO",
       "discipline": "Kinetic Design & Fabrication",
       "template": "reading",
@@ -116,7 +115,7 @@ window.PORTFOLIO = {
       ]
     },
     "on-echo": {
-      "group": 1,
+      "group": 0,
       "title": "ECHO Story",
       "discipline": "Editorial & Graphic Design",
       "template": "feature",
@@ -154,7 +153,7 @@ window.PORTFOLIO = {
       ]
     },
     "physical-ai-lieu": {
-      "group": 2,
+      "group": 1,
       "title": "Physical AI LIEU",
       "discipline": "Physical AI & HRI Design",
       "template": "reading",
@@ -198,7 +197,7 @@ window.PORTFOLIO = {
       ]
     },
     "lieu-tools": {
-      "group": 2,
+      "group": 1,
       "title": "Tools for LIEU",
       "discipline": "Creative Coding & Tool Development",
       "template": "reading",
@@ -238,7 +237,7 @@ window.PORTFOLIO = {
       ]
     },
     "lieu-website": {
-      "group": 2,
+      "group": 1,
       "title": "LIEU Website",
       "discipline": "Art Direction & Web Development",
       "template": "feature",
@@ -282,7 +281,7 @@ window.PORTFOLIO = {
       ]
     },
     "savy": {
-      "group": 3,
+      "group": 2,
       "title": "SAVY",
       "discipline": "HRI & UX Design",
       "template": "feature",
@@ -323,57 +322,6 @@ window.PORTFOLIO = {
           "More",
           "James Dyson Award project page",
           "https://www.jamesdysonaward.org/2026/project/savy"
-        ]
-      ]
-    },
-    "scarcity-scanner": {
-      "group": 0,
-      "title": "Scarcity Scanner",
-      "relatedHeading": "Related Projects",
-      "discipline": "Speculative Design & Physical Computing",
-      "template": "reading",
-      "custom": true,
-      "summary": "Scarcity Scanner generates three possible futures in which an everyday object becomes hard to find. A handheld scanner displays the scenarios and a wearable printer prints them on a receipt.",
-      "related": [
-        [
-          "embodied-echo",
-          "Kinetic Design & Fabrication"
-        ],
-        [
-          "savy",
-          "HRI & UX Design"
-        ]
-      ],
-      "details": [
-        [
-          "Designer",
-          "Chaebin Lee"
-        ],
-        [
-          "Year",
-          "2026"
-        ],
-        [
-          "Role",
-          "Research, Interaction Design, Hardware Prototyping, Software Development"
-        ],
-        [
-          "Hardware",
-          "Raspberry Pi 4B, Camera, LCD, Trigger Button, Receipt Printer"
-        ],
-        [
-          "Tools",
-          "ChatGPT, Codex, Claude 3D Builds, OpenCV YuNet"
-        ],
-        [
-          "Film",
-          "Watch the scanner in use",
-          "https://youtu.be/awBKDyFqvas?si=p6hO4pcrFwQwb0lB"
-        ],
-        [
-          "Spin-off",
-          "Gwansang Scanner on GitHub",
-          "https://github.com/leechaebin030827-wq/gwansang"
         ]
       ]
     }

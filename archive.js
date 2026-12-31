@@ -206,22 +206,6 @@ window.ARCHIVE = {
     }
   },
   "galleries": {
-    "scanner": {
-      "label": "Scarcity Scanner",
-      "path": "assets/scarcity-scanner/",
-      "cropRatios": { "printing.webp": "736 / 1308" },
-      "items": [
-        ["mockup.webp", 1920, 1440],
-        ["electronics.webp", 1920, 1440],
-        ["exploded.webp", 1920, 1247],
-        ["plate.webp", 1920, 1247],
-        ["printing.webp", 736, 1600],
-        ["wiring.jpg", 2048, 1536],
-        ["scanner.webp", 1200, 1600],
-        ["snacks.jpg", 1152, 2048],
-        ["results.webp", 868, 650]
-      ]
-    },
     "echo": {
       "label": "Project ECHO exhibition",
       "path": "assets/echo/project-echo-gallery/",
