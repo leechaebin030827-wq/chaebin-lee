@@ -10,16 +10,15 @@ window.PORTFOLIO = {
     }
   },
   "groups": [
+    "SCARCITY SCANNER: WHAT IF EVERYDAY OBJECTS BECAME SCARCE? (2026)",
     "PROJECT ECHO: MANIFESTATIONS OF OUR DISPERSED SELVES (2026)",
     "LIEU: A PHYSICAL AI COMPANION FOR ROBOTAXIS (2026)",
-    "P.EYE: HUMAN CODE 0.5 (2026)",
     "SAVY: MAKING SAVING FEEL REAL (2026)",
-    "SCARCITY SCANNER: WHAT IF EVERYDAY OBJECTS BECAME SCARCE? (2026)",
     "INTERACTIVE HERITAGE EXPERIENCE FOR THE IM NANSU GINKGO TREE (2026)"
   ],
   "projects": {
     "project-echo": {
-      "group": 0,
+      "group": 1,
       "title": "Project ECHO",
       "discipline": "Interactive Media Art",
       "template": "reading",
@@ -67,7 +66,7 @@ window.PORTFOLIO = {
       ]
     },
     "embodied-echo": {
-      "group": 0,
+      "group": 1,
       "title": "Physical ECHO",
       "discipline": "Kinetic Design & Fabrication",
       "template": "reading",
@@ -117,7 +116,7 @@ window.PORTFOLIO = {
       ]
     },
     "on-echo": {
-      "group": 0,
+      "group": 1,
       "title": "ECHO Story",
       "discipline": "Editorial & Graphic Design",
       "template": "feature",
@@ -155,7 +154,7 @@ window.PORTFOLIO = {
       ]
     },
     "physical-ai-lieu": {
-      "group": 1,
+      "group": 2,
       "title": "Physical AI LIEU",
       "discipline": "Physical AI & HRI Design",
       "template": "reading",
@@ -199,7 +198,7 @@ window.PORTFOLIO = {
       ]
     },
     "lieu-tools": {
-      "group": 1,
+      "group": 2,
       "title": "Tools for LIEU",
       "discipline": "Creative Coding & Tool Development",
       "template": "reading",
@@ -239,7 +238,7 @@ window.PORTFOLIO = {
       ]
     },
     "lieu-website": {
-      "group": 1,
+      "group": 2,
       "title": "LIEU Website",
       "discipline": "Art Direction & Web Development",
       "template": "feature",
@@ -328,7 +327,7 @@ window.PORTFOLIO = {
       ]
     },
     "scarcity-scanner": {
-      "group": 4,
+      "group": 0,
       "title": "Scarcity Scanner",
       "discipline": "Speculative Design & Physical Computing",
       "template": "reading",
