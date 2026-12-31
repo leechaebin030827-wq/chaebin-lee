@@ -50,8 +50,9 @@
     h1.id = id + '-title';
     title.append(h1);
     const related = element('nav', 'echo-related');
-    related.setAttribute('aria-label', 'Related works');
-    related.append(element('h2', '', 'RELATED WORKS'));
+    const label = project.relatedHeading || 'Related works';
+    related.setAttribute('aria-label', label);
+    related.append(element('h2', '', label.toUpperCase()));
     for (const entry of project.related) related.append(projectLink(...entry));
     return [title, element('p', 'echo-summary', project.summary), related];
   }

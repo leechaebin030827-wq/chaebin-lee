@@ -329,6 +329,7 @@ window.PORTFOLIO = {
     "scarcity-scanner": {
       "group": 0,
       "title": "Scarcity Scanner",
+      "relatedHeading": "Related Projects",
       "discipline": "Speculative Design & Physical Computing",
       "template": "reading",
       "custom": true,
