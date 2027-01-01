@@ -11,31 +11,42 @@
   .echo-view:has(.echo-media:empty) :is(.echo-content, .echo-progress) { grid-column: 1; }
   .echo-view:has(.echo-media:empty) .echo-title { margin-left: 0; }
   /* Interactive features keep the synchronized media rail below the introduction. */
-  [data-template="feature"]:has(.echo-story):has(.echo-media:not(:empty)) {
+  [data-template="feature"]:has(.echo-story):has(.echo-media:not(:empty, .image-cover)) {
     --grid-columns: var(--layout-reading-columns);
     width: var(--feature-projects-width-desktop);
     grid-template-rows: var(--feature-rows);
     align-content: start;
   }
   [data-template="feature"]:has(.echo-story) .echo-title { margin-left: 0; }
-  [data-template="feature"]:has(.echo-story):has(.echo-media:not(:empty)) .echo-media {
+  [data-template="feature"]:has(.echo-story):has(.echo-media:not(:empty, .image-cover)) .echo-media {
     position: sticky;
     top: var(--echo-story-snap-top, var(--size-step-90));
     grid-area: 3 / 1;
     margin-top: var(--space-12);
   }
-  [data-template="feature"]:has(.echo-story):has(.echo-media:not(:empty)) .echo-story {
+  [data-template="feature"]:has(.echo-story):has(.echo-media:not(:empty, .image-cover)) .echo-story {
     grid-area: 3 / 2;
     width: 100%;
     margin-top: var(--space-12);
   }
-  [data-template="feature"]:has(.echo-story):has(.echo-media:not(:empty)) .echo-project-details { grid-area: 4 / 2; }
+  [data-template="feature"]:has(.echo-story):has(.echo-media:not(:empty, .image-cover)) .echo-project-details { grid-area: 4 / 2; }
 }
 @media (max-width: 1200px) /* bp:stacked */ {
   [data-template="feature"]:has(.echo-story) .echo-project-details { order: 7; }
   .echo-view .echo-media:not(:empty) { display: block; }
   .echo-view .echo-story { order: 5; }
 }
+
+/* A static cover keeps the Feature opening. Chapters follow it at full width. */
+[data-template="feature"]:has(.echo-story) .image-cover .echo-media__rectangle > img { max-height: none; }
+[data-template="feature"]:has(.echo-media.image-cover) .echo-story {
+  grid-area: 4 / 1 / auto / -1;
+  width: 100%;
+  max-width: none;
+  margin-top: var(--space-12);
+}
+[data-template="feature"]:has(.echo-media.image-cover):has(.echo-story) .echo-project-details { grid-row: 5; }
+[data-template="feature"]:has(.echo-media.image-cover) .chapter-figure { margin-top: var(--space-6); }
 
 /* Image chapters, synchronized media and galleries share one project shell. */
 /* The same size constraint applies to each chapter media player. */
